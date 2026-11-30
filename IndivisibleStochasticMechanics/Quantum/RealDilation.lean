@@ -38,13 +38,24 @@ that this `J` *is* `ℂ` in disguise (arXiv:2602.01043 §2).
 
 If `H` is *gauge-equivalent to a purely imaginary matrix*, that is
 `Hᵢⱼ = d̄ᵢ (i Sᵢⱼ) dⱼ` with `S` real and `|dᵢ| = 1`, then
-`Γ(t)ᵢⱼ = (exp(tS))ᵢⱼ²` and `exp(tS)` is real orthogonal on `n` itself (`ofHamiltonian_Γ_eq_sq_exp_of_gauge`): the
-process is realized by a real one-parameter group with **no extra dimension**. Hermiticity
-forces `Sᵀ = -S` (`transpose_eq_neg_of_gauge`). The qubit with `H = σₓ` is an example
+`Γ(t)ᵢⱼ = (exp(tS))ᵢⱼ²` and `exp(tS)` is real orthogonal on `n` itself
+(`ofHamiltonian_Γ_eq_sq_exp_of_gauge`): the process is realized by a real one-parameter
+group with **no extra dimension**. Hermiticity forces `Sᵀ = -S`
+(`transpose_eq_neg_of_gauge`). The qubit with `H = σₓ` is an example
 (`ISM.Qubit.process_Γ_eq_sq_exp`). The observation is elementary; that edge phases of a
 Hamiltonian are a gauge freedom, with the loop phases as invariants, is standard in the
 theory of chiral quantum walks (Zimborás et al., Sci. Rep. 3, 2361 (2013),
 arXiv:1208.4049). Whether the condition is also *necessary* is open (see `ROADMAP.md`).
+
+## An obstruction
+
+The bit cannot always be removed. A matrix of squared entries of a real orthogonal matrix
+is *orthostochastic*; not every unistochastic matrix is, and the uniform `3 × 3` matrix is
+the classic example (`not_isOrthostochastic_uniform_three`; see Bengtsson et al., Commun.
+Math. Phys. 259, 307 (2005), arXiv:math/0402325). Gauge-imaginary Hamiltonians give
+orthostochastic `Γ(t)` at every time (`isOrthostochastic_of_gauge`), so any Hamiltonian
+whose process passes through the uniform matrix needs the hidden bit, or some other extra
+structure, in dimension `n`. The triangle `ISM.Triangle` is such an example.
 
 ## References
 
@@ -336,5 +347,49 @@ theorem exp_mem_orthogonalGroup_of_gauge {H : Matrix n n ℂ} (hH : H.IsHermitia
     exp (t • S) ∈ orthogonalGroup n ℝ := by
   apply exp_mem_orthogonalGroup_of_transpose_eq_neg
   rw [transpose_smul, transpose_eq_neg_of_gauge hH hd hS, smul_neg]
+
+/-! ### Orthostochastic matrices, and an obstruction -/
+
+/-- `Γ` is *orthostochastic* if it is the matrix of squared entries of a real orthogonal
+matrix. -/
+def IsOrthostochastic (Γ : Matrix n n ℝ) : Prop :=
+  ∃ O ∈ orthogonalGroup n ℝ, ∀ i j, Γ i j = O i j ^ 2
+
+/-- Orthostochastic matrices are unistochastic. -/
+theorem IsOrthostochastic.isUnistochastic {Γ : Matrix n n ℝ} (h : IsOrthostochastic Γ) :
+    IsUnistochastic Γ := by
+  obtain ⟨O, hO, hΓ⟩ := h
+  refine ⟨O.map ((↑) : ℝ → ℂ), map_ofReal_mem_unitaryGroup hO, fun i j => ?_⟩
+  simp [hΓ, Complex.norm_real, sq_abs]
+
+/-- For a gauge-imaginary Hamiltonian, every `Γ(t)` is orthostochastic. -/
+theorem isOrthostochastic_of_gauge {H : Matrix n n ℂ} (hH : H.IsHermitian)
+    {d : n → ℂ} (hd : ∀ i, ‖d i‖ = 1) {S : Matrix n n ℝ}
+    (hS : ∀ i j, H i j = star (d i) * (I * S i j) * d j) (t : ℝ) :
+    IsOrthostochastic ((GenStochasticProcess.ofHamiltonian H hH).Γ t) :=
+  ⟨exp (t • S), exp_mem_orthogonalGroup_of_gauge hH hd hS t,
+    ofHamiltonian_Γ_eq_sq_exp_of_gauge hH hd hS t⟩
+
+/-- **The uniform `3 × 3` matrix is not orthostochastic**: there is no real Hadamard matrix
+of order `3`. Two orthogonal rows would give `∑ₖ O₀ₖ O₁ₖ = 0` with every term `± 1/3`, and
+three terms `± 1/3` never add up to `0`. -/
+theorem not_isOrthostochastic_uniform_three :
+    ¬ IsOrthostochastic (Matrix.of fun (_ _ : Fin 3) => (1 / 3 : ℝ)) := by
+  rintro ⟨O, hO, hΓ⟩
+  have h := congr_fun (congr_fun (mem_unitaryGroup_iff.mp hO) 0) 1
+  simp only [star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial, Matrix.mul_apply,
+    transpose_apply, Fin.sum_univ_three, Matrix.one_apply] at h
+  have hsq : ∀ k : Fin 3, (3 * (O 0 k * O 1 k)) ^ 2 = 1 := fun k => by
+    have h0 := hΓ 0 k; have h1 := hΓ 1 k
+    simp only [of_apply] at h0 h1
+    nlinarith [h0, h1]
+  have hpm : ∀ k : Fin 3, 3 * (O 0 k * O 1 k) = 1 ∨ 3 * (O 0 k * O 1 k) = -1 := fun k => by
+    have : (3 * (O 0 k * O 1 k) - 1) * (3 * (O 0 k * O 1 k) + 1) = 0 := by
+      linear_combination hsq k
+    rcases mul_eq_zero.mp this with h | h
+    · left; linarith
+    · right; linarith
+  simp at h
+  rcases hpm 0 with a | a <;> rcases hpm 1 with b | b <;> rcases hpm 2 with c | c <;> linarith
 
 end ISM

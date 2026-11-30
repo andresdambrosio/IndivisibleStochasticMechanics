@@ -108,6 +108,14 @@
   (1960). Quantum theory on a real Hilbert space with an operator $J$, $J^2 = -1$.
 - J. Myrheim, *Quantum mechanics on a real Hilbert space*,
   [arXiv:quant-ph/9905037](https://arxiv.org/abs/quant-ph/9905037) (1999).
+- **[Ahmadi et al., 2003]** W. Ahmadi, R. Belk, C. Tamon and C. Wendler, *On mixing in
+  continuous-time quantum walks on some circulant graphs*,
+  [arXiv:quant-ph/0209106](https://arxiv.org/abs/quant-ph/0209106) (2003). Uniform mixing
+  on the complete graphs $K_2$, $K_3$, $K_4$.
+- **[Bengtsson et al., 2005]** I. Bengtsson, Å. Ericsson, M. Kuś, W. Tadej and
+  K. Życzkowski, *Birkhoff's polytope and unistochastic matrices, N = 3 and N = 4*, Commun.
+  Math. Phys. 259, 307 (2005), [arXiv:math/0402325](https://arxiv.org/abs/math/0402325).
+  Unistochastic versus orthostochastic matrices.
 - **[Zimborás et al., 2013]** Z. Zimborás, M. Faccin, Z. Kádár, J. D. Whitfield,
   B. P. Lanyon and J. Biamonte, *Quantum transport enhancement by time-reversal symmetry
   breaking*, Sci. Rep. 3, 2361 (2013), [arXiv:1208.4049](https://arxiv.org/abs/1208.4049).
@@ -148,11 +156,14 @@ contributions, by Andrés D'Ambrosio, are these:
   vanishes exactly at division events, the bound $(N-1)\varepsilon/2$ for imperfect
   records and its exact value $|\cos\theta|/2$ for the qubit. Barandes, Hasan and Kagan
   ask for such a measure; as far as we know none had been given.
-- **Hamiltonians that need no hidden bit** (chapter 12): if $H$ is gauge-equivalent to a
+- **When the hidden bit is needed** (chapter 12): if $H$ is gauge-equivalent to a
   purely imaginary matrix, its process is realized by a real orthogonal group on the
   configurations themselves; the qubit with $H = \sigma_x$ is the shadow of a plane
   rotation. The fact is elementary (the gauge freedom of edge phases is standard in chiral
   quantum walks, [Zimborás et al., 2013]); the reading in terms of indivisible processes is
   ours. The hidden-bit construction itself is Stueckelberg's, used by Barandes.
+  Conversely, the real triangle *needs* the bit in dimension 3: it mixes uniformly at
+  $t = 2\pi/9$ [Ahmadi et al., 2003], and the uniform matrix is not orthostochastic
+  [Bengtsson et al., 2005]. Both facts are known; combining them in this way is ours.
 - **The exposition:** the course itself, its organization, its exercises and its
   discussions.

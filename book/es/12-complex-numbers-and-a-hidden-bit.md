@@ -1,7 +1,8 @@
 # 12. Los números complejos y un bit oculto
 
-> Código: `IndivisibleStochasticMechanics/Quantum/RealDilation.lean` y
-> `IndivisibleStochasticMechanics/Examples/Qubit.lean`
+> Código: `IndivisibleStochasticMechanics/Quantum/RealDilation.lean`,
+> `IndivisibleStochasticMechanics/Examples/Qubit.lean` y
+> `IndivisibleStochasticMechanics/Examples/Triangle.lean`
 
 ## La idea física
 
@@ -26,7 +27,8 @@ construcción para los procesos indivisibles
 $\mathbb{C}$ disfrazado ([Barandes, 2026, §2](https://arxiv.org/abs/2602.01043)). En este
 capítulo formalizamos esa construcción para los procesos hamiltonianos. Después
 demostramos que para algunos hamiltonianos, entre ellos el qubit del capítulo 6, el bit
-oculto no hace falta.
+oculto no hace falta, y que para otros, incluso reales como un triángulo de tres
+configuraciones, sí.
 
 ## Realificación
 
@@ -113,6 +115,51 @@ procesos hamiltonianos se realizan con un grupo ortogonal real sin dimensión ex
 toda realización real tiene que conmutar con algún $J$, son preguntas abiertas en
 [`ROADMAP.md`](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/ROADMAP.md).
 
+## Cuándo el bit es necesario: el triángulo
+
+El bit no siempre se puede sacar, ni siquiera para un hamiltoniano **real**. Tomá tres
+configuraciones, cada una conectada con las otras dos:
+$$H = \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix}.$$
+$H$ tiene autovalor $2$ en $(1,1,1)$ y $-1$ en el plano ortogonal, y al diagonalizarlo
+sale
+
+**Teorema (el triángulo).**
+$$\Gamma_{ii}(t) = \frac{5 + 4\cos 3t}{9}, \qquad
+\Gamma_{ij}(t) = \frac{2 - 2\cos 3t}{9}\quad (i\neq j).$$
+
+En $t = 2\pi/9$ vale $\cos 3t = -\tfrac12$, así que **todas** las entradas valen
+$\tfrac13$: en ese instante el sistema se olvidó por completo de dónde empezó. Se sabe que
+las caminatas cuánticas en el grafo completo $K_3$ se mezclan uniformemente así
+([Ahmadi et al., 2003](https://arxiv.org/abs/quant-ph/0209106)).
+
+Supongamos ahora que una matriz ortogonal real $O$ de $3\times 3$ tuviera
+$O_{ij}^2 = \tfrac13$ para todos los $i, j$. Sus dos primeras filas son ortogonales, así
+que $O_{00}O_{10} + O_{01}O_{11} + O_{02}O_{12} = 0$. Pero cada término vale $\pm\tfrac13$,
+y una suma de tres números $\pm\tfrac13$ nunca da cero. Entonces la matriz uniforme **no es
+ortoestocástica**. Es el ejemplo clásico de una matriz unistocástica que no es
+ortoestocástica ([Bengtsson et al., 2005](https://arxiv.org/abs/math/0402325)), y equivale
+a que no existe una matriz de Hadamard real de orden 3.
+
+**Teorema (el triángulo necesita el bit).** Ninguna familia de matrices ortogonales reales
+sobre las tres configuraciones, sea o no un grupo uniparamétrico, tiene a $\Gamma(t)$ como
+matriz de cuadrados de sus entradas. En particular $H$, aunque es real, no es equivalente
+por gauge a una matriz puramente imaginaria.
+
+La segunda afirmación se demuestra desde el lado estocástico: un $H$ imaginario por gauge
+haría ortoestocástica a cada $\Gamma(t)$. También se puede ver directamente. El producto
+$H_{01}H_{12}H_{20} = 1$ alrededor del triángulo no cambia con las transformaciones de
+gauge, y para $iS$ vale $-i\,S_{01}S_{12}S_{20}$, que es puramente imaginario. Los grafos
+bipartitos, como la única arista del qubit, no tienen lazos impares, y por eso el qubit
+se salva.
+
+O sea que **un hamiltoniano real no implica una dinámica real**. Para sacar el bit no
+importa si $H$ es real, sino si es equivalente por gauge a una matriz puramente
+imaginaria. La construcción del bit oculto igual realiza el triángulo, sobre
+$3\times\mathrm{Bool}$, que tiene dimensión 6. Si alcanzaría con dimensión 4 o 5 es una
+pregunta abierta. Cada ingrediente de esta sección es conocido; hasta donde sabemos,
+juntarlos como prueba de que los procesos indivisibles a veces necesitan estructura real
+extra es nuestro.
+
 ## En Lean
 
 ```lean
@@ -136,6 +183,15 @@ theorem ofHamiltonian_Γ_eq_sq_exp_of_gauge (hH : H.IsHermitian)
 
 theorem Qubit.process_Γ_eq_sq_exp (t : ℝ) (i j : Fin 2) :
     process.Γ t i j = NormedSpace.exp (t • rotGen) i j ^ 2
+theorem Triangle.process_Γ_two_pi_div_nine :
+    process.Γ (2 * Real.pi / 9) = Matrix.of fun _ _ => (1 / 3 : ℝ)
+
+theorem not_isOrthostochastic_uniform_three :
+    ¬ IsOrthostochastic (Matrix.of fun (_ _ : Fin 3) => (1 / 3 : ℝ))
+
+theorem Triangle.not_exists_orthogonal_realization :
+    ¬ ∃ O : ℝ → Matrix (Fin 3) (Fin 3) ℝ, (∀ t, O t ∈ orthogonalGroup (Fin 3) ℝ) ∧
+      ∀ t i j, process.Γ t i j = O t i j ^ 2
 ```
 
 El paso clave es `NormedSpace.map_exp` de Mathlib: todo homomorfismo de anillos continuo
@@ -151,7 +207,7 @@ paso.
    antisimétrica y que conmuta con $J$.
 3. (Papel) Mostrá que un $H$ real y diagonal da $\Gamma(t) = 1$. ¿Qué grupo ortogonal real
    lo realiza?
-4. (Para pensar) Tomá tres configuraciones y un $H$ con todas las entradas fuera de la
-   diagonal iguales a $1$ (un triángulo). ¿Es equivalente por gauge a una matriz puramente
-   imaginaria? Pista: mirá el producto $H_{01}H_{12}H_{20}$, que no cambia con las
-   transformaciones de gauge.
+4. (Papel) Verificá que la $\Gamma(t)$ del triángulo es doblemente estocástica y que vuelve
+   a la identidad en $t = 2\pi/3$.
+5. (Para pensar) ¿Un cuadrado de cuatro configuraciones ($H_{ij} = 1$ entre vecinos del
+   ciclo $0\to1\to2\to3\to0$) necesita el bit oculto? Pista: ¿el cuadrado es bipartito?

@@ -109,6 +109,14 @@
   (1960). La teoría cuántica en un espacio de Hilbert real con un operador $J$, $J^2 = -1$.
 - J. Myrheim, *Quantum mechanics on a real Hilbert space*,
   [arXiv:quant-ph/9905037](https://arxiv.org/abs/quant-ph/9905037) (1999).
+- **[Ahmadi et al., 2003]** W. Ahmadi, R. Belk, C. Tamon y C. Wendler, *On mixing in
+  continuous-time quantum walks on some circulant graphs*,
+  [arXiv:quant-ph/0209106](https://arxiv.org/abs/quant-ph/0209106) (2003). Mezcla uniforme
+  en los grafos completos $K_2$, $K_3$, $K_4$.
+- **[Bengtsson et al., 2005]** I. Bengtsson, Å. Ericsson, M. Kuś, W. Tadej y
+  K. Życzkowski, *Birkhoff's polytope and unistochastic matrices, N = 3 and N = 4*, Commun.
+  Math. Phys. 259, 307 (2005), [arXiv:math/0402325](https://arxiv.org/abs/math/0402325).
+  Matrices unistocásticas frente a ortoestocásticas.
 - **[Zimborás et al., 2013]** Z. Zimborás, M. Faccin, Z. Kádár, J. D. Whitfield,
   B. P. Lanyon y J. Biamonte, *Quantum transport enhancement by time-reversal symmetry
   breaking*, Sci. Rep. 3, 2361 (2013), [arXiv:1208.4049](https://arxiv.org/abs/1208.4049).
@@ -150,11 +158,14 @@ proyecto, de Andrés D'Ambrosio, son estos:
   que se anula exactamente en los eventos de división, la cota $(N-1)\varepsilon/2$ para
   registros imperfectos y su valor exacto $|\cos\theta|/2$ para el qubit. Barandes, Hasan y
   Kagan piden una medida así; hasta donde sabemos, nadie la había dado.
-- **Hamiltonianos que no necesitan bit oculto** (capítulo 12): si $H$ es equivalente por
+- **Cuándo hace falta el bit oculto** (capítulo 12): si $H$ es equivalente por
   gauge a una matriz puramente imaginaria, su proceso se realiza con un grupo ortogonal real
   sobre las propias configuraciones; el qubit con $H = \sigma_x$ es la sombra de una
   rotación del plano. El hecho es elemental (la libertad de gauge de las fases en las
   aristas es estándar en las caminatas cuánticas quirales, [Zimborás et al., 2013]); la
   lectura en términos de procesos indivisibles es nuestra. La construcción del bit oculto
-  es de Stueckelberg, y la usa Barandes.
+  es de Stueckelberg, y la usa Barandes. Al revés, el triángulo real *necesita* el bit en
+  dimensión 3: se mezcla uniformemente en $t = 2\pi/9$ [Ahmadi et al., 2003], y la matriz
+  uniforme no es ortoestocástica [Bengtsson et al., 2005]. Los dos hechos son conocidos;
+  combinarlos de esta forma es nuestro.
 - **La exposición:** el curso en sí, su organización, sus ejercicios y sus discusiones.

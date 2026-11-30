@@ -1,7 +1,8 @@
 # 12. Complex numbers and a hidden bit
 
-> Code: `IndivisibleStochasticMechanics/Quantum/RealDilation.lean` and
-> `IndivisibleStochasticMechanics/Examples/Qubit.lean`
+> Code: `IndivisibleStochasticMechanics/Quantum/RealDilation.lean`,
+> `IndivisibleStochasticMechanics/Examples/Qubit.lean` and
+> `IndivisibleStochasticMechanics/Examples/Triangle.lean`
 
 ## The physical idea
 
@@ -24,7 +25,8 @@ construction for indivisible processes
 ([Barandes, 2025, §4.2](https://arxiv.org/abs/2507.21192)), and argues that this $J$ *is*
 $\mathbb{C}$ in disguise ([Barandes, 2026, §2](https://arxiv.org/abs/2602.01043)). In this
 chapter we formalize that construction for Hamiltonian processes. We then prove that for
-some Hamiltonians, the qubit of chapter 6 among them, no hidden bit is needed at all.
+some Hamiltonians, the qubit of chapter 6 among them, no hidden bit is needed at all,
+and that for others, even real ones such as a triangle of three configurations, it is.
 
 ## Realification
 
@@ -110,6 +112,49 @@ processes are realized by a real orthogonal group with no extra dimension, and w
 every real realization must commute with some $J$, are open questions in
 [`ROADMAP.md`](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/ROADMAP.md).
 
+## When the bit is necessary: the triangle
+
+The bit cannot always be removed, not even for a **real** Hamiltonian. Take three
+configurations, each connected to the other two:
+$$H = \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix}.$$
+$H$ has eigenvalue $2$ on $(1,1,1)$ and $-1$ on the plane orthogonal to it, and
+diagonalizing it gives
+
+**Theorem (the triangle).**
+$$\Gamma_{ii}(t) = \frac{5 + 4\cos 3t}{9}, \qquad
+\Gamma_{ij}(t) = \frac{2 - 2\cos 3t}{9}\quad (i\neq j).$$
+
+At $t = 2\pi/9$ we have $\cos 3t = -\tfrac12$, so **every** entry equals $\tfrac13$: at
+that instant the system has completely forgotten where it started. Quantum walks on the
+complete graph $K_3$ are known to mix uniformly like this
+([Ahmadi et al., 2003](https://arxiv.org/abs/quant-ph/0209106)).
+
+Now suppose a real orthogonal $3\times 3$ matrix $O$ had $O_{ij}^2 = \tfrac13$ for all
+$i, j$. Its first two rows are orthogonal, so
+$O_{00}O_{10} + O_{01}O_{11} + O_{02}O_{12} = 0$. But each term is $\pm\tfrac13$, and a sum
+of three numbers $\pm\tfrac13$ is never zero. So the uniform matrix is **not
+orthostochastic**. This is the classic example of a unistochastic matrix that is not
+orthostochastic ([Bengtsson et al., 2005](https://arxiv.org/abs/math/0402325)), and it
+amounts to the fact that there is no real Hadamard matrix of order 3.
+
+**Theorem (the triangle needs the bit).** No family of real orthogonal matrices on the
+three configurations, whether a one-parameter group or not, has $\Gamma(t)$ as its matrix
+of squared entries. In particular $H$, although real, is not gauge-equivalent to a purely
+imaginary matrix.
+
+The second statement is proved from the stochastic side: a gauge-imaginary $H$ would make
+every $\Gamma(t)$ orthostochastic. You can also see it directly. The product
+$H_{01}H_{12}H_{20} = 1$ around the triangle does not change under gauge transformations,
+while for $iS$ it equals $-i\,S_{01}S_{12}S_{20}$, which is purely imaginary. Bipartite
+graphs such as the qubit's single edge have no odd loops, which is why the qubit escapes.
+
+So **a real Hamiltonian does not mean a real dynamics**. What matters for removing the
+bit is not whether $H$ is real but whether it is gauge-equivalent to a purely imaginary
+matrix. The hidden-bit construction still realizes the triangle, on $3\times\mathrm{Bool}$,
+which has dimension 6. Whether dimension 4 or 5 would be enough is open. Each ingredient
+of this section is known; as far as we know, putting them together as a proof that
+indivisible processes sometimes need extra real structure is ours.
+
 ## In Lean
 
 ```lean
@@ -133,6 +178,15 @@ theorem ofHamiltonian_Γ_eq_sq_exp_of_gauge (hH : H.IsHermitian)
 
 theorem Qubit.process_Γ_eq_sq_exp (t : ℝ) (i j : Fin 2) :
     process.Γ t i j = NormedSpace.exp (t • rotGen) i j ^ 2
+theorem Triangle.process_Γ_two_pi_div_nine :
+    process.Γ (2 * Real.pi / 9) = Matrix.of fun _ _ => (1 / 3 : ℝ)
+
+theorem not_isOrthostochastic_uniform_three :
+    ¬ IsOrthostochastic (Matrix.of fun (_ _ : Fin 3) => (1 / 3 : ℝ))
+
+theorem Triangle.not_exists_orthogonal_realization :
+    ¬ ∃ O : ℝ → Matrix (Fin 3) (Fin 3) ℝ, (∀ t, O t ∈ orthogonalGroup (Fin 3) ℝ) ∧
+      ∀ t i j, process.Γ t i j = O t i j ^ 2
 ```
 
 The key step is Mathlib's `NormedSpace.map_exp`: any continuous ring homomorphism commutes
@@ -147,6 +201,7 @@ norm locally (`open scoped Norms.Operator`) for that single step.
    antisymmetric and commutes with $J$.
 3. (Paper) Show that a real diagonal $H$ gives $\Gamma(t) = 1$. Which real orthogonal
    group realizes it?
-4. (To think about) Take three configurations and $H$ with all off-diagonal entries equal
-   to $1$ (a triangle). Is it gauge-equivalent to a purely imaginary matrix? Hint: look at
-   the product $H_{01}H_{12}H_{20}$, which does not change under gauge transformations.
+4. (Paper) Check that $\Gamma(t)$ of the triangle is doubly stochastic, and that it returns
+   to the identity at $t = 2\pi/3$.
+5. (To think about) Does a square of four configurations ($H_{ij} = 1$ for neighbours on
+   the cycle $0\to1\to2\to3\to0$) need the hidden bit? Hint: is the square bipartite?

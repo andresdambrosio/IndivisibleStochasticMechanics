@@ -246,9 +246,15 @@ Tasks:
         and complex conjugation? A real diagonal `H` already shows that the diagonal of `H`
         must be allowed. Expanding at `t = 0` matches `|Hᵢⱼ| = |Sᵢⱼ|` at second order, and
         loop phases at higher orders.
-  - [ ] *Obstructions:* a Hamiltonian whose process has no real realization in dimension
-        `n` (for example a triangle with nontrivial loop phase, if some `Γ(t)` fails to be
-        orthostochastic).
+  - [x] *Obstruction* (ingredients known; the reading is ours): the **real** triangle
+        `Hᵢⱼ = 1` (`i ≠ j`) mixes uniformly at `t = 2π/9` (Ahmadi et al.,
+        arXiv:quant-ph/0209106), and the uniform `3 × 3` matrix is not orthostochastic
+        (Bengtsson et al., arXiv:math/0402325). So no real orthogonal family on the three
+        configurations reproduces it (`Triangle.not_exists_orthogonal_realization`), and `H`
+        is not gauge-imaginary although it is real.
+  - [ ] *Intermediate dimensions:* the triangle is realized on `3 × Bool` (dimension 6)
+        and not on 3. Is dimension 4 or 5 enough, with a real one-parameter group whose
+        marginal is `Γ(t)`? What is the minimal dimension in general?
 - [ ] **Minimal memory** (open): what is the smallest real structure that, together with
       `Γ(t₁)`, determines the future? Is it less than a complex phase per entry? Closest
       work: Doukas argues that phases act as a compressed record of earlier context, and

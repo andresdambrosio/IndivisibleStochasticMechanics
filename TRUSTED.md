@@ -89,6 +89,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.realify` | the realification `A + iB ↦ [[A, −B], [B, A]]` on `n × Bool`, a ring homomorphism | Stueckelberg (1960); arXiv:2507.21192 §4.2 | the extra `Bool` is the hidden bit | ⏳ |
 | `ISM.complexStructure` | the complex structure `J = realify(i · 1)`, with `J² = −1` | standard; arXiv:2602.01043 §2 | | ⏳ |
 | `ISM.realGenerator` | the real generator `A = realify(−iH)`, so that `realify(exp(−itH)) = exp(tA)` | Stueckelberg (1960) | | ⏳ |
+| `ISM.IsOrthostochastic` | `Γ` is the matrix of squared entries of a real orthogonal matrix | standard (arXiv:math/0402325) | | ⏳ |
+| `ISM.Triangle.H` | the triangle Hamiltonian: adjacency matrix of `K₃`, `Hᵢⱼ = 1` for `i ≠ j` | standard | real and symmetric | ⏳ |
+| `ISM.Triangle.process` | the process of the triangle Hamiltonian | — | | ⏳ |
 | `ISM.Qubit.rotGen` | `S = [[0, −1], [1, 0]]`, the generator of plane rotations | standard | | ⏳ |
 
 ## Main theorems
@@ -147,6 +150,13 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.ofHamiltonian_Γ_eq_sq_exp_of_gauge` | if `Hᵢⱼ = d̄ᵢ (i Sᵢⱼ) dⱼ` with `S` real and `\|dᵢ\| = 1`, then `Γᵢⱼ(t) = (exp(tS))ᵢⱼ²`, with no hidden bit | — (this project) | **Elementary**; the gauge freedom of edge phases is standard in chiral quantum walks (arXiv:1208.4049). A sufficient condition only; necessity is open | ⏳ |
 | `ISM.Qubit.process_Γ_eq_sq_exp` | the qubit under `σₓ` is realized by the real rotation `exp(tS)` on its two configurations | — (this project) | uses the gauge `d = (1, i)`, which takes `σₓ` to `σ_y` | ⏳ |
 
+| `ISM.isOrthostochastic_of_gauge` | a gauge-imaginary Hamiltonian has orthostochastic `Γ(t)` at every time | — (this project) | elementary | ⏳ |
+| `ISM.not_isOrthostochastic_uniform_three` | the uniform `3 × 3` matrix is not orthostochastic (no real Hadamard matrix of order 3) | standard (arXiv:math/0402325) | | ⏳ |
+| `ISM.Triangle.process_Γ` | for the triangle, `Γᵢᵢ(t) = (5 + 4 cos 3t)/9` and `Γᵢⱼ(t) = (2 − 2 cos 3t)/9` | standard | | ⏳ |
+| `ISM.Triangle.process_Γ_two_pi_div_nine` | the triangle mixes uniformly at `t = 2π/9` | Ahmadi et al., arXiv:quant-ph/0209106 | | ⏳ |
+| `ISM.Triangle.not_exists_orthogonal_realization` | **the triangle needs the hidden bit:** no real orthogonal family on its three configurations has `Γ(t)` as squared entries | — (this project) | ingredients known; the reading is ours. Says nothing about real realizations of dimension between `3` and `6` | ⏳ |
+| `ISM.Triangle.not_exists_gauge_imaginary` | the real triangle Hamiltonian is not gauge-equivalent to a purely imaginary matrix | — | proved from the stochastic side | ⏳ |
+
 ## References
 
 Each bibliographic reference must be checked by a human against the actual paper (that it
@@ -163,5 +173,7 @@ exists, and that it says what we cite it for).
 | Ghirardi, Rimini, Weber, Lett. Nuovo Cimento 27, 293 (1980) (no signalling) | code, book | ⏳ |
 | Nielsen and Chuang, *Quantum Computation and Quantum Information* (Cambridge, 2000) | code, book | ⏳ |
 | Stueckelberg, *Quantum theory in real Hilbert space*, Helv. Phys. Acta 33, 727 (1960); Myrheim, arXiv:quant-ph/9905037 | code, book | ⏳ |
+| Ahmadi, Belk, Tamon, Wendler, *On mixing in continuous-time quantum walks on some circulant graphs*, arXiv:quant-ph/0209106 | code, book | ⏳ |
+| Bengtsson, Ericsson, Kuś, Tadej, Życzkowski, *Birkhoff's polytope and unistochastic matrices, N = 3 and N = 4*, Commun. Math. Phys. 259, 307 (2005), arXiv:math/0402325 | code, book | ⏳ |
 | Zimborás et al., *Quantum transport enhancement by time-reversal symmetry breaking*, Sci. Rep. 3, 2361 (2013), arXiv:1208.4049 | code, book | ⏳ |
 | arXiv:2602.01043, 2603.27369, 2608.04354, 2601.18720 (Calvo); Horsocrates (Rocq) | ROADMAP (2602.01043 also code, book) | ⏳ |
