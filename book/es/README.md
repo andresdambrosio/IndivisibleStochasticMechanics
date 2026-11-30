@@ -47,12 +47,13 @@ planes.
 9. ✅ [La medición y la regla de Born](09-measurement-and-born-rule.md)
 10. ✅ [Colapso y decoherencia como eventos de división](10-collapse-and-decoherence.md)
 11. ✅ [Sistemas compuestos y entrelazamiento](11-composite-systems.md)
+12. ✅ [Los números complejos y un bit oculto](12-complex-numbers-and-a-hidden-bit.md)
 
 **Parte IV: Más allá** 🚧
 
-12. 🚧 Espacios de configuraciones continuos
-13. 🚧 Hacia la relatividad y los campos
-14. 🚧 Problemas abiertos
+13. 🚧 Espacios de configuraciones continuos
+14. 🚧 Hacia la relatividad y los campos
+15. 🚧 Problemas abiertos
 
 [Bibliografía](99-references.md)
 

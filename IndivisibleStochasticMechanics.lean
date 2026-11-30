@@ -6,6 +6,7 @@ public import IndivisibleStochasticMechanics.Stochastic.ApproxDivision
 public import IndivisibleStochasticMechanics.Stochastic.Unistochastic
 public import IndivisibleStochasticMechanics.Quantum.UnitaryProcess
 public import IndivisibleStochasticMechanics.Quantum.Hamiltonian
+public import IndivisibleStochasticMechanics.Quantum.RealDilation
 public import IndivisibleStochasticMechanics.Examples.Qubit
 public import IndivisibleStochasticMechanics.ForMathlib.Matrix.Unitary
 public import IndivisibleStochasticMechanics.Quantum.Dilation

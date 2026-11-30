@@ -22,6 +22,7 @@
 - [Measurement and the Born rule](09-measurement-and-born-rule.md)
 - [Collapse and decoherence as division events](10-collapse-and-decoherence.md)
 - [Composite systems and entanglement](11-composite-systems.md)
+- [Complex numbers and a hidden bit](12-complex-numbers-and-a-hidden-bit.md)
 
 # Part IV: Beyond
 

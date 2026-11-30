@@ -39,6 +39,7 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Quantum/UnitaryProcess` | unitary evolution ⇒ generalized stochastic process |
 | `Quantum/Hamiltonian` | Hamiltonian evolution `exp(-itH)`: unitary, group law, and the process it induces |
 | `Examples/Qubit` | a qubit under `H = σₓ` whose process is provably indivisible; its division events are exactly the multiples of `π/2` |
+| `Quantum/RealDilation` | **trading ℂ for a hidden bit**: every Hamiltonian process is the marginal of a real orthogonal group on `n × Bool` (Stueckelberg; Barandes); gauge-imaginary Hamiltonians, like the qubit's `σₓ`, need no bit |
 | `Quantum/Dilation` | **stochastic-quantum correspondence (finite dimensions)**: every stochastic process is the marginal of a unitary evolution on a larger system |
 | `Quantum/DensityMatrix` | Barandes' density matrix `Θ diag(p) Θᴴ`: a genuine density matrix whose diagonal is the stochastic distribution |
 | `Quantum/Channel` | quantum channels ⇔ stochastic matrices |

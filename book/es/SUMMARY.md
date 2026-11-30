@@ -22,6 +22,7 @@
 - [La medición y la regla de Born](09-measurement-and-born-rule.md)
 - [Colapso y decoherencia como eventos de división](10-collapse-and-decoherence.md)
 - [Sistemas compuestos y entrelazamiento](11-composite-systems.md)
+- [Los números complejos y un bit oculto](12-complex-numbers-and-a-hidden-bit.md)
 
 # Parte IV: Más allá
 

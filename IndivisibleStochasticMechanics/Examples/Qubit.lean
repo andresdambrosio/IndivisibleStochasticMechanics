@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import IndivisibleStochasticMechanics.Quantum.Hamiltonian
+public import IndivisibleStochasticMechanics.Quantum.RealDilation
 
 /-!
 # A qubit whose stochastic process is indivisible
@@ -33,6 +33,9 @@ stochastic side.
 * `ISM.Qubit.process_isIndivisible`: the process is indivisible.
 * `ISM.Qubit.isDivisionEvent_iff_exists_nat`: the division events are exactly the multiples
   of `π/2`. In particular no `t' ∈ (0, π/2)` is one, and `π/2` is one.
+* `ISM.Qubit.process_Γ_eq_sq_exp`: the qubit needs no hidden bit. `σₓ` is gauge-equivalent
+  to `σ_y = i S` with `S = !![0, -1; 1, 0]`, so `Γ(t)` is the matrix of squared entries of
+  the real rotation `exp(tS)`.
 -/
 
 @[expose] public section
@@ -208,6 +211,28 @@ theorem not_isDivisionEvent_of_mem_Ioo {t' : ℝ} (ht : t' ∈ Set.Ioo 0 (Real.p
   have : 0 < Real.sin (2 * t') :=
     Real.sin_pos_of_pos_of_lt_pi (by linarith [ht.1]) (by linarith [ht.2])
   linarith
+
+/-- The real generator of a rotation of the plane, `S = !![0, -1; 1, 0]`. -/
+def rotGen : Matrix (Fin 2) (Fin 2) ℝ := !![0, -1; 1, 0]
+
+/-- The gauge `d = (1, i)`: `σₓ = D̄ (i S) D` with `D = diag(1, i)`, that is,
+`D σₓ D̄ = σ_y`. -/
+theorem σx_eq_gauge (i j : Fin 2) :
+    σx i j = star (![1, I] i) * (I * rotGen i j) * ![1, I] j := by
+  fin_cases i <;> fin_cases j <;> simp [σx, rotGen]
+
+/-- **The qubit needs no hidden bit:** `Γ(t)` is the matrix of squared entries of the real
+rotation `exp(tS)` on the two configurations themselves. -/
+theorem process_Γ_eq_sq_exp (t : ℝ) (i j : Fin 2) :
+    process.Γ t i j = NormedSpace.exp (t • rotGen) i j ^ 2 := by
+  have hd : ∀ k, ‖(![1, I] : Fin 2 → ℂ) k‖ = 1 := fun k => by fin_cases k <;> simp
+  rw [← ofHamiltonian_Γ_eq_sq_exp_of_gauge σx_isHermitian hd σx_eq_gauge]
+  simp [process, U_eq_hamiltonianEvolution]
+
+theorem exp_rotGen_mem_orthogonalGroup (t : ℝ) :
+    NormedSpace.exp (t • rotGen) ∈ Matrix.orthogonalGroup (Fin 2) ℝ := by
+  have hd : ∀ k, ‖(![1, I] : Fin 2 → ℂ) k‖ = 1 := fun k => by fin_cases k <;> simp
+  exact exp_mem_orthogonalGroup_of_gauge σx_isHermitian hd σx_eq_gauge t
 
 end Qubit
 

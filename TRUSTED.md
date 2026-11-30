@@ -84,6 +84,12 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.bobLocal` | Bob's local operation: a unitary on his system and his own ancilla, identity on Alice's system | standard (Stinespring form of a local operation) | ancilla `E` is Bob's alone | ⏳ |
 | `ISM.aliceMarginal` | Alice's transition probabilities, summing over Bob's system and ancilla | standard | | ⏳ |
 | `ISM.dilationVec` | auxiliary: columns `∑ i, √Γᵢⱼ ∣i⟩⊗∣some j⟩` of the dilation | — | auxiliary construction, no physical claim | ⏳ |
+| `ISM.realBlock` | the real `2 × 2` block `[[re z, −im z], [im z, re z]]` of a complex number | standard | `false` = real part, `true` = imaginary part | ⏳ |
+| `ISM.realifyFun` | the underlying function of `realify` | standard | auxiliary | ⏳ |
+| `ISM.realify` | the realification `A + iB ↦ [[A, −B], [B, A]]` on `n × Bool`, a ring homomorphism | Stueckelberg (1960); arXiv:2507.21192 §4.2 | the extra `Bool` is the hidden bit | ⏳ |
+| `ISM.complexStructure` | the complex structure `J = realify(i · 1)`, with `J² = −1` | standard; arXiv:2602.01043 §2 | | ⏳ |
+| `ISM.realGenerator` | the real generator `A = realify(−iH)`, so that `realify(exp(−itH)) = exp(tA)` | Stueckelberg (1960) | | ⏳ |
+| `ISM.Qubit.rotGen` | `S = [[0, −1], [1, 0]]`, the generator of plane rotations | standard | | ⏳ |
 
 ## Main theorems
 
@@ -134,6 +140,12 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.BellPair.chsh_bellCorr` | the Bell pair reaches `S = 2√2` | standard | | ⏳ |
 | `ISM.BellPair.lhv_corr_ne_bellCorr` | no local hidden-variable model reproduces the Bell-pair correlations | Bell (1964); CHSH (1969) | | ⏳ |
 | `ISM.Qubit.measuredProcess_isDivisionEvent` | measuring the qubit at `π/4` makes `π/4` a division event (compare `not_isDivisionEvent_pi_div_four`) | — | | ⏳ |
+| `ISM.realify_mem_orthogonalGroup` | the realification of a unitary is real orthogonal | standard | | ⏳ |
+| `ISM.commute_complexStructure_iff` | a real matrix on `n × Bool` commutes with `J` iff it is a realified complex matrix | standard | | ⏳ |
+| `ISM.ofHamiltonian_Γ_eq_sum_sq_exp_realGenerator` | **trading ℂ for a hidden bit:** `Γᵢⱼ(t) = ∑ₐ exp(tA)₍ᵢ,ₐ₎₍ⱼ,ᵦ₎²`, the marginal over the bit of a real orthogonal one-parameter group, for either initial bit `b` | Stueckelberg (1960); arXiv:2507.21192 §4.2 | `A` is antisymmetric and commutes with `J` | ⏳ |
+| `ISM.isUnitaryDilation_exp_realGenerator` | the same as a unitary dilation with environment `Bool` and a *real* dilating matrix | arXiv:2507.21192 §4.2 | compare `forall_mem_colStochastic_iff_exists_isUnitaryDilation`, where `U(t)` is not a group | ⏳ |
+| `ISM.ofHamiltonian_Γ_eq_sq_exp_of_gauge` | if `Hᵢⱼ = d̄ᵢ (i Sᵢⱼ) dⱼ` with `S` real and `\|dᵢ\| = 1`, then `Γᵢⱼ(t) = (exp(tS))ᵢⱼ²`, with no hidden bit | — (this project) | **Elementary**; the gauge freedom of edge phases is standard in chiral quantum walks (arXiv:1208.4049). A sufficient condition only; necessity is open | ⏳ |
+| `ISM.Qubit.process_Γ_eq_sq_exp` | the qubit under `σₓ` is realized by the real rotation `exp(tS)` on its two configurations | — (this project) | uses the gauge `d = (1, i)`, which takes `σₓ` to `σ_y` | ⏳ |
 
 ## References
 
@@ -150,4 +162,6 @@ exists, and that it says what we cite it for).
 | Bell, Physics Physique Fizika 1, 195 (1964); Clauser, Horne, Shimony, Holt, PRL 23, 880 (1969); Cirel'son, Lett. Math. Phys. 4, 93 (1980) | code, book | ⏳ |
 | Ghirardi, Rimini, Weber, Lett. Nuovo Cimento 27, 293 (1980) (no signalling) | code, book | ⏳ |
 | Nielsen and Chuang, *Quantum Computation and Quantum Information* (Cambridge, 2000) | code, book | ⏳ |
-| arXiv:2602.01043, 2603.27369, 2608.04354, 2601.18720 (Calvo); Horsocrates (Rocq) | ROADMAP | ⏳ |
+| Stueckelberg, *Quantum theory in real Hilbert space*, Helv. Phys. Acta 33, 727 (1960); Myrheim, arXiv:quant-ph/9905037 | code, book | ⏳ |
+| Zimborás et al., *Quantum transport enhancement by time-reversal symmetry breaking*, Sci. Rep. 3, 2361 (2013), arXiv:1208.4049 | code, book | ⏳ |
+| arXiv:2602.01043, 2603.27369, 2608.04354, 2601.18720 (Calvo); Horsocrates (Rocq) | ROADMAP (2602.01043 also code, book) | ⏳ |

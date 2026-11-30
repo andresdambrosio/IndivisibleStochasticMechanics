@@ -1,0 +1,152 @@
+# 12. Complex numbers and a hidden bit
+
+> Code: `IndivisibleStochasticMechanics/Quantum/RealDilation.lean` and
+> `IndivisibleStochasticMechanics/Examples/Qubit.lean`
+
+## The physical idea
+
+In every chapter so far the Born representation $\Theta(t)$ has been a **complex** matrix.
+In indivisible stochastic mechanics, though, the physical content is the transition
+probabilities $\Gamma_{ij}(t)$, which are real numbers. So do we really need complex
+numbers?
+
+For a single time we do not. The dilation of chapter 8 has real columns $\sqrt{\Gamma_{ij}}$,
+so every stochastic matrix is the marginal of a *real* orthogonal matrix. The question is
+about whole families. A Hamiltonian process $\Gamma(t) = |e^{-itH}|^2$ comes from a
+one-parameter group, and we want the real description to keep that structure.
+
+The classic answer is that you can trade $\mathbb{C}$ for **one extra bit**. Stueckelberg
+showed that quantum theory can be written on a *real* Hilbert space of twice the
+dimension, provided it carries an operator $J$ with $J^2 = -1$
+(E. C. G. Stueckelberg, Helv. Phys. Acta 33, 727 (1960); see also
+[Myrheim, 1999](https://arxiv.org/abs/quant-ph/9905037)). Barandes uses the same
+construction for indivisible processes
+([Barandes, 2025, §4.2](https://arxiv.org/abs/2507.21192)), and argues that this $J$ *is*
+$\mathbb{C}$ in disguise ([Barandes, 2026, §2](https://arxiv.org/abs/2602.01043)). In this
+chapter we formalize that construction for Hamiltonian processes. We then prove that for
+some Hamiltonians, the qubit of chapter 6 among them, no hidden bit is needed at all.
+
+## Realification
+
+Write a complex matrix as $U = A + iB$ with $A$, $B$ real. Its **realification** is the
+real matrix
+$$\mathrm{realify}(U) = \begin{pmatrix} A & -B \\ B & A \end{pmatrix}$$
+on the configurations $n \times \{\text{re}, \text{im}\}$. In Lean the extra label is a
+`Bool`: `false` for the real part and `true` for the imaginary part. The extra bit records
+whether an amplitude is stored as a real or as an imaginary part.
+
+Realification turns $U v$ into ordinary real matrix multiplication on
+$(\operatorname{Re} v, \operatorname{Im} v)$. So it respects sums and products, and it
+sends $U^\dagger$ to the transpose:
+$$\mathrm{realify}(UV) = \mathrm{realify}(U)\,\mathrm{realify}(V), \qquad
+\mathrm{realify}(U^\dagger) = \mathrm{realify}(U)^{\mathsf T}.$$
+Two consequences follow:
+
+- a unitary matrix becomes a real **orthogonal** matrix;
+- since realification is continuous, it commutes with the exponential:
+  $\mathrm{realify}(e^{X}) = e^{\mathrm{realify}(X)}$.
+
+Moreover, $|U_{ij}|^2 = A_{ij}^2 + B_{ij}^2$ is exactly the sum, over the hidden bit, of
+the squared entries of $\mathrm{realify}(U)$ in column $(j, b)$, **whatever $b$ is**.
+
+## Trading ℂ for a hidden bit
+
+Put these facts together for $U(t) = e^{-itH}$. The real generator
+$$\mathcal{A} = \mathrm{realify}(-iH)$$
+is antisymmetric ($\mathcal{A}^{\mathsf T} = -\mathcal{A}$) when $H$ is Hermitian, and
+$\mathrm{realify}(e^{-itH}) = e^{t\mathcal{A}}$.
+
+**Theorem (hidden bit).** For every Hermitian $H$, the matrices $e^{t\mathcal{A}}$ form a
+real orthogonal one-parameter group on $n\times\mathrm{Bool}$, and
+$$\Gamma_{ij}(t) = \sum_{a} \big(e^{t\mathcal{A}}\big)_{(i,a),(j,b)}^2$$
+for either initial value $b$ of the bit.
+
+In the language of chapter 8, the bit is an **environment of size two** and the dilating
+matrix is real. There is one important difference from that chapter: there the unitary
+$U(t)$ was chosen independently at each time, while here $e^{t\mathcal{A}}$ is a genuine
+group, $e^{(s+t)\mathcal{A}} = e^{s\mathcal{A}} e^{t\mathcal{A}}$.
+
+## The bit is not free structure
+
+The realified matrices are not arbitrary real matrices. Every one of them commutes with
+$$J = \mathrm{realify}(i\cdot 1), \qquad J^2 = -1, \qquad J^{\mathsf T} = -J,$$
+which on each block is the rotation by a quarter turn
+$\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. We prove the converse too: **a real
+matrix on $n\times\mathrm{Bool}$ commutes with $J$ if and only if it is the realification
+of a complex matrix.** The real description with a hidden bit is therefore the complex
+description written out in components. That is Barandes' point
+([Barandes, 2026, §2](https://arxiv.org/abs/2602.01043)): an operator $J$ with
+$J^2 = -1$ that commutes with all the dynamics is $\mathbb{C}$, under another name.
+
+## When no hidden bit is needed
+
+Sometimes the bit is not needed. Suppose that $H$ is **gauge-equivalent to a purely
+imaginary matrix**: there are phases $d_i$ ($|d_i| = 1$) and a real matrix $S$ with
+$$H_{ij} = \bar d_i\,(i S_{ij})\,d_j .$$
+Then $-itH = D^\dagger (tS) D$ with $D = \operatorname{diag}(d)$, so
+$e^{-itH} = D^\dagger e^{tS} D$, and the phases drop out of the squared moduli:
+
+**Theorem (no hidden bit).** Under that hypothesis, $\Gamma_{ij}(t) = (e^{tS})_{ij}^2$,
+and $e^{tS}$ is a real orthogonal one-parameter group on the configurations themselves.
+Hermiticity forces $S^{\mathsf T} = -S$.
+
+**The qubit.** For $H = \sigma_x$ take $d = (1, i)$. Then
+$D\sigma_x D^\dagger = \sigma_y = iS$ with
+$S = \begin{pmatrix} 0 & -1 \\ 1 & 0\end{pmatrix}$, and $e^{tS}$ is the plane rotation
+$$e^{tS} = \begin{pmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{pmatrix}.$$
+Its squared entries are the $\cos^2 t$ and $\sin^2 t$ of chapter 6. So the indivisible
+qubit is the shadow of an ordinary **real rotation** of the plane, with no complex number
+and no hidden bit. The indivisibility is still there: a rotation by $\pi/4$ followed by
+another rotation by $\pi/4$ is a rotation by $\pi/2$, but the squared entries do not
+compose that way.
+
+**Credit and limits.** The theorem is elementary. That the phases on the edges of a
+Hamiltonian are partly a gauge freedom, and that only the phases around closed loops are
+invariant, is standard in the theory of chiral quantum walks
+([Zimborás et al., 2013](https://arxiv.org/abs/1208.4049)). As far as we know, the reading
+"no hidden bit is needed for these Hamiltonians" in the setting of indivisible processes
+is ours. The condition is only **sufficient**. Characterizing exactly which Hamiltonian
+processes are realized by a real orthogonal group with no extra dimension, and whether
+every real realization must commute with some $J$, are open questions in
+[`ROADMAP.md`](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/ROADMAP.md).
+
+## In Lean
+
+```lean
+def realify : Matrix n n ℂ →+* Matrix (n × Bool) (n × Bool) ℝ
+
+theorem realify_mem_orthogonalGroup (hU : U ∈ unitaryGroup n ℂ) :
+    realify U ∈ orthogonalGroup (n × Bool) ℝ
+
+theorem commute_complexStructure_iff (M : Matrix (n × Bool) (n × Bool) ℝ) :
+    Commute M complexStructure ↔ ∃ U : Matrix n n ℂ, realify U = M
+
+theorem ofHamiltonian_Γ_eq_sum_sq_exp_realGenerator (hH : H.IsHermitian)
+    (t : ℝ) (i j : n) (b : Bool) :
+    (GenStochasticProcess.ofHamiltonian H hH).Γ t i j =
+      ∑ a, exp (t • realGenerator H) (i, a) (j, b) ^ 2
+
+theorem ofHamiltonian_Γ_eq_sq_exp_of_gauge (hH : H.IsHermitian)
+    (hd : ∀ i, ‖d i‖ = 1) (hS : ∀ i j, H i j = star (d i) * (I * S i j) * d j)
+    (t : ℝ) (i j : n) :
+    (GenStochasticProcess.ofHamiltonian H hH).Γ t i j = exp (t • S) i j ^ 2
+
+theorem Qubit.process_Γ_eq_sq_exp (t : ℝ) (i j : Fin 2) :
+    process.Γ t i j = NormedSpace.exp (t • rotGen) i j ^ 2
+```
+
+The key step is Mathlib's `NormedSpace.map_exp`: any continuous ring homomorphism commutes
+with the exponential. Matrices have no canonical norm in Mathlib, so we pick the operator
+norm locally (`open scoped Norms.Operator`) for that single step.
+
+## Exercises
+
+1. (Paper) Check that $\mathrm{realify}(UV) = \mathrm{realify}(U)\,\mathrm{realify}(V)$ for
+   $1\times 1$ matrices, that is, for complex numbers.
+2. (Paper) Compute $\mathcal{A} = \mathrm{realify}(-i\sigma_x)$ and check that it is
+   antisymmetric and commutes with $J$.
+3. (Paper) Show that a real diagonal $H$ gives $\Gamma(t) = 1$. Which real orthogonal
+   group realizes it?
+4. (To think about) Take three configurations and $H$ with all off-diagonal entries equal
+   to $1$ (a triangle). Is it gauge-equivalent to a purely imaginary matrix? Hint: look at
+   the product $H_{01}H_{12}H_{20}$, which does not change under gauge transformations.

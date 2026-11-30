@@ -206,14 +206,18 @@ Tasks:
       is necessary.
 - [ ] **Gauge freedom:** exactly which data of `Θ` are fixed by the whole family `Γ(t)`
       (phases, changes of basis).
-- [ ] **Trading ℂ for a hidden bit** (*known, to formalize*): every complex unitary
-      `U = A + iB` gives a real orthogonal matrix `[[A, -B], [B, A]]` on `n × Bool`, and `Γ`
-      is the marginal of its Born matrix. This is the real representation of quantum theory
+- [x] **Trading ℂ for a hidden bit** (*known*; `Quantum/RealDilation`, book ch. 12): every
+      complex unitary `U = A + iB` gives a real orthogonal matrix `[[A, -B], [B, A]]` on
+      `n × Bool`, and `Γ` is the marginal of its Born matrix. This is the real representation of quantum theory
       (Stueckelberg, Helv. Phys. Acta 33, 727 (1960); Myrheim, arXiv:quant-ph/9905037), and
       Barandes uses it in the stochastic setting
       ([arXiv:2507.21192](https://arxiv.org/abs/2507.21192) §4.2). Barandes argues that the
       bit's structure `I` (with `I² = −1`) *is* ℂ in disguise
-      ([arXiv:2602.01043](https://arxiv.org/abs/2602.01043) §2).
+      ([arXiv:2602.01043](https://arxiv.org/abs/2602.01043) §2). Done:
+      `ofHamiltonian_Γ_eq_sum_sq_exp_realGenerator` (the marginal of `exp(tA)`,
+      `A = realify(-iH)`, for either initial bit), `isUnitaryDilation_exp_realGenerator`, and
+      `commute_complexStructure_iff` (real matrices commuting with `J` are exactly the
+      realified ones).
 - [ ] **Composite systems** (*known, to formalize*): one *shared* rebit suffices to simulate
       any multipartite quantum system, while one bit per subsystem does not (McKague, Mosca,
       Gisin, PRL 102, 020505 (2009), [arXiv:0810.1923](https://arxiv.org/abs/0810.1923)).
@@ -231,6 +235,20 @@ Tasks:
       obtains an operator playing the role of `i` from an uncertainty principle (1960), and
       Moretti and Oppio obtain the complex structure from Poincaré symmetry
       ([arXiv:1611.09029](https://arxiv.org/abs/1611.09029)).
+  - [x] *Sufficient condition, no extra dimension* (elementary; ours in this setting):
+        if `H` is gauge-equivalent to a purely imaginary `iS`, then `Γ(t) = |exp(tS)|²`
+        with `exp(tS)` real orthogonal on `n` (`ofHamiltonian_Γ_eq_sq_exp_of_gauge`). The
+        qubit with `H = σₓ` is the shadow of a plane rotation (`Qubit.process_Γ_eq_sq_exp`).
+        Edge-phase gauge freedom is standard in chiral quantum walks
+        ([Zimborás et al., arXiv:1208.4049](https://arxiv.org/abs/1208.4049)).
+  - [ ] *Necessity* (open): if `Γ(t) = |exp(tS)|²` for all `t` with `S` real
+        antisymmetric on `n`, must `H` be gauge-equivalent to `iS`, up to a diagonal part
+        and complex conjugation? A real diagonal `H` already shows that the diagonal of `H`
+        must be allowed. Expanding at `t = 0` matches `|Hᵢⱼ| = |Sᵢⱼ|` at second order, and
+        loop phases at higher orders.
+  - [ ] *Obstructions:* a Hamiltonian whose process has no real realization in dimension
+        `n` (for example a triangle with nontrivial loop phase, if some `Γ(t)` fails to be
+        orthostochastic).
 - [ ] **Minimal memory** (open): what is the smallest real structure that, together with
       `Γ(t₁)`, determines the future? Is it less than a complex phase per entry? Closest
       work: Doukas argues that phases act as a compressed record of earlier context, and

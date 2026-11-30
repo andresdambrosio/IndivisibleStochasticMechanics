@@ -103,6 +103,18 @@
   (2010), [doi:10.1103/PhysRevLett.105.050403](https://doi.org/10.1103/PhysRevLett.105.050403).
   Una medida de no-markovianidad basada en la divisibilidad.
 
+## Teoría cuántica real y fases de gauge
+
+- E. C. G. Stueckelberg, *Quantum theory in real Hilbert space*, Helv. Phys. Acta 33, 727
+  (1960). La teoría cuántica en un espacio de Hilbert real con un operador $J$, $J^2 = -1$.
+- J. Myrheim, *Quantum mechanics on a real Hilbert space*,
+  [arXiv:quant-ph/9905037](https://arxiv.org/abs/quant-ph/9905037) (1999).
+- **[Zimborás et al., 2013]** Z. Zimborás, M. Faccin, Z. Kádár, J. D. Whitfield,
+  B. P. Lanyon y J. Biamonte, *Quantum transport enhancement by time-reversal symmetry
+  breaking*, Sci. Rep. 3, 2361 (2013), [arXiv:1208.4049](https://arxiv.org/abs/1208.4049).
+  Caminatas cuánticas quirales: fases en las aristas, libertad de gauge e invariantes de
+  lazo.
+
 ## Lean y Mathlib
 
 - L. de Moura y S. Ullrich, *The Lean 4 Theorem Prover and Programming Language*, CADE-28,
@@ -117,7 +129,7 @@
 Las ideas físicas de este libro son de los autores citados arriba. Los aportes propios del
 proyecto, de Andrés D'Ambrosio, son estos:
 
-- **La formalización en Lean 4** de todos los resultados de los capítulos 3 a 11, con
+- **La formalización en Lean 4** de todos los resultados de los capítulos 3 a 12, con
   demostraciones verificadas por computadora. Las decisiones de interpretación que tomamos
   al formalizar están en [`TRUSTED.md`](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/TRUSTED.md).
 - **Construcciones concretas:** la dilatación unitaria con entorno `Option n` (capítulo 8),
@@ -138,4 +150,11 @@ proyecto, de Andrés D'Ambrosio, son estos:
   que se anula exactamente en los eventos de división, la cota $(N-1)\varepsilon/2$ para
   registros imperfectos y su valor exacto $|\cos\theta|/2$ para el qubit. Barandes, Hasan y
   Kagan piden una medida así; hasta donde sabemos, nadie la había dado.
+- **Hamiltonianos que no necesitan bit oculto** (capítulo 12): si $H$ es equivalente por
+  gauge a una matriz puramente imaginaria, su proceso se realiza con un grupo ortogonal real
+  sobre las propias configuraciones; el qubit con $H = \sigma_x$ es la sombra de una
+  rotación del plano. El hecho es elemental (la libertad de gauge de las fases en las
+  aristas es estándar en las caminatas cuánticas quirales, [Zimborás et al., 2013]); la
+  lectura en términos de procesos indivisibles es nuestra. La construcción del bit oculto
+  es de Stueckelberg, y la usa Barandes.
 - **La exposición:** el curso en sí, su organización, sus ejercicios y sus discusiones.

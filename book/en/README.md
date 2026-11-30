@@ -46,12 +46,13 @@ Chapters marked ✅ match code that is already verified. Chapters marked 🚧 ar
 9. ✅ [Measurement and the Born rule](09-measurement-and-born-rule.md)
 10. ✅ [Collapse and decoherence as division events](10-collapse-and-decoherence.md)
 11. ✅ [Composite systems and entanglement](11-composite-systems.md)
+12. ✅ [Complex numbers and a hidden bit](12-complex-numbers-and-a-hidden-bit.md)
 
 **Part IV: Beyond** 🚧
 
-12. 🚧 Continuous configuration spaces
-13. 🚧 Towards relativity and fields
-14. 🚧 Open problems
+13. 🚧 Continuous configuration spaces
+14. 🚧 Towards relativity and fields
+15. 🚧 Open problems
 
 [References](99-references.md)
 

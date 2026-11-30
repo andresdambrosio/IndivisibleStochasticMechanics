@@ -102,6 +102,17 @@
   (2010), [doi:10.1103/PhysRevLett.105.050403](https://doi.org/10.1103/PhysRevLett.105.050403).
   A measure of non-Markovianity based on divisibility.
 
+## Real quantum theory and gauge phases
+
+- E. C. G. Stueckelberg, *Quantum theory in real Hilbert space*, Helv. Phys. Acta 33, 727
+  (1960). Quantum theory on a real Hilbert space with an operator $J$, $J^2 = -1$.
+- J. Myrheim, *Quantum mechanics on a real Hilbert space*,
+  [arXiv:quant-ph/9905037](https://arxiv.org/abs/quant-ph/9905037) (1999).
+- **[Zimborás et al., 2013]** Z. Zimborás, M. Faccin, Z. Kádár, J. D. Whitfield,
+  B. P. Lanyon and J. Biamonte, *Quantum transport enhancement by time-reversal symmetry
+  breaking*, Sci. Rep. 3, 2361 (2013), [arXiv:1208.4049](https://arxiv.org/abs/1208.4049).
+  Chiral quantum walks: edge phases, gauge freedom and loop invariants.
+
 ## Lean and Mathlib
 
 - L. de Moura and S. Ullrich, *The Lean 4 Theorem Prover and Programming Language*, CADE-28,
@@ -116,7 +127,7 @@
 The physical ideas in this book belong to the authors cited above. The project's own
 contributions, by Andrés D'Ambrosio, are these:
 
-- **The Lean 4 formalization** of all the results of chapters 3 to 11, with
+- **The Lean 4 formalization** of all the results of chapters 3 to 12, with
   computer-checked proofs. The interpretive choices we made when formalizing are in
   [`TRUSTED.md`](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/TRUSTED.md).
 - **Concrete constructions:** the unitary dilation with environment `Option n`
@@ -137,5 +148,11 @@ contributions, by Andrés D'Ambrosio, are these:
   vanishes exactly at division events, the bound $(N-1)\varepsilon/2$ for imperfect
   records and its exact value $|\cos\theta|/2$ for the qubit. Barandes, Hasan and Kagan
   ask for such a measure; as far as we know none had been given.
+- **Hamiltonians that need no hidden bit** (chapter 12): if $H$ is gauge-equivalent to a
+  purely imaginary matrix, its process is realized by a real orthogonal group on the
+  configurations themselves; the qubit with $H = \sigma_x$ is the shadow of a plane
+  rotation. The fact is elementary (the gauge freedom of edge phases is standard in chiral
+  quantum walks, [Zimborás et al., 2013]); the reading in terms of indivisible processes is
+  ours. The hidden-bit construction itself is Stueckelberg's, used by Barandes.
 - **The exposition:** the course itself, its organization, its exercises and its
   discussions.
