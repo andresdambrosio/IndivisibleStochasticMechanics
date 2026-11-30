@@ -28,6 +28,9 @@ correspondence.
 
 * `ISM.IsUnistochastic.mem_colStochastic`: every unistochastic matrix is stochastic.
 
+* `ISM.isBornRep_sqrt`: every stochastic matrix has the Born representation `√Γ`.
+* `ISM.not_isUnistochastic_nonUnistochastic`: a stochastic matrix that is not unistochastic.
+
 ## References
 
 * J. A. Barandes, *The Stochastic-Quantum Theorem*, arXiv:2309.03085.
@@ -73,5 +76,45 @@ theorem IsUnistochastic.mem_colStochastic {Γ : Matrix n n ℝ} (h : IsUnistocha
   refine mem_colStochastic_iff_sum.mpr ⟨fun i j => ?_, fun j => ?_⟩
   · rw [hΓ i j]; positivity
   · rw [Finset.sum_congr rfl fun i _ => hΓ i j]; exact unitary_col_normSq_sum hU j
+
+omit [Fintype n] [DecidableEq n] in
+/-- **Every stochastic matrix has a Born representation**, `Θᵢⱼ = √Γᵢⱼ` (Barandes,
+arXiv:2309.03085). The point is that a Born representation need not be unitary: being
+unistochastic is a much stronger property. -/
+theorem isBornRep_sqrt {Γ : Matrix n n ℝ} (hΓ : ∀ i j, 0 ≤ Γ i j) :
+    IsBornRep Γ (Matrix.of fun i j => (Real.sqrt (Γ i j) : ℂ)) := fun i j => by
+  simp [Complex.norm_real, Real.sq_sqrt (hΓ i j)]
+
+/-- A `3 × 3` stochastic matrix that is not unistochastic. -/
+noncomputable def nonUnistochastic : Matrix (Fin 3) (Fin 3) ℝ :=
+  !![1 / 2, 0, 1 / 2; 1 / 2, 1 / 2, 0; 0, 1 / 2, 1 / 2]
+
+theorem nonUnistochastic_mem_colStochastic : nonUnistochastic ∈ colStochastic ℝ (Fin 3) := by
+  refine mem_colStochastic_iff_sum.mpr ⟨fun i j => ?_, fun j => ?_⟩
+  · fin_cases i <;> fin_cases j <;> simp [nonUnistochastic]
+  · fin_cases j <;> simp [nonUnistochastic, Fin.sum_univ_three] <;> norm_num
+
+/-- **Not every stochastic matrix is unistochastic.** The first two columns of
+`nonUnistochastic` overlap only in row `1`, so any unitary `U` with `‖U‖² = Γ` would have
+`⟨col₀, col₁⟩ = conj(U₁₀) U₁₁ ≠ 0`. -/
+theorem not_isUnistochastic_nonUnistochastic : ¬ IsUnistochastic nonUnistochastic := by
+  rintro ⟨U, hU, hΓ⟩
+  have h := congr_fun (congr_fun (mem_unitaryGroup_iff'.mp hU) 0) 1
+  have z20 : U 2 0 = 0 := by
+    have := hΓ 2 0
+    simp [nonUnistochastic] at this
+    exact norm_eq_zero.mp (by nlinarith [norm_nonneg (U 2 0)])
+  have z01 : U 0 1 = 0 := by
+    have := hΓ 0 1
+    simp [nonUnistochastic] at this
+    exact norm_eq_zero.mp (by nlinarith [norm_nonneg (U 0 1)])
+  have n10 := hΓ 1 0
+  have n11 := hΓ 1 1
+  simp [nonUnistochastic] at n10 n11
+  simp only [star_eq_conjTranspose, Matrix.mul_apply, conjTranspose_apply, Fin.sum_univ_three,
+    Matrix.one_apply] at h
+  rw [z20, z01] at h
+  simp at h
+  rcases h with h | h <;> simp [h] at n10 n11
 
 end ISM

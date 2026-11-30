@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import IndivisibleStochasticMechanics.Quantum.RealDilation
+public import IndivisibleStochasticMechanics.Quantum.HamiltonianDivision
 
 /-!
 # The triangle: a real Hamiltonian that needs the hidden bit
@@ -21,6 +22,8 @@ uniform `3 × 3` matrix is not orthostochastic, so:
 
 * no real orthogonal matrix on the three configurations, let alone a one-parameter group,
   reproduces `Γ(2π/9)` (`not_exists_orthogonal_realization`);
+* its division events are exactly the multiples of `2π/3` (`isDivisionEvent_iff`), by the
+  general characterization `ISM.GenStochasticProcess.ofHamiltonian_isDivisionEvent_iff`;
 * `H` is not gauge-equivalent to a purely imaginary matrix
   (`not_exists_gauge_imaginary`), although it is real. This is proved from the stochastic
   side. (Directly: the loop product `H₀₁ H₁₂ H₂₀ = 1` is gauge invariant, and is purely
@@ -141,6 +144,21 @@ theorem not_exists_gauge_imaginary :
       ∀ i j, H i j = star (d i) * (I * S i j) * d j :=
   fun ⟨_, _, hd, hS⟩ => not_isOrthostochastic_two_pi_div_nine
     (isOrthostochastic_of_gauge H_isHermitian hd hS _)
+
+/-- **The triangle's division events** are exactly the revival times, `cos 3t' = 1`, that is
+the multiples of `2π/3`. -/
+theorem isDivisionEvent_iff (t' : ℝ) :
+    process.IsDivisionEvent t' ↔ 0 ≤ t' ∧ Real.cos (3 * t') = 1 := by
+  rw [process, GenStochasticProcess.ofHamiltonian_isDivisionEvent_iff]
+  refine and_congr_right fun _ => ⟨fun h => ?_, fun h i j => ?_⟩
+  · have h00 := h 0 0
+    rw [← process, process_Γ] at h00
+    simp only [↓reduceIte] at h00
+    rcases h00 with h00 | h00
+    · nlinarith [Real.neg_one_le_cos (3 * t')]
+    · linarith
+  · rw [← process, process_Γ, h]
+    split_ifs <;> norm_num
 
 end Triangle
 

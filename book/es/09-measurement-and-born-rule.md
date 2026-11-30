@@ -1,6 +1,7 @@
 # 9. La medición y la regla de Born
 
-> Código: `IndivisibleStochasticMechanics/Quantum/Measurement.lean`
+> Código: `IndivisibleStochasticMechanics/Quantum/Measurement.lean`,
+> `IndivisibleStochasticMechanics/Quantum/Observables.lean`
 
 ## El problema
 
@@ -126,6 +127,46 @@ theorem IsIdealMeasurement.prob_after_evolution (hV : V ∈ unitaryGroup n ℂ)
 `(Vᴴ *ᵥ ψ) a` es $\langle v_a, \psi\rangle$, y `U ⊗ₖ 1` es el producto de Kronecker
 $U \otimes \mathbb{1}$: el sistema evoluciona y el puntero queda quieto.
 
+## Observables que no conmutan, sin magnitudes que no conmuten
+
+> Código: `IndivisibleStochasticMechanics/Quantum/Observables.lean`
+
+En esta teoría toda magnitud física es una variable aleatoria de la configuración,
+$a : \text{configuraciones} \to \mathbb{R}$, representada por la matriz **diagonal**
+$A = \mathrm{diag}(a)$. Las matrices diagonales conmutan todas. ¿De dónde salen entonces
+los observables que no conmutan? La respuesta de Barandes es que pertenecen a la
+representación en el espacio de Hilbert, como lo que él llama *emergeables*
+([Barandes, 2023a](https://arxiv.org/abs/2302.10778), §4.1). Dos teoremas lo precisan.
+
+**Los valores esperados son trazas** ([Barandes, 2023a](https://arxiv.org/abs/2302.10778),
+ec. 18). Con la matriz densidad $\rho(t) = \Theta(t)\,\mathrm{diag}(p)\,\Theta(t)^\dagger$
+del capítulo 7,
+
+$$\langle a(t)\rangle = \sum_i a_i\,\big(\Gamma(t)p\big)_i = \mathrm{tr}\big(A\,\rho(t)\big)
+= \sum_j p_j\,\big(\Theta(t)^\dagger A\,\Theta(t)\big)_{jj}.$$
+
+La última forma pone la dependencia temporal en el operador, como en la imagen de
+Heisenberg, y $\Theta(t)^\dagger A\,\Theta(t)$ en general **no** es diagonal. Para el qubit,
+$U(\pi/4)^\dagger \sigma_z U(\pi/4) = \sigma_y$, que no conmuta con $\sigma_z$
+(`ISM.Qubit.not_commute_σy_σz`): la misma variable de configuración, en dos instantes, da
+operadores que no conmutan. La reescritura en forma de Heisenberg es una identidad
+estándar; usarla para mostrar esto es nuestro.
+
+**Emergeables a partir del puntero.** Para una medición ideal en la base $V$, con el valor
+$c_a$ asignado a la lectura $a$ del puntero, la lectura esperada es
+
+$$\sum_a c_a\,P(\text{el puntero marca } a) = \langle \psi,\, V\,\mathrm{diag}(c)\,V^\dagger\,\psi\rangle .$$
+
+El operador $V\,\mathrm{diag}(c)\,V^\dagger$ es una matriz autoadjunta que en general no es
+diagonal, y sin embargo salió solo de probabilidades de configuraciones del puntero.
+
+```lean
+theorem IsIdealMeasurement.pointer_expect (hV : V ∈ unitaryGroup n ℂ)
+    (hM : IsIdealMeasurement V M) (ψ : n → ℂ) (c : n → ℝ) :
+    ((∑ a, c a * ∑ i, ‖(M *ᵥ readyState ψ) (i, some a)‖ ^ 2 : ℝ) : ℂ) =
+      star ψ ⬝ᵥ (observable V c *ᵥ ψ)
+```
+
 ## Ejercicios
 
 1. (Papel) Qubit con configuraciones $|0\rangle, |1\rangle$. Medí $\sigma_x$, cuyos
@@ -137,3 +178,5 @@ $U \otimes \mathbb{1}$: el sistema evoluciona y el puntero queda quieto.
 3. (Para pensar) El teorema no usa en ningún lado que $M$ sea unitaria, salvo para que
    exista como evolución física. ¿Por qué importa igual exigirlo?
 4. (Lean, abierto) Extendé `IsIdealMeasurement` a observables degenerados.
+5. (Papel) Verificá a mano $U(\pi/4)^\dagger \sigma_z U(\pi/4) = \sigma_y$, con
+   $U(t) = \cos t\,\mathbb{1} - i \sin t\,\sigma_x$.

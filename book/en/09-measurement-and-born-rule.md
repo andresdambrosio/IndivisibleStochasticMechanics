@@ -1,6 +1,7 @@
 # 9. Measurement and the Born rule
 
-> Code: `IndivisibleStochasticMechanics/Quantum/Measurement.lean`
+> Code: `IndivisibleStochasticMechanics/Quantum/Measurement.lean`,
+> `IndivisibleStochasticMechanics/Quantum/Observables.lean`
 
 ## The problem
 
@@ -126,6 +127,47 @@ theorem IsIdealMeasurement.prob_after_evolution (hV : V ∈ unitaryGroup n ℂ)
 `(Vᴴ *ᵥ ψ) a` is $\langle v_a, \psi\rangle$, and `U ⊗ₖ 1` is the Kronecker product
 $U \otimes \mathbb{1}$: the system evolves and the pointer stays put.
 
+## Noncommuting observables, without noncommuting quantities
+
+> Code: `IndivisibleStochasticMechanics/Quantum/Observables.lean`
+
+In this theory every physical quantity is a random variable of the configuration,
+$a : \text{configurations} \to \mathbb{R}$, represented by the **diagonal** matrix
+$A = \mathrm{diag}(a)$. Diagonal matrices all commute. So where do noncommuting
+observables come from? Barandes' answer is that they belong to the Hilbert-space
+representation, as what he calls *emergeables*
+([Barandes, 2023a](https://arxiv.org/abs/2302.10778), §4.1). Two theorems make this
+precise.
+
+**Expectations are traces** ([Barandes, 2023a](https://arxiv.org/abs/2302.10778),
+eq. 18). With the density matrix $\rho(t) = \Theta(t)\,\mathrm{diag}(p)\,\Theta(t)^\dagger$
+of chapter 7,
+
+$$\langle a(t)\rangle = \sum_i a_i\,\big(\Gamma(t)p\big)_i = \mathrm{tr}\big(A\,\rho(t)\big)
+= \sum_j p_j\,\big(\Theta(t)^\dagger A\,\Theta(t)\big)_{jj}.$$
+
+The last form puts the time dependence on the operator, as in the Heisenberg picture, and
+$\Theta(t)^\dagger A\,\Theta(t)$ is in general **not** diagonal. For the qubit,
+$U(\pi/4)^\dagger \sigma_z U(\pi/4) = \sigma_y$, which does not commute with $\sigma_z$
+(`ISM.Qubit.not_commute_σy_σz`): the same configuration variable, at two times, gives
+noncommuting operators. The Heisenberg-form rewriting is a standard identity; using it to
+make this point is ours.
+
+**Emergeables from the pointer.** For an ideal measurement in the basis $V$, with value
+$c_a$ attached to pointer reading $a$, the expected reading is
+
+$$\sum_a c_a\,P(\text{pointer shows } a) = \langle \psi,\, V\,\mathrm{diag}(c)\,V^\dagger\,\psi\rangle .$$
+
+The operator $V\,\mathrm{diag}(c)\,V^\dagger$ is a self-adjoint matrix that is in general
+not diagonal, yet it came only from configuration probabilities of the pointer.
+
+```lean
+theorem IsIdealMeasurement.pointer_expect (hV : V ∈ unitaryGroup n ℂ)
+    (hM : IsIdealMeasurement V M) (ψ : n → ℂ) (c : n → ℝ) :
+    ((∑ a, c a * ∑ i, ‖(M *ᵥ readyState ψ) (i, some a)‖ ^ 2 : ℝ) : ℂ) =
+      star ψ ⬝ᵥ (observable V c *ᵥ ψ)
+```
+
 ## Exercises
 
 1. (Paper) Qubit with configurations $|0\rangle, |1\rangle$. Measure $\sigma_x$, whose
@@ -138,3 +180,5 @@ $U \otimes \mathbb{1}$: the system evolves and the pointer stays put.
 3. (To think about) The theorem never uses that $M$ is unitary, except so that it exists
    as a physical evolution. Why does it still matter to require it?
 4. (Lean, open) Extend `IsIdealMeasurement` to degenerate observables.
+5. (Paper) Check $U(\pi/4)^\dagger \sigma_z U(\pi/4) = \sigma_y$ by hand, with
+   $U(t) = \cos t\,\mathbb{1} - i \sin t\,\sigma_x$.

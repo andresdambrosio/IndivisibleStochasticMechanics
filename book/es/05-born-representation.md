@@ -20,6 +20,11 @@ sino **las probabilidades de transición del proceso estocástico subyacente**.
 **Definición (representación de Born, de [Barandes, 2023b](https://arxiv.org/abs/2309.03085)).** Una matriz compleja $\Theta$ es una
 representación de Born de $\Gamma$ si $\Gamma_{ij} = |\Theta_{ij}|^2$ para todos $i,j$.
 
+Toda matriz estocástica tiene una: $\Theta_{ij} = \sqrt{\Gamma_{ij}}$ (en Lean,
+`ISM.isBornRep_sqrt`). Así que la existencia de *alguna* representación de Born no es lo
+importante. Lo que aporta información es poder elegir $\Theta$ con más estructura, por
+ejemplo unitaria.
+
 **Definición.** $\Gamma$ es **uniestocástica** si tiene una representación de Born
 *unitaria*. Es un concepto clásico del álgebra lineal (ver, por ejemplo,
 [Życzkowski, Słomczyński, Kuś y Sommers, 2003](https://arxiv.org/abs/nlin/0112036)).
@@ -44,7 +49,8 @@ $\Gamma_{ij}(0) = |\delta_{ij}|^2 = \delta_{ij}$. $\blacksquare$
 matriz $3\times 3$
 $$\tfrac{1}{2}\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix},$$
 que no lo es. Es un ejemplo conocido de la literatura sobre matrices uniestocásticas, y
-el ejercicio 1 pide demostrarlo. Por eso el teorema de Barandes en la dirección inversa necesita, en
+el ejercicio 1 pide demostrarlo. Lean lo demuestra para la misma matriz con las filas
+reordenadas (`ISM.not_isUnistochastic_nonUnistochastic`). Por eso el teorema de Barandes en la dirección inversa necesita, en
 general, un espacio de configuraciones **más grande**. Lo veremos en el capítulo 8.
 
 ## En Lean
@@ -148,7 +154,8 @@ indivisibilidad. El capítulo siguiente lo muestra en el ejemplo más simple.
    diagonal de fases ($|D_{ii}|=1$), ¿$D\Theta$ y $\Theta D$ también lo son? Esta es la
    **libertad de gauge** de la representación.
 3. (Lean) Demostrá que toda matriz estocástica tiene *alguna* representación de Born.
-   Pista: $\Theta_{ij} = \sqrt{\Gamma_{ij}}$. Está en el roadmap.
+   Pista: $\Theta_{ij} = \sqrt{\Gamma_{ij}}$. La demostración de la biblioteca es
+   `ISM.isBornRep_sqrt`; intentalo antes de mirarla.
 4. (Lean) Mostrá que un hamiltoniano diagonal da un proceso trivial: si $H$ es diagonal y
    hermítica, entonces `(GenStochasticProcess.ofHamiltonian H hH).Γ t = 1` para todo $t$.
    Pista: `Matrix.exp_diagonal`. Físicamente, las configuraciones son autoestados de la

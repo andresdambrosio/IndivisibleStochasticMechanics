@@ -170,6 +170,86 @@ The core is `isDivisionEvent_iff`, which states the condition as $\sin 2t' = 0$
 time is `m * π + π / 2` with `m = ⌈t' / π⌉₊` (the ceiling, a natural number), and
 `nonneg_of_mem_colStochastic` gives the nonnegative entries of $\Delta$.
 
+## Interference, quantified
+
+> Code: `IndivisibleStochasticMechanics/Quantum/Interference.lean`
+
+Why does the process fail to divide at $\pi/4$? Split the evolution at $t'$: write
+$U(t) = W\,U(t')$ with $W = U(t)\,U(t')^\dagger$. The Born rule gives
+
+$$\Gamma_{ij}(t) = \Big|\sum_k W_{ik}\,U_{kj}(t')\Big|^2
+= \sum_k |W_{ik}|^2\,\Gamma_{kj}(t') \;+\; I_{ij}(t,t'),$$
+
+where the **interference term** $I_{ij}$ collects the cross terms $k \neq l$,
+$\sum_{k\neq l} \mathrm{Re}\big(\overline{W_{ik}U_{kj}}\,W_{il}U_{lj}\big)$. The first term is
+what a Markov chain would do: go to $k$ at $t'$, then jump with the unistochastic
+probabilities $|W|^2$. The second is the correction. If it vanishes for every $t \geq t'$,
+then $\Delta(t) = |W|^2$ works and $t'$ is a division event.
+
+For the qubit from $\pi/4$ to $\pi/2$, $W = U(\pi/4)$ and every $|W_{ik}|^2 = 1/2$. The
+"classical" term gives a staying probability of $1/2$, but the system has certainly
+swapped, $\Gamma_{00}(\pi/2) = 0$. The interference term is exactly $-1/2$
+(`ISM.Qubit.interference_pi_div_four`). The decomposition itself is elementary algebra; it
+makes concrete, in Barandes' framework
+([Barandes, 2023a](https://arxiv.org/abs/2302.10778)), the link between interference and
+indivisibility.
+
+```lean
+theorem GenStochasticProcess.ofUnitary_Γ_eq_add_interference ... (t t' : ℝ) (i j : n) :
+    (ofUnitary U hU h0).Γ t i j =
+      ((Matrix.of fun i k => ‖(U t * (U t')ᴴ) i k‖ ^ 2) * (ofUnitary U hU h0).Γ t') i j +
+        interference (U t * (U t')ᴴ) (U t') i j
+```
+
+## Every Hamiltonian, not just this one
+
+> Code: `IndivisibleStochasticMechanics/Quantum/HamiltonianDivision.lean`
+
+Exercise 4 below has a general answer. For **any** Hermitian $H$ and the process
+$\Gamma(t) = |e^{-itH}|^2$:
+
+**Theorem.** $t' \geq 0$ is a division event if and only if $\Gamma(t')$ is a permutation
+matrix (every entry is $0$ or $1$).
+
+**Corollary.** A Hamiltonian process is divisible only if $\Gamma(t) = \mathbb{1}$ for all
+$t \geq 0$. Every other Hamiltonian process is indivisible.
+
+*Idea of the proof.* If $\Gamma(t')$ is a permutation $X$, then $\Delta(t) = \Gamma(t)X^T$
+works. Conversely, three ingredients:
+
+1. **Recurrence.** The unitary group is compact, so the sequence $U(k)$, $k \in \mathbb{N}$,
+   has a convergent subsequence $U(\varphi(m))$. Then $U(\varphi(2m) - \varphi(m)) =
+   U(\varphi(2m))U(\varphi(m))^\dagger \to \mathbb{1}$: the evolution returns arbitrarily
+   close to the identity at arbitrarily late times $T$.
+2. **Compactness of the stochastic matrices.** At those times $\Gamma(T) = \Delta(T)\,\Gamma(t')$
+   and $\Gamma(T) \to \mathbb{1}$. A subsequence of $\Delta(T)$ converges to a stochastic
+   $\Delta^*$ with $\Delta^*\,\Gamma(t') = \mathbb{1}$.
+3. **Barandes' lemma** ([Barandes, 2025](https://arxiv.org/abs/2507.21192), §2.2,
+   footnote 7): a stochastic matrix with a nonnegative inverse has only $0$ and $1$
+   entries. $\blacksquare$
+
+The corollary follows by continuity: each entry of $\Gamma(t)$ is continuous, starts at
+$0$ or $1$, and could only change by passing through $1/2$, which the theorem forbids.
+
+Barandes argues that intermediate times of unistochastic evolutions are not division
+events ([Barandes, 2025](https://arxiv.org/abs/2507.21192)), and
+[Benatti, Chruściński and Nichele, 2024](https://arxiv.org/abs/2405.05794) show that the
+classical reduction of a unitary dynamics loses P-divisibility. The precise statement
+above, for our definition of division event, and its proof are, as far as we know,
+original to this project. For the triangle of chapter 12 it gives the division events at
+once: the multiples of $2\pi/3$ (`ISM.Triangle.isDivisionEvent_iff`).
+
+```lean
+theorem GenStochasticProcess.ofHamiltonian_isDivisionEvent_iff {H : Matrix n n ℂ}
+    (hH : H.IsHermitian) (t' : ℝ) :
+    (ofHamiltonian H hH).IsDivisionEvent t' ↔
+      0 ≤ t' ∧ ∀ i j, (ofHamiltonian H hH).Γ t' i j = 0 ∨ (ofHamiltonian H hH).Γ t' i j = 1
+
+theorem GenStochasticProcess.ofHamiltonian_isIndivisible_iff {H : Matrix n n ℂ}
+    (hH : H.IsHermitian) :
+    (ofHamiltonian H hH).IsIndivisible ↔ ∃ t, 0 ≤ t ∧ (ofHamiltonian H hH).Γ t ≠ 1
+```
+
 ## Exercises
 
 1. (Paper) Give a second proof that no $t' \in (0, \pi/2)$ other than $\pi/4$ is a
@@ -182,4 +262,7 @@ time is `m * π + π / 2` with `m = ⌈t' / π⌉₊` (the ceiling, a natural nu
 3. (Lean) Prove that $\Gamma$ has period $\pi$: `process.Γ (t + Real.pi) = process.Γ t`.
    Hint: `process_Γ`, `Real.cos_add_pi`, `Real.sin_add_pi`.
 4. (To think about) At $\pi/2$ the system "restarts". Is it a coincidence that this
-   happens exactly when $U(\pi/2)$ is, up to phases, a permutation?
+   happens exactly when $U(\pi/2)$ is, up to phases, a permutation? (No: see the section
+   "Every Hamiltonian, not just this one" above.)
+5. (Paper) Compute the interference term $I_{01}(\pi/2, \pi/4)$ and check that the two
+   terms add up to $\Gamma_{01}(\pi/2) = 1$.

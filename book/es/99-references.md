@@ -67,6 +67,9 @@
   [arXiv:1405.0303](https://arxiv.org/abs/1405.0303).
 - K. Życzkowski, W. Słomczyński, M. Kuś y H.-J. Sommers, *Random Unistochastic Matrices*,
   J. Phys. A 36, 3425 (2003), [arXiv:nlin/0112036](https://arxiv.org/abs/nlin/0112036).
+- F. Benatti, D. Chruściński y G. Nichele, *Quantum versus classical P-divisibility*,
+  Phys. Rev. A 110, 052212 (2024), [arXiv:2405.05794](https://arxiv.org/abs/2405.05794).
+  La reducción clásica de una dinámica unitaria pierde la P-divisibilidad.
 
 ## Entrelazamiento, Bell y localidad
 
@@ -168,4 +171,13 @@ proyecto, de Andrés D'Ambrosio, son estos:
   dimensión 3: se mezcla uniformemente en $t = 2\pi/9$ [Ahmadi et al., 2003], y la matriz
   uniforme no es ortoestocástica [Bengtsson et al., 2005]. Los dos hechos son conocidos;
   combinarlos de esta forma es nuestro.
+- **Indivisibilidad genérica y una correspondencia más fuerte** (capítulos 6 y 8): el
+  teorema de que un instante es evento de división de un proceso hamiltoniano si y solo si
+  $\Gamma$ es ahí una permutación, de modo que todo proceso hamiltoniano no trivial es
+  indivisible (usa el lema de Barandes sobre matrices estocásticas con inversa no negativa,
+  y se relaciona con [Benatti, Chruściński y Nichele, 2024]); la dilatación real explícita
+  por rotaciones, continua en $t$ y con $U(0) = \mathbb{1}$ (Barandes observa que se puede
+  lograr $U(0) = \mathbb{1}$); y los tamaños de entorno $N$ (siempre) y $1$ (si y solo si es
+  uniestocástica). Hasta donde sabemos, estos enunciados precisos son nuevos; sus
+  ingredientes son estándar.
 - **La exposición:** el curso en sí, su organización, sus ejercicios y sus discusiones.

@@ -66,6 +66,9 @@
   [arXiv:1405.0303](https://arxiv.org/abs/1405.0303).
 - K. Życzkowski, W. Słomczyński, M. Kuś and H.-J. Sommers, *Random Unistochastic Matrices*,
   J. Phys. A 36, 3425 (2003), [arXiv:nlin/0112036](https://arxiv.org/abs/nlin/0112036).
+- F. Benatti, D. Chruściński and G. Nichele, *Quantum versus classical P-divisibility*,
+  Phys. Rev. A 110, 052212 (2024), [arXiv:2405.05794](https://arxiv.org/abs/2405.05794).
+  The classical reduction of a unitary dynamics loses P-divisibility.
 
 ## Entanglement, Bell and locality
 
@@ -165,5 +168,13 @@ contributions, by Andrés D'Ambrosio, are these:
   Conversely, the real triangle *needs* the bit in dimension 3: it mixes uniformly at
   $t = 2\pi/9$ [Ahmadi et al., 2003], and the uniform matrix is not orthostochastic
   [Bengtsson et al., 2005]. Both facts are known; combining them in this way is ours.
+- **Generic indivisibility and a stronger correspondence** (chapters 6 and 8): the
+  theorem that a time is a division event of a Hamiltonian process iff $\Gamma$ is a
+  permutation there, so that every nontrivial Hamiltonian process is indivisible (it uses
+  Barandes' lemma on stochastic matrices with nonnegative inverses, and is related to
+  [Benatti, Chruściński and Nichele, 2024]); the explicit real dilation by rotations,
+  continuous in $t$ with $U(0) = \mathbb{1}$ (Barandes notes that $U(0) = \mathbb{1}$ can be
+  arranged); and the environment sizes $N$ (always) and $1$ (iff unistochastic). As far
+  as we know, these precise statements are new; their ingredients are standard.
 - **The exposition:** the course itself, its organization, its exercises and its
   discussions.

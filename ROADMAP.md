@@ -12,7 +12,7 @@ There are two different goals, and we keep them apart:
 2. **New physics.** Find out whether, and where, the stochastic picture predicts
    something different or is strictly more expressive. This is open research.
 
-Legend: `[x]` done (in Lean, no `sorry`), `[ ]` to do. The book chapter that explains
+Legend: `[x]` done (in Lean, no `sorry`), `[ ]` to do, `[→]` moved to another stage. The book chapter that explains
 each item is in parentheses.
 
 ---
@@ -35,13 +35,18 @@ each item is in parentheses.
 - [x] Hamiltonian evolution `U(t) = exp(-itH)` via Mathlib's `NormedSpace.exp`: unitary,
       group law, induced process; the qubit's `U` is `exp(-itσₓ)` (book ch. 5–6)
 - [x] Density matrix `ρ(t) = Θ(t) diag(p₀) Θ(t)†` with `pᵢ(t) = ρᵢᵢ(t)`, and it is a genuine density matrix
-- [ ] Generic unitary dynamics are indivisible (interference ⇒ failure of divisibility).
-      *Known, to formalize:* the classical reduction of a unitary dynamics loses
-      P-divisibility (Benatti, Chruściński, Nichele, PRA 110, 052212 (2024),
-      [arXiv:2405.05794](https://arxiv.org/abs/2405.05794)); Barandes discusses why
-      intermediate times of a unistochastic evolution are generically not division events
-      ([arXiv:2507.21192](https://arxiv.org/abs/2507.21192)). Check the exact statements
-      before formalizing
+- [x] Generic Hamiltonian dynamics are indivisible (`Quantum/HamiltonianDivision`, book
+      ch. 4 and 6): a time `t' ≥ 0` is a division event iff `Γ(t')` is a permutation matrix
+      (`ofHamiltonian_isDivisionEvent_iff`), so a Hamiltonian process is divisible iff
+      `Γ ≡ 1`, and every other one is indivisible (`ofHamiltonian_isIndivisible_iff`).
+      Ingredients: recurrence of `exp(-itH)`, compactness, and Barandes' lemma that a
+      stochastic matrix with a non-negative inverse is a permutation
+      ([arXiv:2507.21192](https://arxiv.org/abs/2507.21192) §2.2, footnote 7). *Related:*
+      the classical reduction of a unitary dynamics loses P-divisibility (Benatti,
+      Chruściński, Nichele, PRA 110, 052212 (2024),
+      [arXiv:2405.05794](https://arxiv.org/abs/2405.05794)). *Candidate original:* the
+      exact characterization, for our definition of division event. Example: the
+      triangle's division events are the multiples of `2π/3` (`Triangle.isDivisionEvent_iff`)
 
 ### I.3 Stochastic → quantum: the Stochastic-Quantum Theorem (book ch. 8)
 - [x] The marginal of a unitary on system ⊗ environment is stochastic
@@ -49,18 +54,29 @@ each item is in parentheses.
 - [x] **Flagship theorem, first version:** transition matrices are stochastic at all times
       iff at all times they are unitary marginals
       (`forall_mem_colStochastic_iff_exists_isUnitaryDilation`)
-- [ ] Every stochastic matrix has a Born representation `Θᵢⱼ = √Γᵢⱼ` (issue #3)
-- [ ] Strengthen the dilation: `U(0) = 1`, and `U(t)` continuous in `t` when `Γ(t)` is
-- [ ] Smaller environments: when does an environment of size `n`, or none, suffice?
-      *Known bounds:* Barandes' Stinespring construction needs dimension at most `N³`
-      ([arXiv:2602.01043](https://arxiv.org/abs/2602.01043) §5); ours uses `N(N + 1)`.
-      With no environment the question is unistochasticity, which is characterized for
-      `N = 3` but open in general for `N ≥ 4`
-- [ ] Compare with Barandes' exact statement in arXiv:2309.03085 and formalize it verbatim
-- [ ] Gauge freedom: moved to Stage V
+- [x] Every stochastic matrix has a Born representation `Θᵢⱼ = √Γᵢⱼ` (`isBornRep_sqrt`, issue #3)
+- [x] Strengthen the dilation: `U(0) = 1`, and `U(t)` continuous in `t` when `Γ(t)` is
+      (`exists_continuous_isUnitaryDilation`, `Quantum/StochasticQuantumTheorem`). The
+      dilation `rotDilation` is an explicit real formula, so it is continuous in `Γ`.
+      Barandes notes `U(0) = 1` can be arranged (arXiv:2309.03085, footnote 13).
+      *Candidate original:* the explicit continuous construction
+- [x] Smaller environments: an environment of size `n` always suffices
+      (`exists_isUnitaryDilation_self`, total dimension `N²`), and none suffices iff `Γ` is
+      unistochastic (`isUnistochastic_iff_exists_isUnitaryDilation_unit`), which fails for
+      `nonUnistochastic` (issue #5). *Known bounds:* Barandes' Stinespring construction
+      needs dimension at most `N³` ([arXiv:2602.01043](https://arxiv.org/abs/2602.01043)
+      §5). Unistochasticity is characterized for `N = 3` but open in general for `N ≥ 4`.
+      The minimal environment size between `2` and `n − 1` is open (Stage III)
+- [x] Barandes' exact statement, "every indivisible stochastic process can be regarded
+      as a subsystem of a unistochastic process" (arXiv:2309.03085 §4.1, eq. 69):
+      `exists_isUnistochasticProcess_isSubsystem`. *Difference:* our processes are
+      conditioned on `t = 0` only, and the environment starts in a fixed state
+- [→] Gauge freedom: moved to Stage V
 
 ### I.4 Quantum phenomena from the stochastic side
-- [ ] Interference as the cross terms of `|Θ|²`
+- [x] Interference as the cross terms of `|Θ|²` (`Quantum/Interference`, book ch. 6):
+      `Γ(t) = |U(t) U(t')†|² Γ(t') + I(t, t')`, and no interference after `t'` makes `t'` a
+      division event. The qubit's interference from `π/4` to `π/2` is `-1/2`
 - [x] Collapse as the creation of division events (book ch. 10)
 - [x] Decoherence as the creation of division events (book ch. 10)
 - [x] Composite systems: independent systems give the product process, and common division
@@ -68,14 +84,18 @@ each item is in parentheses.
 - [x] No signalling: local unitaries on one system do not change the other's statistics
 - [x] Entanglement, stochastically: a Bell pair's correlations survive a local change of
       basis only without a division event (book ch. 11)
-- [ ] Noncommutative observables from the Hilbert-space representation
-- [ ] The role of complex numbers: moved to Stage V
+- [x] Noncommutative observables from the Hilbert-space representation
+      (`Quantum/Observables`, book ch. 9): expectations are traces `tr(A ρ(t))`
+      (arXiv:2302.10778 eq. 18); an ideal measurement in basis `V` has expected reading
+      `⟨ψ, V diag(c) V† ψ⟩` (an *emergeable*, §4.1); for the qubit, `U(π/4)† σ_z U(π/4) = σ_y`
+      does not commute with `σ_z`
+- [→] The role of complex numbers: moved to Stage V
 
 ## Stage II: Complete the dictionary with textbook quantum mechanics
 
 "All of quantum mechanics" means, in increasing difficulty:
 
-1. **Finite dimensions, closed systems:** unitary evolution. *(Stage I, nearly done.)*
+1. **Finite dimensions, closed systems:** unitary evolution. *(Stage I, done.)*
 2. **Finite dimensions, everything else:** density matrices, quantum channels, measurement
    of arbitrary observables (POVMs), composite systems. Mathlib has what we need.
 3. **Infinite dimensions:** particles in ℝ³, unbounded observables like position,
@@ -153,7 +173,10 @@ each item is in parentheses.
       unspecified. Should they be fixed, and would fixing them change predictions?
 - [ ] Open systems and thermodynamics: link to non-Markovian dynamics and CP-divisibility
 - [ ] Which indivisible processes are "physical"? If only a subclass, there may be new physics
-- [ ] No autonomous law for Γ: moved to Stage V
+- [ ] Minimal environment: for an `n`-configuration process, what is the smallest
+      environment that dilates every `Γ`? We know `n` suffices, and `1` does not for
+      `n ≥ 3`
+- [→] No autonomous law for Γ: moved to Stage V
 
 ## Stage IV: Community and infrastructure
 

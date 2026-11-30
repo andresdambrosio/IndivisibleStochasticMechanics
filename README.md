@@ -34,17 +34,21 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 |---|---|
 | `Stochastic/Basic` | probability distributions; evolution under Mathlib's `colStochastic` matrices |
 | `Stochastic/Indivisible` | generalized stochastic processes, division events, (in)divisibility |
-| `Stochastic/Unistochastic` | Born representations, unistochastic ⇒ stochastic |
+| `Stochastic/Unistochastic` | Born representations (every stochastic matrix has `√Γ`), unistochastic ⇒ stochastic, and a stochastic matrix that is not unistochastic |
 | `Stochastic/ApproxDivision` | **approximate division events**: a division defect that is zero exactly at division events (original) |
 | `Quantum/UnitaryProcess` | unitary evolution ⇒ generalized stochastic process |
 | `Quantum/Hamiltonian` | Hamiltonian evolution `exp(-itH)`: unitary, group law, and the process it induces |
+| `Quantum/HamiltonianDivision` | **generic Hamiltonian dynamics are indivisible**: division events are exactly the times where `Γ` is a permutation, so a Hamiltonian process is divisible only if `Γ ≡ 1` |
+| `Quantum/Interference` | interference as the cross terms of `\|Θ\|²`: `Γ(t) = \|U(t)U(t')†\|² Γ(t') + I(t, t')` |
 | `Examples/Triangle` | a real Hamiltonian (the triangle `K₃`) whose process passes through a non-orthostochastic matrix, so it **needs the hidden bit** in dimension 3 |
 | `Examples/Qubit` | a qubit under `H = σₓ` whose process is provably indivisible; its division events are exactly the multiples of `π/2` |
 | `Quantum/RealDilation` | **trading ℂ for a hidden bit**: every Hamiltonian process is the marginal of a real orthogonal group on `n × Bool` (Stueckelberg; Barandes); gauge-imaginary Hamiltonians, like the qubit's `σₓ`, need no bit |
-| `Quantum/Dilation` | **stochastic-quantum correspondence (finite dimensions)**: every stochastic process is the marginal of a unitary evolution on a larger system |
+| `Quantum/Dilation` | **stochastic-quantum correspondence (finite dimensions)**: every stochastic process is the marginal of a unitary evolution on a larger system; an environment of size `n` suffices, and none suffices iff `Γ` is unistochastic |
+| `Quantum/StochasticQuantumTheorem` | **Barandes' theorem in his words**: every process is a subsystem of a unistochastic process, via an explicit real dilation that is continuous in `t` with `U(0) = 1` |
 | `Quantum/DensityMatrix` | Barandes' density matrix `Θ diag(p) Θᴴ`: a genuine density matrix whose diagonal is the stochastic distribution |
 | `Quantum/Channel` | quantum channels ⇔ stochastic matrices |
 | `Quantum/Measurement` | **the Born rule for arbitrary observables, derived** from pointer-configuration probabilities |
+| `Quantum/Observables` | noncommutative observables: expectations as traces, and emergeables `V diag(c) V†` from pointer statistics |
 | `Quantum/Collapse` | **collapse as a division event**: after a measurement, later evolution depends only on the outcome, and interference between outcomes disappears |
 | `Examples/MeasuredQubit` | measuring the qubit at `π/4` turns a non-division time into a division event |
 | `Quantum/Decoherence` | **decoherence creates division events**: an environment that records the configuration removes interference, with no one reading it; an imperfect record gives an approximate division event, with defect at most `(N − 1) ε / 2` |

@@ -42,6 +42,14 @@ Marginalizing `‖U‖²` over the environment then returns `Γ`.
   at every time iff at every time it is the marginal of a unitary evolution of system ⊗
   environment.
 
+* `ISM.exists_isUnitaryDilation_self`: an environment of size `n` (total dimension `N²`)
+  always suffices.
+* `ISM.isUnistochastic_iff_exists_isUnitaryDilation_unit`: no environment suffices iff `Γ`
+  is unistochastic.
+
+The continuous dilation with `U(0) = 1`, and Barandes' theorem in his own words, are in
+`Quantum/StochasticQuantumTheorem`.
+
 ## References
 
 * J. A. Barandes, *The Stochastic-Quantum Theorem*, arXiv:2309.03085. Our construction is
@@ -128,5 +136,55 @@ theorem GenStochasticProcess.exists_isUnitaryDilation (P : GenStochasticProcess 
     ∃ U : ℝ → Matrix (n × Option n) (n × Option n) ℂ,
       ∀ t, 0 ≤ t → IsUnitaryDilation (P.Γ t) (U t) none :=
   (forall_mem_colStochastic_iff_exists_isUnitaryDilation P.Γ).mp P.stochastic
+
+/-! ### Smaller environments -/
+
+/-- Columns for a dilation with environment `n`: `v (j, _) = ∑ i, √Γᵢⱼ · |i⟩ ⊗ |j⟩`. The
+environment records the initial configuration. -/
+noncomputable def recordVec (Γ : Matrix n n ℝ) (c : n × n) : EuclideanSpace ℂ (n × n) :=
+  WithLp.toLp 2 fun a => if a.2 = c.1 then (Real.sqrt (Γ a.1 c.1) : ℂ) else 0
+
+/-- The record columns are orthonormal. -/
+theorem recordVec_orthonormal {Γ : Matrix n n ℝ} (hΓ : Γ ∈ colStochastic ℝ n) (e₀ : n) :
+    Orthonormal ℂ ({c : n × n | c.2 = e₀}.domRestrict (recordVec Γ)) := by
+  rw [orthonormal_iff_ite]
+  rintro ⟨⟨j, _⟩, hj⟩ ⟨⟨k, _⟩, hk⟩
+  simp only [Set.mem_ofPred_eq] at hj hk
+  subst hj hk
+  simp only [Set.domRestrict_apply, PiLp.inner_apply]
+  simp [recordVec]
+  rw [Fintype.sum_prod_type]
+  by_cases hjk : j = k
+  · subst hjk
+    have h := sum_col_of_mem_colStochastic hΓ j
+    simp [Complex.conj_ofReal, ← Complex.ofReal_mul,
+      Real.mul_self_sqrt (nonneg_of_mem_colStochastic hΓ)]
+    exact_mod_cast h
+  · simp [hjk, Ne.symm hjk]
+
+/-- **An environment of size `n` always suffices**, prepared in any `e₀`. The total dimension
+is `N²`, below the `N(N + 1)` of `exists_isUnitaryDilation` and the `N³` of Barandes'
+Stinespring construction (arXiv:2309.03085, eq. 94). -/
+theorem exists_isUnitaryDilation_self {Γ : Matrix n n ℝ} (hΓ : Γ ∈ colStochastic ℝ n)
+    (e₀ : n) : ∃ U : Matrix (n × n) (n × n) ℂ, IsUnitaryDilation Γ U e₀ := by
+  obtain ⟨U, hU, hUv⟩ := exists_mem_unitaryGroup_of_orthonormal (recordVec_orthonormal hΓ e₀)
+  refine ⟨U, hU, fun i j => ?_⟩
+  simp only [hUv (j, e₀) rfl, recordVec]
+  simp [apply_ite (fun z : ℂ => ‖z‖ ^ 2), Complex.norm_real,
+    Real.sq_sqrt (nonneg_of_mem_colStochastic hΓ)]
+
+/-- **No environment suffices iff `Γ` is unistochastic.** (`Unit` is the trivial
+environment.) Not every stochastic matrix is (`not_isUnistochastic_nonUnistochastic`). -/
+theorem isUnistochastic_iff_exists_isUnitaryDilation_unit (Γ : Matrix n n ℝ) :
+    IsUnistochastic Γ ↔ ∃ U : Matrix (n × Unit) (n × Unit) ℂ, IsUnitaryDilation Γ U () := by
+  constructor
+  · rintro ⟨U, hU, hΓ⟩
+    refine ⟨U.submatrix (Equiv.prodPUnit n) (Equiv.prodPUnit n),
+      Matrix.submatrix_equiv_mem_unitary.mpr hU, fun i j => ?_⟩
+    simp [hΓ i j]
+  · rintro ⟨U, hU, hΓ⟩
+    refine ⟨U.submatrix (Equiv.prodPUnit n).symm (Equiv.prodPUnit n).symm,
+      Matrix.submatrix_equiv_mem_unitary.mpr hU, fun i j => ?_⟩
+    simp [hΓ i j]
 
 end ISM

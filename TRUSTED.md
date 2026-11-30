@@ -93,6 +93,18 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.Triangle.H` | the triangle Hamiltonian: adjacency matrix of `K₃`, `Hᵢⱼ = 1` for `i ≠ j` | standard | real and symmetric | ⏳ |
 | `ISM.Triangle.process` | the process of the triangle Hamiltonian | — | | ⏳ |
 | `ISM.Qubit.rotGen` | `S = [[0, −1], [1, 0]]`, the generator of plane rotations | standard | | ⏳ |
+| `ISM.nonUnistochastic` | the `3 × 3` stochastic matrix `[[½, 0, ½], [½, ½, 0], [0, ½, ½]]` | standard (arXiv:math/0402325) | a witness, no physical claim | ⏳ |
+| `ISM.recordVec` | auxiliary: columns `∑ i, √Γᵢⱼ ∣i⟩⊗∣j⟩` of a dilation with environment `n` | — | auxiliary construction | ⏳ |
+| `ISM.interference` | the interference term `∑_{k ≠ l} Re(conj(Wᵢₖ Θₖⱼ) Wᵢₗ Θₗⱼ)`: the cross terms of `\|W Θ\|²` | standard (cross terms of the Born rule); arXiv:2302.10778 | relative to a chosen intermediate time `t'`, through `W = U(t) U(t')†` | ⏳ |
+| `ISM.observable` | the observable `V diag(c) V†` with eigenbasis the columns of `V` and eigenvalues `c` | standard; "emergeable", arXiv:2302.10778 §4.1 | | ⏳ |
+| `ISM.Qubit.σz` | the Pauli matrix `σ_z` | standard | | ⏳ |
+| `ISM.Qubit.σy` | the Pauli matrix `σ_y` | standard | | ⏳ |
+| `ISM.offSqrt` | auxiliary: `√Γᵢⱼ` off the diagonal, `0` on it | — | auxiliary | ⏳ |
+| `ISM.rotDilationFun` | auxiliary: the entries of `rotDilation` | — | auxiliary | ⏳ |
+| `ISM.rotDilation` | an explicit real orthogonal dilation of `Γ` on `n × Option n`: rotations in mutually orthogonal planes | — (this project) | **Original construction**, a formula: continuous in `Γ`, equal to `1` at `Γ = 1` | ⏳ |
+| `ISM.GenStochasticProcess.dilation` | the explicit dilation family `rotDilation (Γ (max t 0))` of a process | — (this project) | `Γ` is only constrained for `t ≥ 0`, hence `max t 0` | ⏳ |
+| `ISM.GenStochasticProcess.IsUnistochasticProcess` | every `Γ(t)`, `t ≥ 0`, is unistochastic | arXiv:2309.03085 §3.5 | **Interpretive choice:** conditioned on `t = 0` only, as are all our processes | ⏳ |
+| `ISM.GenStochasticProcess.IsSubsystem` | `P` is the marginal of `Q` on `n × m`, the other subsystem starting in `e₀` | arXiv:2309.03085 §3.4 | **Interpretive choice:** a fixed initial `e₀`; Barandes calls its value irrelevant | ⏳ |
 
 ## Main theorems
 
@@ -149,13 +161,32 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.isUnitaryDilation_exp_realGenerator` | the same as a unitary dilation with environment `Bool` and a *real* dilating matrix | arXiv:2507.21192 §4.2 | compare `forall_mem_colStochastic_iff_exists_isUnitaryDilation`, where `U(t)` is not a group | ⏳ |
 | `ISM.ofHamiltonian_Γ_eq_sq_exp_of_gauge` | if `Hᵢⱼ = d̄ᵢ (i Sᵢⱼ) dⱼ` with `S` real and `\|dᵢ\| = 1`, then `Γᵢⱼ(t) = (exp(tS))ᵢⱼ²`, with no hidden bit | — (this project) | **Elementary**; the gauge freedom of edge phases is standard in chiral quantum walks (arXiv:1208.4049). A sufficient condition only; necessity is open | ⏳ |
 | `ISM.Qubit.process_Γ_eq_sq_exp` | the qubit under `σₓ` is realized by the real rotation `exp(tS)` on its two configurations | — (this project) | uses the gauge `d = (1, i)`, which takes `σₓ` to `σ_y` | ⏳ |
-
 | `ISM.isOrthostochastic_of_gauge` | a gauge-imaginary Hamiltonian has orthostochastic `Γ(t)` at every time | — (this project) | elementary | ⏳ |
 | `ISM.not_isOrthostochastic_uniform_three` | the uniform `3 × 3` matrix is not orthostochastic (no real Hadamard matrix of order 3) | standard (arXiv:math/0402325) | | ⏳ |
 | `ISM.Triangle.process_Γ` | for the triangle, `Γᵢᵢ(t) = (5 + 4 cos 3t)/9` and `Γᵢⱼ(t) = (2 − 2 cos 3t)/9` | standard | | ⏳ |
 | `ISM.Triangle.process_Γ_two_pi_div_nine` | the triangle mixes uniformly at `t = 2π/9` | Ahmadi et al., arXiv:quant-ph/0209106 | | ⏳ |
 | `ISM.Triangle.not_exists_orthogonal_realization` | **the triangle needs the hidden bit:** no real orthogonal family on its three configurations has `Γ(t)` as squared entries | — (this project) | ingredients known; the reading is ours. Says nothing about real realizations of dimension between `3` and `6` | ⏳ |
 | `ISM.Triangle.not_exists_gauge_imaginary` | the real triangle Hamiltonian is not gauge-equivalent to a purely imaginary matrix | — | proved from the stochastic side | ⏳ |
+| `ISM.isBornRep_sqrt` | every stochastic matrix has the Born representation `Θ = √Γ` | arXiv:2309.03085 | a Born representation need not be unitary | ⏳ |
+| `ISM.not_isUnistochastic_nonUnistochastic` | not every stochastic matrix is unistochastic | standard (arXiv:math/0402325) | | ⏳ |
+| `ISM.exists_isUnitaryDilation_self` | an environment of size `n` (total dimension `N²`) always suffices for a unitary dilation | — (this project) | compare `N³` (arXiv:2309.03085, eq. 94). Whether fewer environment states suffice in general is open | ⏳ |
+| `ISM.isUnistochastic_iff_exists_isUnitaryDilation_unit` | no environment is needed iff `Γ` is unistochastic | standard | | ⏳ |
+| `ISM.GenStochasticProcess.ofUnitary_Γ_eq_add_interference` | for a unitary process, `Γ(t) = \|U(t) U(t')†\|² Γ(t') + interference` | standard algebra; arXiv:2302.10778 | | ⏳ |
+| `ISM.GenStochasticProcess.ofUnitary_isDivisionEvent_of_interference_eq_zero` | no interference after `t'` makes `t'` a division event | — | | ⏳ |
+| `ISM.Qubit.interference_pi_div_four` | the qubit's interference term from `π/4` to `π/2` is `-1/2` | — | | ⏳ |
+| `ISM.zero_or_one_of_mul_eq_one` | a stochastic matrix with a non-negative inverse has only `0`/`1` entries | arXiv:2507.21192 §2.2, footnote 7 | | ⏳ |
+| `ISM.exists_tendsto_hamiltonianEvolution_one` | **recurrence:** `exp(-iTH)` comes arbitrarily close to `1` at arbitrarily late times | standard | | ⏳ |
+| `ISM.GenStochasticProcess.ofHamiltonian_isDivisionEvent_iff` | **division events of a Hamiltonian process are permutations:** `t' ≥ 0` divides iff `Γ(t')` has only `0`/`1` entries | — (this project) | makes precise arXiv:2507.21192 §2.2; compare arXiv:2405.05794. Depends on our `IsDivisionEvent` (one `Δ` for all `t ≥ t'`) | ⏳ |
+| `ISM.GenStochasticProcess.ofHamiltonian_isDivisible_iff` | a Hamiltonian process is divisible iff `Γ(t) = 1` for all `t ≥ 0` | — (this project) | | ⏳ |
+| `ISM.GenStochasticProcess.ofHamiltonian_isIndivisible_iff` | **every nontrivial Hamiltonian process is indivisible** | — (this project) | | ⏳ |
+| `ISM.Triangle.isDivisionEvent_iff` | the triangle's division events are the `t' ≥ 0` with `cos 3t' = 1` | — | | ⏳ |
+| `ISM.rotDilation_mem_orthogonalGroup` | `rotDilation Γ` is orthogonal for stochastic `Γ` | — (this project) | | ⏳ |
+| `ISM.rotDilation_marginal` | its system marginal, environment ready, is `Γ` | — (this project) | | ⏳ |
+| `ISM.GenStochasticProcess.exists_continuous_isUnitaryDilation` | **strengthened correspondence:** a process continuous in `t` is the marginal of a *continuous* unitary family with `U(0) = 1` | arXiv:2309.03085 (footnote 13 for `U(0) = 1`); continuity ours | continuity of `Γ` is a hypothesis; holds for every Hamiltonian process (`continuous_dilation_ofHamiltonian`). The family is not a group | ⏳ |
+| `ISM.GenStochasticProcess.exists_isUnistochasticProcess_isSubsystem` | **stochastic-quantum theorem, Barandes' wording:** every process is a subsystem of a unistochastic process | arXiv:2309.03085 §4.1, eq. 69 | applies to every process, divisible or not; environment `Option n` | ⏳ |
+| `ISM.sum_mul_mulVec_eq_trace` | expectation values are traces, `⟨A(t)⟩ = tr(A ρ(t))` | arXiv:2302.10778, eq. 18 | | ⏳ |
+| `ISM.IsIdealMeasurement.pointer_expect` | the expected pointer reading of an ideal measurement in basis `V` is `⟨ψ, V diag(c) V† ψ⟩` | standard; arXiv:2302.10778 §4.1 | | ⏳ |
+| `ISM.Qubit.not_commute_σy_σz` | with `U(π/4)† σ_z U(π/4) = σ_y`: the same configuration variable at two times gives noncommuting operators | standard | | ⏳ |
 
 ## References
 
@@ -176,4 +207,5 @@ exists, and that it says what we cite it for).
 | Ahmadi, Belk, Tamon, Wendler, *On mixing in continuous-time quantum walks on some circulant graphs*, arXiv:quant-ph/0209106 | code, book | ⏳ |
 | Bengtsson, Ericsson, Kuś, Tadej, Życzkowski, *Birkhoff's polytope and unistochastic matrices, N = 3 and N = 4*, Commun. Math. Phys. 259, 307 (2005), arXiv:math/0402325 | code, book | ⏳ |
 | Zimborás et al., *Quantum transport enhancement by time-reversal symmetry breaking*, Sci. Rep. 3, 2361 (2013), arXiv:1208.4049 | code, book | ⏳ |
+| Benatti, Chruściński, Nichele, *Quantum versus classical P-divisibility*, Phys. Rev. A 110, 052212 (2024), arXiv:2405.05794 | code, book | ⏳ |
 | arXiv:2602.01043, 2603.27369, 2608.04354, 2601.18720 (Calvo); Horsocrates (Rocq) | ROADMAP (2602.01043 also code, book) | ⏳ |

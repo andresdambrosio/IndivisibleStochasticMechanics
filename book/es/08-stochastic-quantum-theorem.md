@@ -1,6 +1,7 @@
 # 8. El teorema estocástico-cuántico: de procesos a espacios de Hilbert
 
 > Código: `IndivisibleStochasticMechanics/Quantum/Dilation.lean`,
+> `IndivisibleStochasticMechanics/Quantum/StochasticQuantumTheorem.lean`,
 > `IndivisibleStochasticMechanics/ForMathlib/Matrix/Unitary.lean`
 
 En el capítulo 5 vimos una dirección de la correspondencia: toda evolución unitaria
@@ -88,8 +89,9 @@ quedó anotada en `TRUSTED.md`.
   de un sistema más grande.
 - **Lo que no dice:** la $U(t)$ se elige **por separado en cada instante**. El teorema no
   garantiza que $U(t)$ sea continua en $t$, ni que $U(0) = \mathbb{1}$, ni que provenga de
-  un hamiltoniano. Una versión más fuerte, que pida eso, es la siguiente tarea del
-  roadmap.
+  un hamiltoniano. La sección siguiente demuestra una versión más fuerte, continua y con
+  $U(0) = \mathbb{1}$. Si $U(t)$ se puede elegir de modo que provenga de un hamiltoniano
+  del sistema más el entorno no lo tratamos.
 - **Por qué no es trampa:** la indivisibilidad hace que no se pueda pedir $U(t) = U(t\leftarrow t')U(t')$
   sin más. Las leyes estocásticas se condicionan respecto del instante inicial, y la
   dilatación también.
@@ -154,6 +156,75 @@ depende un teorema:
 Son los tres axiomas estándar sobre los que se apoya toda Mathlib. No hay `sorry` ni
 supuestos adicionales.
 
+## Una versión más fuerte: continua, con $U(0) = \mathbb{1}$
+
+> Código: `IndivisibleStochasticMechanics/Quantum/StochasticQuantumTheorem.lean`
+
+Completar columnas ortonormales a una unitaria no es una fórmula, así que la $U(t)$ de
+arriba puede saltar de un instante al siguiente. Se puede hacer mejor con una dilatación
+**explícita**. Para cada configuración inicial $j$, el estado listo $|j, \text{listo}\rangle$
+tiene que ir a
+
+$$v_j = \sqrt{\Gamma_{jj}}\,|j, \text{listo}\rangle + \sum_{i \neq j} \sqrt{\Gamma_{ij}}\,|i, j\rangle,$$
+
+donde en $|i, j\rangle$ el entorno recuerda $j$. Rotá $|j, \text{listo}\rangle$ hasta $v_j$
+dentro del plano que generan los dos vectores, y no hagas nada en el resto. Los planos de
+distintos $j$ son ortogonales entre sí, así que las rotaciones se combinan en una sola
+matriz ortogonal real $R(\Gamma)$. Escrita explícitamente, con
+$u_j = v_j - \sqrt{\Gamma_{jj}}\,|j,\text{listo}\rangle$, el coeficiente de
+$|u_j\rangle\langle u_j|$ es $-1/(1 + \sqrt{\Gamma_{jj}})$, que nunca es singular, así que no
+hace falta normalizar. Resultado:
+
+- $R(\Gamma)$ depende **continuamente** de $\Gamma$;
+- $R(\mathbb{1}) = \mathbb{1}$;
+- es real.
+
+**Teorema (correspondencia fortalecida).** Si $\Gamma(t)$ es continua para $t \geq 0$,
+entonces $U(t) = R(\Gamma(t))$ es una familia unitaria continua con $U(0) = \mathbb{1}$
+cuyo marginal es $\Gamma(t)$ para todo $t \geq 0$. En particular vale para todo proceso
+hamiltoniano.
+
+Barandes ya observa que se puede lograr $U(0) = \mathbb{1}$
+([Barandes, 2023b](https://arxiv.org/abs/2309.03085), nota 13). La construcción explícita
+con rotaciones, y la continuidad en $t$, son originales del proyecto hasta donde sabemos.
+En general la familia no es un grupo, $U(s+t) \neq U(s)U(t)$. Si alguna otra dilatación es
+un grupo, generado por un hamiltoniano del sistema más el entorno, es otra pregunta que no
+tratamos.
+
+**El enunciado de Barandes, textual.** En su artículo el teorema dice: "Every indivisible
+stochastic process can be regarded as a subsystem of a unistochastic process" ("todo
+proceso estocástico indivisible puede verse como un subsistema de un proceso
+uniestocástico"; [Barandes, 2023b](https://arxiv.org/abs/2309.03085), §4.1, ec. 69). Con
+dos definiciones, *proceso uniestocástico* (toda $\Gamma(t)$ uniestocástica) y
+*subsistema* ($\Gamma$ es el marginal del proceso grande con el entorno empezando en
+$e_0$), Lean lo enuncia así:
+
+```lean
+theorem exists_isUnistochasticProcess_isSubsystem (P : GenStochasticProcess n) :
+    ∃ Q : GenStochasticProcess (n × Option n), Q.IsUnistochasticProcess ∧ P.IsSubsystem Q none
+```
+
+El proceso grande es `ofUnitary` de la dilatación explícita. Dos diferencias con el
+artículo quedan anotadas en `TRUSTED.md`: nuestros procesos se condicionan solo en
+$t = 0$, y el estado inicial del entorno es fijo (Barandes dice que su valor es
+irrelevante).
+
+## ¿Qué tan grande tiene que ser el entorno?
+
+Nuestra primera construcción usa un entorno con $N + 1$ configuraciones, $N(N+1)$ en
+total. El argumento de Stinespring de Barandes da a lo sumo $N^3$
+([Barandes, 2023b](https://arxiv.org/abs/2309.03085), ec. 94). Ahora hay dos resultados
+más finos demostrados:
+
+- **Siempre alcanzan $N$ configuraciones de entorno** (`ISM.exists_isUnitaryDilation_self`):
+  el entorno solo registra la configuración inicial, $v_j = \sum_i
+  \sqrt{\Gamma_{ij}}\,|i\rangle\otimes|j\rangle$. Dimensión total $N^2$.
+- **Alcanza una sola configuración si y solo si $\Gamma$ es uniestocástica**
+  (`ISM.isUnistochastic_iff_exists_isUnitaryDilation_unit`), y eso falla para la matriz
+  del principio del capítulo (`ISM.not_isUnistochastic_nonUnistochastic`).
+
+Si siempre alcanza algo entre $2$ y $N - 1$ es una pregunta abierta del roadmap.
+
 ## Ejercicios
 
 1. (Papel) Construí explícitamente la dilatación de la matriz $3\times 3$ no
@@ -164,5 +235,7 @@ supuestos adicionales.
 3. (Papel) En el instante $t = 0$, $\Gamma(0) = \mathbb{1}$. ¿Qué hace nuestra
    construcción con el entorno en ese instante? ¿Por qué eso impide tener
    $U(0) = \mathbb{1}$? ¿Cómo lo arreglarías?
-4. (Lean, abierto) Fortalecé el teorema para que $U(0) = \mathbb{1}$. Es una tarea del
-   roadmap.
+4. (Lean) Demostrá $R(\mathbb{1}) = \mathbb{1}$ directamente desde la definición de
+   `rotDilation`, sin mirar `rotDilation_one`.
+5. (Papel) Verificá que la rotación en el plano de $|j,\text{listo}\rangle$ y $u_j$ es
+   ortogonal: usá $\|u_j\|^2 = 1 - \Gamma_{jj}$.

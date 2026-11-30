@@ -22,6 +22,11 @@ transition probabilities of the underlying stochastic process**.
 [Barandes, 2023b](https://arxiv.org/abs/2309.03085)).** A complex matrix $\Theta$ is a
 Born representation of $\Gamma$ if $\Gamma_{ij} = |\Theta_{ij}|^2$ for all $i,j$.
 
+Every stochastic matrix has one: $\Theta_{ij} = \sqrt{\Gamma_{ij}}$ (Lean:
+`ISM.isBornRep_sqrt`). So the existence of *some* Born representation is not the point.
+What carries information is that $\Theta$ can be chosen with extra structure, such as
+being unitary.
+
 **Definition.** $\Gamma$ is **unistochastic** if it has a *unitary* Born representation.
 It is a classic notion of linear algebra (see, for example,
 [Życzkowski, Słomczyński, Kuś and Sommers, 2003](https://arxiv.org/abs/nlin/0112036)).
@@ -45,7 +50,8 @@ $\Gamma_{ij}(0) = |\delta_{ij}|^2 = \delta_{ij}$. $\blacksquare$
 $3\times 3$ matrix
 $$\tfrac{1}{2}\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix},$$
 which is not. It is a well-known example from the literature on unistochastic matrices,
-and exercise 1 asks you to prove it. That is why Barandes' theorem in the reverse
+and exercise 1 asks you to prove it. Lean proves it for the same matrix with its rows
+reordered (`ISM.not_isUnistochastic_nonUnistochastic`). That is why Barandes' theorem in the reverse
 direction needs, in general, a **larger** configuration space. We will see it in
 chapter 8.
 
@@ -150,7 +156,8 @@ shows it in the simplest example.
    of phases ($|D_{ii}|=1$), are $D\Theta$ and $\Theta D$ also Born representations? This
    is the **gauge freedom** of the representation.
 3. (Lean) Prove that every stochastic matrix has *some* Born representation. Hint:
-   $\Theta_{ij} = \sqrt{\Gamma_{ij}}$. It is on the roadmap.
+   $\Theta_{ij} = \sqrt{\Gamma_{ij}}$. The library's proof is `ISM.isBornRep_sqrt`; try it
+   before you look.
 4. (Lean) Show that a diagonal Hamiltonian gives a trivial process: if $H$ is diagonal
    and Hermitian, then `(GenStochasticProcess.ofHamiltonian H hH).Γ t = 1` for every $t$.
    Hint: `Matrix.exp_diagonal`. Physically, the configurations are energy eigenstates,

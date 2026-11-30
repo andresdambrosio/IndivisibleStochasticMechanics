@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import IndivisibleStochasticMechanics.Quantum.RealDilation
+public import IndivisibleStochasticMechanics.Quantum.Interference
 
 /-!
 # A qubit whose stochastic process is indivisible
@@ -33,6 +34,9 @@ stochastic side.
 * `ISM.Qubit.process_isIndivisible`: the process is indivisible.
 * `ISM.Qubit.isDivisionEvent_iff_exists_nat`: the division events are exactly the multiples
   of `π/2`. In particular no `t' ∈ (0, π/2)` is one, and `π/2` is one.
+* `ISM.Qubit.conjTranspose_U_mul_σz_mul_U`, `ISM.Qubit.not_commute_σy_σz`: `σ_z` in
+  Heisenberg form at `π/4` is `σ_y`, which does not commute with `σ_z`.
+* `ISM.Qubit.interference_pi_div_four`: the interference term from `π/4` to `π/2` is `-1/2`.
 * `ISM.Qubit.process_Γ_eq_sq_exp`: the qubit needs no hidden bit. `σₓ` is gauge-equivalent
   to `σ_y = i S` with `S = !![0, -1; 1, 0]`, so `Γ(t)` is the matrix of squared entries of
   the real rotation `exp(tS)`.
@@ -233,6 +237,63 @@ theorem exp_rotGen_mem_orthogonalGroup (t : ℝ) :
     NormedSpace.exp (t • rotGen) ∈ Matrix.orthogonalGroup (Fin 2) ℝ := by
   have hd : ∀ k, ‖(![1, I] : Fin 2 → ℂ) k‖ = 1 := fun k => by fin_cases k <;> simp
   exact exp_mem_orthogonalGroup_of_gauge σx_isHermitian hd σx_eq_gauge t
+
+/-- **The qubit's interference.** Going from `π/4` to `π/2` with `W = U(π/2) U(π/4)† = U(π/4)`,
+the interference term is `I₀₀ = -1/2`: the classical composition would give `1/2`, but the
+qubit is certainly swapped. -/
+theorem interference_pi_div_four :
+    interference (U (Real.pi / 2) * (U (Real.pi / 4))ᴴ) (U (Real.pi / 4)) 0 0 = -(1 / 2) := by
+  have h := GenStochasticProcess.ofUnitary_Γ_eq_add_interference U U_mem_unitaryGroup U_zero
+    (Real.pi / 2) (Real.pi / 4) 0 0
+  have hW : U (Real.pi / 2) * (U (Real.pi / 4))ᴴ = U (Real.pi / 4) := by
+    simp only [U_eq_hamiltonianEvolution]
+    rw [hamiltonianEvolution_mul_conjTranspose σx_isHermitian]
+    congr 1; ring
+  have s2 : (√2 / 2) ^ 2 = (1 / 2 : ℝ) := by
+    rw [div_pow, Real.sq_sqrt (by norm_num)]; norm_num
+  have hΓ := process_Γ (Real.pi / 4)
+  have hΓ2 := process_Γ (Real.pi / 2)
+  change process.Γ _ 0 0 =
+    ((Matrix.of fun i k => _ : Matrix (Fin 2) (Fin 2) ℝ) * process.Γ _) 0 0 + _ at h
+  rw [hW, hΓ, hΓ2] at h
+  have e : ∀ i k, ‖U (Real.pi / 4) i k‖ ^ 2 = 1 / 2 := fun i k => by
+    have := congr_fun (congr_fun hΓ i) k
+    change ‖U (Real.pi / 4) i k‖ ^ 2 = _ at this
+    rw [this]
+    fin_cases i <;> fin_cases k <;> simp [Real.cos_pi_div_four, Real.sin_pi_div_four, s2]
+  rw [hW]
+  simp [Matrix.mul_apply, Fin.sum_univ_two, e, Real.cos_pi_div_four, Real.sin_pi_div_four,
+    s2] at h
+  linarith
+
+/-- The Pauli matrix `σ_z`: the configuration random variable `±1`, diagonal. -/
+def σz : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]
+/-- The Pauli matrix `σ_y`. -/
+def σy : Matrix (Fin 2) (Fin 2) ℂ := !![0, -I; I, 0]
+
+/-- The configuration variable `σ_z` in Heisenberg form at `t = π/4` is `σ_y`. -/
+theorem conjTranspose_U_mul_σz_mul_U :
+    (U (Real.pi / 4))ᴴ * σz * U (Real.pi / 4) = σy := by
+  have h2 : ((√2 : ℝ) : ℂ) * ((√2 : ℝ) : ℂ) = 2 := by
+    rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]; norm_num
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [U, σz, σy, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_pi_div_four,
+      Real.sin_pi_div_four, -Complex.ofReal_cos, -Complex.ofReal_sin, map_ofNat]
+  · linear_combination ((√2 : ℂ) * (√2 : ℂ) / 4) * I_sq
+  · linear_combination (-I / 2) * h2
+  · linear_combination (I / 2) * h2
+  · linear_combination (-((√2 : ℂ) * (√2 : ℂ)) / 4) * I_sq
+
+/-- **Noncommutation.** `σ_y` and `σ_z` do not commute: the same random variable, at times
+`0` and `π/4`, gives noncommuting operators. -/
+theorem not_commute_σy_σz : ¬ Commute σy σz := by
+  intro h
+  have := congr_fun (congr_fun h.eq 0) 1
+  simp [σy, σz, Matrix.mul_apply, Fin.sum_univ_two] at this
+  have h2 := congr_arg Complex.im this
+  simp at h2
+  norm_num at h2
 
 end Qubit
 

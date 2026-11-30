@@ -170,6 +170,87 @@ El núcleo es `isDivisionEvent_iff`, que enuncia la condición como $\sin 2t' = 
 instante posterior es `m * π + π / 2` con `m = ⌈t' / π⌉₊` (el techo, un número natural), y
 `nonneg_of_mem_colStochastic` da las entradas no negativas de $\Delta$.
 
+## La interferencia, cuantificada
+
+> Código: `IndivisibleStochasticMechanics/Quantum/Interference.lean`
+
+¿Por qué el proceso no se divide en $\pi/4$? Partí la evolución en $t'$: escribí
+$U(t) = W\,U(t')$ con $W = U(t)\,U(t')^\dagger$. La regla de Born da
+
+$$\Gamma_{ij}(t) = \Big|\sum_k W_{ik}\,U_{kj}(t')\Big|^2
+= \sum_k |W_{ik}|^2\,\Gamma_{kj}(t') \;+\; I_{ij}(t,t'),$$
+
+donde el **término de interferencia** $I_{ij}$ junta los términos cruzados $k \neq l$,
+$\sum_{k\neq l} \mathrm{Re}\big(\overline{W_{ik}U_{kj}}\,W_{il}U_{lj}\big)$. El primer
+término es lo que haría una cadena de Markov: ir a $k$ en $t'$ y después saltar con las
+probabilidades uniestocásticas $|W|^2$. El segundo es la corrección. Si se anula para todo
+$t \geq t'$, entonces $\Delta(t) = |W|^2$ sirve y $t'$ es un evento de división.
+
+Para el qubit de $\pi/4$ a $\pi/2$, $W = U(\pi/4)$ y todos los $|W_{ik}|^2 = 1/2$. El
+término "clásico" da una probabilidad de quedarse de $1/2$, pero el sistema seguro se
+intercambió, $\Gamma_{00}(\pi/2) = 0$. El término de interferencia vale exactamente $-1/2$
+(`ISM.Qubit.interference_pi_div_four`). La descomposición es álgebra elemental; hace
+concreta, en el marco de Barandes
+([Barandes, 2023a](https://arxiv.org/abs/2302.10778)), la relación entre interferencia e
+indivisibilidad.
+
+```lean
+theorem GenStochasticProcess.ofUnitary_Γ_eq_add_interference ... (t t' : ℝ) (i j : n) :
+    (ofUnitary U hU h0).Γ t i j =
+      ((Matrix.of fun i k => ‖(U t * (U t')ᴴ) i k‖ ^ 2) * (ofUnitary U hU h0).Γ t') i j +
+        interference (U t * (U t')ᴴ) (U t') i j
+```
+
+## Cualquier hamiltoniano, no solo este
+
+> Código: `IndivisibleStochasticMechanics/Quantum/HamiltonianDivision.lean`
+
+El ejercicio 4 de abajo tiene una respuesta general. Para **cualquier** $H$ hermítico y el
+proceso $\Gamma(t) = |e^{-itH}|^2$:
+
+**Teorema.** $t' \geq 0$ es un evento de división si y solo si $\Gamma(t')$ es una matriz
+de permutación (todas sus entradas son $0$ o $1$).
+
+**Corolario.** Un proceso hamiltoniano es divisible solo si $\Gamma(t) = \mathbb{1}$ para
+todo $t \geq 0$. Todo otro proceso hamiltoniano es indivisible.
+
+*Idea de la demostración.* Si $\Gamma(t')$ es una permutación $X$, entonces
+$\Delta(t) = \Gamma(t)X^T$ sirve. Para la vuelta, tres ingredientes:
+
+1. **Recurrencia.** El grupo unitario es compacto, así que la sucesión $U(k)$,
+   $k \in \mathbb{N}$, tiene una subsucesión convergente $U(\varphi(m))$. Entonces
+   $U(\varphi(2m) - \varphi(m)) = U(\varphi(2m))U(\varphi(m))^\dagger \to \mathbb{1}$: la
+   evolución vuelve arbitrariamente cerca de la identidad en tiempos $T$ arbitrariamente
+   tardíos.
+2. **Compacidad de las matrices estocásticas.** En esos tiempos
+   $\Gamma(T) = \Delta(T)\,\Gamma(t')$ y $\Gamma(T) \to \mathbb{1}$. Una subsucesión de
+   $\Delta(T)$ converge a una $\Delta^*$ estocástica con $\Delta^*\,\Gamma(t') = \mathbb{1}$.
+3. **El lema de Barandes** ([Barandes, 2025](https://arxiv.org/abs/2507.21192), §2.2,
+   nota 7): una matriz estocástica con inversa no negativa tiene solo entradas $0$ y $1$.
+   $\blacksquare$
+
+El corolario sale por continuidad: cada entrada de $\Gamma(t)$ es continua, empieza en $0$
+o en $1$, y solo podría cambiar pasando por $1/2$, cosa que el teorema prohíbe.
+
+Barandes argumenta que los tiempos intermedios de una evolución uniestocástica no son
+eventos de división ([Barandes, 2025](https://arxiv.org/abs/2507.21192)), y
+[Benatti, Chruściński y Nichele, 2024](https://arxiv.org/abs/2405.05794) muestran que la
+reducción clásica de una dinámica unitaria pierde la P-divisibilidad. El enunciado preciso
+de arriba, para nuestra definición de evento de división, y su demostración son, hasta
+donde sabemos, originales del proyecto. Para el triángulo del capítulo 12 da enseguida los
+eventos de división: los múltiplos de $2\pi/3$ (`ISM.Triangle.isDivisionEvent_iff`).
+
+```lean
+theorem GenStochasticProcess.ofHamiltonian_isDivisionEvent_iff {H : Matrix n n ℂ}
+    (hH : H.IsHermitian) (t' : ℝ) :
+    (ofHamiltonian H hH).IsDivisionEvent t' ↔
+      0 ≤ t' ∧ ∀ i j, (ofHamiltonian H hH).Γ t' i j = 0 ∨ (ofHamiltonian H hH).Γ t' i j = 1
+
+theorem GenStochasticProcess.ofHamiltonian_isIndivisible_iff {H : Matrix n n ℂ}
+    (hH : H.IsHermitian) :
+    (ofHamiltonian H hH).IsIndivisible ↔ ∃ t, 0 ≤ t ∧ (ofHamiltonian H hH).Γ t ≠ 1
+```
+
 ## Ejercicios
 
 1. (Papel) Da una segunda prueba de que ningún $t' \in (0, \pi/2)$ distinto de $\pi/4$ es
@@ -182,4 +263,7 @@ instante posterior es `m * π + π / 2` con `m = ⌈t' / π⌉₊` (el techo, un
 3. (Lean) Probá que $\Gamma$ tiene período $\pi$: `process.Γ (t + Real.pi) = process.Γ t`.
    Pista: `process_Γ`, `Real.cos_add_pi`, `Real.sin_add_pi`.
 4. (Para pensar) En $\pi/2$ el sistema "se reinicia". ¿Es una coincidencia que sea
-   justo cuando $U(\pi/2)$ es, salvo fases, una permutación?
+   justo cuando $U(\pi/2)$ es, salvo fases, una permutación? (No: mirá la sección
+   "Cualquier hamiltoniano, no solo este" de arriba.)
+5. (Papel) Calculá el término de interferencia $I_{01}(\pi/2, \pi/4)$ y verificá que los
+   dos términos suman $\Gamma_{01}(\pi/2) = 1$.
