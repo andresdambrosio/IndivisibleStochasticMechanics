@@ -226,8 +226,10 @@ Un **operador densidad** es un operador positivo de traza uno
 dos cosas: la **regla de Born** vale en cualquier base, es decir, los números
 $\langle e_i, \rho e_i\rangle$ son probabilidades (`IsDensityOperator.hasSum_re_inner`), y los
 **canales unitarios** $\rho \mapsto U\rho U^*$ preservan los operadores densidad
-(`IsDensityOperator.conj_unitary`). Todavía faltan los operadores de traza no positivos y los
-canales generales.
+(`IsDensityOperator.conj_unitary`), y también los canales con finitos operadores de Kraus,
+$\rho \mapsto \sum_i K_i \rho K_i^*$ con $\sum_i K_i^* K_i = 1$ (`IsDensityOperator.kraus`,
+Kraus, 1971). Todavía faltan los operadores de traza no positivos y los canales con
+infinitos operadores de Kraus.
 
 ## Lo que todavía falta
 

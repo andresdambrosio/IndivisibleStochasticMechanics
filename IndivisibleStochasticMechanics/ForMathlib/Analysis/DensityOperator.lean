@@ -21,12 +21,13 @@ in the two bases. A **density operator** is a positive operator of trace one
 * the **Born rule**: in any Hilbert basis the numbers `⟪b i, ρ (b i)⟫` are probabilities
   (`IsDensityOperator.hasSum_re_inner`);
 * **unitary channels** `ρ ↦ U ρ U*` preserve density operators
-  (`IsDensityOperator.conj_unitary`).
+  (`IsDensityOperator.conj_unitary`), and so do **channels with finitely many Kraus
+  operators** `ρ ↦ ∑ Kᵢ ρ Kᵢ*` with `∑ Kᵢ* Kᵢ = 1` (`IsDensityOperator.kraus`).
 
 ## Not yet here
 
-Trace-class operators that are not positive, the trace as a linear functional, and general
-channels (Kraus decompositions with infinitely many operators).
+Trace-class operators that are not positive, the trace as a linear functional, and channels
+with infinitely many Kraus operators.
 -/
 
 @[expose] public section
@@ -144,5 +145,60 @@ theorem IsDensityOperator.conj_unitary {ρ : E →L[ℂ] E} (h : IsDensityOperat
   congr 2
   change ⟪b i, U (ρ (star U (b i)))⟫_ℂ = ⟪star U (b i), ρ (star U (b i))⟫_ℂ
   rw [star_eq_adjoint, ← adjoint_inner_left]
+
+/-- `tr (K ρ K*) = ∑ ‖K √ρ (b l)‖²`. -/
+theorem traceIn_conj {ρ : E →L[ℂ] E} (hρ : 0 ≤ ρ) (K : E →L[ℂ] E) (b : HilbertBasis ι ℂ E) :
+    traceIn b (K * ρ * star K) = ∑' l, ENNReal.ofReal (‖K (CFC.sqrt ρ (b l))‖ ^ 2) := by
+  set s := CFC.sqrt ρ
+  have hs : adjoint s = s :=
+    (ContinuousLinearMap.isSelfAdjoint_iff' (A := s)).mp (CFC.sqrt_nonneg ρ).isSelfAdjoint
+  have e1 : ∀ j, (⟪b j, (K * ρ * star K) (b j)⟫_ℂ).re = ‖s (adjoint K (b j))‖ ^ 2 := by
+    intro j
+    rw [← re_inner_eq_norm_sqrt_sq hρ, star_eq_adjoint]
+    change (⟪b j, K (ρ (adjoint K (b j)))⟫_ℂ).re = _
+    rw [← adjoint_inner_left]
+  have e2 : ∀ j l, ‖⟪b l, s (adjoint K (b j))⟫_ℂ‖ = ‖⟪b j, K (s (b l))⟫_ℂ‖ := by
+    intro j l
+    rw [← adjoint_inner_left s, hs, adjoint_inner_right, ← inner_conj_symm, RCLike.norm_conj]
+  simp only [traceIn, e1]
+  rw [tsum_congr fun j => b.ofReal_norm_sq_eq_tsum (s (adjoint K (b j))),
+    tsum_congr fun l => b.ofReal_norm_sq_eq_tsum (K (s (b l))), tsum_comm]
+  refine tsum_congr fun l => tsum_congr fun j => ?_
+  rw [e2]
+
+/-- **Channels with finitely many Kraus operators** preserve density operators: if
+`∑ Kᵢ* Kᵢ = 1`, then `∑ Kᵢ ρ Kᵢ*` is a density operator. -/
+theorem IsDensityOperator.kraus {ρ : E →L[ℂ] E} (h : IsDensityOperator ρ) {n : Type*}
+    [Fintype n] (K : n → E →L[ℂ] E) (hK : ∑ i, star (K i) * K i = 1) :
+    IsDensityOperator (∑ i, K i * ρ * star (K i)) := by
+  have hpos : 0 ≤ ∑ i, K i * ρ * star (K i) :=
+    Finset.sum_nonneg fun i _ => star_right_conjugate_nonneg h.1 _
+  refine ⟨hpos, ?_⟩
+  set b := someHilbertBasis E
+  set s := CFC.sqrt ρ
+  have hnn : ∀ i j, 0 ≤ (⟪b j, (K i * ρ * star (K i)) (b j)⟫_ℂ).re := fun i j => by
+    rw [re_inner_eq_norm_sqrt_sq (star_right_conjugate_nonneg h.1 _)]; positivity
+  have hadd : traceIn b (∑ i, K i * ρ * star (K i)) =
+      ∑' i, traceIn b (K i * ρ * star (K i)) := by
+    simp only [traceIn]
+    rw [tsum_comm]
+    refine tsum_congr fun j => ?_
+    rw [sum_apply, inner_sum, Complex.re_sum,
+      ENNReal.ofReal_sum_of_nonneg fun i _ => hnn i j, tsum_fintype]
+  have hsum : ∀ v : E, ∑ i, ‖K i v‖ ^ 2 = ‖v‖ ^ 2 := fun v => by
+    have e := congrArg (fun F : E →L[ℂ] E => (⟪v, F v⟫_ℂ).re) hK
+    simp only [sum_apply, inner_sum, Complex.re_sum, one_apply_eq_self] at e
+    rw [← inner_self_eq_norm_sq (𝕜 := ℂ)]
+    refine (Finset.sum_congr rfl fun i _ => ?_).trans e
+    rw [star_eq_adjoint]
+    change _ = (⟪v, adjoint (K i) (K i v)⟫_ℂ).re
+    rw [adjoint_inner_right]
+    exact (inner_self_eq_norm_sq (𝕜 := ℂ) _).symm
+  rw [traceENN, hadd, ← h.2, traceENN, traceIn_eq h.1 _ b]
+  simp_rw [traceIn_conj h.1 _ b]
+  rw [tsum_comm]
+  simp only [traceIn, re_inner_eq_norm_sqrt_sq h.1]
+  refine tsum_congr fun l => ?_
+  rw [tsum_fintype, ← ENNReal.ofReal_sum_of_nonneg fun i _ => by positivity, hsum]
 
 end ContinuousLinearMap
