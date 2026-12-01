@@ -259,6 +259,10 @@ La misma idea da la **norma de traza** $\|T\|_1 = \operatorname{tr}|T|$
 $\sum_i |\langle e_i, WSe_i\rangle| \le \operatorname{tr}|S|$; tomando $W = V^*$ para $S + T$ sale
 la desigualdad triangular $\|S + T\|_1 \le \|S\|_1 + \|T\|_1$, y tomando $W = 1$ sale
 $|\operatorname{tr} T| \le \|T\|_1$. La norma de traza es homogénea y solo se anula en $0$.
+Los operadores de clase de traza forman un ideal a izquierda, $\|AT\|_1 \le \|A\|\,\|T\|_1$
+(`ContinuousLinearMap.mul_mem_traceClass`), así que para un operador densidad el **valor
+esperado** $\operatorname{tr}(A\rho)$ de un observable acotado $A$ está definido y
+$|\operatorname{tr}(A\rho)| \le \|A\|$ (`IsDensityOperator.norm_trace_mul_le`).
 
 ## La representación de Born en espacios numerables
 

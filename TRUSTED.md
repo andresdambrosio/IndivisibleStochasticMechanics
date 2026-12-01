@@ -314,6 +314,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.traceNorm_smul` | `‖c T‖₁ = |c| ‖T‖₁` | standard | | ⏳ |
 | `ContinuousLinearMap.eq_zero_of_traceNorm_eq_zero` | `‖T‖₁ = 0 → T = 0` for trace-class `T` | standard | | ⏳ |
 | `ContinuousLinearMap.norm_trace_le` | `|tr T| ≤ ‖T‖₁` | standard | | ⏳ |
+| `ContinuousLinearMap.mul_mem_traceClass` | trace class is a left ideal: `A T` trace class with `‖A T‖₁ ≤ ‖A‖ ‖T‖₁` | standard | | ⏳ |
+| `ContinuousLinearMap.norm_trace_mul_le` | `|tr (A T)| ≤ ‖A‖ ‖T‖₁` | standard | | ⏳ |
+| `ContinuousLinearMap.IsDensityOperator.norm_trace_mul_le` | expectation values: `|tr (A ρ)| ≤ ‖A‖` for a density operator `ρ` | von Neumann (1932) | | ⏳ |
 
 ## References
 

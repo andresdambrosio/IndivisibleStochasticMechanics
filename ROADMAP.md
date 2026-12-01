@@ -184,8 +184,10 @@ each item is in parentheses.
       definition `tr √(T* T) < ∞` (`ContinuousLinearMap.mem_traceClass_iff`)
 - [x] The trace norm `‖T‖₁ = tr |T|`: triangle inequality, homogeneity, `‖T‖₁ = 0 → T = 0`,
       and `|tr T| ≤ ‖T‖₁`
-- [ ] Completeness of trace-class operators under the trace norm, and the duality `tr (ρ A)`
-      with bounded operators
+- [x] Trace class is a left ideal with `‖A T‖₁ ≤ ‖A‖ ‖T‖₁`, and expectation values
+      `|tr (A ρ)| ≤ ‖A‖` for density operators
+- [ ] Completeness of trace-class operators under the trace norm, and the identification of
+      their dual with the bounded operators
 
 ### II.3 Infinite dimensions, physics
 

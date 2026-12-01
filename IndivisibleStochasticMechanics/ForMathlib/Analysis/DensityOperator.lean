@@ -52,10 +52,15 @@ the triangle inequality (`traceNorm_add_le`), and with `W = 1` the bound `|tr T|
 (`norm_trace_le`). The trace norm is also homogeneous (`traceNorm_smul`) and vanishes only
 at `0` (`eq_zero_of_traceNorm_eq_zero`).
 
+Trace-class operators form a left ideal, with `‖A T‖₁ ≤ ‖A‖ ‖T‖₁`
+(`ContinuousLinearMap.mul_mem_traceClass`), so `|tr (A T)| ≤ ‖A‖ ‖T‖₁`
+(`norm_trace_mul_le`); for a density operator, the **expectation value** `tr (A ρ)` satisfies
+`|tr (A ρ)| ≤ ‖A‖` (`IsDensityOperator.norm_trace_mul_le`).
+
 ## Not yet here
 
-Completeness of trace-class operators under the trace norm, and the duality `tr (ρ A)`
-with bounded operators.
+Completeness of trace-class operators under the trace norm, and the identification of their
+dual with the bounded operators.
 -/
 
 @[expose] public section
@@ -812,5 +817,67 @@ theorem norm_trace_le {T : E →L[ℂ] E} (hT : T ∈ traceClass E) : ‖trace T
   rw [traceNorm, ← ENNReal.toReal_ofReal (tsum_nonneg fun i => norm_nonneg _),
     ENNReal.ofReal_tsum_of_nonneg (fun i => norm_nonneg _) hsum]
   exact ENNReal.toReal_mono (traceENN_absOp_ne_top hT) hle
+
+/-- For any bounded `W`, `∑ |⟪eᵢ, W S eᵢ⟫| ≤ ‖W‖ tr |S|`. -/
+theorem tsum_norm_inner_le_norm_mul (S W : E →L[ℂ] E) :
+    ∑' i, ENNReal.ofReal ‖⟪someHilbertBasis E i, W (S (someHilbertBasis E i))⟫_ℂ‖ ≤
+      ENNReal.ofReal ‖W‖ * traceENN (absOp S) := by
+  set b := someHilbertBasis E
+  rcases eq_or_ne W 0 with rfl | hW
+  · simp
+  have hn : 0 < ‖W‖ := norm_pos_iff.mpr hW
+  have h1 : ‖((‖W‖ : ℂ)⁻¹) • W‖ ≤ 1 := by
+    rw [norm_smul, norm_inv, Complex.norm_real, Real.norm_of_nonneg hn.le,
+      inv_mul_cancel₀ hn.ne']
+  have key := tsum_norm_inner_le_traceENN_absOp S _ h1
+  have e : ∀ i, ENNReal.ofReal ‖⟪b i, W (S (b i))⟫_ℂ‖ = ENNReal.ofReal ‖W‖ *
+      ENNReal.ofReal ‖⟪b i, (((‖W‖ : ℂ)⁻¹) • W) (S (b i))⟫_ℂ‖ := fun i => by
+    rw [← ENNReal.ofReal_mul (norm_nonneg _), smul_apply, inner_smul_right, norm_mul,
+      norm_inv, Complex.norm_real, Real.norm_of_nonneg hn.le, ← mul_assoc,
+      mul_inv_cancel₀ hn.ne', one_mul]
+  simp only [e]
+  rw [ENNReal.tsum_mul_left]
+  gcongr
+
+/-- `tr |A T| ≤ ‖A‖ tr |T|`. -/
+theorem traceENN_absOp_comp_le (A T : E →L[ℂ] E) :
+    traceENN (absOp (A * T)) ≤ ENNReal.ofReal ‖A‖ * traceENN (absOp T) := by
+  refine (traceENN_absOp_le (A * T)).trans ?_
+  refine ((tsum_norm_inner_le_norm_mul T (adjoint (polarV (A * T)) * A))).trans' ?_ |>.trans ?_
+  · rfl
+  · gcongr
+    refine (norm_mul_le _ _).trans ?_
+    have := norm_adjoint_polarV_le (A * T)
+    nlinarith [norm_nonneg A, norm_nonneg (adjoint (polarV (A * T)))]
+
+/-- Trace-class operators form a left ideal: `A T` is trace class with `‖A T‖₁ ≤ ‖A‖ ‖T‖₁`. -/
+theorem mul_mem_traceClass (A : E →L[ℂ] E) {T : E →L[ℂ] E} (hT : T ∈ traceClass E) :
+    A * T ∈ traceClass E ∧ traceNorm (A * T) ≤ ‖A‖ * traceNorm T := by
+  have hle := traceENN_absOp_comp_le A T
+  have hfin : traceENN (absOp (A * T)) ≠ ∞ :=
+    ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (traceENN_absOp_ne_top hT))
+      hle
+  refine ⟨mem_traceClass_iff.mpr hfin, ?_⟩
+  rw [traceNorm, traceNorm]
+  calc _ ≤ (ENNReal.ofReal ‖A‖ * traceENN (absOp T)).toReal := ?_
+    _ = _ := by rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (norm_nonneg A)]
+  exact ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
+    (traceENN_absOp_ne_top hT)) hle
+
+/-- **Duality**: `|tr (A T)| ≤ ‖A‖ ‖T‖₁`. -/
+theorem norm_trace_mul_le (A : E →L[ℂ] E) {T : E →L[ℂ] E} (hT : T ∈ traceClass E) :
+    ‖trace (A * T)‖ ≤ ‖A‖ * traceNorm T :=
+  (norm_trace_le (mul_mem_traceClass A hT).1).trans (mul_mem_traceClass A hT).2
+
+/-- **Expectation values** in a density operator: `tr (A ρ)` is defined, with
+`|tr (A ρ)| ≤ ‖A‖`, and for every Hilbert basis it is the sum `∑ ⟪eᵢ, A ρ eᵢ⟫`. -/
+theorem IsDensityOperator.norm_trace_mul_le {ρ : E →L[ℂ] E} (h : IsDensityOperator ρ)
+    (A : E →L[ℂ] E) : ‖trace (A * ρ)‖ ≤ ‖A‖ := by
+  have := ContinuousLinearMap.norm_trace_mul_le A h.mem_traceClass.1
+  have h1 : traceNorm ρ = 1 := by
+    have : absOp ρ = ρ := by
+      rw [absOp, (h.1.isSelfAdjoint.star_eq), CFC.sqrt_mul_self ρ h.1]
+    rw [traceNorm, this, h.2, ENNReal.toReal_one]
+  rwa [h1, mul_one] at this
 
 end ContinuousLinearMap
