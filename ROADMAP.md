@@ -206,7 +206,9 @@ each item is in parentheses.
       `|tr (A ρ)| ≤ ‖A‖` for density operators
 - [x] Completeness of trace-class operators under the trace norm
       (`ContinuousLinearMap.exists_tendsto_traceNorm`), with `‖T‖ ≤ ‖T‖₁`
-- [ ] The identification of the dual of the trace class with the bounded operators
+- [x] The identification of the dual of the trace class with the bounded operators:
+      `φ T = tr (A T)` with `‖A‖ = ‖φ‖` and `A` unique
+      (`ContinuousLinearMap.exists_eq_trace_mul`), via the density of finite-rank operators
 
 ### II.3 Infinite dimensions, physics
 

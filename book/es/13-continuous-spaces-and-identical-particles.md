@@ -360,6 +360,15 @@ supremo de sumas finitas $\sum_{i\in F}|\langle e_i, W S e_i\rangle|$ sobre cont
 cada una continua en $S$. Así $\|T - T_m\|_1 \le \limsup_n \|T_n - T_m\|_1$, que es chico
 (Reed–Simon 1980, §VI.6).
 
+Por último, el **dual de la clase de traza es $B(\mathcal H)$** (`exists_eq_trace_mul`): toda
+funcional lineal $\varphi$ con $|\varphi(T)| \le C\|T\|_1$ es $\varphi(T) = \operatorname{tr}(AT)$
+para un $A$ acotado con $\|A\| \le C$, y $A$ es único (Reed–Simon 1980, Teo. VI.26). El operador
+$A$ sale de la representación de Riesz de $\langle x, Ay\rangle = \varphi(|y\rangle\langle x|)$.
+La igualdad en toda la clase de traza vale porque los operadores de rango finito son densos:
+$T = \sum_i |V s e_i\rangle\langle s e_i|$ con $s = \sqrt{|T|}$, y las colas tienen norma de traza a
+lo sumo $\sum_{i\notin F}\|s e_i\|^2$. Físicamente, los observables son exactamente las
+funcionales lineales continuas sobre los estados.
+
 ## La representación de Born en espacios numerables
 
 > Código: `IndivisibleStochasticMechanics/Quantum/BornKernel.lean`

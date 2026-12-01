@@ -57,10 +57,12 @@ Trace-class operators form a left ideal, with `‖A T‖₁ ≤ ‖A‖ ‖T‖�
 (`norm_trace_mul_le`); for a density operator, the **expectation value** `tr (A ρ)` satisfies
 `|tr (A ρ)| ≤ ‖A‖` (`IsDensityOperator.norm_trace_mul_le`).
 
-## Not yet here
-
-Completeness of trace-class operators under the trace norm, and the identification of their
-dual with the bounded operators.
+The trace class is **complete** in the trace norm (`ContinuousLinearMap.exists_tendsto_traceNorm`),
+using `‖T‖ ≤ ‖T‖₁` and the lower semicontinuity of `tr |·|`. Finite-rank operators are dense in
+it (`ContinuousLinearMap.exists_finiteRank_traceENN_absOp_sub_le`), and its **dual is `B(H)`**:
+every bounded linear functional on the trace class is `T ↦ tr (A T)` for a unique bounded `A`,
+with the same norm (`ContinuousLinearMap.exists_eq_trace_mul`,
+`ContinuousLinearMap.norm_le_of_norm_trace_mul_le`, `ContinuousLinearMap.eq_of_trace_mul_eq`).
 -/
 
 @[expose] public section
@@ -1013,5 +1015,264 @@ theorem exists_tendsto_traceNorm {T : ℕ → E →L[ℂ] E} (hT : ∀ n, T n �
     ENNReal.ofReal_le_ofReal_iff (by positivity)] at h1
   rw [Real.dist_eq, sub_zero, traceNorm_sub_comm, traceNorm, abs_of_nonneg ENNReal.toReal_nonneg]
   exact h1.trans_lt (half_lt_self hε)
+
+/-! ### The dual of the trace class is `B(H)` -/
+
+/-- The rank-one operator `|y⟩⟨x| : z ↦ ⟪x, z⟫ y`. -/
+noncomputable def rankOne (x y : E) : E →L[ℂ] E := (innerSL ℂ x).smulRight y
+
+omit [CompleteSpace E] in
+@[simp] theorem rankOne_apply (x y z : E) : rankOne x y z = ⟪x, z⟫_ℂ • y := rfl
+
+omit [CompleteSpace E] in
+/-- Cauchy–Schwarz for the coefficients in a Hilbert basis. -/
+theorem tsum_ofReal_norm_inner_mul_le {ι : Type*} (b : HilbertBasis ι ℂ E) (x w : E) :
+    ∑' i, ENNReal.ofReal (‖⟪b i, x⟫_ℂ‖ * ‖⟪b i, w⟫_ℂ‖) ≤ ENNReal.ofReal (‖x‖ * ‖w‖) := by
+  have h := lp.tsum_mul_le_mul_norm (p := 2) (q := 2)
+    (by rw [ENNReal.toReal_ofNat]; exact Real.HolderConjugate.two_two) (b.repr x) (b.repr w)
+  simp only [HilbertBasis.repr_apply_apply, LinearIsometryEquiv.norm_map] at h
+  rw [← ENNReal.ofReal_tsum_of_nonneg (fun _ => by positivity) h.1]
+  exact ENNReal.ofReal_le_ofReal h.2
+
+theorem traceENN_absOp_rankOne_le (x y : E) :
+    traceENN (absOp (rankOne x y)) ≤ ENNReal.ofReal (‖x‖ * ‖y‖) := by
+  set W := adjoint (polarV (rankOne x y))
+  refine (traceENN_absOp_le _).trans ?_
+  calc _ = ∑' i, ENNReal.ofReal (‖⟪someHilbertBasis E i, x⟫_ℂ‖ *
+        ‖⟪someHilbertBasis E i, W y⟫_ℂ‖) := by
+        refine tsum_congr fun i => ?_
+        rw [rankOne_apply, map_smul, inner_smul_right, norm_mul, norm_inner_symm]
+    _ ≤ ENNReal.ofReal (‖x‖ * ‖W y‖) := tsum_ofReal_norm_inner_mul_le _ _ _
+    _ ≤ ENNReal.ofReal (‖x‖ * ‖y‖) := by
+        refine ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left ?_ (norm_nonneg _))
+        calc ‖W y‖ ≤ ‖W‖ * ‖y‖ := le_opNorm _ _
+          _ ≤ 1 * ‖y‖ := by gcongr; exact norm_adjoint_polarV_le _
+          _ = ‖y‖ := one_mul _
+
+theorem rankOne_mem_traceClass (x y : E) : rankOne x y ∈ traceClass E :=
+  mem_traceClass_iff.mpr (ne_top_of_le_ne_top ENNReal.ofReal_ne_top
+    (traceENN_absOp_rankOne_le x y))
+
+theorem trace_rankOne (x y : E) : trace (rankOne x y) = ⟪x, y⟫_ℂ := by
+  rw [trace, ← (someHilbertBasis E).tsum_inner_mul_inner x y]
+  refine tsum_congr fun i => ?_
+  rw [rankOne_apply, inner_smul_right]
+
+omit [CompleteSpace E] in
+theorem mul_rankOne (A : E →L[ℂ] E) (x y : E) : A * rankOne x y = rankOne x (A y) := by
+  ext z; simp
+
+theorem trace_mul_rankOne (A : E →L[ℂ] E) (x y : E) : trace (A * rankOne x y) = ⟪x, A y⟫_ℂ := by
+  rw [mul_rankOne, trace_rankOne]
+
+/-- **Lower semicontinuity of the trace norm under weak convergence**. -/
+theorem traceENN_absOp_le_of_weak {α : Type*} {l : Filter α} [l.NeBot] {Tn : α → E →L[ℂ] E}
+    {T : E →L[ℂ] E} (hT : ∀ x y, Tendsto (fun n => ⟪x, Tn n y⟫_ℂ) l (𝓝 ⟪x, T y⟫_ℂ))
+    {c : ℝ≥0∞} (hc : ∀ᶠ n in l, traceENN (absOp (Tn n)) ≤ c) : traceENN (absOp T) ≤ c := by
+  rcases eq_or_ne c ⊤ with rfl | hct
+  · exact le_top
+  set b := someHilbertBasis E
+  set W := adjoint (polarV T)
+  have hW : ‖W‖ ≤ 1 := norm_adjoint_polarV_le T
+  refine (traceENN_absOp_le T).trans ?_
+  refine CompleteLattice.summable.tsum_le_of_sum_le fun F => ?_
+  rw [← ENNReal.ofReal_sum_of_nonneg (fun _ _ => norm_nonneg _), ← ENNReal.ofReal_toReal hct]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have hlim : Tendsto (fun n => ∑ i ∈ F, ‖⟪b i, W (Tn n (b i))⟫_ℂ‖) l
+      (𝓝 (∑ i ∈ F, ‖⟪b i, W (T (b i))⟫_ℂ‖)) := by
+    refine tendsto_finsetSum _ fun i _ => ?_
+    simp only [← adjoint_inner_left W]
+    exact (hT _ _).norm
+  refine le_of_tendsto hlim (hc.mono fun n hn => ?_)
+  have h1 : ENNReal.ofReal (∑ i ∈ F, ‖⟪b i, W (Tn n (b i))⟫_ℂ‖) ≤ ENNReal.ofReal c.toReal := by
+    rw [ENNReal.ofReal_sum_of_nonneg (fun _ _ => norm_nonneg _), ENNReal.ofReal_toReal hct]
+    exact (sum_le_tsum F).trans ((tsum_norm_inner_le_traceENN_absOp (Tn n) W hW).trans hn)
+  exact (ENNReal.ofReal_le_ofReal_iff ENNReal.toReal_nonneg).mp h1
+
+theorem traceENN_absOp_zero : traceENN (absOp (0 : E →L[ℂ] E)) = 0 := by
+  simp [absOp, traceENN, traceIn]
+
+/-- `T = ∑ᵢ |V s eᵢ⟩⟨s eᵢ|` weakly, with `s = √|T|` and `T = V |T|`. -/
+theorem hasSum_inner_absOp (T : E →L[ℂ] E) (x y : E) :
+    HasSum (fun i => ⟪CFC.sqrt (absOp T) (someHilbertBasis E i), y⟫_ℂ *
+      ⟪x, polarV T (CFC.sqrt (absOp T) (someHilbertBasis E i))⟫_ℂ) ⟪x, T y⟫_ℂ := by
+  set b := someHilbertBasis E
+  set s := CFC.sqrt (absOp T)
+  set V := polarV T
+  have hs : adjoint s = s :=
+    (ContinuousLinearMap.isSelfAdjoint_iff' (A := s)).mp (CFC.sqrt_nonneg _).isSelfAdjoint
+  have hss : s * s = absOp T := CFC.sqrt_mul_sqrt_self _ (absOp_nonneg T)
+  have hT : T y = V (s (s y)) := by rw [← polarV_absOp T, ← hss]; rfl
+  have e : ⟪x, T y⟫_ℂ = ⟪s (adjoint V x), s y⟫_ℂ := by
+    rw [hT, ← adjoint_inner_left V, ← adjoint_inner_left s, hs]
+  rw [e]
+  convert b.hasSum_inner_mul_inner (s (adjoint V x)) (s y) using 2 with i
+  rw [mul_comm, ← adjoint_inner_left V, ← adjoint_inner_left s, hs, ← adjoint_inner_left s, hs]
+
+/-- **Finite-rank operators are dense in the trace class** (in trace norm). -/
+theorem exists_finiteRank_traceENN_absOp_sub_le {T : E →L[ℂ] E} (hT : T ∈ traceClass E)
+    {ε : ℝ} (hε : 0 < ε) : ∃ S ∈ Submodule.span ℂ (Set.range fun p : E × E => rankOne p.1 p.2),
+      traceENN (absOp (T - S)) ≤ ENNReal.ofReal ε := by
+  classical
+  set b := someHilbertBasis E
+  set s := CFC.sqrt (absOp T)
+  set V := polarV T
+  set v := fun i => s (b i)
+  set u := fun i => V (v i)
+  set f := fun i => ENNReal.ofReal (‖v i‖ ^ 2)
+  have hfin : ∑' i, f i ≠ ⊤ := by
+    have : ∑' i, f i = traceENN (absOp T) := by
+      refine tsum_congr fun i => ?_
+      simp only [f, v, s]; rw [re_inner_eq_norm_sqrt_sq (absOp_nonneg T)]
+    rw [this]; exact traceENN_absOp_ne_top hT
+  obtain ⟨F, hF⟩ := ((tendsto_order.1 (ENNReal.tendsto_tsum_compl_atTop_zero hfin)).2
+    (ENNReal.ofReal ε) (ENNReal.ofReal_pos.mpr hε)).exists
+  refine ⟨∑ i ∈ F, rankOne (v i) (u i), Submodule.sum_mem _ fun i _ =>
+    Submodule.subset_span ⟨(v i, u i), rfl⟩, le_trans ?_ hF.le⟩
+  have hu : ∀ i, ‖u i‖ ≤ ‖v i‖ := fun i =>
+    (le_opNorm _ _).trans (by
+      have := mul_le_mul_of_nonneg_right (norm_polarV_le T) (norm_nonneg (v i))
+      rwa [one_mul] at this)
+  refine traceENN_absOp_le_of_weak (l := atTop)
+    (Tn := fun G => ∑ i ∈ G, if i ∈ F then 0 else rankOne (v i) (u i)) (fun x y => ?_)
+    (Eventually.of_forall fun G => ?_)
+  · have h := (hasSum_inner_absOp T x y).sub (hasSum_sum_of_ne_finset_zero (s := F)
+      (f := fun i => if i ∈ F then ⟪v i, y⟫_ℂ * ⟪x, u i⟫_ℂ else 0) (fun i hi => by simp [hi]))
+    have e1 : ∀ G : Finset (exists_hilbertBasis ℂ E).choose,
+        ⟪x, (∑ i ∈ G, if i ∈ F then 0 else rankOne (v i) (u i)) y⟫_ℂ =
+        ∑ i ∈ G, ((⟪v i, y⟫_ℂ * ⟪x, u i⟫_ℂ) -
+          if i ∈ F then ⟪v i, y⟫_ℂ * ⟪x, u i⟫_ℂ else 0) := by
+      intro G
+      rw [sum_apply, inner_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      split_ifs <;> simp [inner_smul_right]
+    have e2 : ⟪x, (T - ∑ i ∈ F, rankOne (v i) (u i)) y⟫_ℂ = ⟪x, T y⟫_ℂ -
+        ∑ i ∈ F, if i ∈ F then ⟪v i, y⟫_ℂ * ⟪x, u i⟫_ℂ else 0 := by
+      rw [sub_apply, inner_sub_right, sum_apply, inner_sum]
+      congr 1
+      refine Finset.sum_congr rfl fun i hi => ?_
+      simp [hi, inner_smul_right]
+    simp only [e1, e2]
+    exact h
+  · refine (Finset.le_sum_of_subadditive (fun S : E →L[ℂ] E => traceENN (absOp S))
+      traceENN_absOp_zero.le traceENN_absOp_add_le G _).trans ?_
+    calc _ ≤ ∑ i ∈ G, (if i ∈ F then 0 else f i) := by
+          refine Finset.sum_le_sum fun i _ => ?_
+          split_ifs
+          · simp [traceENN_absOp_zero]
+          · refine (traceENN_absOp_rankOne_le _ _).trans (ENNReal.ofReal_le_ofReal ?_)
+            rw [sq]; exact mul_le_mul_of_nonneg_left (hu i) (norm_nonneg _)
+      _ ≤ ∑' i, (if i ∈ F then 0 else f i) := sum_le_tsum G
+      _ = ∑' i : {i // i ∉ F}, f i := by
+          change _ = ∑' i : ({i | i ∉ F} : Set (exists_hilbertBasis ℂ E).choose), f i
+          rw [tsum_subtype ({i | i ∉ F} : Set (exists_hilbertBasis ℂ E).choose) f]
+          refine tsum_congr fun i => ?_
+          by_cases hi : i ∈ F <;> simp [hi]
+
+omit [CompleteSpace E] in
+theorem rankOne_add_left (x x' y : E) : rankOne (x + x') y = rankOne x y + rankOne x' y := by
+  ext z; simp [add_smul]
+
+omit [CompleteSpace E] in
+theorem rankOne_smul_left (c : ℂ) (x y : E) :
+    rankOne (c • x) y = (starRingEnd ℂ c) • rankOne x y := by
+  ext z; simp [smul_smul, mul_comm]
+
+omit [CompleteSpace E] in
+theorem rankOne_add_right (x y y' : E) : rankOne x (y + y') = rankOne x y + rankOne x y' := by
+  ext z; simp [smul_add]
+
+omit [CompleteSpace E] in
+theorem rankOne_smul_right (c : ℂ) (x y : E) : rankOne x (c • y) = c • rankOne x y := by
+  ext z; simp [smul_smul, mul_comm]
+
+theorem traceNorm_rankOne_le (x y : E) : traceNorm (rankOne x y) ≤ ‖x‖ * ‖y‖ :=
+  ENNReal.toReal_le_of_le_ofReal (by positivity) (traceENN_absOp_rankOne_le x y)
+
+/-- The rank-one operator as an element of the trace class. -/
+noncomputable def rankOneTC (x y : E) : traceClass E := ⟨rankOne x y, rankOne_mem_traceClass x y⟩
+
+/-- An operator is determined by its pairing with the trace class: if
+`|tr (A T)| ≤ C ‖T‖₁` for all trace-class `T`, then `‖A‖ ≤ C`. -/
+theorem norm_le_of_norm_trace_mul_le {A : E →L[ℂ] E} {C : ℝ} (hC : 0 ≤ C)
+    (h : ∀ T ∈ traceClass E, ‖trace (A * T)‖ ≤ C * traceNorm T) : ‖A‖ ≤ C := by
+  refine opNorm_le_bound _ hC fun y => ?_
+  have h1 := h _ (rankOne_mem_traceClass (A y) y)
+  have e : ‖trace (A * rankOne (A y) y)‖ = ‖A y‖ ^ 2 := by
+    rw [trace_mul_rankOne, inner_self_eq_norm_sq_to_K]; simp
+  rw [e] at h1
+  have h2 := h1.trans (mul_le_mul_of_nonneg_left (traceNorm_rankOne_le (A y) y) hC)
+  rcases (norm_nonneg (A y)).eq_or_lt with h0 | h0
+  · rw [← h0]; positivity
+  · nlinarith
+
+/-- `T ↦ tr (A T)` determines `A`. -/
+theorem eq_of_trace_mul_eq {A B : E →L[ℂ] E}
+    (h : ∀ T ∈ traceClass E, trace (A * T) = trace (B * T)) : A = B := by
+  have h0 : ‖A - B‖ ≤ 0 := norm_le_of_norm_trace_mul_le le_rfl fun T hT => by
+    have := traceLM.map_sub (⟨A * T, (mul_mem_traceClass A hT).1⟩ : traceClass E)
+      ⟨B * T, (mul_mem_traceClass B hT).1⟩
+    change trace (A * T - B * T) = trace (A * T) - trace (B * T) at this
+    rw [sub_mul, this, h T hT, sub_self, norm_zero, zero_mul]
+  exact sub_eq_zero.mp (norm_le_zero_iff.mp h0)
+
+/-- **The dual of the trace class is `B(H)`**: every linear functional `φ` on the trace class
+with `|φ T| ≤ C ‖T‖₁` is `T ↦ tr (A T)` for a bounded operator `A` with `‖A‖ ≤ C`. -/
+theorem exists_eq_trace_mul (φ : traceClass E →ₗ[ℂ] ℂ) {C : ℝ} (hC : 0 ≤ C)
+    (hφ : ∀ T : traceClass E, ‖φ T‖ ≤ C * traceNorm (T : E →L[ℂ] E)) :
+    ∃ A : E →L[ℂ] E, ‖A‖ ≤ C ∧ ∀ T : traceClass E, φ T = trace (A * (T : E →L[ℂ] E)) := by
+  set Bf : E →L⋆[ℂ] E →L[ℂ] ℂ := LinearMap.mkContinuous₂
+    (LinearMap.mk₂'ₛₗ (starRingEnd ℂ) (RingHom.id ℂ) (fun x y => φ (rankOneTC x y))
+      (fun x x' y => by
+        rw [← map_add]; congr 1; exact Subtype.ext (rankOne_add_left x x' y))
+      (fun c x y => by
+        rw [← map_smul]; congr 1; exact Subtype.ext (rankOne_smul_left c x y))
+      (fun x y y' => by
+        rw [← map_add]; congr 1; exact Subtype.ext (rankOne_add_right x y y'))
+      (fun c x y => by
+        rw [← map_smul]; congr 1; exact Subtype.ext (rankOne_smul_right c x y)))
+    C fun x y => by
+      refine (hφ _).trans ?_
+      rw [mul_assoc]
+      exact mul_le_mul_of_nonneg_left (traceNorm_rankOne_le x y) hC
+  set A := adjoint (InnerProductSpace.continuousLinearMapOfBilin Bf)
+  have hA : ∀ x y, ⟪x, A y⟫_ℂ = φ (rankOneTC x y) := fun x y => by
+    rw [adjoint_inner_right, InnerProductSpace.continuousLinearMapOfBilin_apply]; rfl
+  set χ : traceClass E →ₗ[ℂ] traceClass E :=
+    (LinearMap.mulLeft ℂ A).restrict fun T hT => (mul_mem_traceClass A hT).1
+  set ψ := φ - traceLM ∘ₗ χ
+  have hψ : ∀ T : traceClass E, ψ T = φ T - trace (A * (T : E →L[ℂ] E)) := fun T => rfl
+  have hψb : ∀ T : traceClass E, ‖ψ T‖ ≤ (C + ‖A‖) * traceNorm (T : E →L[ℂ] E) := fun T => by
+    rw [hψ, add_mul]
+    exact (norm_sub_le _ _).trans (add_le_add (hφ T) (norm_trace_mul_le A T.2))
+  have hspan : Submodule.span ℂ (Set.range fun p : E × E => rankOne p.1 p.2) ≤
+      (LinearMap.ker ψ).map (traceClass E).subtype := by
+    rw [Submodule.span_le]
+    rintro _ ⟨⟨x, y⟩, rfl⟩
+    refine ⟨rankOneTC x y, ?_, rfl⟩
+    rw [SetLike.mem_coe, LinearMap.mem_ker, hψ, ← hA]
+    exact sub_eq_zero.mpr (trace_mul_rankOne A x y).symm
+  have hzero : ∀ T, ψ T = 0 := by
+    intro T
+    refine norm_le_zero_iff.mp (le_of_forall_pos_le_add fun ε hε => ?_)
+    set K := C + ‖A‖ + 1
+    have hK : 0 < K := by positivity
+    obtain ⟨S, hS, hTS⟩ := exists_finiteRank_traceENN_absOp_sub_le T.2 (div_pos hε hK)
+    obtain ⟨T', hT', rfl⟩ := hspan hS
+    have e : ψ T = ψ (T - T') := by rw [map_sub, LinearMap.mem_ker.mp hT', sub_zero]
+    have h1 : traceNorm (((T - T' : traceClass E)) : E →L[ℂ] E) ≤ ε / K :=
+      ENNReal.toReal_le_of_le_ofReal (by positivity) hTS
+    rw [e, zero_add]
+    calc ‖ψ (T - T')‖ ≤ (C + ‖A‖) * traceNorm (((T - T' : traceClass E)) : E →L[ℂ] E) :=
+          hψb _
+      _ ≤ K * (ε / K) := by
+          gcongr
+          · exact ENNReal.toReal_nonneg
+          · linarith
+      _ = ε := by field_simp
+  have heq : ∀ T : traceClass E, φ T = trace (A * (T : E →L[ℂ] E)) := fun T =>
+    sub_eq_zero.mp ((hψ T).symm.trans (hzero T))
+  refine ⟨A, norm_le_of_norm_trace_mul_le hC fun T hT => ?_, heq⟩
+  rw [← heq ⟨T, hT⟩]; exact hφ _
 
 end ContinuousLinearMap

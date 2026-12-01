@@ -206,6 +206,8 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `IsSelfAdjoint.rDensity` | the density `|(t + i)⁻¹|²` | — | auxiliary | ⏳ |
 | `IsSelfAdjoint.sBCF` | the bounded continuous function `t ↦ t / (t + i)` | — | auxiliary | ⏳ |
 | `IsSelfAdjoint.pCut` | `t ↦ (t + i) gₙ(t)` in `C₀(ℝ, ℂ)` | — | auxiliary | ⏳ |
+| `ContinuousLinearMap.rankOne` | the rank-one operator `|y⟩⟨x| : z ↦ ⟪x, z⟫ y` | standard | | ⏳ |
+| `ContinuousLinearMap.rankOneTC` | `|y⟩⟨x|` as an element of the trace class | — | auxiliary | ⏳ |
 
 ## Main theorems
 
@@ -376,6 +378,12 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.norm_le_traceNorm` | `‖T‖ ≤ ‖T‖₁` for trace-class `T` | standard | | ⏳ |
 | `ContinuousLinearMap.traceENN_absOp_le_of_tendsto` | lower semicontinuity of `tr |·|` under operator-norm limits | standard | | ⏳ |
 | `ContinuousLinearMap.exists_tendsto_traceNorm` | **the trace class is complete**: a trace-norm Cauchy sequence converges in trace norm to a trace-class operator | Reed–Simon (1980) §VI.6 | | ⏳ |
+| `ContinuousLinearMap.traceNorm_rankOne_le` | `‖|y⟩⟨x|‖₁ ≤ ‖x‖ ‖y‖`, and `tr (A |y⟩⟨x|) = ⟪x, A y⟫` (`trace_mul_rankOne`) | standard | | ⏳ |
+| `ContinuousLinearMap.traceENN_absOp_le_of_weak` | lower semicontinuity of `tr |·|` under weak operator convergence | standard | | ⏳ |
+| `ContinuousLinearMap.exists_finiteRank_traceENN_absOp_sub_le` | finite-rank operators are dense in the trace class | Reed–Simon (1980) §VI.6 | | ⏳ |
+| `ContinuousLinearMap.exists_eq_trace_mul` | **dual of the trace class**: a linear `φ` with `|φ T| ≤ C ‖T‖₁` is `T ↦ tr (A T)` with `‖A‖ ≤ C` | Schatten–von Neumann; Reed–Simon (1980) Thm VI.26 | observables as the dual of states | ⏳ |
+| `ContinuousLinearMap.norm_le_of_norm_trace_mul_le` | `|tr (A T)| ≤ C ‖T‖₁` for all `T` implies `‖A‖ ≤ C` (the pairing is isometric) | standard | | ⏳ |
+| `ContinuousLinearMap.eq_of_trace_mul_eq` | `T ↦ tr (A T)` determines `A` | standard | | ⏳ |
 
 ## References
 

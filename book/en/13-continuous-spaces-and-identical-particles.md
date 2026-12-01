@@ -346,6 +346,15 @@ Then $\operatorname{tr}|\cdot|$ is lower semicontinuous: it is a supremum of fin
 $\sum_{i\in F}|\langle e_i, W S e_i\rangle|$ over contractions $W$, each continuous in $S$. So
 $\|T - T_m\|_1 \le \limsup_n \|T_n - T_m\|_1$, which is small (Reed–Simon 1980, §VI.6).
 
+Finally, the **dual of the trace class is $B(\mathcal H)$** (`exists_eq_trace_mul`): every linear
+functional $\varphi$ with $|\varphi(T)| \le C\|T\|_1$ is $\varphi(T) = \operatorname{tr}(AT)$ for a
+bounded $A$ with $\|A\| \le C$, and $A$ is unique (Reed–Simon 1980, Thm. VI.26). The operator
+$A$ comes from the Riesz representation of $\langle x, Ay\rangle = \varphi(|y\rangle\langle x|)$.
+Equality on all of the trace class follows because finite-rank operators are dense:
+$T = \sum_i |V s e_i\rangle\langle s e_i|$ with $s = \sqrt{|T|}$, and the tails have trace norm at
+most $\sum_{i\notin F}\|s e_i\|^2$. Physically, observables are exactly the continuous linear
+functionals on states.
+
 ## The Born representation on countable spaces
 
 > Code: `IndivisibleStochasticMechanics/Quantum/BornKernel.lean`
