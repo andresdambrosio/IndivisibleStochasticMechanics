@@ -172,7 +172,8 @@ each item is in parentheses.
       bound, inverted by the Laplace transform of the orbit)
 - [x] C₀ semigroups: the resolvent bound `‖R(l)‖ ≤ M / (l − ω)`
 - [x] C₀ semigroups: the converse (generation) half of Hille–Yosida, for contractions
-      (Yosida approximations); the general `M e^{ωt}` case is still open
+      (Yosida approximations), and for quasi-contractions `‖T t‖ ≤ e^{ωt}` by rescaling; the
+      general `M e^{ωt}` case with `M > 1` (equivalent norm) is still open
 - [x] Density operators on Hilbert spaces (`ForMathlib/Analysis/DensityOperator`): the trace
       of a positive operator is basis-independent, the Born rule in any basis, and unitary
       channels and channels with finitely or countably many Kraus operators preserve density

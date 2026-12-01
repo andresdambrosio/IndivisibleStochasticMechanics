@@ -99,6 +99,13 @@ $\|e^{tA_\lambda}x - e^{tA_\mu}x\| \le t\,\|A_\lambda x - A_\mu x\|$, así que l
 exponenciales convergen; el límite es el semigrupo. Su generador extiende a $A$, y como
 $1 - A$ ya es sobreyectivo, no puede ser más grande.
 
+Reescalando se extiende a las **cuasi-contracciones**: $e^{\omega t} S(t)$ es otra vez un
+semigrupo C₀, y su generador es $B + \omega$ en el mismo dominio
+(`StronglyContSemigroup.generator_expShift`). Así, si $B$ cumple las condiciones de arriba,
+$B + \omega$ genera un semigrupo con $\|T(t)\| \le e^{\omega t}$
+(`StronglyContSemigroup.exists_generator_eq_add`). La cota general $M e^{\omega t}$ con $M > 1$
+necesita una norma equivalente y todavía falta.
+
 - **la mitad difícil del teorema de Stone** ([Stone, 1932]): si $H$ es autoadjunto,
   entonces $-iH$ genera un semigrupo C₀ de **unitarios** $U(t) = e^{-itH}$
   (`StronglyContSemigroup.exists_unitary_of_isSelfAdjoint`).

@@ -95,6 +95,12 @@ $\|e^{tA_\lambda}x - e^{tA_\mu}x\| \le t\,\|A_\lambda x - A_\mu x\|$, so the
 exponentials converge; the limit is the semigroup. Its generator extends $A$, and because
 $1 - A$ is already onto, it cannot be any larger.
 
+Rescaling extends this to **quasi-contractions**: $e^{\omega t} S(t)$ is again a C₀ semigroup,
+and its generator is $B + \omega$ on the same domain (`StronglyContSemigroup.generator_expShift`).
+So if $B$ satisfies the conditions above, $B + \omega$ generates a semigroup with
+$\|T(t)\| \le e^{\omega t}$ (`StronglyContSemigroup.exists_generator_eq_add`). The general bound
+$M e^{\omega t}$ with $M > 1$ needs an equivalent norm and is still missing.
+
 - **the hard half of Stone's theorem** ([Stone, 1932]): if $H$ is self-adjoint, then
   $-iH$ generates a C₀ semigroup of **unitaries** $U(t) = e^{-itH}$
   (`StronglyContSemigroup.exists_unitary_of_isSelfAdjoint`).

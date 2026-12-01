@@ -28,6 +28,11 @@ Equations*, 2000, ch. II). We follow Yosida's proof:
 
 The main statement is `StronglyContSemigroup.exists_generator_eq`. The necessary half is
 `StronglyContSemigroup.bijective_sub_generator`, with `norm_resolvent_le`.
+
+Rescaling by `e^{ω t}` (`StronglyContSemigroup.expShift`) shifts the generator by `ω`
+(`generator_expShift`), which gives the **quasi-contraction** case `‖T t‖ ≤ e^{ω t}`
+(`exists_generator_eq_add`). The general bound `M e^{ω t}` with `M > 1` needs an equivalent
+norm and is not done here.
 -/
 
 @[expose] public section
@@ -549,5 +554,92 @@ theorem exists_generator_eq [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [Comp
     ∃ T : StronglyContSemigroup 𝕜 E, (∀ t, ‖T t‖ ≤ 1) ∧ T.generator = A := by
   let _ : NormedAlgebra ℚ (E →L[𝕜] E) := NormedAlgebra.restrictScalars ℚ 𝕜 _
   exact ⟨D.semigroup, D.norm_limOp_le, D.generator_semigroup⟩
+
+end StronglyContSemigroup
+
+namespace StronglyContSemigroup
+
+/-- The rescaled semigroup `e^{ω t} S t`. -/
+noncomputable def expShift (S : StronglyContSemigroup 𝕜 E) (ω : ℝ) :
+    StronglyContSemigroup 𝕜 E where
+  toFun t := ((Real.exp (ω * t) : ℝ) : 𝕜) • S t
+  map_zero' := by simp [S.map_zero']
+  map_add' s t := by
+    rw [S.map_add', smul_mul_smul_comm, NNReal.coe_add, mul_add, Real.exp_add,
+      RCLike.ofReal_mul]
+  tendsto_zero' x := by
+    have hc : Continuous fun t : ℝ≥0 => ((Real.exp (ω * t) : ℝ) : 𝕜) :=
+      RCLike.continuous_ofReal.comp
+        (Real.continuous_exp.comp (continuous_const.mul NNReal.continuous_coe))
+    have := (hc.tendsto 0).smul (S.tendsto_zero' x)
+    simpa using this
+
+theorem expShift_apply (S : StronglyContSemigroup 𝕜 E) (ω : ℝ) (t : ℝ≥0) :
+    S.expShift ω t = ((Real.exp (ω * t) : ℝ) : 𝕜) • S t := rfl
+
+/-- `(e^{ω h} - 1) / h → ω` as `h → 0⁺`. -/
+theorem tendsto_exp_quot (ω : ℝ) :
+    Tendsto (fun h : ℝ≥0 => (h : ℝ)⁻¹ * (Real.exp (ω * h) - 1)) (𝓝[>] 0) (𝓝 ω) := by
+  have hd : HasDerivAt (fun x => Real.exp (ω * x)) ω 0 := by
+    simpa using ((hasDerivAt_id (0 : ℝ)).const_mul ω).exp
+  have := hd.tendsto_slope_zero_right.comp tendsto_nnrealCoe_nhdsGT
+  refine this.congr fun h => ?_
+  simp [smul_eq_mul]
+
+/-- Difference quotients of the rescaled semigroup. -/
+theorem quot_expShift (S : StronglyContSemigroup 𝕜 E) (ω : ℝ) (h : ℝ≥0) (x : E) :
+    (S.expShift ω).quot h x = ((Real.exp (ω * h) : ℝ) : 𝕜) • S.quot h x +
+      (((h : ℝ)⁻¹ * (Real.exp (ω * h) - 1) : ℝ) : 𝕜) • x := by
+  simp only [quot, expShift_apply, smul_apply]
+  push_cast
+  module
+
+/-- The generator of `e^{ω t} S t` is `B + ω`, on the same domain as the generator `B` of `S`. -/
+theorem generator_expShift (S : StronglyContSemigroup 𝕜 E) (ω : ℝ) :
+    (S.expShift ω).generator.domain = S.generator.domain ∧
+      ∀ x (hx : x ∈ (S.expShift ω).generator.domain) (hx' : x ∈ S.generator.domain),
+        (S.expShift ω).generator ⟨x, hx⟩ = S.generator ⟨x, hx'⟩ + (ω : 𝕜) • x := by
+  have he : Tendsto (fun h : ℝ≥0 => ((Real.exp (ω * h) : ℝ) : 𝕜)) (𝓝[>] 0) (𝓝 1) := by
+    have hc : Continuous fun t : ℝ≥0 => ((Real.exp (ω * t) : ℝ) : 𝕜) :=
+      RCLike.continuous_ofReal.comp
+        (Real.continuous_exp.comp (continuous_const.mul NNReal.continuous_coe))
+    simpa using (hc.tendsto 0).mono_left nhdsWithin_le_nhds
+  have hq : Tendsto (fun h : ℝ≥0 => (((h : ℝ)⁻¹ * (Real.exp (ω * h) - 1) : ℝ) : 𝕜))
+      (𝓝[>] 0) (𝓝 (ω : 𝕜)) :=
+    (RCLike.continuous_ofReal.tendsto _).comp (tendsto_exp_quot ω)
+  have fwd : ∀ x : S.generator.domain, Tendsto (fun h => (S.expShift ω).quot h x) (𝓝[>] 0)
+      (𝓝 (S.generator x + (ω : 𝕜) • (x : E))) := fun x => by
+    have := (he.smul (S.tendsto_generator x)).add (hq.smul_const (x : E))
+    simp only [one_smul] at this
+    exact this.congr fun h => (quot_expShift S ω h x).symm
+  have hle : S.generator.domain ≤ (S.expShift ω).generator.domain := fun x hx =>
+    ((S.expShift ω).mem_domain_of_tendsto (fwd ⟨x, hx⟩)).1
+  have hge : (S.expShift ω).generator.domain ≤ S.generator.domain := by
+    intro x hx
+    have hinv : Tendsto (fun h : ℝ≥0 => ((Real.exp (ω * h) : ℝ) : 𝕜)⁻¹) (𝓝[>] 0) (𝓝 1) := by
+      simpa using he.inv₀ one_ne_zero
+    have := (hinv.smul (((S.expShift ω).tendsto_generator ⟨x, hx⟩).sub
+      (hq.smul_const x)))
+    simp only [one_smul] at this
+    refine (S.mem_domain_of_tendsto (this.congr fun h => ?_)).1
+    rw [quot_expShift, add_sub_cancel_right, smul_smul,
+      inv_mul_cancel₀ (by exact_mod_cast (Real.exp_pos _).ne'), one_smul]
+  refine ⟨le_antisymm hge hle, fun x hx hx' => ?_⟩
+  exact tendsto_nhds_unique ((S.expShift ω).tendsto_generator ⟨x, hx⟩) (fwd ⟨x, hx'⟩)
+
+/-- **Hille–Yosida for quasi-contractions.** If `B` satisfies the Hille–Yosida resolvent
+conditions for contractions, then `B + ω` generates a C₀ semigroup with
+`‖T t‖ ≤ e^{ω t}`. -/
+theorem exists_generator_eq_add [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [CompleteSpace E]
+    {B : E →ₗ.[𝕜] E} (D : HilleYosidaData B) (ω : ℝ) :
+    ∃ T : StronglyContSemigroup 𝕜 E, (∀ t : ℝ≥0, ‖T t‖ ≤ Real.exp (ω * t)) ∧
+      T.generator.domain = B.domain ∧
+      ∀ x (hx : x ∈ T.generator.domain) (hx' : x ∈ B.domain),
+        T.generator ⟨x, hx⟩ = B ⟨x, hx'⟩ + (ω : 𝕜) • x := by
+  obtain ⟨S, hS, hgen⟩ := exists_generator_eq D
+  subst hgen
+  refine ⟨S.expShift ω, fun t => ?_, (generator_expShift S ω).1, (generator_expShift S ω).2⟩
+  rw [expShift_apply, norm_smul, RCLike.norm_ofReal, abs_of_pos (Real.exp_pos _)]
+  simpa using mul_le_mul_of_nonneg_left (hS t) (Real.exp_pos (ω * t)).le
 
 end StronglyContSemigroup

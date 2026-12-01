@@ -174,6 +174,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.bornWeight` | `|⟪e i, V (e j)⟫|²` for a Hilbert basis `e` indexed by configurations | Barandes, arXiv:2302.10778 | Born weights; configurations may be countably infinite | ⏳ |
 | `ISM.bornKernel` | the Markov kernel `j ↦ ∑ᵢ |⟪e i, V (e j)⟫|² δᵢ` | Barandes, arXiv:2302.10778 | countable discrete configuration space | ⏳ |
 | `ISM.bornProcess` | the kernel process `Γ t = bornKernel e (U t)` of a unitary evolution with `U 0 = 1` | Barandes, arXiv:2302.10778 | negative times use `U 0`; continuum not covered | ⏳ |
+| `StronglyContSemigroup.expShift` | the rescaled semigroup `e^{ω t} S t` | standard | | ⏳ |
 
 ## Main theorems
 
@@ -297,6 +298,8 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.tsum_bornWeight_col` | for unitary `V`, every column of Born weights sums to one | standard (Parseval) | | ⏳ |
 | `ISM.tsum_bornWeight_row` | for unitary `V`, every row of Born weights sums to one (doubly stochastic) | standard | | ⏳ |
 | `ISM.bornProcess_apply` | `Γ t j {i} = |⟪e i, U t (e j)⟫|²` | Barandes, arXiv:2302.10778 | the Born representation on countable spaces | ⏳ |
+| `StronglyContSemigroup.generator_expShift` | the generator of `e^{ω t} S t` is `B + ω` on the same domain | standard | | ⏳ |
+| `StronglyContSemigroup.exists_generator_eq_add` | **Hille–Yosida for quasi-contractions**: `B + ω` generates a C₀ semigroup with `‖T t‖ ≤ e^{ω t}` | Hille (1948), Yosida (1948) | `B` satisfies the contraction resolvent conditions; `M > 1` not covered | ⏳ |
 
 ## References
 
