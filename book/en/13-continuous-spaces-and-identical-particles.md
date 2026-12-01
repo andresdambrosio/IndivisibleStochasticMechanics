@@ -242,6 +242,12 @@ a combination of four positive operators with finite trace. Conversely, for $T$ 
 $\operatorname{tr}|T| = \sum_i \langle e_i, V^*Te_i\rangle$, and Cauchy–Schwarz bounds each
 positive generator's contribution.
 
+The same idea gives the **trace norm** $\|T\|_1 = \operatorname{tr}|T|$
+(`ContinuousLinearMap.traceNorm`). For every contraction $W$,
+$\sum_i |\langle e_i, WSe_i\rangle| \le \operatorname{tr}|S|$; taking $W = V^*$ for $S + T$ gives
+the triangle inequality $\|S + T\|_1 \le \|S\|_1 + \|T\|_1$, and taking $W = 1$ gives
+$|\operatorname{tr} T| \le \|T\|_1$. The trace norm is homogeneous and vanishes only at $0$.
+
 ## The Born representation on countable spaces
 
 > Code: `IndivisibleStochasticMechanics/Quantum/BornKernel.lean`

@@ -182,7 +182,10 @@ each item is in parentheses.
       as a basis-independent linear functional (`ForMathlib/Analysis/DensityOperator`)
 - [x] The polar decomposition `T = V |T|`, and the equivalence of our trace class with the usual
       definition `tr √(T* T) < ∞` (`ContinuousLinearMap.mem_traceClass_iff`)
-- [ ] The trace norm and its properties
+- [x] The trace norm `‖T‖₁ = tr |T|`: triangle inequality, homogeneity, `‖T‖₁ = 0 → T = 0`,
+      and `|tr T| ≤ ‖T‖₁`
+- [ ] Completeness of trace-class operators under the trace norm, and the duality `tr (ρ A)`
+      with bounded operators
 
 ### II.3 Infinite dimensions, physics
 

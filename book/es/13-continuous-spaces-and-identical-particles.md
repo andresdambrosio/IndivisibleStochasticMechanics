@@ -254,6 +254,12 @@ como combinación de cuatro operadores positivos de traza finita. Al revés, par
 subespacio generado, $\operatorname{tr}|T| = \sum_i \langle e_i, V^*Te_i\rangle$, y Cauchy–Schwarz
 acota la contribución de cada generador positivo.
 
+La misma idea da la **norma de traza** $\|T\|_1 = \operatorname{tr}|T|$
+(`ContinuousLinearMap.traceNorm`). Para toda contracción $W$,
+$\sum_i |\langle e_i, WSe_i\rangle| \le \operatorname{tr}|S|$; tomando $W = V^*$ para $S + T$ sale
+la desigualdad triangular $\|S + T\|_1 \le \|S\|_1 + \|T\|_1$, y tomando $W = 1$ sale
+$|\operatorname{tr} T| \le \|T\|_1$. La norma de traza es homogénea y solo se anula en $0$.
+
 ## La representación de Born en espacios numerables
 
 > Código: `IndivisibleStochasticMechanics/Quantum/BornKernel.lean`

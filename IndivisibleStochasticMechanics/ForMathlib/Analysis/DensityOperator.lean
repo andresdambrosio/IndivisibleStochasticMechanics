@@ -43,9 +43,19 @@ and `V* T = |T|`. With it we prove that our trace class is the usual one
 writes `T = (√|T| V*)* √|T|` and polarizes; the other bounds `∑ |⟪eᵢ, V* T eᵢ⟫|` by
 Cauchy–Schwarz.
 
+## Trace norm
+
+`‖T‖₁ = tr |T|` (`ContinuousLinearMap.traceNorm`). The key bound is
+`∑ |⟪eᵢ, W S eᵢ⟫| ≤ tr |S|` for every contraction `W`
+(`ContinuousLinearMap.tsum_norm_inner_le_traceENN_absOp`); with `W = V*` for `S + T` it gives
+the triangle inequality (`traceNorm_add_le`), and with `W = 1` the bound `|tr T| ≤ ‖T‖₁`
+(`norm_trace_le`). The trace norm is also homogeneous (`traceNorm_smul`) and vanishes only
+at `0` (`eq_zero_of_traceNorm_eq_zero`).
+
 ## Not yet here
 
-The trace norm and its properties.
+Completeness of trace-class operators under the trace norm, and the duality `tr (ρ A)`
+with bounded operators.
 -/
 
 @[expose] public section
@@ -614,5 +624,193 @@ theorem traceENN_absOp_ne_top {T : E →L[ℂ] E} (hT : T ∈ traceClass E) :
 with finite trace if and only if `tr |T| < ∞`. -/
 theorem mem_traceClass_iff {T : E →L[ℂ] E} : T ∈ traceClass E ↔ traceENN (absOp T) ≠ ∞ :=
   ⟨traceENN_absOp_ne_top, mem_traceClass_of_traceENN_absOp_ne_top⟩
+
+/-- `∑ ‖√P (W* eᵢ)‖² ≤ ‖W‖² tr P` for positive `P`. -/
+theorem tsum_norm_sqrt_adjoint_le {P : E →L[ℂ] E} (hP : 0 ≤ P) (W : E →L[ℂ] E) :
+    ∑' i, ENNReal.ofReal (‖CFC.sqrt P (adjoint W (someHilbertBasis E i))‖ ^ 2) ≤
+      ENNReal.ofReal (‖W‖ ^ 2) * traceENN P := by
+  set b := someHilbertBasis E
+  have hA : ∑' i, ENNReal.ofReal (‖CFC.sqrt P (b i)‖ ^ 2) = traceENN P := by
+    refine tsum_congr fun i => ?_
+    rw [re_inner_eq_norm_sqrt_sq hP]
+  have e : ∑' i, ENNReal.ofReal (‖CFC.sqrt P (adjoint W (b i))‖ ^ 2) =
+      traceIn b (W * P * star W) := by
+    refine tsum_congr fun i => ?_
+    congr 1
+    rw [← re_inner_eq_norm_sqrt_sq hP, star_eq_adjoint]
+    change (⟪adjoint W (b i), P (adjoint W (b i))⟫_ℂ).re =
+      (⟪b i, W (P (adjoint W (b i)))⟫_ℂ).re
+    rw [adjoint_inner_left]
+  rw [e, traceIn_conj hP, ← hA, ← ENNReal.tsum_mul_left]
+  refine tsum_le_tsum fun l => ?_
+  rw [← ENNReal.ofReal_mul (by positivity)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  rw [← mul_pow]
+  exact pow_le_pow_left₀ (norm_nonneg _) (le_opNorm _ _) 2
+
+/-- For a contraction `W`, `∑ |⟪eᵢ, W S eᵢ⟫| ≤ tr |S|`. -/
+theorem tsum_norm_inner_le_traceENN_absOp (S W : E →L[ℂ] E) (hW : ‖W‖ ≤ 1) :
+    ∑' i, ENNReal.ofReal ‖⟪someHilbertBasis E i, W (S (someHilbertBasis E i))⟫_ℂ‖ ≤
+      traceENN (absOp S) := by
+  set b := someHilbertBasis E
+  set s := CFC.sqrt (absOp S)
+  set V := polarV S
+  have hs : adjoint s = s :=
+    (ContinuousLinearMap.isSelfAdjoint_iff' (A := s)).mp (CFC.sqrt_nonneg _).isSelfAdjoint
+  have hss : s * s = absOp S := CFC.sqrt_mul_sqrt_self _ (absOp_nonneg S)
+  have hA : ∑' i, ENNReal.ofReal (‖s (b i)‖ ^ 2) = traceENN (absOp S) := by
+    refine tsum_congr fun i => ?_
+    rw [re_inner_eq_norm_sqrt_sq (absOp_nonneg S)]
+  have hB : ∑' i, ENNReal.ofReal (‖s (adjoint (W * V) (b i))‖ ^ 2) ≤ traceENN (absOp S) := by
+    refine (tsum_norm_sqrt_adjoint_le (absOp_nonneg S) (W * V)).trans ?_
+    refine (mul_le_of_le_one_left bot_le ?_)
+    rw [ENNReal.ofReal_le_one]
+    have hV := norm_polarV_le S
+    have : ‖W * V‖ ≤ 1 := by
+      nlinarith [norm_mul_le W V, norm_nonneg W, norm_nonneg V]
+    nlinarith [norm_nonneg (W * V)]
+  have hpt : ∀ i, ENNReal.ofReal ‖⟪b i, W (S (b i))⟫_ℂ‖ ≤
+      2⁻¹ * ENNReal.ofReal (‖s (adjoint (W * V) (b i))‖ ^ 2) +
+        2⁻¹ * ENNReal.ofReal (‖s (b i)‖ ^ 2) := by
+    intro i
+    have e : ⟪b i, W (S (b i))⟫_ℂ = ⟪s (adjoint (W * V) (b i)), s (b i)⟫_ℂ := by
+      have h1 : S (b i) = V (s (s (b i))) := by
+        rw [← polarV_absOp S, ← hss]; rfl
+      rw [h1]
+      change ⟪b i, (W * V) (s (s (b i)))⟫_ℂ = _
+      rw [← adjoint_inner_left (W * V), ← adjoint_inner_left s, hs]
+    have h2 : (2⁻¹ : ℝ≥0∞) = ENNReal.ofReal 2⁻¹ := by
+      rw [ENNReal.ofReal_inv_of_pos two_pos, ENNReal.ofReal_ofNat]
+    rw [e, h2, ← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_mul (by norm_num),
+      ← ENNReal.ofReal_add (by positivity) (by positivity)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have := norm_inner_le_norm (𝕜 := ℂ) (s (adjoint (W * V) (b i))) (s (b i))
+    nlinarith [sq_nonneg (‖s (adjoint (W * V) (b i))‖ - ‖s (b i)‖), norm_nonneg (s (b i)),
+      norm_nonneg (s (adjoint (W * V) (b i)))]
+  calc _ ≤ ∑' i, (2⁻¹ * ENNReal.ofReal (‖s (adjoint (W * V) (b i))‖ ^ 2) +
+        2⁻¹ * ENNReal.ofReal (‖s (b i)‖ ^ 2)) := tsum_le_tsum hpt
+    _ = 2⁻¹ * ∑' i, ENNReal.ofReal (‖s (adjoint (W * V) (b i))‖ ^ 2) +
+        2⁻¹ * traceENN (absOp S) := by rw [tsum_add, ENNReal.tsum_mul_left,
+          ENNReal.tsum_mul_left, hA]
+    _ ≤ 2⁻¹ * traceENN (absOp S) + 2⁻¹ * traceENN (absOp S) := by gcongr
+    _ = traceENN (absOp S) := by rw [← add_mul, ENNReal.inv_two_add_inv_two, one_mul]
+
+/-- `tr |T| = ∑ ⟪eᵢ, V* T eᵢ⟫` and so it is at most `∑ |⟪eᵢ, W T eᵢ⟫|` for `W = V*`. -/
+theorem traceENN_absOp_le (T : E →L[ℂ] E) :
+    traceENN (absOp T) ≤ ∑' i, ENNReal.ofReal
+      ‖⟪someHilbertBasis E i, adjoint (polarV T) (T (someHilbertBasis E i))⟫_ℂ‖ := by
+  refine tsum_le_tsum fun i => ENNReal.ofReal_le_ofReal ?_
+  rw [← adjoint_polarV_comp T]
+  exact Complex.re_le_norm _
+
+theorem norm_adjoint_polarV_le (T : E →L[ℂ] E) : ‖adjoint (polarV T)‖ ≤ 1 := by
+  rw [← star_eq_adjoint, norm_star]; exact norm_polarV_le T
+
+/-- **Triangle inequality** for `tr |·|`. -/
+theorem traceENN_absOp_add_le (S T : E →L[ℂ] E) :
+    traceENN (absOp (S + T)) ≤ traceENN (absOp S) + traceENN (absOp T) := by
+  set b := someHilbertBasis E
+  set W := adjoint (polarV (S + T))
+  refine (traceENN_absOp_le (S + T)).trans ?_
+  calc _ ≤ ∑' i, (ENNReal.ofReal ‖⟪b i, W (S (b i))⟫_ℂ‖ +
+        ENNReal.ofReal ‖⟪b i, W (T (b i))⟫_ℂ‖) := by
+        refine tsum_le_tsum fun i => ?_
+        rw [← ENNReal.ofReal_add (norm_nonneg _) (norm_nonneg _)]
+        refine ENNReal.ofReal_le_ofReal ?_
+        rw [add_apply, map_add, inner_add_right]
+        exact norm_add_le _ _
+    _ ≤ _ := by
+        rw [tsum_add]
+        exact add_le_add (tsum_norm_inner_le_traceENN_absOp S W (norm_adjoint_polarV_le _))
+          (tsum_norm_inner_le_traceENN_absOp T W (norm_adjoint_polarV_le _))
+
+theorem traceENN_absOp_smul_le (c : ℂ) (T : E →L[ℂ] E) :
+    traceENN (absOp (c • T)) ≤ ENNReal.ofReal ‖c‖ * traceENN (absOp T) := by
+  set b := someHilbertBasis E
+  set W := adjoint (polarV (c • T))
+  refine (traceENN_absOp_le (c • T)).trans ?_
+  calc _ = ENNReal.ofReal ‖c‖ * ∑' i, ENNReal.ofReal ‖⟪b i, W (T (b i))⟫_ℂ‖ := by
+        rw [← ENNReal.tsum_mul_left]
+        refine tsum_congr fun i => ?_
+        rw [← ENNReal.ofReal_mul (norm_nonneg _), smul_apply, map_smul, inner_smul_right,
+          norm_mul]
+    _ ≤ _ := by
+        gcongr
+        exact tsum_norm_inner_le_traceENN_absOp T W (norm_adjoint_polarV_le _)
+
+/-- **Homogeneity** of `tr |·|`. -/
+theorem traceENN_absOp_smul (c : ℂ) (T : E →L[ℂ] E) :
+    traceENN (absOp (c • T)) = ENNReal.ofReal ‖c‖ * traceENN (absOp T) := by
+  refine le_antisymm (traceENN_absOp_smul_le c T) ?_
+  rcases eq_or_ne c 0 with rfl | hc
+  · simp
+  have h := traceENN_absOp_smul_le c⁻¹ (c • T)
+  rw [smul_smul, inv_mul_cancel₀ hc, one_smul] at h
+  calc ENNReal.ofReal ‖c‖ * traceENN (absOp T)
+      ≤ ENNReal.ofReal ‖c‖ * (ENNReal.ofReal ‖c⁻¹‖ * traceENN (absOp (c • T))) := by gcongr
+    _ = traceENN (absOp (c • T)) := by
+        rw [← mul_assoc, ← ENNReal.ofReal_mul (norm_nonneg _), ← norm_mul, mul_inv_cancel₀ hc,
+          norm_one, ENNReal.ofReal_one, one_mul]
+
+/-- `tr |T| = 0` only for `T = 0`. -/
+theorem eq_zero_of_traceENN_absOp_eq_zero {T : E →L[ℂ] E} (h : traceENN (absOp T) = 0) :
+    T = 0 := by
+  set b := someHilbertBasis E
+  set s := CFC.sqrt (absOp T)
+  have hs : adjoint s = s :=
+    (ContinuousLinearMap.isSelfAdjoint_iff' (A := s)).mp (CFC.sqrt_nonneg _).isSelfAdjoint
+  have hss : s * s = absOp T := CFC.sqrt_mul_sqrt_self _ (absOp_nonneg T)
+  have hA : ∑' i, ENNReal.ofReal (‖s (b i)‖ ^ 2) = 0 := by
+    rw [← h]
+    refine tsum_congr fun i => ?_
+    rw [re_inner_eq_norm_sqrt_sq (absOp_nonneg T)]
+  have hb : ∀ i, s (b i) = 0 := fun i => by
+    have := tsum_eq_zero_iff.mp hA i
+    rw [ENNReal.ofReal_eq_zero] at this
+    exact norm_eq_zero.mp (by nlinarith [norm_nonneg (s (b i))])
+  have hsv : ∀ v, s v = 0 := fun v => by
+    have hp := b.ofReal_norm_sq_eq_tsum (s v)
+    have : ∀ i, ⟪b i, s v⟫_ℂ = 0 := fun i => by
+      rw [← adjoint_inner_left, hs, hb i, inner_zero_left]
+    simp only [this, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+      ENNReal.ofReal_zero, tsum_zero, ENNReal.ofReal_eq_zero] at hp
+    exact norm_eq_zero.mp (by nlinarith [norm_nonneg (s v)])
+  ext v
+  rw [zero_apply, ← polarV_absOp T, ← hss]
+  change polarV T (s (s v)) = 0
+  rw [hsv (s v), map_zero]
+
+/-- The **trace norm** `‖T‖₁ = tr |T|`. -/
+noncomputable def traceNorm (T : E →L[ℂ] E) : ℝ := (traceENN (absOp T)).toReal
+
+theorem traceNorm_add_le {S T : E →L[ℂ] E} (hS : S ∈ traceClass E) (hT : T ∈ traceClass E) :
+    traceNorm (S + T) ≤ traceNorm S + traceNorm T := by
+  rw [traceNorm, traceNorm, traceNorm, ← ENNReal.toReal_add (traceENN_absOp_ne_top hS)
+    (traceENN_absOp_ne_top hT)]
+  exact ENNReal.toReal_mono (ENNReal.add_ne_top.mpr
+    ⟨traceENN_absOp_ne_top hS, traceENN_absOp_ne_top hT⟩) (traceENN_absOp_add_le S T)
+
+theorem traceNorm_smul (c : ℂ) (T : E →L[ℂ] E) : traceNorm (c • T) = ‖c‖ * traceNorm T := by
+  rw [traceNorm, traceENN_absOp_smul, ENNReal.toReal_mul, ENNReal.toReal_ofReal (norm_nonneg _),
+    traceNorm]
+
+theorem eq_zero_of_traceNorm_eq_zero {T : E →L[ℂ] E} (hT : T ∈ traceClass E)
+    (h : traceNorm T = 0) : T = 0 :=
+  eq_zero_of_traceENN_absOp_eq_zero
+    ((ENNReal.toReal_eq_zero_iff _).mp h |>.resolve_right (traceENN_absOp_ne_top hT))
+
+/-- `|tr T| ≤ ‖T‖₁`. -/
+theorem norm_trace_le {T : E →L[ℂ] E} (hT : T ∈ traceClass E) : ‖trace T‖ ≤ traceNorm T := by
+  set b := someHilbertBasis E
+  have hle := tsum_norm_inner_le_traceENN_absOp T 1 (by exact norm_id_le)
+  simp only [one_apply_eq_self] at hle
+  have hfin := ne_top_of_le_ne_top (traceENN_absOp_ne_top hT) hle
+  have hsum := ENNReal.summable_toReal hfin
+  simp only [ENNReal.toReal_ofReal (norm_nonneg _)] at hsum
+  rw [← (hasSum_trace hT b).tsum_eq]
+  refine (norm_tsum_le_tsum_norm hsum).trans ?_
+  rw [traceNorm, ← ENNReal.toReal_ofReal (tsum_nonneg fun i => norm_nonneg _),
+    ENNReal.ofReal_tsum_of_nonneg (fun i => norm_nonneg _) hsum]
+  exact ENNReal.toReal_mono (traceENN_absOp_ne_top hT) hle
 
 end ContinuousLinearMap

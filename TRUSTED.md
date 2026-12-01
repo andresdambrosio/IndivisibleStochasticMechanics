@@ -180,6 +180,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.toAbsRange` | `x ↦ |T| x` as a map into `absRange T` | — | auxiliary | ⏳ |
 | `ContinuousLinearMap.polarW` | the isometry `|T| x ↦ T x` on `absRange T` | standard | extended by continuity | ⏳ |
 | `ContinuousLinearMap.polarV` | the partial isometry of the polar decomposition `T = V |T|` | standard (e.g. Reed–Simon I, §VI.4) | zero on the orthogonal complement of `absRange T` | ⏳ |
+| `ContinuousLinearMap.traceNorm` | the trace norm `‖T‖₁ = tr |T|` | standard (Reed–Simon I, §VI.6) | real-valued; meaningful for trace-class `T` | ⏳ |
 
 ## Main theorems
 
@@ -308,6 +309,11 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.polarV_comp_absOp` | **polar decomposition** `T = V |T|` | standard | | ⏳ |
 | `ContinuousLinearMap.adjoint_polarV_comp` | `V* T = |T|` | standard | | ⏳ |
 | `ContinuousLinearMap.mem_traceClass_iff` | **the two definitions of trace class agree**: `T ∈ traceClass ↔ tr |T| < ∞` | Reed–Simon I, §VI.6 | ties `traceClass` to the textbook definition | ⏳ |
+| `ContinuousLinearMap.tsum_norm_inner_le_traceENN_absOp` | `∑ |⟪eᵢ, W S eᵢ⟫| ≤ tr |S|` for every contraction `W` | standard | key bound | ⏳ |
+| `ContinuousLinearMap.traceNorm_add_le` | triangle inequality for the trace norm | standard | | ⏳ |
+| `ContinuousLinearMap.traceNorm_smul` | `‖c T‖₁ = |c| ‖T‖₁` | standard | | ⏳ |
+| `ContinuousLinearMap.eq_zero_of_traceNorm_eq_zero` | `‖T‖₁ = 0 → T = 0` for trace-class `T` | standard | | ⏳ |
+| `ContinuousLinearMap.norm_trace_le` | `|tr T| ≤ ‖T‖₁` | standard | | ⏳ |
 
 ## References
 
