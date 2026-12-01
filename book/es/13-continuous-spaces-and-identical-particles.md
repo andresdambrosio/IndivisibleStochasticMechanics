@@ -353,6 +353,13 @@ Los operadores de clase de traza forman un ideal a izquierda, $\|AT\|_1 \le \|A\
 esperado** $\operatorname{tr}(A\rho)$ de un observable acotado $A$ está definido y
 $|\operatorname{tr}(A\rho)| \le \|A\|$ (`IsDensityOperator.norm_trace_mul_le`).
 
+La clase de traza es además **completa** en la norma de traza (`exists_tendsto_traceNorm`).
+Primero, $\|T\| \le \|T\|_1$, así que una sucesión de Cauchy en norma de traza converge en norma
+de operador a cierto $T$. Después, $\operatorname{tr}|\cdot|$ es semicontinua inferiormente: es un
+supremo de sumas finitas $\sum_{i\in F}|\langle e_i, W S e_i\rangle|$ sobre contracciones $W$,
+cada una continua en $S$. Así $\|T - T_m\|_1 \le \limsup_n \|T_n - T_m\|_1$, que es chico
+(Reed–Simon 1980, §VI.6).
+
 ## La representación de Born en espacios numerables
 
 > Código: `IndivisibleStochasticMechanics/Quantum/BornKernel.lean`

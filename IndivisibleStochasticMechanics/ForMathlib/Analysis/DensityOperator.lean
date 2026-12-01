@@ -880,4 +880,138 @@ theorem IsDensityOperator.norm_trace_mul_le {ρ : E →L[ℂ] E} (h : IsDensityO
     rw [traceNorm, this, h.2, ENNReal.toReal_one]
   rwa [h1, mul_one] at this
 
+/-! ### Completeness of the trace class -/
+
+/-- For positive `P` and a unit vector `x`, `⟪x, P x⟫ ≤ tr P`. -/
+theorem ofReal_re_inner_le_traceENN {P : E →L[ℂ] E} (hP : 0 ≤ P) {x : E} (hx : ‖x‖ = 1) :
+    ENNReal.ofReal (⟪x, P x⟫_ℂ).re ≤ traceENN P := by
+  classical
+  have ho : Orthonormal ℂ ((↑) : ({x} : Set E) → E) := by
+    rw [orthonormal_subtype_iff_ite]
+    rintro v rfl w rfl
+    simp [inner_self_eq_norm_sq_to_K, hx]
+  obtain ⟨w, b, hsw, hb⟩ := ho.exists_hilbertBasis_extension
+  rw [traceENN_eq_traceIn hP b, traceIn]
+  have hxw : x ∈ w := hsw rfl
+  have := le_tsum (fun i : w => ENNReal.ofReal (⟪b i, P (b i)⟫_ℂ).re) ⟨x, hxw⟩
+  simpa [hb] using this
+
+/-- `‖P‖ ≤ tr P` for positive `P`. -/
+theorem norm_le_traceENN {P : E →L[ℂ] E} (hP : 0 ≤ P) : ENNReal.ofReal ‖P‖ ≤ traceENN P := by
+  set s := CFC.sqrt P
+  have hss : star s * s = P := by
+    rw [(CFC.sqrt_nonneg P).isSelfAdjoint.star_eq]; exact CFC.sqrt_mul_sqrt_self P hP
+  have hs : ∀ x : E, ‖x‖ = 1 → ENNReal.ofReal (‖s x‖ ^ 2) ≤ traceENN P := fun x hx => by
+    rw [← re_inner_eq_norm_sqrt_sq hP]; exact ofReal_re_inner_le_traceENN hP hx
+  rcases eq_or_ne (traceENN P) ⊤ with h | h
+  · rw [h]; exact le_top
+  have hsn : ‖s‖ ^ 2 ≤ (traceENN P).toReal := by
+    have hb : ∀ x : E, ‖s x‖ ≤ Real.sqrt (traceENN P).toReal * ‖x‖ := by
+      intro x
+      rcases eq_or_ne x 0 with rfl | hx0
+      · simp
+      have hu : ‖(‖x‖⁻¹ : ℂ) • x‖ = 1 := by
+        rw [norm_smul, norm_inv, Complex.norm_real, Real.norm_of_nonneg (norm_nonneg _),
+          inv_mul_cancel₀ (norm_ne_zero_iff.mpr hx0)]
+      have h1 := hs _ hu
+      rw [← ENNReal.ofReal_toReal h, ENNReal.ofReal_le_ofReal_iff ENNReal.toReal_nonneg] at h1
+      rw [map_smul, norm_smul, norm_inv, Complex.norm_real, Real.norm_of_nonneg (norm_nonneg _),
+        mul_pow] at h1
+      have h2 : ‖s x‖ ^ 2 ≤ (traceENN P).toReal * ‖x‖ ^ 2 := by
+        have hx2 : 0 < ‖x‖ ^ 2 := by positivity
+        rw [inv_pow] at h1
+        rwa [inv_mul_le_iff₀ hx2, mul_comm] at h1
+      rw [← Real.sqrt_sq (norm_nonneg (s x)), ← Real.sqrt_sq (norm_nonneg x), ← Real.sqrt_mul
+        ENNReal.toReal_nonneg]
+      exact Real.sqrt_le_sqrt h2
+    have := opNorm_le_bound s (Real.sqrt_nonneg _) hb
+    calc ‖s‖ ^ 2 ≤ Real.sqrt (traceENN P).toReal ^ 2 := by gcongr
+      _ = _ := Real.sq_sqrt ENNReal.toReal_nonneg
+  have hPn : ‖P‖ = ‖s‖ ^ 2 := by rw [← hss, CStarRing.norm_star_mul_self, sq]
+  rw [hPn, ← ENNReal.ofReal_toReal h]
+  exact ENNReal.ofReal_le_ofReal hsn
+
+/-- `‖T‖ ≤ tr |T|`. -/
+theorem norm_le_traceENN_absOp (T : E →L[ℂ] E) : ENNReal.ofReal ‖T‖ ≤ traceENN (absOp T) := by
+  have : ‖T‖ = ‖absOp T‖ := by
+    refine le_antisymm (opNorm_le_bound _ (norm_nonneg _) fun x => ?_)
+      (opNorm_le_bound _ (norm_nonneg _) fun x => ?_)
+    · rw [← norm_absOp_apply]; exact le_opNorm _ _
+    · rw [norm_absOp_apply]; exact le_opNorm _ _
+  rw [this]
+  exact norm_le_traceENN (absOp_nonneg T)
+
+/-- **Lower semicontinuity of the trace norm**: if `Tₙ → T` in operator norm and
+`tr |Tₙ| ≤ c` for all large `n`, then `tr |T| ≤ c`. -/
+theorem traceENN_absOp_le_of_tendsto {Tn : ℕ → E →L[ℂ] E} {T : E →L[ℂ] E}
+    (hT : Tendsto Tn atTop (𝓝 T)) {c : ℝ} (hc0 : 0 ≤ c)
+    (hc : ∀ᶠ n in atTop, traceENN (absOp (Tn n)) ≤
+      ENNReal.ofReal c) : traceENN (absOp T) ≤ ENNReal.ofReal c := by
+  set b := someHilbertBasis E
+  set W := adjoint (polarV T)
+  have hW : ‖W‖ ≤ 1 := norm_adjoint_polarV_le T
+  refine (traceENN_absOp_le T).trans ?_
+  refine CompleteLattice.summable.tsum_le_of_sum_le fun F => ?_
+  rw [← ENNReal.ofReal_sum_of_nonneg (fun _ _ => norm_nonneg _)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have hcont : ∀ i, Continuous fun S : E →L[ℂ] E => ‖⟪b i, W (S (b i))⟫_ℂ‖ := fun i =>
+    continuous_norm.comp (continuous_const.inner (W.continuous.comp (continuous_eval_const _)))
+  have hlim : Tendsto (fun n => ∑ i ∈ F, ‖⟪b i, W (Tn n (b i))⟫_ℂ‖) atTop
+      (𝓝 (∑ i ∈ F, ‖⟪b i, W (T (b i))⟫_ℂ‖)) :=
+    tendsto_finsetSum _ fun i _ => ((hcont i).tendsto T).comp hT
+  refine le_of_tendsto hlim (hc.mono fun n hn => ?_)
+  have h1 : ENNReal.ofReal (∑ i ∈ F, ‖⟪b i, W (Tn n (b i))⟫_ℂ‖) ≤ ENNReal.ofReal c := by
+    rw [ENNReal.ofReal_sum_of_nonneg (fun _ _ => norm_nonneg _)]
+    exact (sum_le_tsum F).trans ((tsum_norm_inner_le_traceENN_absOp (Tn n) W hW).trans hn)
+  exact (ENNReal.ofReal_le_ofReal_iff hc0).mp h1
+
+theorem traceNorm_sub_comm (S T : E →L[ℂ] E) : traceNorm (S - T) = traceNorm (T - S) := by
+  rw [← neg_sub, ← neg_one_smul ℂ (T - S), traceNorm_smul, norm_neg, norm_one, one_mul]
+
+theorem norm_le_traceNorm {T : E →L[ℂ] E} (hT : T ∈ traceClass E) : ‖T‖ ≤ traceNorm T := by
+  have := norm_le_traceENN_absOp T
+  rwa [← ENNReal.ofReal_toReal (traceENN_absOp_ne_top hT),
+    ENNReal.ofReal_le_ofReal_iff ENNReal.toReal_nonneg] at this
+
+/-- **The trace class is complete** under the trace norm: a trace-norm Cauchy sequence of
+trace-class operators converges in trace norm to a trace-class operator. -/
+theorem exists_tendsto_traceNorm {T : ℕ → E →L[ℂ] E} (hT : ∀ n, T n ∈ traceClass E)
+    (hC : ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N, traceNorm (T n - T m) < ε) :
+    ∃ L ∈ traceClass E, Tendsto (fun n => traceNorm (T n - L)) atTop (𝓝 0) := by
+  have hsub : ∀ n m, T n - T m ∈ traceClass E := fun n m => Submodule.sub_mem _ (hT n) (hT m)
+  have hcs : CauchySeq T := by
+    rw [Metric.cauchySeq_iff]
+    intro ε hε
+    obtain ⟨N, hN⟩ := hC ε hε
+    exact ⟨N, fun m hm n hn => by
+      rw [dist_eq_norm]
+      exact (norm_le_traceNorm (hsub m n)).trans_lt (hN n hn m hm)⟩
+  obtain ⟨L, hL⟩ := cauchySeq_tendsto_of_complete hcs
+  -- the key estimate
+  have key : ∀ ε > 0, ∃ N, ∀ m ≥ N, traceENN (absOp (L - T m)) ≤ ENNReal.ofReal ε := by
+    intro ε hε
+    obtain ⟨N, hN⟩ := hC ε hε
+    refine ⟨N, fun m hm => ?_⟩
+    refine traceENN_absOp_le_of_tendsto (Tn := fun n => T n - T m) (hL.sub_const (T m)) hε.le
+      ((eventually_ge_atTop N).mono fun n hn => ?_)
+    rw [← ENNReal.ofReal_toReal (traceENN_absOp_ne_top (hsub n m))]
+    exact ENNReal.ofReal_le_ofReal (hN m hm n hn).le
+  obtain ⟨N₁, hN₁⟩ := key 1 one_pos
+  have hLm : L - T N₁ ∈ traceClass E :=
+    mem_traceClass_iff.mpr (ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hN₁ N₁ le_rfl))
+  have hLc : L ∈ traceClass E := by
+    have := Submodule.add_mem _ hLm (hT N₁)
+    rwa [sub_add_cancel] at this
+  refine ⟨L, hLc, ?_⟩
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  obtain ⟨N, hN⟩ := key (ε / 2) (by positivity)
+  refine ⟨N, fun m hm => ?_⟩
+  have h1 := hN m hm
+  have hm' : L - T m ∈ traceClass E := Submodule.sub_mem _ hLc (hT m)
+  rw [← ENNReal.ofReal_toReal (traceENN_absOp_ne_top hm'),
+    ENNReal.ofReal_le_ofReal_iff (by positivity)] at h1
+  rw [Real.dist_eq, sub_zero, traceNorm_sub_comm, traceNorm, abs_of_nonneg ENNReal.toReal_nonneg]
+  exact h1.trans_lt (half_lt_self hε)
+
 end ContinuousLinearMap

@@ -204,8 +204,9 @@ each item is in parentheses.
       and `|tr T| ≤ ‖T‖₁`
 - [x] Trace class is a left ideal with `‖A T‖₁ ≤ ‖A‖ ‖T‖₁`, and expectation values
       `|tr (A ρ)| ≤ ‖A‖` for density operators
-- [ ] Completeness of trace-class operators under the trace norm, and the identification of
-      their dual with the bounded operators
+- [x] Completeness of trace-class operators under the trace norm
+      (`ContinuousLinearMap.exists_tendsto_traceNorm`), with `‖T‖ ≤ ‖T‖₁`
+- [ ] The identification of the dual of the trace class with the bounded operators
 
 ### II.3 Infinite dimensions, physics
 

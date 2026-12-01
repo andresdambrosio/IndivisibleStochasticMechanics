@@ -373,6 +373,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `IsSelfAdjoint.norm_map_sq_eq_integral` | for `x ∈ dom H`: `t²` is `μₓ`-integrable and `‖H x‖² = ∫ t² dμₓ` | von Neumann (1930) | `H = ∫ λ dE(λ)`, domain | ⏳ |
 | `IsSelfAdjoint.mem_domain_of_integrable` | `∫ t² dμₓ < ∞ → x ∈ dom H` | von Neumann (1930) | converse | ⏳ |
 | `IsSelfAdjoint.inner_map_eq_integral` | **mean energy**: `⟪x, H x⟫ = ∫ t dμₓ` for `x ∈ dom H` | von Neumann (1930) | | ⏳ |
+| `ContinuousLinearMap.norm_le_traceNorm` | `‖T‖ ≤ ‖T‖₁` for trace-class `T` | standard | | ⏳ |
+| `ContinuousLinearMap.traceENN_absOp_le_of_tendsto` | lower semicontinuity of `tr |·|` under operator-norm limits | standard | | ⏳ |
+| `ContinuousLinearMap.exists_tendsto_traceNorm` | **the trace class is complete**: a trace-norm Cauchy sequence converges in trace norm to a trace-class operator | Reed–Simon (1980) §VI.6 | | ⏳ |
 
 ## References
 

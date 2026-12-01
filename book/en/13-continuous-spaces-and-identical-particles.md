@@ -340,6 +340,12 @@ Trace-class operators form a left ideal, $\|AT\|_1 \le \|A\|\,\|T\|_1$
 value** $\operatorname{tr}(A\rho)$ of a bounded observable $A$ is defined and
 $|\operatorname{tr}(A\rho)| \le \|A\|$ (`IsDensityOperator.norm_trace_mul_le`).
 
+The trace class is also **complete** in the trace norm (`exists_tendsto_traceNorm`). First,
+$\|T\| \le \|T\|_1$, so a trace-norm Cauchy sequence converges in operator norm to some $T$.
+Then $\operatorname{tr}|\cdot|$ is lower semicontinuous: it is a supremum of finite sums
+$\sum_{i\in F}|\langle e_i, W S e_i\rangle|$ over contractions $W$, each continuous in $S$. So
+$\|T - T_m\|_1 \le \limsup_n \|T_n - T_m\|_1$, which is small (Reed–Simon 1980, §VI.6).
+
 ## The Born representation on countable spaces
 
 > Code: `IndivisibleStochasticMechanics/Quantum/BornKernel.lean`
