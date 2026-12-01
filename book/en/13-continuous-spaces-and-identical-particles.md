@@ -278,7 +278,16 @@ $$\langle\psi, E(A)\psi\rangle = \mu_\psi(A).$$
 
 That is the Born rule for an observable with continuous spectrum: in the state $\psi$, the
 energy lies in $A$ with probability $\mu_\psi(A)$, and $\mu_\psi$ is a probability measure.
-This completes the spectral theorem for unbounded self-adjoint operators in the project. The
+Finally, $H$ itself is $\int\lambda\,dE(\lambda)$: a vector $x$ is in the domain of $H$
+exactly when $\int\lambda^2\,d\mu_x < \infty$, and then
+
+$$\|Hx\|^2 = \int\lambda^2\,d\mu_x, \qquad \langle x, Hx\rangle = \int\lambda\,d\mu_x$$
+
+(`IsSelfAdjoint.mem_domain_of_integrable`, `norm_map_sq_eq_integral`,
+`inner_map_eq_integral`), so the mean energy is the mean of $\mu_x$. The key step is
+$\mu_{r(H)y} = |r|^2\mu_y$ with $r(\lambda) = (\lambda+i)^{-1}$, since every vector of the domain is
+$r(H)y$. This completes the spectral theorem for unbounded self-adjoint operators in the
+project (for real $\varphi$ in the Borel calculus). The
 uniqueness-transfer organization of the proofs is ours; the theorem is von Neumann's (1930).
 
 ## Density operators in infinite dimensions

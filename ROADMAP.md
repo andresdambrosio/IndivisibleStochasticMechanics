@@ -159,7 +159,7 @@ each item is in parentheses.
       distribution equals rotate-then-read, Tsirelson holds, and the Bell pair reaches `2√2`
 
 ### II.2 Infrastructure for infinite dimensions (in `ForMathlib/`, to be upstreamed)
-- [ ] Spectral measures; the spectral theorem for unbounded self-adjoint operators, following
+- [x] Spectral measures; the spectral theorem for unbounded self-adjoint operators, following
       von Neumann's Cayley-transform proof:
   - [x] A. the Cayley transform `U = (H - i)(H + i)⁻¹` is unitary, `1` is not an eigenvalue,
         and `U` determines `H` (`ForMathlib/Analysis/Cayley.lean`)
@@ -173,8 +173,11 @@ each item is in parentheses.
   - [x] D2. bounded Borel functional calculus (`IsSelfAdjoint.borel`, multiplicative) and the
         projection-valued measure `E(A) = 1_A(H)` with `⟪x, E(A) x⟫ = μₓ(A)`, `μₓ(ℝ) = ‖x‖²`
         (`ForMathlib/Analysis/BorelCalculus`)
-  - [ ] E. `H = ∫ λ dE(λ)`: `x ∈ dom H ↔ ∫ λ² dμₓ < ∞` and `⟪y, H x⟫ = ∫ λ dμ_{y,x}` (unbounded
-        functions of `H`); complex `φ` by `Re φ + i Im φ`
+  - [x] E. `H = ∫ λ dE(λ)`: `x ∈ dom H ↔ ∫ λ² dμₓ < ∞`, with `‖H x‖² = ∫ λ² dμₓ` and
+        `⟪x, H x⟫ = ∫ λ dμₓ` (`IsSelfAdjoint.mem_domain_of_integrable`,
+        `norm_map_sq_eq_integral`, `inner_map_eq_integral`). The Borel calculus is for real `φ`
+        (complex `φ` by `Re φ + i Im φ` is not formalized; unbounded `φ(H)` beyond `H` itself
+        is not either)
 - [x] Stone's theorem, hard half: a self-adjoint `H` generates unitaries `U t = exp(−itH)`
       with generator `−iH` (`ForMathlib/Analysis/Stone`,
       `StronglyContSemigroup.exists_unitary_of_isSelfAdjoint`), via Hille–Yosida

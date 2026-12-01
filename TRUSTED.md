@@ -201,6 +201,11 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `IsSelfAdjoint.bfCLM` | `bf` as a bounded sesquilinear map | — | auxiliary | ⏳ |
 | `IsSelfAdjoint.borel` | the Borel functional calculus `φ(H)` for bounded measurable real `φ`, by the Riesz representation of `bf` (`0` otherwise) | von Neumann (1930); Reed–Simon (1980) §VIII.3 | | ⏳ |
 | `IsSelfAdjoint.spectralProj` | the spectral projection `E(A) = 1_A(H)` | von Neumann (1930) | the projection-valued measure of `H` | ⏳ |
+| `IsSelfAdjoint.cutoff` | cutoffs `gₙ ∈ C_c(ℝ, ℝ)`, `0 ≤ gₙ ≤ 1`, `gₙ = 1` on `[-(n+1), n+1]` | — | auxiliary | ⏳ |
+| `IsSelfAdjoint.mulCutoff` | `f · gₙ` as an element of `C_c(ℝ, ℝ)` | — | auxiliary | ⏳ |
+| `IsSelfAdjoint.rDensity` | the density `|(t + i)⁻¹|²` | — | auxiliary | ⏳ |
+| `IsSelfAdjoint.sBCF` | the bounded continuous function `t ↦ t / (t + i)` | — | auxiliary | ⏳ |
+| `IsSelfAdjoint.pCut` | `t ↦ (t + i) gₙ(t)` in `C₀(ℝ, ℂ)` | — | auxiliary | ⏳ |
 
 ## Main theorems
 
@@ -363,6 +368,11 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `IsSelfAdjoint.isStarProjection_spectralProj` | `E(A)` is an orthogonal projection | standard | | ⏳ |
 | `IsSelfAdjoint.spectralProj_inter` / `spectralProj_univ` / `spectralProj_empty` | `E(A ∩ B) = E(A) E(B)`, `E(ℝ) = 1`, `E(∅) = 0` | standard | | ⏳ |
 | `IsSelfAdjoint.inner_spectralProj_self` | **Born rule for a continuous observable**: `⟪x, E(A) x⟫ = μₓ(A)`, the probability that the value lies in `A` | von Neumann (1930) | | ⏳ |
+| `IsSelfAdjoint.inner_fb_eq_integral` | `⟪x, f(H) x⟫ = ∫ f dμₓ` for complex bounded continuous `f` | standard | | ⏳ |
+| `IsSelfAdjoint.spectralMeasure_rH` | `μ_{r(H) y} = |r|² μ_y` with `r(t) = (t + i)⁻¹` | standard | | ⏳ |
+| `IsSelfAdjoint.norm_map_sq_eq_integral` | for `x ∈ dom H`: `t²` is `μₓ`-integrable and `‖H x‖² = ∫ t² dμₓ` | von Neumann (1930) | `H = ∫ λ dE(λ)`, domain | ⏳ |
+| `IsSelfAdjoint.mem_domain_of_integrable` | `∫ t² dμₓ < ∞ → x ∈ dom H` | von Neumann (1930) | converse | ⏳ |
+| `IsSelfAdjoint.inner_map_eq_integral` | **mean energy**: `⟪x, H x⟫ = ∫ t dμₓ` for `x ∈ dom H` | von Neumann (1930) | | ⏳ |
 
 ## References
 

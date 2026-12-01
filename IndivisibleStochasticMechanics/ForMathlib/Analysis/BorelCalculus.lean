@@ -29,7 +29,13 @@ Candidate for upstreaming to Mathlib. Continues `SpectralTheorem`, where the spe
   projections with `E(A ∩ B) = E(A) E(B)`, `E(∅) = 0`, `E(ℝ) = 1` and `⟪x, E(A) x⟫ = μₓ(A)`:
   the projection-valued measure of `H`.
 
-The functions here are real-valued; complex `φ` is `Re φ + i Im φ`.
+* **`H = ∫ λ dE(λ)`**: `⟪x, f(H) x⟫ = ∫ f dμₓ` also for complex `f` in `C₀` and `C_b`
+  (`IsSelfAdjoint.inner_fb_eq_integral`); `μ_{r(H) y} = |r|² μ_y`; hence `x ∈ dom H` iff
+  `∫ λ² dμₓ < ∞` (`IsSelfAdjoint.norm_map_sq_eq_integral`,
+  `IsSelfAdjoint.mem_domain_of_integrable`), with `‖H x‖² = ∫ λ² dμₓ` and
+  `⟪x, H x⟫ = ∫ λ dμₓ` (`IsSelfAdjoint.inner_map_eq_integral`).
+
+The Borel calculus here is for real-valued `φ`.
 -/
 
 @[expose] public section
@@ -539,14 +545,38 @@ theorem exists_cutoff (n : ℕ) : ∃ g : C_c(ℝ, ℝ), (∀ t, 0 ≤ g t ∧ g
     (a := -((n : ℝ) + 1)) (b := (n : ℝ) + 1)) isClosed_empty (Set.disjoint_empty _)
   exact ⟨⟨f, hcs⟩, fun t => hf01 t, fun t ht => hf1 ht⟩
 
-/-- `μₓ(ℝ) = ‖x‖²`: the spectral measure of a unit vector is a probability measure. -/
-theorem spectralMeasure_univ (hH : IsSelfAdjoint H) (x : E) :
-    (hH.spectralMeasure x).real Set.univ = ‖x‖ ^ 2 := by
-  choose g hg01 hg1 using exists_cutoff
-  have hT : ∀ n, ‖hH.fc (ofRealC₀ (g n))‖ ≤ 1 := fun n =>
-    (hH.norm_fc_le _).trans (ZeroAtInftyContinuousMap.norm_le_of_forall zero_le_one fun t => by
-      rw [ofRealC₀_apply, Complex.norm_real, Real.norm_of_nonneg (hg01 n t).1]
-      exact (hg01 n t).2)
+/-- The cutoff `gₙ` of `exists_cutoff`. -/
+noncomputable def cutoff (n : ℕ) : C_c(ℝ, ℝ) := (exists_cutoff n).choose
+
+theorem cutoff_mem (n : ℕ) (t : ℝ) : 0 ≤ cutoff n t ∧ cutoff n t ≤ 1 :=
+  (exists_cutoff n).choose_spec.1 t
+
+theorem cutoff_eq_one (n : ℕ) (t : ℝ) (ht : t ∈ Set.Icc (-((n : ℝ) + 1)) ((n : ℝ) + 1)) :
+    cutoff n t = 1 :=
+  (exists_cutoff n).choose_spec.2 t ht
+
+theorem eventually_cutoff_eq_one (t : ℝ) : ∀ᶠ n in atTop, cutoff n t = 1 := by
+  obtain ⟨N, hN⟩ := exists_nat_ge |t|
+  filter_upwards [eventually_ge_atTop N] with n hn
+  refine cutoff_eq_one n t ?_
+  have : |t| ≤ (n : ℝ) + 1 := by
+    have : (N : ℝ) ≤ n := by exact_mod_cast hn
+    linarith
+  exact ⟨by linarith [neg_abs_le t], by linarith [le_abs_self t]⟩
+
+theorem norm_fc_cutoff_le (hH : IsSelfAdjoint H) (n : ℕ) :
+    ‖hH.fc (ofRealC₀ (cutoff n))‖ ≤ 1 :=
+  (hH.norm_fc_le _).trans (ZeroAtInftyContinuousMap.norm_le_of_forall zero_le_one fun t => by
+    rw [ofRealC₀_apply, Complex.norm_real, Real.norm_of_nonneg (cutoff_mem n t).1]
+    exact (cutoff_mem n t).2)
+
+/-- `gₙ(H) → 1` strongly. -/
+theorem tendsto_fc_cutoff (hH : IsSelfAdjoint H) (x : E) :
+    Tendsto (fun n => hH.fc (ofRealC₀ (cutoff n)) x) atTop (𝓝 x) := by
+  have hg01 := cutoff_mem
+  have hg1 := cutoff_eq_one
+  set g := cutoff
+  have hT := hH.norm_fc_cutoff_le
   -- strong convergence `gₙ(H) → 1` on the range of `r(H)`
   have hconv : ∀ z, Tendsto (fun n => hH.fc (ofRealC₀ (g n)) (hH.rH z)) atTop
       (𝓝 (hH.rH z)) := by
@@ -586,7 +616,14 @@ theorem spectralMeasure_univ (hH : IsSelfAdjoint H) (x : E) :
     have : Tendsto (fun n : ℕ => ((n : ℝ) + 1)⁻¹) atTop (𝓝 0) :=
       tendsto_one_div_add_atTop_nhds_zero_nat.congr fun n => one_div _
     simpa using this.mul_const ‖z‖
-  have hstrong := tendsto_of_denseRange hT hH.denseRange_rH hconv x
+  exact tendsto_of_denseRange hT hH.denseRange_rH hconv x
+
+/-- `μₓ(ℝ) = ‖x‖²`: the spectral measure of a unit vector is a probability measure. -/
+theorem spectralMeasure_univ (hH : IsSelfAdjoint H) (x : E) :
+    (hH.spectralMeasure x).real Set.univ = ‖x‖ ^ 2 := by
+  have hg01 := cutoff_mem
+  set g := cutoff
+  have hstrong := hH.tendsto_fc_cutoff x
   -- the inner products converge to `‖x‖²`
   have h1 : Tendsto (fun n => ⟪x, hH.fc (ofRealC₀ (g n)) x⟫_ℂ) atTop (𝓝 ⟪x, x⟫_ℂ) :=
     (continuous_const.inner continuous_id).continuousAt.tendsto.comp hstrong
@@ -597,14 +634,7 @@ theorem spectralMeasure_univ (hH : IsSelfAdjoint H) (x : E) :
       (fun n => (g n).continuous.aestronglyMeasurable) (integrable_const _)
       (fun n => Eventually.of_forall fun t => ?_) (Eventually.of_forall fun t => ?_)
     · rw [Real.norm_of_nonneg (hg01 n t).1]; exact (hg01 n t).2
-    · refine tendsto_const_nhds.congr' ?_
-      obtain ⟨N, hN⟩ := exists_nat_ge |t|
-      filter_upwards [eventually_ge_atTop N] with n hn
-      refine (hg1 n t ?_).symm
-      have : |t| ≤ (n : ℝ) + 1 := by
-        have : (N : ℝ) ≤ n := by exact_mod_cast hn
-        linarith
-      exact ⟨by linarith [neg_abs_le t], by linarith [le_abs_self t]⟩
+    · exact tendsto_const_nhds.congr' ((eventually_cutoff_eq_one t).mono fun n h => h.symm)
   have h3 : Tendsto (fun n => ⟪x, hH.fc (ofRealC₀ (g n)) x⟫_ℂ) atTop
       (𝓝 ((∫ _, (1 : ℝ) ∂(hH.spectralMeasure x) : ℝ) : ℂ)) := by
     refine ((Complex.continuous_ofReal.tendsto _).comp h2).congr fun n => ?_
@@ -671,5 +701,348 @@ theorem spectralProj_empty (hH : IsSelfAdjoint H) : hH.spectralProj ∅ = 0 := b
   refine eq_of_inner_self_eq fun x => ?_
   rw [inner_spectralProj_self hH MeasurableSet.empty]
   simp
+
+end IsSelfAdjoint
+
+open scoped ENNReal NNReal BoundedContinuousFunction
+
+namespace IsSelfAdjoint
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+  {H : E →ₗ.[ℂ] E}
+
+open Complex CompactlySupportedContinuousMap ZeroAtInftyContinuousMap
+
+/-- A real continuous function times a cutoff, as an element of `C_c(ℝ, ℝ)`. -/
+noncomputable def mulCutoff (f : C(ℝ, ℝ)) (n : ℕ) : C_c(ℝ, ℝ) :=
+  ⟨⟨fun t => f t * cutoff n t, f.continuous.mul (cutoff n).continuous⟩,
+    (cutoff n).hasCompactSupport.mul_left⟩
+
+theorem mulCutoff_apply (f : C(ℝ, ℝ)) (n : ℕ) (t : ℝ) :
+    mulCutoff f n t = f t * cutoff n t := rfl
+
+/-- `⟪x, f(H) x⟫ = ∫ f dμₓ` for `f ∈ C₀(ℝ, ℂ)`. -/
+theorem inner_fc_eq_integral_C₀ (hH : IsSelfAdjoint H) (x : E) (f : C₀(ℝ, ℂ)) :
+    ⟪x, hH.fc f x⟫_ℂ = ∫ t, f t ∂(hH.spectralMeasure x) := by
+  set a : C(ℝ, ℝ) := ⟨fun t => (f t).re, continuous_re.comp f.continuous⟩
+  set b : C(ℝ, ℝ) := ⟨fun t => (f t).im, continuous_im.comp f.continuous⟩
+  -- the truncations
+  have hn : ∀ n, ⟪x, hH.fc (f * ofRealC₀ (cutoff n)) x⟫_ℂ =
+      ∫ t, f t * (cutoff n t : ℂ) ∂(hH.spectralMeasure x) := by
+    intro n
+    have e : f * ofRealC₀ (cutoff n) = ofRealC₀ (mulCutoff a n) + I • ofRealC₀ (mulCutoff b n) := by
+      ext t
+      simp only [_root_.mul_apply, _root_.add_apply, _root_.smul_apply, ofRealC₀_apply,
+        mulCutoff_apply, smul_eq_mul, a, b, ContinuousMap.coe_mk]
+      apply Complex.ext <;> simp
+    rw [e, hH.fc_add, hH.fc_smul, _root_.add_apply, _root_.smul_apply, inner_add_right,
+      inner_smul_right, hH.inner_fc_eq_integral, hH.inner_fc_eq_integral]
+    have ia : Integrable (fun t => (mulCutoff a n t : ℂ)) (hH.spectralMeasure x) :=
+      ((mulCutoff a n).continuous.integrable_of_hasCompactSupport
+        (mulCutoff a n).hasCompactSupport).ofReal
+    have ib : Integrable (fun t => (mulCutoff b n t : ℂ)) (hH.spectralMeasure x) :=
+      ((mulCutoff b n).continuous.integrable_of_hasCompactSupport
+        (mulCutoff b n).hasCompactSupport).ofReal
+    rw [← integral_complex_ofReal, ← integral_complex_ofReal, ← integral_const_mul,
+      ← integral_add ia (ib.const_mul I)]
+    refine integral_congr_ae (Eventually.of_forall fun t => ?_)
+    simp only [mulCutoff_apply, a, b, ContinuousMap.coe_mk]
+    apply Complex.ext <;> simp
+  have h1 : Tendsto (fun n => ⟪x, hH.fc (f * ofRealC₀ (cutoff n)) x⟫_ℂ) atTop
+      (𝓝 ⟪x, hH.fc f x⟫_ℂ) := by
+    have : ∀ n, hH.fc (f * ofRealC₀ (cutoff n)) x = hH.fc f (hH.fc (ofRealC₀ (cutoff n)) x) :=
+      fun n => by rw [hH.fc_mul, mul_apply_eq_comp]
+    simp only [this]
+    exact (continuous_const.inner (hH.fc f).continuous).continuousAt.tendsto.comp
+      (hH.tendsto_fc_cutoff x)
+  have h2 : Tendsto (fun n => ∫ t, f t * (cutoff n t : ℂ) ∂(hH.spectralMeasure x)) atTop
+      (𝓝 (∫ t, f t ∂(hH.spectralMeasure x))) := by
+    refine tendsto_integral_of_dominated_convergence (fun _ => ‖f‖)
+      (fun n => (f.continuous.mul (continuous_ofReal.comp
+        (cutoff n).continuous)).aestronglyMeasurable) (integrable_const _)
+      (fun n => Eventually.of_forall fun t => ?_) (Eventually.of_forall fun t => ?_)
+    · rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (cutoff_mem n t).1]
+      calc ‖f t‖ * cutoff n t ≤ ‖f‖ * 1 :=
+            mul_le_mul (by simpa using f.toBCF.norm_coe_le_norm t) (cutoff_mem n t).2
+              (cutoff_mem n t).1 (norm_nonneg _)
+        _ = ‖f‖ := mul_one _
+    · refine tendsto_const_nhds.congr' ((eventually_cutoff_eq_one t).mono fun n h => ?_)
+      show f t = f t * _
+      rw [h]; simp
+  exact tendsto_nhds_unique h1 (h2.congr fun n => (hn n).symm)
+
+theorem fb_mul_fc (hH : IsSelfAdjoint H) (f : ℝ →ᵇ ℂ) (g : C₀(ℝ, ℂ)) :
+    hH.fb f * hH.fc g = hH.fc (bcfMul f g) := by
+  refine hH.ext_rH fun z => ?_
+  have c : hH.fc g (hH.rH z) = hH.rH (hH.fc g z) := by
+    rw [rH, ← mul_apply_eq_comp, ← mul_apply_eq_comp, hH.fc_comm]
+  rw [mul_apply_eq_comp, c, fb_rH, rH, ← mul_apply_eq_comp, ← mul_apply_eq_comp, ← hH.fc_mul,
+    ← hH.fc_mul]
+  congr 2
+  ext t
+  simp only [_root_.mul_apply, bcfMul_apply]
+  ring
+
+/-- `⟪x, f(H) x⟫ = ∫ f dμₓ` for bounded continuous `f`. -/
+theorem inner_fb_eq_integral (hH : IsSelfAdjoint H) (x : E) (f : ℝ →ᵇ ℂ) :
+    ⟪x, hH.fb f x⟫_ℂ = ∫ t, f t ∂(hH.spectralMeasure x) := by
+  have h1 : Tendsto (fun n => ⟪x, hH.fb f (hH.fc (ofRealC₀ (cutoff n)) x)⟫_ℂ) atTop
+      (𝓝 ⟪x, hH.fb f x⟫_ℂ) :=
+    (continuous_const.inner (hH.fb f).continuous).continuousAt.tendsto.comp
+      (hH.tendsto_fc_cutoff x)
+  have hn : ∀ n, ⟪x, hH.fb f (hH.fc (ofRealC₀ (cutoff n)) x)⟫_ℂ =
+      ∫ t, f t * (cutoff n t : ℂ) ∂(hH.spectralMeasure x) := fun n => by
+    rw [← mul_apply_eq_comp, fb_mul_fc, inner_fc_eq_integral_C₀]
+    rfl
+  have h2 : Tendsto (fun n => ∫ t, f t * (cutoff n t : ℂ) ∂(hH.spectralMeasure x)) atTop
+      (𝓝 (∫ t, f t ∂(hH.spectralMeasure x))) := by
+    refine tendsto_integral_of_dominated_convergence (fun _ => ‖f‖)
+      (fun n => (f.continuous.mul (continuous_ofReal.comp
+        (cutoff n).continuous)).aestronglyMeasurable) (integrable_const _)
+      (fun n => Eventually.of_forall fun t => ?_) (Eventually.of_forall fun t => ?_)
+    · rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (cutoff_mem n t).1]
+      calc ‖f t‖ * cutoff n t ≤ ‖f‖ * 1 :=
+            mul_le_mul (f.norm_coe_le_norm t) (cutoff_mem n t).2 (cutoff_mem n t).1
+              (norm_nonneg _)
+        _ = ‖f‖ := mul_one _
+    · refine tendsto_const_nhds.congr' ((eventually_cutoff_eq_one t).mono fun n h => ?_)
+      show f t = f t * _
+      rw [h]; simp
+  exact tendsto_nhds_unique h1 (h2.congr fun n => (hn n).symm)
+
+/-- `|r|²` as a density, `r(t) = (t + i)⁻¹`. -/
+noncomputable def rDensity (t : ℝ) : NNReal := ‖((t : ℂ) + I)⁻¹‖₊ ^ 2
+
+theorem measurable_rDensity : Measurable rDensity := by
+  unfold rDensity; fun_prop
+
+theorem rDensity_le_one (t : ℝ) : rDensity t ≤ 1 := by
+  rw [rDensity, ← NNReal.coe_le_coe, NNReal.coe_pow, coe_nnNorm, NNReal.coe_one]
+  exact pow_le_one₀ (norm_nonneg _) (norm_inv_ofReal_add_I_le_one t)
+
+/-- `μ_{r(H) y} = |r|² μ_y`. -/
+theorem spectralMeasure_rH (hH : IsSelfAdjoint H) (y : E) :
+    hH.spectralMeasure (hH.rH y) =
+      (hH.spectralMeasure y).withDensity fun t => (rDensity t : ℝ≥0∞) := by
+  have : IsFiniteMeasure ((hH.spectralMeasure y).withDensity fun t => (rDensity t : ℝ≥0∞)) := by
+    refine ⟨?_⟩
+    rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
+    calc ∫⁻ t, (rDensity t : ℝ≥0∞) ∂(hH.spectralMeasure y) ≤ ∫⁻ _, 1 ∂(hH.spectralMeasure y) :=
+          lintegral_mono fun t => ENNReal.coe_le_one_iff.mpr (rDensity_le_one t)
+      _ < ⊤ := by rw [lintegral_const, one_mul]; exact measure_lt_top _ _
+  refine Measure.ext_of_integral_eq_on_compactlySupported fun g => ?_
+  rw [integral_withDensity_eq_integral_smul measurable_rDensity]
+  apply Complex.ofReal_injective
+  have e : ⟪hH.rH y, hH.fc (ofRealC₀ g) (hH.rH y)⟫_ℂ =
+      ⟪y, (star hH.rH * hH.fc (ofRealC₀ g) * hH.rH) y⟫_ℂ := by
+    rw [← ContinuousLinearMap.adjoint_inner_right, ← ContinuousLinearMap.star_eq_adjoint]
+    rfl
+  rw [← hH.inner_fc_eq_integral, e, rH, ← hH.fc_star, ← hH.fc_mul, ← hH.fc_mul,
+    inner_fc_eq_integral_C₀, ← integral_complex_ofReal]
+  refine integral_congr_ae (Eventually.of_forall fun t => ?_)
+  change star (resolventFun t) * (g t : ℂ) * resolventFun t = _
+  rw [mul_comm (star _), mul_assoc, star_mul_self_eq_norm_sq]
+  show _ = ((rDensity t • g t : ℝ) : ℂ)
+  rw [NNReal.smul_def, smul_eq_mul, rDensity, NNReal.coe_pow, coe_nnNorm, resolventFun_apply]
+  push_cast
+  ring
+
+/-- Every `x ∈ dom H` is `r(H) ((H + i) x)`. -/
+theorem rH_add_I (hH : IsSelfAdjoint H) (x : H.domain) :
+    hH.rH (H x + I • (x : E)) = x := by
+  obtain ⟨x', hx', hHx'⟩ := hH.fc_resolvent_spec resolventFun resolventFun_apply
+    (H x + I • (x : E))
+  change hH.rH _ = _ at hx'
+  rw [hx']
+  set v : H.domain := x' - x
+  have h0 : H v + I • (v : E) = 0 := by
+    have hs : H v = H x' - H x := H.toFun.map_sub x' x
+    simp only [v, Submodule.coe_sub, smul_sub] at hs ⊢
+    rw [hs, sub_add_sub_comm, hHx', sub_self]
+  have := hH.mul_norm_le (c := I) Complex.I_re (l := 1) zero_le_one v
+  have e : ((1 : ℝ) : ℂ) • (v : E) - I • H v = (-I) • (H v + I • (v : E)) := by
+    rw [smul_add, smul_smul, neg_mul, I_mul_I, neg_neg, one_smul, Complex.ofReal_one, one_smul,
+      neg_smul]; abel
+  rw [e, h0, smul_zero, norm_zero, one_mul] at this
+  have hv : (v : E) = 0 := norm_le_zero_iff.mp this
+  simp only [v, Submodule.coe_sub] at hv
+  exact (sub_eq_zero.mp hv)
+
+/-- The bounded continuous function `s(t) = t / (t + i)`. -/
+noncomputable def sBCF : ℝ →ᵇ ℂ := 1 + (-I) • resolventFun.toBCF
+
+theorem sBCF_apply (t : ℝ) : sBCF t = (t : ℂ) * ((t : ℂ) + I)⁻¹ := by
+  change 1 + (-I) * ((t : ℂ) + I)⁻¹ = _
+  have h := ofReal_add_I_ne_zero t
+  field_simp
+  ring
+
+theorem fb_sBCF (hH : IsSelfAdjoint H) : hH.fb sBCF = 1 - I • hH.rH := by
+  rw [sBCF, fb_add, fb_one, fb_smul, fb_toBCF, rH, neg_smul, ← sub_eq_add_neg]
+
+theorem H_eq_fb (hH : IsSelfAdjoint H) (x : H.domain) :
+    H x = hH.fb sBCF (H x + I • (x : E)) := by
+  rw [fb_sBCF, _root_.sub_apply, one_apply_eq_self, _root_.smul_apply, rH_add_I]
+  abel
+
+theorem norm_fb_apply_sq (hH : IsSelfAdjoint H) (f : ℝ →ᵇ ℂ) (y : E) :
+    ((‖hH.fb f y‖ ^ 2 : ℝ) : ℂ) = ∫ t, ((‖f t‖ ^ 2 : ℝ) : ℂ) ∂(hH.spectralMeasure y) := by
+  have e : ⟪hH.fb f y, hH.fb f y⟫_ℂ = ⟪y, hH.fb (star f * f) y⟫_ℂ := by
+    rw [fb_mul, ← fb_star, ← ContinuousLinearMap.adjoint_inner_right,
+      ← ContinuousLinearMap.star_eq_adjoint]
+    rfl
+  have e2 : ((‖hH.fb f y‖ ^ 2 : ℝ) : ℂ) = ⟪hH.fb f y, hH.fb f y⟫_ℂ := by
+    rw [inner_self_eq_norm_sq_to_K]; push_cast; rfl
+  rw [e2, e, inner_fb_eq_integral]
+  refine integral_congr_ae (Eventually.of_forall fun t => ?_)
+  change star (f t) * f t = _
+  rw [star_mul_self_eq_norm_sq]
+
+theorem rDensity_mul_sq_le_one (t : ℝ) : (rDensity t : ℝ) * t ^ 2 ≤ 1 := by
+  have h := norm_mul_inv_ofReal_add_I_le_one t
+  rw [rDensity, NNReal.coe_pow, coe_nnNorm]
+  have : (|t| * ‖((t : ℂ) + I)⁻¹‖) ^ 2 ≤ 1 := pow_le_one₀ (by positivity) h
+  rw [mul_pow, sq_abs] at this
+  linarith
+
+theorem norm_sBCF_sq (t : ℝ) : ‖sBCF t‖ ^ 2 = (rDensity t : ℝ) * t ^ 2 := by
+  rw [sBCF_apply, norm_mul, Complex.norm_real, mul_pow, Real.norm_eq_abs, sq_abs, rDensity,
+    NNReal.coe_pow, coe_nnNorm, mul_comm]
+
+/-- **Spectral theorem, domain**: for `x ∈ dom H`, `t²` is `μₓ`-integrable and
+`‖H x‖² = ∫ t² dμₓ`. -/
+theorem norm_map_sq_eq_integral (hH : IsSelfAdjoint H) (x : H.domain) :
+    Integrable (fun t : ℝ => t ^ 2) (hH.spectralMeasure x) ∧
+      ‖H x‖ ^ 2 = ∫ t, t ^ 2 ∂(hH.spectralMeasure x) := by
+  set y := H x + I • (x : E)
+  have hμ : hH.spectralMeasure x = (hH.spectralMeasure y).withDensity
+      fun t => (rDensity t : ℝ≥0∞) := by
+    rw [← hH.spectralMeasure_rH, hH.rH_add_I]
+  refine ⟨?_, ?_⟩
+  · rw [hμ, integrable_withDensity_iff_integrable_smul measurable_rDensity]
+    refine Integrable.of_bound
+      (measurable_rDensity.smul (measurable_id.pow_const 2)).aestronglyMeasurable 1
+      (Eventually.of_forall fun t => ?_)
+    rw [NNReal.smul_def, smul_eq_mul, Real.norm_of_nonneg (by positivity)]
+    exact rDensity_mul_sq_le_one t
+  · apply Complex.ofReal_injective
+    rw [hμ, integral_withDensity_eq_integral_smul measurable_rDensity, hH.H_eq_fb,
+      norm_fb_apply_sq, ← integral_complex_ofReal]
+    refine integral_congr_ae (Eventually.of_forall fun t => ?_)
+    show ((‖sBCF t‖ ^ 2 : ℝ) : ℂ) = ((rDensity t • t ^ 2 : ℝ) : ℂ)
+    rw [norm_sBCF_sq, NNReal.smul_def, smul_eq_mul]
+
+/-- **Spectral theorem, expectation**: for `x ∈ dom H`, `⟪x, H x⟫ = ∫ t dμₓ`. -/
+theorem inner_map_eq_integral (hH : IsSelfAdjoint H) (x : H.domain) :
+    ⟪(x : E), H x⟫_ℂ = ((∫ t, t ∂(hH.spectralMeasure x) : ℝ) : ℂ) := by
+  set y := H x + I • (x : E)
+  have hμ : hH.spectralMeasure x = (hH.spectralMeasure y).withDensity
+      fun t => (rDensity t : ℝ≥0∞) := by
+    rw [← hH.spectralMeasure_rH, hH.rH_add_I]
+  have e : ⟪(x : E), H x⟫_ℂ = ⟪y, hH.fb (star resolventFun.toBCF * sBCF) y⟫_ℂ := by
+    have e1 : ⟪(x : E), H x⟫_ℂ = ⟪hH.rH y, hH.fb sBCF y⟫_ℂ := by
+      rw [hH.rH_add_I x, ← hH.H_eq_fb x]
+    rw [e1, ← ContinuousLinearMap.adjoint_inner_right, ← ContinuousLinearMap.star_eq_adjoint,
+      ← mul_apply_eq_comp, rH, ← fb_toBCF, fb_star, ← fb_mul]
+  rw [e, inner_fb_eq_integral, hμ, integral_withDensity_eq_integral_smul measurable_rDensity,
+    ← integral_complex_ofReal]
+  refine integral_congr_ae (Eventually.of_forall fun t => ?_)
+  change star (resolventFun t) * sBCF t = ((rDensity t • t : ℝ) : ℂ)
+  rw [sBCF_apply, resolventFun_apply, ← mul_assoc, mul_comm (star _), mul_assoc,
+    star_mul_self_eq_norm_sq, NNReal.smul_def, smul_eq_mul, rDensity, NNReal.coe_pow, coe_nnNorm]
+  push_cast
+  ring
+
+/-- `pₙ(t) = (t + i) gₙ(t)`, compactly supported. -/
+noncomputable def pCut (n : ℕ) : C₀(ℝ, ℂ) where
+  toFun := fun t : ℝ => ((t : ℂ) + I) * (cutoff n t : ℂ)
+  continuous_toFun := by fun_prop
+  zero_at_infty' := by
+    have hc : HasCompactSupport fun t : ℝ => ((t : ℂ) + I) * (cutoff n t : ℂ) :=
+      ((cutoff n).hasCompactSupport.comp_left Complex.ofReal_zero).mul_left
+    exact hc.is_zero_at_infty
+
+theorem pCut_apply (n : ℕ) (t : ℝ) : pCut n t = ((t : ℂ) + I) * (cutoff n t : ℂ) := rfl
+
+theorem norm_fc_apply_sq (hH : IsSelfAdjoint H) (q : C₀(ℝ, ℂ)) (x : E) :
+    ‖hH.fc q x‖ ^ 2 = ∫ t, ‖q t‖ ^ 2 ∂(hH.spectralMeasure x) := by
+  apply Complex.ofReal_injective
+  rw [← fb_toBCF, norm_fb_apply_sq, integral_complex_ofReal]
+  rfl
+
+theorem rH_fc_pCut (hH : IsSelfAdjoint H) (n : ℕ) (x : E) :
+    hH.rH (hH.fc (pCut n) x) = hH.fc (ofRealC₀ (cutoff n)) x := by
+  rw [rH, ← mul_apply_eq_comp, ← hH.fc_mul]
+  congr 2
+  ext t
+  change ((t : ℂ) + I)⁻¹ * (((t : ℂ) + I) * (cutoff n t : ℂ)) = (cutoff n t : ℂ)
+  rw [← mul_assoc, inv_mul_cancel₀ (ofReal_add_I_ne_zero t), one_mul]
+
+theorem norm_ofReal_add_I_sq (t : ℝ) : ‖(t : ℂ) + I‖ ^ 2 = t ^ 2 + 1 := by
+  rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]; simp; ring
+
+/-- **Spectral theorem, domain (converse)**: if `∫ t² dμₓ < ∞` then `x ∈ dom H`. -/
+theorem mem_domain_of_integrable (hH : IsSelfAdjoint H) (x : E)
+    (h : Integrable (fun t : ℝ => t ^ 2) (hH.spectralMeasure x)) : x ∈ H.domain := by
+  set μ := hH.spectralMeasure x
+  have hw : Integrable (fun t : ℝ => t ^ 2 + 1) μ := h.add (integrable_const _)
+  set y : ℕ → E := fun n => hH.fc (pCut n) x
+  set d : ℕ → ℝ := fun n => ∫ t, (t ^ 2 + 1) * (1 - cutoff n t) ^ 2 ∂μ
+  have hc01 := cutoff_mem
+  have hsq : ∀ n t, (1 - cutoff n t) ^ 2 ≤ 1 := fun n t => by
+    have := hc01 n t; nlinarith
+  have hint : ∀ n, Integrable (fun t => (t ^ 2 + 1) * (1 - cutoff n t) ^ 2) μ := fun n =>
+    hw.mono' ((by fun_prop : Continuous fun t : ℝ => (t ^ 2 + 1) * (1 - cutoff n t) ^ 2)
+      |>.aestronglyMeasurable) (Eventually.of_forall fun t => by
+        rw [Real.norm_of_nonneg (by positivity)]
+        exact mul_le_of_le_one_right (by positivity) (hsq n t))
+  have hd : Tendsto d atTop (𝓝 0) := by
+    have := tendsto_integral_of_dominated_convergence (μ := μ) (f := fun _ => (0 : ℝ))
+      (fun t => t ^ 2 + 1)
+      (fun n => (hint n).aestronglyMeasurable) hw
+      (fun n => Eventually.of_forall fun t => by
+        rw [Real.norm_of_nonneg (by positivity)]
+        exact mul_le_of_le_one_right (by positivity) (hsq n t))
+      (Eventually.of_forall fun t => tendsto_const_nhds.congr'
+        ((eventually_cutoff_eq_one t).mono fun n h => by simp [h]))
+    simpa using this
+  have hdist : ∀ n m, dist (y n) (y m) ^ 2 ≤ 2 * d n + 2 * d m := by
+    intro n m
+    rw [dist_eq_norm]
+    show ‖hH.fc (pCut n) x - hH.fc (pCut m) x‖ ^ 2 ≤ _
+    rw [← _root_.sub_apply, ← hH.fc_sub, norm_fc_apply_sq]
+    rw [← integral_const_mul, ← integral_const_mul, ← integral_add ((hint n).const_mul _)
+      ((hint m).const_mul _)]
+    refine integral_mono_of_nonneg (Eventually.of_forall fun t => by positivity)
+      (((hint n).const_mul _).add ((hint m).const_mul _)) (Eventually.of_forall fun t => ?_)
+    change ‖pCut n t - pCut m t‖ ^ 2 ≤ _
+    rw [pCut_apply, pCut_apply, ← mul_sub, norm_mul, mul_pow, norm_ofReal_add_I_sq,
+      ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs, sq_abs]
+    have : (cutoff n t - cutoff m t) ^ 2 ≤
+        2 * (1 - cutoff n t) ^ 2 + 2 * (1 - cutoff m t) ^ 2 := by
+      nlinarith [sq_nonneg (cutoff n t + cutoff m t - 2)]
+    have hp : (0 : ℝ) ≤ t ^ 2 + 1 := by positivity
+    nlinarith
+  have hcauchy : CauchySeq y := by
+    rw [Metric.cauchySeq_iff']
+    intro ε hε
+    obtain ⟨N, hN⟩ :=
+      (hd.eventually (gt_mem_nhds (by positivity : 0 < ε ^ 2 / 4))).exists_forall_of_atTop
+    refine ⟨N, fun n hn => ?_⟩
+    have h1 := hdist n N
+    have h2 := hN n hn
+    have h3 := hN N le_rfl
+    have : dist (y n) (y N) ^ 2 < ε ^ 2 := by linarith
+    exact (pow_lt_pow_iff_left₀ dist_nonneg hε.le two_ne_zero).mp this
+  obtain ⟨Y, hY⟩ := cauchySeq_tendsto_of_complete hcauchy
+  have hrY : hH.rH Y = x := by
+    have h1 := (hH.rH.continuous.tendsto Y).comp hY
+    have h2 : Tendsto (fun n => hH.rH (y n)) atTop (𝓝 x) :=
+      (hH.tendsto_fc_cutoff x).congr fun n => (hH.rH_fc_pCut n x).symm
+    exact tendsto_nhds_unique h1 h2
+  obtain ⟨x', hx', -⟩ := hH.fc_resolvent_spec resolventFun resolventFun_apply Y
+  change hH.rH Y = _ at hx'
+  rw [← hrY, hx']
+  exact x'.2
 
 end IsSelfAdjoint

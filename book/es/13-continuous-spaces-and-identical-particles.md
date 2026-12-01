@@ -291,9 +291,16 @@ $E(\mathbb R) = 1$, y
 $$\langle\psi, E(A)\psi\rangle = \mu_\psi(A).$$
 
 Es la regla de Born para un observable de espectro continuo: en el estado $\psi$, la energía
-está en $A$ con probabilidad $\mu_\psi(A)$, y $\mu_\psi$ es una medida de probabilidad. Con
-esto queda completo, en el proyecto, el teorema espectral para operadores autoadjuntos no
-acotados. La organización de las pruebas por transferencia de unicidad es nuestra; el teorema es
+está en $A$ con probabilidad $\mu_\psi(A)$, y $\mu_\psi$ es una medida de probabilidad. Por último, $H$ mismo es $\int\lambda\,dE(\lambda)$: un vector $x$ está en el dominio de $H$
+exactamente cuando $\int\lambda^2\,d\mu_x < \infty$, y entonces
+
+$$\|Hx\|^2 = \int\lambda^2\,d\mu_x, \qquad \langle x, Hx\rangle = \int\lambda\,d\mu_x$$
+
+(`IsSelfAdjoint.mem_domain_of_integrable`, `norm_map_sq_eq_integral`,
+`inner_map_eq_integral`), así que la energía media es la media de $\mu_x$. El paso clave es
+$\mu_{r(H)y} = |r|^2\mu_y$ con $r(\lambda) = (\lambda+i)^{-1}$, porque todo vector del dominio es
+$r(H)y$. Con esto queda completo, en el proyecto, el teorema espectral para operadores
+autoadjuntos no acotados (para $\varphi$ reales en el cálculo de Borel). La organización de las pruebas por transferencia de unicidad es nuestra; el teorema es
 de von Neumann (1930).
 
 ## Operadores densidad en dimensión infinita
