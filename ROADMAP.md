@@ -160,10 +160,12 @@ each item is in parentheses.
 
 ### II.2 Infrastructure for infinite dimensions (in `ForMathlib/`, to be upstreamed)
 - [ ] Spectral measures; the spectral theorem for unbounded self-adjoint operators
-- [ ] Stone's theorem: strongly continuous unitary groups ↔ self-adjoint generators.
-      Easy half done: the generator of a semigroup of isometries is skew-symmetric
-      (`StronglyContSemigroup.inner_generator_add_inner_generator`); self-adjointness and
-      the converse are open
+- [x] Stone's theorem, hard half: a self-adjoint `H` generates unitaries `U t = exp(−itH)`
+      with generator `−iH` (`ForMathlib/Analysis/Stone`,
+      `StronglyContSemigroup.exists_unitary_of_isSelfAdjoint`), via Hille–Yosida
+- [ ] Stone's theorem, converse: the generator of a unitary group is `−i` times a
+      self-adjoint operator. Done so far: it is skew-symmetric
+      (`StronglyContSemigroup.inner_generator_add_inner_generator`)
 - [x] Strongly continuous (C₀) semigroups, basics (`ForMathlib/Analysis/StronglyContSemigroup`):
       exponential bound, continuity, `exp(tA)`, the generator and its commutation with `T t`
 - [x] C₀ semigroups: the generator is densely defined and closed

@@ -99,10 +99,22 @@ $\|e^{tA_\lambda}x - e^{tA_\mu}x\| \le t\,\|A_\lambda x - A_\mu x\|$, así que l
 exponenciales convergen; el límite es el semigrupo. Su generador extiende a $A$, y como
 $1 - A$ ya es sobreyectivo, no puede ser más grande.
 
-Los resultados son de manual; la formalización es nuestra. Todavía falta la mitad difícil
-del teorema de Stone (todo $H$ autoadjunto genera un grupo unitario), que es lo que necesita
-la representación de Born continua. Con Hille–Yosida ya probado, lo que queda para eso es
-mostrar que $\pm iH$ cumplen estas hipótesis cuando $H$ es autoadjunto.
+- **la mitad difícil del teorema de Stone** ([Stone, 1932]): si $H$ es autoadjunto,
+  entonces $-iH$ genera un semigrupo C₀ de **unitarios** $U(t) = e^{-itH}$
+  (`StronglyContSemigroup.exists_unitary_of_isSelfAdjoint`).
+
+La demostración de Stone pasa por Hille–Yosida. Para $c$ imaginario puro,
+$\|(\lambda - cH)x\| \ge \lambda\|x\|$, porque $\langle x, Hx\rangle$ es real. Entonces
+$\lambda - cH$ es inyectivo con rango cerrado ($H$ es cerrado), y el rango es denso: un
+vector ortogonal a él sería un autovector de $H^\dagger = H$ con autovalor no real.
+Hille–Yosida da entonces semigrupos de contracciones $U$ y $V$ generados por $-iH$ e $iH$.
+Una regla del producto muestra que $\tfrac{d}{dt}V(t)U(t)x = 0$, así que $V(t)U(t) = 1$, y
+del mismo modo $U(t)V(t) = 1$. Un operador invertible cuyo inverso también es una
+contracción preserva la norma, así que cada $U(t)$ es unitario.
+
+Los resultados son de manual; la formalización es nuestra. Todavía falta la recíproca
+completa de Stone (solo mostramos que el generador de un grupo unitario es antisimétrico,
+no que sea antiautoadjunto).
 
 ## Dos partículas idénticas
 
