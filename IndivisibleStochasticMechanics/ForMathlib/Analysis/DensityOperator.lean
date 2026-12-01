@@ -25,9 +25,18 @@ in the two bases. A **density operator** is a positive operator of trace one
   operators** `ρ ↦ ∑ Kᵢ ρ Kᵢ*` with `∑ Kᵢ* Kᵢ = 1` (`IsDensityOperator.kraus`), or with
   countably many, the sums converging strongly (`IsDensityOperator.kraus_hasSum`).
 
+## Trace class
+
+We take as **trace-class operators** the complex span of the positive operators with finite
+trace (`ContinuousLinearMap.traceClass`). For these the diagonal sum `∑ ⟪b i, T (b i)⟫`
+converges in every Hilbert basis to a value that does not depend on the basis
+(`ContinuousLinearMap.hasSum_trace`), which gives the trace as a linear functional
+(`ContinuousLinearMap.traceLM`). Density operators are trace class with trace one.
+
 ## Not yet here
 
-Trace-class operators that are not positive, and the trace as a linear functional.
+The equivalence with the usual definition (`tr √(T* T) < ∞`), which needs the polar
+decomposition, and the trace norm.
 -/
 
 @[expose] public section
@@ -35,7 +44,9 @@ Trace-class operators that are not positive, and the trace as a linear functiona
 open scoped InnerProductSpace ENNReal
 open Filter Topology
 
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+universe u
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
   {ι κ : Type*}
 
 namespace HilbertBasis
@@ -251,5 +262,89 @@ theorem IsDensityOperator.kraus_hasSum {ρ : E →L[ℂ] E} (h : IsDensityOperat
   simp only [traceIn, re_inner_eq_norm_sqrt_sq h.1]
   refine tsum_congr fun l => ?_
   rw [← (hK _).tsum_eq, ENNReal.ofReal_tsum_of_nonneg (fun i => by positivity) (hK _).summable]
+
+/-- For a positive operator with finite trace, the diagonal entries in any Hilbert basis
+sum to its trace. -/
+theorem hasSum_inner_of_nonneg {P : E →L[ℂ] E} (hP : 0 ≤ P) (hfin : traceENN P ≠ ∞)
+    {ι : Type*} (b : HilbertBasis ι ℂ E) :
+    HasSum (fun i => ⟪b i, P (b i)⟫_ℂ) ((traceENN P).toReal : ℂ) := by
+  have hnn : ∀ i, 0 ≤ (⟪b i, P (b i)⟫_ℂ).re := fun i => by
+    rw [re_inner_eq_norm_sqrt_sq hP]; positivity
+  have hreal : ∀ i, ⟪b i, P (b i)⟫_ℂ = ((⟪b i, P (b i)⟫_ℂ).re : ℂ) := fun i => by
+    have hsa : IsSelfAdjoint P := hP.isSelfAdjoint
+    have := (nonneg_iff_isPositive.mp hP).1 (b i) (b i)
+    refine Complex.ext rfl ?_
+    simp only [Complex.ofReal_im]
+    have h2 : ⟪b i, P (b i)⟫_ℂ = starRingEnd ℂ ⟪b i, P (b i)⟫_ℂ := by
+      rw [inner_conj_symm]; exact this.symm
+    have := congrArg Complex.im h2
+    simp only [Complex.conj_im] at this
+    linarith
+  have h1 : ∑' i, ENNReal.ofReal (⟪b i, P (b i)⟫_ℂ).re = traceENN P :=
+    (traceENN_eq_traceIn hP b).symm
+  have hs := ENNReal.summable_toReal (f := fun i => ENNReal.ofReal (⟪b i, P (b i)⟫_ℂ).re)
+    (by rw [h1]; exact hfin)
+  simp only [ENNReal.toReal_ofReal (hnn _)] at hs
+  have hr : HasSum (fun i => (⟪b i, P (b i)⟫_ℂ).re) (traceENN P).toReal := by
+    convert hs.hasSum using 1
+    rw [← h1, ENNReal.tsum_toReal_eq (fun _ => ENNReal.ofReal_ne_top)]
+    simp only [ENNReal.toReal_ofReal (hnn _)]
+  have hc := hr.mapL Complex.ofRealCLM
+  simp only [Complex.ofRealCLM_apply] at hc
+  convert hc using 1
+  funext i
+  exact hreal i
+
+variable (E) in
+/-- **Trace-class operators**: the span of the positive operators with finite trace. -/
+def traceClass : Submodule ℂ (E →L[ℂ] E) :=
+  Submodule.span ℂ {P | 0 ≤ P ∧ traceENN P ≠ ∞}
+
+/-- For a trace-class operator the diagonal sum converges in every Hilbert basis, to a value
+that does not depend on the basis. -/
+theorem exists_hasSum_inner {T : E →L[ℂ] E} (hT : T ∈ traceClass E) :
+    ∃ t : ℂ, ∀ (ι : Type u) (b : HilbertBasis ι ℂ E), HasSum (fun i => ⟪b i, T (b i)⟫_ℂ) t := by
+  induction hT using Submodule.span_induction with
+  | mem P hP => exact ⟨_, fun ι b => hasSum_inner_of_nonneg hP.1 hP.2 b⟩
+  | zero => exact ⟨0, fun ι b => by simp⟩
+  | add S T _ _ hS hT =>
+    obtain ⟨s, hs⟩ := hS; obtain ⟨t, ht⟩ := hT
+    exact ⟨s + t, fun ι b => by simpa [inner_add_right] using (hs ι b).add (ht ι b)⟩
+  | smul c T _ hT =>
+    obtain ⟨t, ht⟩ := hT
+    exact ⟨c * t, fun ι b => by simpa [inner_smul_right] using (ht ι b).mul_left c⟩
+
+/-- The **trace** of an operator, `∑ ⟪b i, T (b i)⟫` in a chosen Hilbert basis; meaningful for
+trace-class `T`. -/
+noncomputable def trace (T : E →L[ℂ] E) : ℂ :=
+  ∑' i, ⟪someHilbertBasis E i, T (someHilbertBasis E i)⟫_ℂ
+
+/-- The trace of a trace-class operator can be computed in any Hilbert basis. -/
+theorem hasSum_trace {T : E →L[ℂ] E} (hT : T ∈ traceClass E) {ι : Type u}
+    (b : HilbertBasis ι ℂ E) : HasSum (fun i => ⟪b i, T (b i)⟫_ℂ) (trace T) := by
+  obtain ⟨t, ht⟩ := exists_hasSum_inner hT
+  rw [trace, (ht _ (someHilbertBasis E)).tsum_eq]
+  exact ht ι b
+
+/-- The trace as a **linear functional** on trace-class operators. -/
+noncomputable def traceLM : traceClass E →ₗ[ℂ] ℂ where
+  toFun T := trace (T : E →L[ℂ] E)
+  map_add' S T := by
+    have h := (hasSum_trace S.2 (someHilbertBasis E)).add (hasSum_trace T.2 (someHilbertBasis E))
+    refine (hasSum_trace (S + T).2 (someHilbertBasis E)).unique ?_
+    simpa [inner_add_right] using h
+  map_smul' c T := by
+    have h := (hasSum_trace T.2 (someHilbertBasis E)).mul_left c
+    refine (hasSum_trace (c • T).2 (someHilbertBasis E)).unique ?_
+    simpa [inner_smul_right] using h
+
+/-- Density operators are trace class, with trace one. -/
+theorem IsDensityOperator.mem_traceClass {ρ : E →L[ℂ] E} (h : IsDensityOperator ρ) :
+    ρ ∈ traceClass E ∧ trace ρ = 1 := by
+  have hm : ρ ∈ traceClass E := Submodule.subset_span ⟨h.1, by rw [h.2]; exact ENNReal.one_ne_top⟩
+  refine ⟨hm, ?_⟩
+  have := (hasSum_trace hm (someHilbertBasis E)).unique
+    (hasSum_inner_of_nonneg h.1 (by rw [h.2]; exact ENNReal.one_ne_top) _)
+  rw [this, h.2]; simp
 
 end ContinuousLinearMap

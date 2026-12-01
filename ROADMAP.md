@@ -177,8 +177,10 @@ each item is in parentheses.
       of a positive operator is basis-independent, the Born rule in any basis, and unitary
       channels and channels with finitely or countably many Kraus operators preserve density
       operators
-- [ ] General trace-class operators (not necessarily positive) and the trace as a linear
-      functional on Hilbert spaces
+- [x] Trace-class operators (the span of positive operators with finite trace) and the trace
+      as a basis-independent linear functional (`ForMathlib/Analysis/DensityOperator`)
+- [ ] Equivalence with the usual definition `tr √(T* T) < ∞` (needs the polar decomposition)
+      and the trace norm
 
 ### II.3 Infinite dimensions, physics
 

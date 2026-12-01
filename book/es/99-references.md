@@ -42,6 +42,8 @@
   en inglés: *Mathematical Foundations of Quantum Mechanics* (Princeton, 1955; nueva edición
   2018), [doi:10.1515/9781400889921](https://doi.org/10.1515/9781400889921). El modelo de
   medición ideal (cap. VI).
+- M. Reed y B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+  edición revisada (Academic Press, 1980). Los operadores de clase de traza (§VI.6).
 - I. I. Rabi, *Space Quantization in a Gyrating Magnetic Field*, Phys. Rev. 51, 652 (1937),
   [doi:10.1103/PhysRev.51.652](https://doi.org/10.1103/PhysRev.51.652). Las oscilaciones de
   Rabi.
@@ -220,7 +222,8 @@ proyecto, de Andrés D'Ambrosio, son estos:
   Slater de $N$ fermiones y de permanentes de $N$ bosones;
   lo básico de los semigrupos C₀, las dos mitades de Hille–Yosida para contracciones y el
   teorema de Stone en ambas direcciones y los operadores densidad con una traza independiente
-  de la base en `ForMathlib/`.
+  de la base en `ForMathlib/`; la definición de la clase de traza como el subespacio generado
+  por los operadores positivos de traza finita es nuestra.
   El formalismo de núcleos es de Mathlib, la visión de las partículas idénticas desde el
   espacio de configuraciones es de Leinaas y Myrheim, y las amplitudes son de manual.
 - **La exposición:** el curso en sí, su organización, sus ejercicios y sus discusiones.

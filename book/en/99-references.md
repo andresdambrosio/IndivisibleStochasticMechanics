@@ -41,6 +41,8 @@
   edition: *Mathematical Foundations of Quantum Mechanics* (Princeton, 1955; new edition
   2018), [doi:10.1515/9781400889921](https://doi.org/10.1515/9781400889921). The ideal
   measurement model (ch. VI).
+- M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+  revised edition (Academic Press, 1980). Trace-class operators (§VI.6).
 - I. I. Rabi, *Space Quantization in a Gyrating Magnetic Field*, Phys. Rev. 51, 652 (1937),
   [doi:10.1103/PhysRev.51.652](https://doi.org/10.1103/PhysRev.51.652). Rabi
   oscillations.
@@ -215,7 +217,8 @@ contributions, by Andrés D'Ambrosio, are these:
   spaces; the stochasticity of the two-boson and two-fermion processes, and of the $N$-fermion
   Slater and $N$-boson permanent processes; the basics of C₀
   semigroups, both halves of Hille–Yosida for contractions, Stone's theorem
-  in both directions, and density operators with a basis-independent trace in `ForMathlib/`. The kernel
+  in both directions, and density operators with a basis-independent trace in `ForMathlib/`; the
+  definition of trace class as the span of positive operators with finite trace is ours. The kernel
   formalism is Mathlib's, the configuration-space view of identical particles is Leinaas and
   Myrheim's, and the amplitudes are textbook.
 - **The exposition:** the course itself, its organization, its exercises and its

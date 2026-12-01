@@ -229,8 +229,15 @@ $\langle e_i, \rho e_i\rangle$ son probabilidades (`IsDensityOperator.hasSum_re_
 (`IsDensityOperator.conj_unitary`), y también los canales con finitos operadores de Kraus,
 $\rho \mapsto \sum_i K_i \rho K_i^*$ con $\sum_i K_i^* K_i = 1$ (`IsDensityOperator.kraus`,
 Kraus, 1971), incluso con numerables operadores de Kraus y sumas que convergen
-puntualmente (`IsDensityOperator.kraus_hasSum`). Todavía faltan los operadores de traza no
-positivos.
+puntualmente (`IsDensityOperator.kraus_hasSum`). 
+Para operadores que no son positivos tomamos como **clase de traza** el subespacio complejo
+generado por los operadores positivos de traza finita (`ContinuousLinearMap.traceClass`; esta
+elección de definición es nuestra). Para esos $T$ la suma $\sum_i \langle e_i, T e_i\rangle$
+converge en toda base al mismo número (`ContinuousLinearMap.hasSum_trace`): vale para cada
+generador positivo y pasa a las combinaciones lineales. Eso da la traza como funcional lineal
+(`ContinuousLinearMap.traceLM`). La definición de los libros pide $\operatorname{tr}|T| < \infty$
+con $|T| = \sqrt{T^*T}$ [Reed y Simon, 1980, §VI.6]; probar que ambas definiciones coinciden
+necesita la descomposición polar, que todavía falta.
 
 ## Lo que todavía falta
 

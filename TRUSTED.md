@@ -168,6 +168,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.someHilbertBasis` | a chosen Hilbert basis of `E` | — | auxiliary (choice) | ⏳ |
 | `ContinuousLinearMap.traceENN` | the trace of a positive operator, in `[0, ∞]` | standard | computed in `someHilbertBasis`; basis-independent for `ρ ≥ 0` (`traceIn_eq`) | ⏳ |
 | `ContinuousLinearMap.IsDensityOperator` | a density operator: `0 ≤ ρ` and trace one | von Neumann (1932) | Hilbert space of any dimension | ⏳ |
+| `ContinuousLinearMap.traceClass` | trace-class operators: the complex span of positive operators with finite trace | von Neumann (1932) | **definition chosen here**; equivalence with `tr √(T*T) < ∞` not yet proved | ⏳ |
+| `ContinuousLinearMap.trace` | `∑ ⟪b i, T (b i)⟫` in a chosen Hilbert basis | standard | meaningful for trace-class `T` | ⏳ |
+| `ContinuousLinearMap.traceLM` | the trace as a linear functional on trace-class operators | standard | | ⏳ |
 
 ## Main theorems
 
@@ -286,6 +289,8 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.IsDensityOperator.conj_unitary` | unitary channels `ρ ↦ U ρ U*` preserve density operators | standard | general channels not yet | ⏳ |
 | `ContinuousLinearMap.IsDensityOperator.kraus` | channels with finitely many Kraus operators (`∑ Kᵢ* Kᵢ = 1`) preserve density operators | Kraus (1971) | infinitely many Kraus operators not yet | ⏳ |
 | `ContinuousLinearMap.IsDensityOperator.kraus_hasSum` | channels with countably many Kraus operators (`∑ ‖Kᵢ v‖² = ‖v‖²`, `σ = ∑ Kᵢ ρ Kᵢ*` strongly) preserve density operators | Kraus (1971) | sums converge pointwise (strong topology) | ⏳ |
+| `ContinuousLinearMap.hasSum_trace` | for trace-class `T` the diagonal sum converges in every Hilbert basis to `trace T` | standard | basis independence | ⏳ |
+| `ContinuousLinearMap.IsDensityOperator.mem_traceClass` | density operators are trace class with trace one | standard | | ⏳ |
 
 ## References
 

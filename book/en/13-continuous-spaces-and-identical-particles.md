@@ -218,7 +218,15 @@ $\rho \mapsto U\rho U^*$ preserve density operators (`IsDensityOperator.conj_uni
 channels with finitely many Kraus operators, $\rho \mapsto \sum_i K_i \rho K_i^*$ with
 $\sum_i K_i^* K_i = 1$ (`IsDensityOperator.kraus`, Kraus, 1971), including countably many
 Kraus operators with the sums converging pointwise (`IsDensityOperator.kraus_hasSum`).
-Trace-class operators that are not positive are still missing.
+
+For operators that are not positive we take as **trace class** the complex span of the
+positive operators with finite trace (`ContinuousLinearMap.traceClass`; this choice of
+definition is ours). For such $T$ the sum $\sum_i \langle e_i, T e_i\rangle$ converges in every
+basis to the same number (`ContinuousLinearMap.hasSum_trace`): it holds for each positive
+generator and passes to linear combinations. This gives the trace as a linear functional
+(`ContinuousLinearMap.traceLM`). The textbook definition asks that $\operatorname{tr}|T| < \infty$
+with $|T| = \sqrt{T^*T}$ [Reed and Simon, 1980, §VI.6]; proving that both definitions agree needs
+the polar decomposition, which is still missing.
 
 ## What is still missing
 
