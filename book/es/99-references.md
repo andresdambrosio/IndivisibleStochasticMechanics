@@ -134,6 +134,11 @@
   Caminatas cuánticas quirales: fases en las aristas, libertad de gauge e invariantes de
   lazo.
 
+- **[Stone, 1932]** M. H. Stone, *On one-parameter unitary groups in Hilbert space*, Ann.
+  Math. 33, 643 (1932). Grupos unitarios y generadores autoadjuntos (capítulo 13).
+- **[Engel y Nagel, 2000]** K.-J. Engel y R. Nagel, *One-Parameter Semigroups for Linear
+  Evolution Equations* (Springer, 2000). Semigrupos C₀ y sus generadores (capítulo 13).
+
 ## Partículas idénticas
 
 - **[Leinaas y Myrheim, 1977]** J. M. Leinaas y J. Myrheim, *On the theory of identical
@@ -206,7 +211,8 @@ proyecto, de Andrés D'Ambrosio, son estos:
   Lüders, Wigner) es estándar; solo la formalizamos.
 - **Espacios continuos y partículas idénticas, primeros pasos** (capítulo 13): los procesos
   con núcleos y la demostración de que sus eventos de división coinciden con los matriciales
-  en espacios finitos; la estocasticidad de los procesos de dos bosones y de dos fermiones.
+  en espacios finitos; la estocasticidad de los procesos de dos bosones y de dos fermiones;
+  lo básico de los semigrupos C₀ y la mitad fácil del teorema de Stone en `ForMathlib/`.
   El formalismo de núcleos es de Mathlib, la visión de las partículas idénticas desde el
   espacio de configuraciones es de Leinaas y Myrheim, y las amplitudes son de manual.
 - **La exposición:** el curso en sí, su organización, sus ejercicios y sus discusiones.

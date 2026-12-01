@@ -132,6 +132,11 @@
   breaking*, Sci. Rep. 3, 2361 (2013), [arXiv:1208.4049](https://arxiv.org/abs/1208.4049).
   Chiral quantum walks: edge phases, gauge freedom and loop invariants.
 
+- **[Stone, 1932]** M. H. Stone, *On one-parameter unitary groups in Hilbert space*, Ann.
+  Math. 33, 643 (1932). Unitary groups and self-adjoint generators (chapter 13).
+- **[Engel and Nagel, 2000]** K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear
+  Evolution Equations* (Springer, 2000). C₀ semigroups and their generators (chapter 13).
+
 ## Identical particles
 
 - **[Leinaas and Myrheim, 1977]** J. M. Leinaas and J. Myrheim, *On the theory of identical
@@ -202,7 +207,8 @@ contributions, by Andrés D'Ambrosio, are these:
   standard; we only formalize it.
 - **Continuous spaces and identical particles, first steps** (chapter 13): kernel
   processes and the proof that their division events agree with the matrix ones on finite
-  spaces; the stochasticity of the two-boson and two-fermion processes. The kernel
+  spaces; the stochasticity of the two-boson and two-fermion processes; the basics of C₀
+  semigroups and the easy half of Stone's theorem in `ForMathlib/`. The kernel
   formalism is Mathlib's, the configuration-space view of identical particles is Leinaas and
   Myrheim's, and the amplitudes are textbook.
 - **The exposition:** the course itself, its organization, its exercises and its

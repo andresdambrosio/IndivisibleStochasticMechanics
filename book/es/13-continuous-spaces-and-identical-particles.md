@@ -1,7 +1,8 @@
 # 13. Espacios de configuraciones continuos y partículas idénticas
 
 > Código: `IndivisibleStochasticMechanics/Stochastic/Kernel.lean` y
-> `IndivisibleStochasticMechanics/Quantum/IdenticalParticles.lean`
+> `IndivisibleStochasticMechanics/Quantum/IdenticalParticles.lean`, con
+> `IndivisibleStochasticMechanics/ForMathlib/Analysis/StronglyContSemigroup.lean`
 
 Hasta ahora todos los espacios de configuraciones fueron finitos. Las partículas reales
 viven en $\mathbb R^3$, y las partículas reales de la misma especie no se pueden distinguir.
@@ -51,6 +52,33 @@ Lo que todavía falta en un continuo es el lado cuántico: escribir $\Gamma(t)$ 
 $|\Theta(t)|^2$ con $\Theta(t)$ un núcleo integral, la representación de Born continua. Eso
 necesita operadores unitarios sobre $L^2(\mathbb R^3)$ y sus generadores, que Mathlib todavía
 no tiene (Etapa II.2 de la hoja de ruta).
+
+## La evolución temporal en dimensión infinita
+
+> Código: `IndivisibleStochasticMechanics/ForMathlib/Analysis/StronglyContSemigroup.lean`
+
+Para $\Theta(t)$ sobre un continuo necesitamos $e^{-itH}$ con $H$ un operador **no acotado**,
+como $-\tfrac{1}{2m}\nabla^2 + V$. La serie de potencias de la exponencial ya no converge, y el
+reemplazo estándar es un **semigrupo fuertemente continuo (C₀)**: operadores acotados
+$T(t)$, $t \ge 0$, con $T(0) = 1$, $T(s+t) = T(s)T(t)$ y $T(t)x \to x$ cuando $t \to 0$ para
+cada vector $x$ ([Engel y Nagel, 2000]). Mathlib todavía no los tiene, así que los empezamos
+en `ForMathlib/`, escritos para llevarlos a Mathlib:
+
+- la **cota exponencial** $\|T(t)\| \le M e^{\omega t}$, por el principio de acotación uniforme
+  (`exists_norm_le_exp`);
+- $t \mapsto T(t)x$ es continua en todo $t$, no solo en $0$ (`continuous_apply`);
+- el **generador** $Ax = \lim_{h\to 0^+} (T(h)x - x)/h$, un operador no acotado definido en los
+  vectores donde el límite existe; $T(t)$ preserva ese dominio y conmuta con $A$
+  (`generator_apply_map`); para $A$ acotado, $e^{tA}$ es un semigrupo C₀ con generador $A$
+  (`ofBounded_generator`);
+- **la mitad fácil del teorema de Stone** ([Stone, 1932]): si cada $T(t)$ es una isometría,
+  entonces $\langle Ax, y\rangle + \langle x, Ay\rangle = 0$, así que $H = iA$ es simétrico
+  (`inner_generator_add_inner_generator`).
+
+Los resultados son de manual; la formalización es nuestra. Todavía faltan la densidad del
+dominio, el teorema de Hille–Yosida y la mitad difícil del teorema de Stone (todo $H$
+autoadjunto genera un grupo unitario), que es lo que necesita la representación de Born
+continua.
 
 ## Dos partículas idénticas
 

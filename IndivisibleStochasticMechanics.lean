@@ -26,6 +26,7 @@ public import IndivisibleStochasticMechanics.Quantum.Decoherence
 public import IndivisibleStochasticMechanics.Examples.DecoheredQubit
 public import IndivisibleStochasticMechanics.ForMathlib.Matrix.Stochastic
 public import IndivisibleStochasticMechanics.ForMathlib.Matrix.PosSemidef
+public import IndivisibleStochasticMechanics.ForMathlib.Analysis.StronglyContSemigroup
 public import IndivisibleStochasticMechanics.Quantum.Composite
 public import IndivisibleStochasticMechanics.Quantum.Bell
 public import IndivisibleStochasticMechanics.Quantum.IdenticalParticles

@@ -133,6 +133,11 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.boseMatrix` | two-boson transition probabilities on `Sym2 n` | standard | | ⏳ |
 | `ISM.fermiProcess` | the two-fermion process of a one-particle unitary family | — (this project) | | ⏳ |
 | `ISM.boseProcess` | the two-boson process of a one-particle unitary family | — (this project) | | ⏳ |
+| `StronglyContSemigroup` | a C₀ semigroup: bounded `T t` (`t ≥ 0`), `T 0 = 1`, `T (s + t) = T s * T t`, `T t x → x` as `t → 0` | Engel–Nagel (2000), ch. I | ForMathlib; time indexed by `ℝ≥0` | ⏳ |
+| `StronglyContSemigroup.ofBounded` | `exp(t A)` for a bounded operator `A` | standard | needs a `ℚ`-algebra instance on the operators, taken as an argument | ⏳ |
+| `StronglyContSemigroup.quot` | the difference quotient `(T h x − x) / h` | standard | auxiliary | ⏳ |
+| `StronglyContSemigroup.generatorDomain` | the `x` whose difference quotients converge as `h → 0⁺` | Engel–Nagel (2000), ch. II | | ⏳ |
+| `StronglyContSemigroup.generator` | the generator `A x = lim (T h x − x) / h`, as a `LinearPMap` | Engel–Nagel (2000), ch. II | value via `limUnder`; meaningful on the domain | ⏳ |
 
 ## Main theorems
 
@@ -232,6 +237,10 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.KernelProcess.translation_isDivisible` | uniform motion on `ℝ` is divisible | — | | ⏳ |
 | `ISM.fermiMatrix_mem_colStochastic` | the two-fermion matrix of a unitary is stochastic | — (this project) | | ⏳ |
 | `ISM.boseMatrix_mem_colStochastic` | the two-boson matrix of a unitary is stochastic | — (this project) | | ⏳ |
+| `StronglyContSemigroup.exists_norm_le_exp` | `‖T t‖ ≤ M e^{ω t}` | Engel–Nagel (2000), ch. I | | ⏳ |
+| `StronglyContSemigroup.continuous_apply` | `t ↦ T t x` is continuous | Engel–Nagel (2000), ch. I | | ⏳ |
+| `StronglyContSemigroup.ofBounded_generator` | the generator of `exp(t A)` is `A`, on the whole space | standard | | ⏳ |
+| `StronglyContSemigroup.inner_generator_add_inner_generator` | **the generator of isometries is skew-symmetric**, so `H = iA` is symmetric | Stone (1932), easy half | | ⏳ |
 
 ## References
 
@@ -258,3 +267,4 @@ exists, and that it says what we cite it for).
 | Benatti, Chruściński, Nichele, *Quantum versus classical P-divisibility*, Phys. Rev. A 110, 052212 (2024), arXiv:2405.05794 | code, book | ⏳ |
 | arXiv:2602.01043, 2603.27369, 2608.04354, 2601.18720 (Calvo); Horsocrates (Rocq) | ROADMAP (2602.01043 also code, book) | ⏳ |
 | Leinaas, Myrheim, *On the theory of identical particles*, Nuovo Cimento B 37, 1 (1977) | code, book | ⏳ |
+| Engel, Nagel, *One-Parameter Semigroups for Linear Evolution Equations* (Springer, 2000); Stone, Ann. Math. 33, 643 (1932) | code, book | ⏳ |

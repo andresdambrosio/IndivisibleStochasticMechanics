@@ -1,7 +1,8 @@
 # 13. Continuous configuration spaces and identical particles
 
 > Code: `IndivisibleStochasticMechanics/Stochastic/Kernel.lean` and
-> `IndivisibleStochasticMechanics/Quantum/IdenticalParticles.lean`
+> `IndivisibleStochasticMechanics/Quantum/IdenticalParticles.lean`, with
+> `IndivisibleStochasticMechanics/ForMathlib/Analysis/StronglyContSemigroup.lean`
 
 Up to now every configuration space has been finite. Real particles live in $\mathbb R^3$, and
 real particles of the same kind cannot be told apart. This chapter takes the first step in
@@ -47,6 +48,32 @@ What is still missing on a continuum is the quantum side: writing $\Gamma(t)$ as
 with $\Theta(t)$ an integral kernel, the continuous Born representation. That needs unitary
 operators on $L^2(\mathbb R^3)$ and their generators, which Mathlib does not have yet (Stage II.2
 of the roadmap).
+
+## Time evolution in infinite dimensions
+
+> Code: `IndivisibleStochasticMechanics/ForMathlib/Analysis/StronglyContSemigroup.lean`
+
+For $\Theta(t)$ on a continuum we need $e^{-itH}$ with $H$ an **unbounded** operator, such as
+$-\tfrac{1}{2m}\nabla^2 + V$. The power series of the exponential no longer converges, and
+the standard replacement is a **strongly continuous (C₀) semigroup**: bounded operators
+$T(t)$, $t \ge 0$, with $T(0) = 1$, $T(s+t) = T(s)T(t)$, and $T(t)x \to x$ as $t \to 0$ for each
+vector $x$ ([Engel and Nagel, 2000]). Mathlib does not have them yet, so we started them in
+`ForMathlib/`, written to be upstreamed:
+
+- the **exponential bound** $\|T(t)\| \le M e^{\omega t}$, from the uniform boundedness
+  principle (`exists_norm_le_exp`);
+- $t \mapsto T(t)x$ is continuous at every $t$, not only at $0$ (`continuous_apply`);
+- the **generator** $Ax = \lim_{h\to 0^+} (T(h)x - x)/h$, an unbounded operator defined on the
+  vectors where the limit exists; $T(t)$ preserves that domain and commutes with $A$
+  (`generator_apply_map`); for bounded $A$, $e^{tA}$ is a C₀ semigroup with generator $A$
+  (`ofBounded_generator`);
+- **the easy half of Stone's theorem** ([Stone, 1932]): if every $T(t)$ is an isometry, then
+  $\langle Ax, y\rangle + \langle x, Ay\rangle = 0$, so $H = iA$ is symmetric
+  (`inner_generator_add_inner_generator`).
+
+The results are textbook; the formalization is ours. Still missing are the density of the
+domain, the Hille–Yosida theorem, and the hard half of Stone's theorem (every self-adjoint
+$H$ generates a unitary group), which is what the continuous Born representation needs.
 
 ## Two identical particles
 
