@@ -232,8 +232,18 @@ $\langle x, Hx\rangle$ es real, así que $U$ es una isometría; es sobreyectiva 
 es, así que es unitaria (`IsSelfAdjoint.cayley_mem_unitary`). El punto $1$, la imagen de
 $\infty$, no es autovalor (`IsSelfAdjoint.eq_zero_of_cayley_apply_eq`), el dominio de $H$ es el
 rango de $1 - U$, y $H(1 - U)y = i(1 + U)y$ (`IsSelfAdjoint.cayley_inverse`): $U$ determina a $H$.
-Los pasos que siguen, todavía por hacer, son el cálculo funcional $f(H) = g(U)$ para
-$f \in C_0(\mathbb R)$ y las medidas espectrales.
+
+> Código: `IndivisibleStochasticMechanics/ForMathlib/Analysis/SpectralTheorem.lean`
+
+Ahora el **cálculo funcional**. Para $f \in C_0(\mathbb R)$, una función continua que se anula
+en $\pm\infty$, llevamos $f$ al círculo: $g(z) = f\big(i(1 + z)/(1 - z)\big)$ y $g(1) = 0$.
+Cuando $z \to 1$ por el círculo, $i(1 + z)/(1 - z) \to \pm\infty$, así que $g$ es continua ahí
+(`Complex.continuousOn_circleFun`), y el cálculo funcional continuo de Mathlib para el operador
+normal $U$ da $f(H) := g(U)$ (`IsSelfAdjoint.fc`). Es un $*$-homomorfismo con
+$\|f(H)\| \le \sup|f|$ (`fc_mul`, `fc_star`, `norm_fc_le`), y para $f(x) = 1/(x + i)$ da
+exactamente el resolvente $(H + i)^{-1}$ (`IsSelfAdjoint.fc_resolvent_spec`): en el círculo $g$ es
+$(1 - z)/(2i)$, y $(1 - U)/(2i) = (H + i)^{-1}$. Falta todavía: las medidas espectrales y el
+cálculo de Borel acotado.
 
 ## Operadores densidad en dimensión infinita
 

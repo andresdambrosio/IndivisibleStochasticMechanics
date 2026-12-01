@@ -218,9 +218,19 @@ For $x$ in the domain, $\|(1 + iH)x\| = \|(1 - iH)x\|$ because $\langle x, Hx\ra
 is an isometry; it is onto because $1 + iH$ is, so it is unitary
 (`IsSelfAdjoint.cayley_mem_unitary`). The point $1$, the image of $\infty$, is not an eigenvalue
 (`IsSelfAdjoint.eq_zero_of_cayley_apply_eq`), the domain of $H$ is the range of $1 - U$, and
-$H(1 - U)y = i(1 + U)y$ (`IsSelfAdjoint.cayley_inverse`): $U$ determines $H$. The next steps,
-still to do, are the functional calculus $f(H) = g(U)$ for $f \in C_0(\mathbb R)$ and the spectral
-measures.
+$H(1 - U)y = i(1 + U)y$ (`IsSelfAdjoint.cayley_inverse`): $U$ determines $H$.
+
+> Code: `IndivisibleStochasticMechanics/ForMathlib/Analysis/SpectralTheorem.lean`
+
+Now the **functional calculus**. For $f \in C_0(\mathbb R)$, a continuous function vanishing at
+$\pm\infty$, we move $f$ to the circle: $g(z) = f\big(i(1 + z)/(1 - z)\big)$ and $g(1) = 0$. As
+$z \to 1$ along the circle, $i(1 + z)/(1 - z) \to \pm\infty$, so $g$ is continuous there
+(`Complex.continuousOn_circleFun`), and Mathlib's continuous functional calculus for the normal
+operator $U$ gives $f(H) := g(U)$ (`IsSelfAdjoint.fc`). It is a $*$-homomorphism with
+$\|f(H)\| \le \sup|f|$ (`fc_mul`, `fc_star`, `norm_fc_le`), and for $f(x) = 1/(x + i)$ it gives
+exactly the resolvent $(H + i)^{-1}$ (`IsSelfAdjoint.fc_resolvent_spec`): on the circle $g$ is
+$(1 - z)/(2i)$, and $(1 - U)/(2i) = (H + i)^{-1}$. Still to do: the spectral measures and the
+bounded Borel calculus.
 
 ## Density operators in infinite dimensions
 

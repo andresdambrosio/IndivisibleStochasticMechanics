@@ -30,6 +30,7 @@ The FLT project and others follow the same pattern.
 | Density operators, trace class, trace functional, polar decomposition | `Analysis/DensityOperator.lean` | not yet proposed; ask on Zulip first |
 | Stone's theorem (both directions) | `Analysis/Stone.lean` | not yet proposed; ask on Zulip first |
 | Cayley transform of a self-adjoint operator | `Analysis/Cayley.lean` | not yet proposed; ask on Zulip first |
+| `C₀` functional calculus for unbounded self-adjoint operators | `Analysis/SpectralTheorem.lean` | not yet proposed; ask on Zulip first |
 
 ## What Mathlib is missing for infinite-dimensional quantum mechanics
 

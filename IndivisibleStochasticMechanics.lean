@@ -30,6 +30,7 @@ public import IndivisibleStochasticMechanics.ForMathlib.Analysis.StronglyContSem
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.HilleYosida
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.Stone
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.Cayley
+public import IndivisibleStochasticMechanics.ForMathlib.Analysis.SpectralTheorem
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.DensityOperator
 public import IndivisibleStochasticMechanics.Quantum.Composite
 public import IndivisibleStochasticMechanics.Quantum.Bell

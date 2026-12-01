@@ -183,6 +183,10 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.traceNorm` | the trace norm `‖T‖₁ = tr |T|` | standard (Reed–Simon I, §VI.6) | real-valued; meaningful for trace-class `T` | ⏳ |
 | `IsSelfAdjoint.cayleyR` | `(1 - i H)⁻¹` for self-adjoint `H` | standard | via `resolventSA` | ⏳ |
 | `IsSelfAdjoint.cayley` | the Cayley transform `U = (H - i)(H + i)⁻¹ = 1 - 2 (1 - i H)⁻¹` | von Neumann (1930) | | ⏳ |
+| `Complex.invCayley` | the inverse Cayley map on the circle, `z ↦ -Im z / (1 - Re z)` (equals `i (1 + z)/(1 - z)` on the circle) | standard | real form, used on the unit circle only | ⏳ |
+| `Complex.circleFun` | `f ∘ invCayley` on the circle, `0` at `1`, for `f ∈ C₀(ℝ, ℂ)` | von Neumann (1930) | | ⏳ |
+| `Complex.resolventFun` | `x ↦ 1/(x + i)` as an element of `C₀(ℝ, ℂ)` | — | | ⏳ |
+| `IsSelfAdjoint.fc` | the functional calculus `f(H) = g(U)` for `f ∈ C₀(ℝ, ℂ)` | von Neumann (1930) | via Mathlib's `cfc` for the Cayley transform | ⏳ |
 
 ## Main theorems
 
@@ -323,6 +327,10 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `IsSelfAdjoint.eq_zero_of_cayley_apply_eq` | `1` is not an eigenvalue of the Cayley transform | von Neumann (1930) | | ⏳ |
 | `IsSelfAdjoint.cayley_inverse` | `H ((1 - U) y) = i (1 + U) y` | von Neumann (1930) | `U` determines `H` | ⏳ |
 | `IsSelfAdjoint.exists_eq_sub_cayley` | the domain of `H` is the range of `1 - U` | von Neumann (1930) | | ⏳ |
+| `Complex.continuousOn_circleFun` | `circleFun f` is continuous on the unit circle | standard | uses that `f` vanishes at infinity | ⏳ |
+| `IsSelfAdjoint.fc_mul` | `(f g)(H) = f(H) g(H)` (with `fc_add`, `fc_smul`, `fc_star`: a `*`-homomorphism) | standard | | ⏳ |
+| `IsSelfAdjoint.norm_fc_le` | `‖f(H)‖ ≤ ‖f‖∞` | standard | | ⏳ |
+| `IsSelfAdjoint.fc_resolvent_spec` | for `f(x) = 1/(x + i)`, `f(H) = (H + i)⁻¹` | standard | ties the calculus to `H` | ⏳ |
 
 ## References
 
