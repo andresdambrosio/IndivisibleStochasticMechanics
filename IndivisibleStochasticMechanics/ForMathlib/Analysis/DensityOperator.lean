@@ -33,10 +33,19 @@ converges in every Hilbert basis to a value that does not depend on the basis
 (`ContinuousLinearMap.hasSum_trace`), which gives the trace as a linear functional
 (`ContinuousLinearMap.traceLM`). Density operators are trace class with trace one.
 
+## Polar decomposition and the usual definition
+
+`|T| = √(T* T)` (`ContinuousLinearMap.absOp`) satisfies `‖|T| x‖ = ‖T x‖`, so `|T| x ↦ T x`
+extends to an isometry on the closure of the range of `|T|`; composed with the orthogonal
+projection it gives the partial isometry `V` (`ContinuousLinearMap.polarV`) with `T = V |T|`
+and `V* T = |T|`. With it we prove that our trace class is the usual one
+(`ContinuousLinearMap.mem_traceClass_iff`): `T` is trace class iff `tr |T| < ∞`. One direction
+writes `T = (√|T| V*)* √|T|` and polarizes; the other bounds `∑ |⟪eᵢ, V* T eᵢ⟫|` by
+Cauchy–Schwarz.
+
 ## Not yet here
 
-The equivalence with the usual definition (`tr √(T* T) < ∞`), which needs the polar
-decomposition, and the trace norm.
+The trace norm and its properties.
 -/
 
 @[expose] public section
@@ -346,5 +355,264 @@ theorem IsDensityOperator.mem_traceClass {ρ : E →L[ℂ] E} (h : IsDensityOper
   have := (hasSum_trace hm (someHilbertBasis E)).unique
     (hasSum_inner_of_nonneg h.1 (by rw [h.2]; exact ENNReal.one_ne_top) _)
   rw [this, h.2]; simp
+
+/-- The absolute value `|T| = √(T* T)`. -/
+noncomputable def absOp (T : E →L[ℂ] E) : E →L[ℂ] E := CFC.sqrt (star T * T)
+
+theorem absOp_nonneg (T : E →L[ℂ] E) : 0 ≤ absOp T := CFC.sqrt_nonneg _
+
+theorem norm_absOp_apply (T : E →L[ℂ] E) (x : E) : ‖absOp T x‖ = ‖T x‖ := by
+  have h := re_inner_eq_norm_sqrt_sq (star_mul_self_nonneg T) x
+  rw [star_eq_adjoint] at h
+  change (⟪x, adjoint T (T x)⟫_ℂ).re = _ at h
+  rw [adjoint_inner_right] at h
+  have h2 : ‖absOp T x‖ ^ 2 = ‖T x‖ ^ 2 := by
+    rw [← inner_self_eq_norm_sq (𝕜 := ℂ) (T x)]; exact h.symm
+  exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp h2
+
+/-- The closure of the range of `|T|`, where the partial isometry of `T` is isometric. -/
+noncomputable def absRange (T : E →L[ℂ] E) : Submodule ℂ E :=
+  (LinearMap.range (absOp T : E →ₗ[ℂ] E)).topologicalClosure
+
+instance (T : E →L[ℂ] E) : CompleteSpace (absRange T) :=
+  (Submodule.isClosed_topologicalClosure _).completeSpace_coe
+
+/-- `x ↦ |T| x` into `absRange T`. -/
+noncomputable def toAbsRange (T : E →L[ℂ] E) : E →ₗ[ℂ] absRange T :=
+  LinearMap.codRestrict (absRange T) (absOp T : E →ₗ[ℂ] E) fun x =>
+    Submodule.le_topologicalClosure _ (LinearMap.mem_range_self _ x)
+
+theorem denseRange_toAbsRange (T : E →L[ℂ] E) : DenseRange (toAbsRange T) := by
+  have : Set.range (toAbsRange T) =
+      Set.inclusion (Submodule.le_topologicalClosure (LinearMap.range (absOp T : E →ₗ[ℂ] E)))
+        '' Set.univ := by
+    ext ⟨y, hy⟩
+    simp only [Set.mem_range, Set.image_univ, Set.mem_range]
+    constructor
+    · rintro ⟨x, hx⟩
+      refine ⟨⟨absOp T x, LinearMap.mem_range_self _ x⟩, ?_⟩
+      rw [← hx]; rfl
+    · rintro ⟨⟨z, x, rfl⟩, hz⟩
+      refine ⟨x, ?_⟩
+      rw [← hz]; rfl
+  rw [DenseRange, this, Set.image_univ]
+  exact (denseRange_inclusion_iff _).mpr subset_rfl
+
+/-- The isometric part of `T` on `absRange T`: `|T| x ↦ T x`, extended by continuity. -/
+noncomputable def polarW (T : E →L[ℂ] E) : absRange T →ₗᵢ[ℂ] E :=
+  (T : E →ₗ[ℂ] E).extendOfIsometry (denseRange_toAbsRange T) fun x =>
+    (norm_absOp_apply T x).symm
+
+/-- The **partial isometry** of the polar decomposition `T = V |T|`. -/
+noncomputable def polarV (T : E →L[ℂ] E) : E →L[ℂ] E :=
+  (polarW T).toContinuousLinearMap ∘L (absRange T).orthogonalProjectionOnto
+
+theorem polarV_absOp (T : E →L[ℂ] E) (x : E) : polarV T (absOp T x) = T x := by
+  have hm : absOp T x ∈ absRange T :=
+    Submodule.le_topologicalClosure _ (LinearMap.mem_range_self _ x)
+  simp only [polarV, comp_apply, LinearIsometry.coe_toContinuousLinearMap]
+  rw [Submodule.orthogonalProjectionOnto_mem_subspace_eq_self (⟨_, hm⟩ : absRange T)]
+  exact LinearMap.extendOfIsometry_eq _ _ _ x
+
+/-- **Polar decomposition** `T = V |T|`. -/
+theorem polarV_comp_absOp (T : E →L[ℂ] E) : polarV T ∘L absOp T = T := by
+  ext x; exact polarV_absOp T x
+
+theorem norm_polarV_le (T : E →L[ℂ] E) : ‖polarV T‖ ≤ 1 := by
+  refine opNorm_le_bound _ zero_le_one fun x => ?_
+  simp only [polarV, comp_apply, LinearIsometry.coe_toContinuousLinearMap,
+    LinearIsometry.norm_map, one_mul]
+  exact Submodule.norm_orthogonalProjectionOnto_apply_le _ x
+
+theorem inner_polarV (T : E →L[ℂ] E) (u v : E) :
+    ⟪polarV T u, polarV T v⟫_ℂ =
+      ⟪((absRange T).orthogonalProjectionOnto u : E),
+        (absRange T).orthogonalProjectionOnto v⟫_ℂ := by
+  simp only [polarV, comp_apply, LinearIsometry.coe_toContinuousLinearMap,
+    LinearIsometry.inner_map_map]
+  rfl
+
+/-- `V* T = |T|`. -/
+theorem adjoint_polarV_comp (T : E →L[ℂ] E) : adjoint (polarV T) ∘L T = absOp T := by
+  ext v
+  refine ext_inner_left ℂ fun u => ?_
+  have hm : absOp T v ∈ absRange T :=
+    Submodule.le_topologicalClosure _ (LinearMap.mem_range_self _ v)
+  rw [comp_apply, adjoint_inner_right]
+  conv_lhs => rw [← polarV_absOp T v]
+  rw [inner_polarV,
+    Submodule.orthogonalProjectionOnto_mem_subspace_eq_self (⟨_, hm⟩ : absRange T)]
+  exact Submodule.inner_orthogonalProjectionOnto_eq_of_mem_right (⟨_, hm⟩ : absRange T) u
+
+theorem traceIn_star_mul_self {ι : Type*} (b : HilbertBasis ι ℂ E) (C : E →L[ℂ] E) :
+    traceIn b (star C * C) = ∑' i, ENNReal.ofReal (‖C (b i)‖ ^ 2) := by
+  refine tsum_congr fun i => ?_
+  congr 1
+  rw [star_eq_adjoint]
+  change (⟪b i, adjoint C (C (b i))⟫_ℂ).re = _
+  rw [adjoint_inner_right]
+  exact inner_self_eq_norm_sq (𝕜 := ℂ) _
+
+/-- Polarization: `B* A = ¼ ∑ₖ iᵏ (A + iᵏ B)* (A + iᵏ B)`. -/
+theorem star_mul_eq_polarization (A B : E →L[ℂ] E) :
+    star B * A = (4 : ℂ)⁻¹ • (star (A + B) * (A + B) + Complex.I • (star (A + Complex.I • B) *
+      (A + Complex.I • B)) - star (A - B) * (A - B) -
+      Complex.I • (star (A - Complex.I • B) * (A - Complex.I • B))) := by
+  simp only [star_add, star_sub, star_smul, Complex.star_def, Complex.conj_I, add_mul, mul_add,
+    sub_mul, mul_sub, mul_smul_comm, smul_add, smul_sub, smul_smul, neg_smul, neg_mul,
+    smul_mul_assoc, smul_neg, Complex.I_mul_I]
+  module
+
+theorem ofReal_sq_le_of_norm_le {c a b : ℝ} (hc : 0 ≤ c) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (h : c ≤ a + b) : ENNReal.ofReal (c ^ 2) ≤ 2 * ENNReal.ofReal (a ^ 2) +
+      2 * ENNReal.ofReal (b ^ 2) := by
+  rw [← ENNReal.ofReal_ofNat 2, ← ENNReal.ofReal_mul (by norm_num),
+    ← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_add (by positivity) (by positivity)]
+  exact ENNReal.ofReal_le_ofReal (by nlinarith [sq_nonneg (a - b)])
+
+/-- If `tr |T| < ∞` then the `‖C eᵢ‖²` sum is finite for `C = √|T|` and `C = √|T| V*`. -/
+theorem tsum_sqrtAbs_ne_top {T : E →L[ℂ] E} (hT : traceENN (absOp T) ≠ ∞) :
+    (∑' i, ENNReal.ofReal (‖CFC.sqrt (absOp T) (someHilbertBasis E i)‖ ^ 2)) ≠ ∞ ∧
+    (∑' i, ENNReal.ofReal
+      (‖CFC.sqrt (absOp T) (star (polarV T) (someHilbertBasis E i))‖ ^ 2)) ≠ ∞ := by
+  set b := someHilbertBasis E
+  set S := CFC.sqrt (absOp T)
+  have hA : ∑' i, ENNReal.ofReal (‖S (b i)‖ ^ 2) = traceENN (absOp T) := by
+    refine tsum_congr fun i => ?_
+    rw [re_inner_eq_norm_sqrt_sq (absOp_nonneg T)]
+  refine ⟨hA ▸ hT, ?_⟩
+  have hB : ∑' i, ENNReal.ofReal (‖S (star (polarV T) (b i))‖ ^ 2) =
+      traceIn b (polarV T * absOp T * star (polarV T)) := by
+    refine tsum_congr fun i => ?_
+    congr 1
+    rw [← re_inner_eq_norm_sqrt_sq (absOp_nonneg T), star_eq_adjoint]
+    change (⟪adjoint (polarV T) (b i), absOp T (adjoint (polarV T) (b i))⟫_ℂ).re =
+      (⟪b i, polarV T (absOp T (adjoint (polarV T) (b i)))⟫_ℂ).re
+    rw [adjoint_inner_left]
+  rw [hB, traceIn_conj (absOp_nonneg T)]
+  refine ne_top_of_le_ne_top (hA ▸ hT) (tsum_le_tsum fun l => ?_)
+  refine ENNReal.ofReal_le_ofReal (pow_le_pow_left₀ (norm_nonneg _) ?_ 2)
+  calc ‖polarV T (S (b l))‖ ≤ ‖polarV T‖ * ‖S (b l)‖ := le_opNorm _ _
+    _ ≤ 1 * ‖S (b l)‖ := by gcongr; exact norm_polarV_le T
+    _ = _ := one_mul _
+
+/-- **Trace class, one direction**: if `tr |T| < ∞` then `T` is a combination of four positive
+operators with finite trace. -/
+theorem mem_traceClass_of_traceENN_absOp_ne_top {T : E →L[ℂ] E}
+    (hT : traceENN (absOp T) ≠ ∞) : T ∈ traceClass E := by
+  set b := someHilbertBasis E
+  set S := CFC.sqrt (absOp T)
+  set A := S
+  set B := S * star (polarV T)
+  have hS : star S = S := (CFC.sqrt_nonneg (absOp T)).isSelfAdjoint.star_eq
+  have hBA : star B * A = T := by
+    simp only [B, A, star_mul, star_star, hS]
+    rw [mul_assoc, CFC.sqrt_mul_sqrt_self _ (absOp_nonneg T)]
+    exact polarV_comp_absOp T
+  obtain ⟨hA, hB⟩ := tsum_sqrtAbs_ne_top hT
+  have fin : ∀ C : E →L[ℂ] E, (∀ x, ‖C x‖ ≤ ‖A x‖ + ‖B x‖) →
+      star C * C ∈ traceClass E := by
+    intro C hC
+    refine Submodule.subset_span ⟨star_mul_self_nonneg C, ?_⟩
+    change traceIn b (star C * C) ≠ ∞
+    rw [traceIn_star_mul_self]
+    refine ne_top_of_le_ne_top ?_ (tsum_le_tsum fun i =>
+      ofReal_sq_le_of_norm_le (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) (hC (b i)))
+    rw [tsum_add, ENNReal.tsum_mul_left, ENNReal.tsum_mul_left]
+    exact ENNReal.add_ne_top.mpr ⟨ENNReal.mul_ne_top (by simp) hA,
+      ENNReal.mul_ne_top (by simp) hB⟩
+  have hI : ∀ x, ‖(Complex.I • B) x‖ = ‖B x‖ := fun x => by simp [norm_smul]
+  rw [← hBA, star_mul_eq_polarization]
+  refine Submodule.smul_mem _ _ (sub_mem (sub_mem (add_mem ?_ (Submodule.smul_mem _ _ ?_)) ?_)
+    (Submodule.smul_mem _ _ ?_))
+  · exact fin _ fun x => norm_add_le _ _
+  · exact fin _ fun x => (norm_add_le _ _).trans_eq (by rw [← hI x]; rfl)
+  · exact fin _ fun x => norm_sub_le _ _
+  · exact fin _ fun x => (norm_sub_le _ _).trans_eq (by rw [← hI x]; rfl)
+
+/-- For positive `P` with finite trace and any bounded `W`, `∑ |⟪eᵢ, W P eᵢ⟫| < ∞`. -/
+theorem tsum_norm_inner_ne_top_of_nonneg {P : E →L[ℂ] E} (hP : 0 ≤ P) (hfin : traceENN P ≠ ∞)
+    (W : E →L[ℂ] E) :
+    ∑' i, ENNReal.ofReal ‖⟪someHilbertBasis E i, W (P (someHilbertBasis E i))⟫_ℂ‖ ≠ ∞ := by
+  set b := someHilbertBasis E
+  set s := CFC.sqrt P
+  have hs : adjoint s = s :=
+    (ContinuousLinearMap.isSelfAdjoint_iff' (A := s)).mp (CFC.sqrt_nonneg P).isSelfAdjoint
+  have hss : s * s = P := CFC.sqrt_mul_sqrt_self P hP
+  have hA : ∑' i, ENNReal.ofReal (‖s (b i)‖ ^ 2) = traceENN P := by
+    refine tsum_congr fun i => ?_
+    rw [re_inner_eq_norm_sqrt_sq hP]
+  have hB : ∑' i, ENNReal.ofReal (‖s (adjoint W (b i))‖ ^ 2) ≤
+      ENNReal.ofReal (‖W‖ ^ 2) * traceENN P := by
+    have e : ∑' i, ENNReal.ofReal (‖s (adjoint W (b i))‖ ^ 2) =
+        traceIn b (W * P * star W) := by
+      refine tsum_congr fun i => ?_
+      congr 1
+      rw [← re_inner_eq_norm_sqrt_sq hP, star_eq_adjoint]
+      change (⟪adjoint W (b i), P (adjoint W (b i))⟫_ℂ).re =
+        (⟪b i, W (P (adjoint W (b i)))⟫_ℂ).re
+      rw [adjoint_inner_left]
+    rw [e, traceIn_conj hP, ← hA, ← ENNReal.tsum_mul_left]
+    refine tsum_le_tsum fun l => ?_
+    rw [← ENNReal.ofReal_mul (by positivity)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ (norm_nonneg _) (le_opNorm _ _) 2
+  have hpt : ∀ i, ENNReal.ofReal ‖⟪b i, W (P (b i))⟫_ℂ‖ ≤
+      ENNReal.ofReal (‖s (adjoint W (b i))‖ ^ 2) + ENNReal.ofReal (‖s (b i)‖ ^ 2) := by
+    intro i
+    rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have e : ⟪b i, W (P (b i))⟫_ℂ = ⟪s (adjoint W (b i)), s (b i)⟫_ℂ := by
+      rw [← hss, ← adjoint_inner_left W]
+      change ⟪adjoint W (b i), s (s (b i))⟫_ℂ = _
+      rw [← adjoint_inner_left s, hs]
+    rw [e]
+    have := norm_inner_le_norm (𝕜 := ℂ) (s (adjoint W (b i))) (s (b i))
+    nlinarith [sq_nonneg (‖s (adjoint W (b i))‖ - ‖s (b i)‖), norm_nonneg (s (b i)),
+      norm_nonneg (s (adjoint W (b i)))]
+  refine ne_top_of_le_ne_top ?_ (tsum_le_tsum hpt)
+  rw [tsum_add]
+  refine ENNReal.add_ne_top.mpr ⟨ne_top_of_le_ne_top ?_ hB, hA ▸ hfin⟩
+  exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfin
+
+/-- For trace-class `T` and any bounded `W`, `∑ |⟪eᵢ, W T eᵢ⟫| < ∞`. -/
+theorem tsum_norm_inner_ne_top {T : E →L[ℂ] E} (hT : T ∈ traceClass E) (W : E →L[ℂ] E) :
+    ∑' i, ENNReal.ofReal ‖⟪someHilbertBasis E i, W (T (someHilbertBasis E i))⟫_ℂ‖ ≠ ∞ := by
+  set b := someHilbertBasis E
+  induction hT using Submodule.span_induction generalizing W with
+  | mem P hP => exact tsum_norm_inner_ne_top_of_nonneg hP.1 hP.2 W
+  | zero => simp
+  | add S T _ _ hS hT =>
+    have hle : ∀ i, ENNReal.ofReal ‖⟪b i, W ((S + T) (b i))⟫_ℂ‖ ≤
+        ENNReal.ofReal ‖⟪b i, W (S (b i))⟫_ℂ‖ + ENNReal.ofReal ‖⟪b i, W (T (b i))⟫_ℂ‖ := by
+      intro i
+      rw [← ENNReal.ofReal_add (norm_nonneg _) (norm_nonneg _)]
+      refine ENNReal.ofReal_le_ofReal ?_
+      rw [add_apply, map_add, inner_add_right]
+      exact norm_add_le _ _
+    refine ne_top_of_le_ne_top ?_ (tsum_le_tsum hle)
+    rw [tsum_add]; exact ENNReal.add_ne_top.mpr ⟨hS W, hT W⟩
+  | smul c T _ hT =>
+    have e : ∀ i, ENNReal.ofReal ‖⟪b i, W ((c • T) (b i))⟫_ℂ‖ =
+        ENNReal.ofReal ‖c‖ * ENNReal.ofReal ‖⟪b i, W (T (b i))⟫_ℂ‖ := fun i => by
+      rw [← ENNReal.ofReal_mul (norm_nonneg _), smul_apply, map_smul, inner_smul_right,
+        norm_mul]
+    simp only [e]
+    rw [ENNReal.tsum_mul_left]
+    exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (hT W)
+
+/-- **Trace class, other direction**: trace-class operators have `tr |T| < ∞`. -/
+theorem traceENN_absOp_ne_top {T : E →L[ℂ] E} (hT : T ∈ traceClass E) :
+    traceENN (absOp T) ≠ ∞ := by
+  refine ne_top_of_le_ne_top (tsum_norm_inner_ne_top hT (adjoint (polarV T)))
+    (tsum_le_tsum fun i => ENNReal.ofReal_le_ofReal ?_)
+  rw [← adjoint_polarV_comp T]
+  exact Complex.re_le_norm _
+
+/-- **The two definitions of trace class agree**: `T` is in the span of positive operators
+with finite trace if and only if `tr |T| < ∞`. -/
+theorem mem_traceClass_iff {T : E →L[ℂ] E} : T ∈ traceClass E ↔ traceENN (absOp T) ≠ ∞ :=
+  ⟨traceENN_absOp_ne_top, mem_traceClass_of_traceENN_absOp_ne_top⟩
 
 end ContinuousLinearMap

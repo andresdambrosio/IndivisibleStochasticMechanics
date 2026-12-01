@@ -231,8 +231,16 @@ definition is ours). For such $T$ the sum $\sum_i \langle e_i, T e_i\rangle$ con
 basis to the same number (`ContinuousLinearMap.hasSum_trace`): it holds for each positive
 generator and passes to linear combinations. This gives the trace as a linear functional
 (`ContinuousLinearMap.traceLM`). The textbook definition asks that $\operatorname{tr}|T| < \infty$
-with $|T| = \sqrt{T^*T}$ [Reed and Simon, 1980, §VI.6]; proving that both definitions agree needs
-the polar decomposition, which is still missing.
+with $|T| = \sqrt{T^*T}$ [Reed and Simon, 1980, §VI.6], and the two definitions agree
+(`ContinuousLinearMap.mem_traceClass_iff`). The proof uses the **polar decomposition**
+$T = V|T|$ (`ContinuousLinearMap.polarV`), which we build: since $\||T|x\| = \|Tx\|$, the map
+$|T|x \mapsto Tx$ extends to an isometry on the closure of the range of $|T|$, and $V$ is that
+isometry composed with the orthogonal projection, so $V^*T = |T|$. If
+$\operatorname{tr}|T| < \infty$, then $T = B^*A$ with $A = |T|^{1/2}$ and $B = |T|^{1/2}V^*$, and
+the polarization identity $B^*A = \tfrac14\sum_{k=0}^{3} i^k (A + i^kB)^*(A + i^kB)$ writes $T$ as
+a combination of four positive operators with finite trace. Conversely, for $T$ in the span,
+$\operatorname{tr}|T| = \sum_i \langle e_i, V^*Te_i\rangle$, and Cauchy–Schwarz bounds each
+positive generator's contribution.
 
 ## The Born representation on countable spaces
 

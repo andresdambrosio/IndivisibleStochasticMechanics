@@ -180,8 +180,9 @@ each item is in parentheses.
       operators
 - [x] Trace-class operators (the span of positive operators with finite trace) and the trace
       as a basis-independent linear functional (`ForMathlib/Analysis/DensityOperator`)
-- [ ] Equivalence with the usual definition `tr √(T* T) < ∞` (needs the polar decomposition)
-      and the trace norm
+- [x] The polar decomposition `T = V |T|`, and the equivalence of our trace class with the usual
+      definition `tr √(T* T) < ∞` (`ContinuousLinearMap.mem_traceClass_iff`)
+- [ ] The trace norm and its properties
 
 ### II.3 Infinite dimensions, physics
 

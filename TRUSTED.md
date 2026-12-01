@@ -168,13 +168,18 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.someHilbertBasis` | a chosen Hilbert basis of `E` | — | auxiliary (choice) | ⏳ |
 | `ContinuousLinearMap.traceENN` | the trace of a positive operator, in `[0, ∞]` | standard | computed in `someHilbertBasis`; basis-independent for `ρ ≥ 0` (`traceIn_eq`) | ⏳ |
 | `ContinuousLinearMap.IsDensityOperator` | a density operator: `0 ≤ ρ` and trace one | von Neumann (1932) | Hilbert space of any dimension | ⏳ |
-| `ContinuousLinearMap.traceClass` | trace-class operators: the complex span of positive operators with finite trace | von Neumann (1932) | **definition chosen here**; equivalence with `tr √(T*T) < ∞` not yet proved | ⏳ |
+| `ContinuousLinearMap.traceClass` | trace-class operators: the complex span of positive operators with finite trace | von Neumann (1932) | **definition chosen here**; equivalent to `tr √(T*T) < ∞` (`mem_traceClass_iff`) | ⏳ |
 | `ContinuousLinearMap.trace` | `∑ ⟪b i, T (b i)⟫` in a chosen Hilbert basis | standard | meaningful for trace-class `T` | ⏳ |
 | `ContinuousLinearMap.traceLM` | the trace as a linear functional on trace-class operators | standard | | ⏳ |
 | `ISM.bornWeight` | `|⟪e i, V (e j)⟫|²` for a Hilbert basis `e` indexed by configurations | Barandes, arXiv:2302.10778 | Born weights; configurations may be countably infinite | ⏳ |
 | `ISM.bornKernel` | the Markov kernel `j ↦ ∑ᵢ |⟪e i, V (e j)⟫|² δᵢ` | Barandes, arXiv:2302.10778 | countable discrete configuration space | ⏳ |
 | `ISM.bornProcess` | the kernel process `Γ t = bornKernel e (U t)` of a unitary evolution with `U 0 = 1` | Barandes, arXiv:2302.10778 | negative times use `U 0`; continuum not covered | ⏳ |
 | `StronglyContSemigroup.expShift` | the rescaled semigroup `e^{ω t} S t` | standard | | ⏳ |
+| `ContinuousLinearMap.absOp` | the absolute value `|T| = √(T* T)` | standard | via Mathlib's `CFC.sqrt` | ⏳ |
+| `ContinuousLinearMap.absRange` | the closure of the range of `|T|` | standard | auxiliary | ⏳ |
+| `ContinuousLinearMap.toAbsRange` | `x ↦ |T| x` as a map into `absRange T` | — | auxiliary | ⏳ |
+| `ContinuousLinearMap.polarW` | the isometry `|T| x ↦ T x` on `absRange T` | standard | extended by continuity | ⏳ |
+| `ContinuousLinearMap.polarV` | the partial isometry of the polar decomposition `T = V |T|` | standard (e.g. Reed–Simon I, §VI.4) | zero on the orthogonal complement of `absRange T` | ⏳ |
 
 ## Main theorems
 
@@ -300,6 +305,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.bornProcess_apply` | `Γ t j {i} = |⟪e i, U t (e j)⟫|²` | Barandes, arXiv:2302.10778 | the Born representation on countable spaces | ⏳ |
 | `StronglyContSemigroup.generator_expShift` | the generator of `e^{ω t} S t` is `B + ω` on the same domain | standard | | ⏳ |
 | `StronglyContSemigroup.exists_generator_eq_add` | **Hille–Yosida for quasi-contractions**: `B + ω` generates a C₀ semigroup with `‖T t‖ ≤ e^{ω t}` | Hille (1948), Yosida (1948) | `B` satisfies the contraction resolvent conditions; `M > 1` not covered | ⏳ |
+| `ContinuousLinearMap.polarV_comp_absOp` | **polar decomposition** `T = V |T|` | standard | | ⏳ |
+| `ContinuousLinearMap.adjoint_polarV_comp` | `V* T = |T|` | standard | | ⏳ |
+| `ContinuousLinearMap.mem_traceClass_iff` | **the two definitions of trace class agree**: `T ∈ traceClass ↔ tr |T| < ∞` | Reed–Simon I, §VI.6 | ties `traceClass` to the textbook definition | ⏳ |
 
 ## References
 

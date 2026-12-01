@@ -243,8 +243,16 @@ elección de definición es nuestra). Para esos $T$ la suma $\sum_i \langle e_i,
 converge en toda base al mismo número (`ContinuousLinearMap.hasSum_trace`): vale para cada
 generador positivo y pasa a las combinaciones lineales. Eso da la traza como funcional lineal
 (`ContinuousLinearMap.traceLM`). La definición de los libros pide $\operatorname{tr}|T| < \infty$
-con $|T| = \sqrt{T^*T}$ [Reed y Simon, 1980, §VI.6]; probar que ambas definiciones coinciden
-necesita la descomposición polar, que todavía falta.
+con $|T| = \sqrt{T^*T}$ [Reed y Simon, 1980, §VI.6], y las dos definiciones coinciden
+(`ContinuousLinearMap.mem_traceClass_iff`). La demostración usa la **descomposición polar**
+$T = V|T|$ (`ContinuousLinearMap.polarV`), que construimos: como $\||T|x\| = \|Tx\|$, la
+aplicación $|T|x \mapsto Tx$ se extiende a una isometría en la clausura del rango de $|T|$, y $V$
+es esa isometría compuesta con la proyección ortogonal, así que $V^*T = |T|$. Si
+$\operatorname{tr}|T| < \infty$, entonces $T = B^*A$ con $A = |T|^{1/2}$ y $B = |T|^{1/2}V^*$, y la
+identidad de polarización $B^*A = \tfrac14\sum_{k=0}^{3} i^k (A + i^kB)^*(A + i^kB)$ escribe a $T$
+como combinación de cuatro operadores positivos de traza finita. Al revés, para $T$ en el
+subespacio generado, $\operatorname{tr}|T| = \sum_i \langle e_i, V^*Te_i\rangle$, y Cauchy–Schwarz
+acota la contribución de cada generador positivo.
 
 ## La representación de Born en espacios numerables
 
