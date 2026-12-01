@@ -175,9 +175,10 @@ each item is in parentheses.
       (Yosida approximations); the general `M e^{ωt}` case is still open
 - [x] Density operators on Hilbert spaces (`ForMathlib/Analysis/DensityOperator`): the trace
       of a positive operator is basis-independent, the Born rule in any basis, and unitary
-      channels and channels with finitely many Kraus operators preserve density operators
-- [ ] General trace-class operators, and channels with infinitely many Kraus operators, on
-      Hilbert spaces
+      channels and channels with finitely or countably many Kraus operators preserve density
+      operators
+- [ ] General trace-class operators (not necessarily positive) and the trace as a linear
+      functional on Hilbert spaces
 
 ### II.3 Infinite dimensions, physics
 

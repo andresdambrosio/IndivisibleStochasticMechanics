@@ -285,6 +285,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.IsDensityOperator.hasSum_re_inner` | **Born rule** for density operators: in any Hilbert basis, `⟪b i, ρ (b i)⟫` are probabilities | Born (1926), von Neumann (1932) | | ⏳ |
 | `ContinuousLinearMap.IsDensityOperator.conj_unitary` | unitary channels `ρ ↦ U ρ U*` preserve density operators | standard | general channels not yet | ⏳ |
 | `ContinuousLinearMap.IsDensityOperator.kraus` | channels with finitely many Kraus operators (`∑ Kᵢ* Kᵢ = 1`) preserve density operators | Kraus (1971) | infinitely many Kraus operators not yet | ⏳ |
+| `ContinuousLinearMap.IsDensityOperator.kraus_hasSum` | channels with countably many Kraus operators (`∑ ‖Kᵢ v‖² = ‖v‖²`, `σ = ∑ Kᵢ ρ Kᵢ*` strongly) preserve density operators | Kraus (1971) | sums converge pointwise (strong topology) | ⏳ |
 
 ## References
 

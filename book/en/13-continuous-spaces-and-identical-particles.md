@@ -216,8 +216,9 @@ the **Born rule** holds in any basis, that is, the numbers $\langle e_i, \rho e_
 probabilities (`IsDensityOperator.hasSum_re_inner`), and **unitary channels**
 $\rho \mapsto U\rho U^*$ preserve density operators (`IsDensityOperator.conj_unitary`), and so do
 channels with finitely many Kraus operators, $\rho \mapsto \sum_i K_i \rho K_i^*$ with
-$\sum_i K_i^* K_i = 1$ (`IsDensityOperator.kraus`, Kraus, 1971). Trace-class operators that are
-not positive, and channels with infinitely many Kraus operators, are still missing.
+$\sum_i K_i^* K_i = 1$ (`IsDensityOperator.kraus`, Kraus, 1971), including countably many
+Kraus operators with the sums converging pointwise (`IsDensityOperator.kraus_hasSum`).
+Trace-class operators that are not positive are still missing.
 
 ## What is still missing
 

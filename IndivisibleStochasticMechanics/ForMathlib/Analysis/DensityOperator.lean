@@ -22,17 +22,18 @@ in the two bases. A **density operator** is a positive operator of trace one
   (`IsDensityOperator.hasSum_re_inner`);
 * **unitary channels** `ρ ↦ U ρ U*` preserve density operators
   (`IsDensityOperator.conj_unitary`), and so do **channels with finitely many Kraus
-  operators** `ρ ↦ ∑ Kᵢ ρ Kᵢ*` with `∑ Kᵢ* Kᵢ = 1` (`IsDensityOperator.kraus`).
+  operators** `ρ ↦ ∑ Kᵢ ρ Kᵢ*` with `∑ Kᵢ* Kᵢ = 1` (`IsDensityOperator.kraus`), or with
+  countably many, the sums converging strongly (`IsDensityOperator.kraus_hasSum`).
 
 ## Not yet here
 
-Trace-class operators that are not positive, the trace as a linear functional, and channels
-with infinitely many Kraus operators.
+Trace-class operators that are not positive, and the trace as a linear functional.
 -/
 
 @[expose] public section
 
 open scoped InnerProductSpace ENNReal
+open Filter Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
   {ι κ : Type*}
@@ -200,5 +201,55 @@ theorem IsDensityOperator.kraus {ρ : E →L[ℂ] E} (h : IsDensityOperator ρ) 
   simp only [traceIn, re_inner_eq_norm_sqrt_sq h.1]
   refine tsum_congr fun l => ?_
   rw [tsum_fintype, ← ENNReal.ofReal_sum_of_nonneg fun i _ => by positivity, hsum]
+
+omit [CompleteSpace E] in
+/-- Inner products pass through sums. -/
+theorem hasSum_inner_of_hasSum {f : ι → E} {a : E} (hf : HasSum f a) (x y : E) :
+    HasSum (fun i => ⟪f i, y⟫_ℂ) ⟪a, y⟫_ℂ ∧ HasSum (fun i => ⟪x, f i⟫_ℂ) ⟪x, a⟫_ℂ := by
+  constructor
+  · have := Tendsto.inner (𝕜 := ℂ) hf (tendsto_const_nhds (x := y))
+    simpa [HasSum, sum_inner] using this
+  · have := Tendsto.inner (𝕜 := ℂ) (tendsto_const_nhds (x := x)) hf
+    simpa [HasSum, inner_sum] using this
+
+/-- **Channels with countably many Kraus operators** preserve density operators: if
+`∑ ‖Kᵢ v‖² = ‖v‖²` for all `v` and `σ v = ∑ Kᵢ ρ Kᵢ* v` for all `v`, then `σ` is a density
+operator whenever `ρ` is. -/
+theorem IsDensityOperator.kraus_hasSum {ρ : E →L[ℂ] E} (h : IsDensityOperator ρ)
+    (K : ι → E →L[ℂ] E) (hK : ∀ v, HasSum (fun i => ‖K i v‖ ^ 2) (‖v‖ ^ 2))
+    {σ : E →L[ℂ] E} (hσ : ∀ v, HasSum (fun i => (K i * ρ * star (K i)) v) (σ v)) :
+    IsDensityOperator σ := by
+  set A := fun i => K i * ρ * star (K i)
+  have hA : ∀ i, 0 ≤ A i := fun i => star_right_conjugate_nonneg h.1 _
+  have hApos : ∀ i, (A i).IsPositive := fun i => nonneg_iff_isPositive.mp (hA i)
+  have hpos : 0 ≤ σ := by
+    rw [nonneg_iff_isPositive]
+    refine ⟨fun x y => ?_, fun x => ?_⟩
+    · have h1 := (hasSum_inner_of_hasSum (hσ x) x y).1
+      have h2 := (hasSum_inner_of_hasSum (hσ y) x y).2
+      refine h1.unique ?_
+      convert h2 using 1
+      funext i
+      exact (hApos i).1 x y
+    · have h1 := (hasSum_inner_of_hasSum (hσ x) x x).1
+      have h2 := h1.mapL Complex.reCLM
+      exact h2.nonneg fun i => (hApos i).2 x
+  refine ⟨hpos, ?_⟩
+  set b := someHilbertBasis E
+  have hnn : ∀ i j, 0 ≤ (⟪b j, A i (b j)⟫_ℂ).re := fun i j => by
+    rw [re_inner_eq_norm_sqrt_sq (hA i)]; positivity
+  have hadd : traceIn b σ = ∑' i, traceIn b (A i) := by
+    simp only [traceIn]
+    rw [tsum_comm]
+    refine tsum_congr fun j => ?_
+    have h1 := ((hasSum_inner_of_hasSum (hσ (b j)) (b j) (b j)).2).mapL Complex.reCLM
+    simp only [Complex.reCLM_apply] at h1
+    rw [← h1.tsum_eq, ENNReal.ofReal_tsum_of_nonneg (fun i => hnn i j) h1.summable]
+  rw [traceENN, hadd, ← h.2, traceENN, traceIn_eq h.1 _ b]
+  simp_rw [A, traceIn_conj h.1 _ b]
+  rw [tsum_comm]
+  simp only [traceIn, re_inner_eq_norm_sqrt_sq h.1]
+  refine tsum_congr fun l => ?_
+  rw [← (hK _).tsum_eq, ENNReal.ofReal_tsum_of_nonneg (fun i => by positivity) (hK _).summable]
 
 end ContinuousLinearMap
