@@ -196,6 +196,27 @@ pairs of permutations that agree on $p$. Each configuration $q$ appears as
 $N!/|\mathrm{Stab}\,q|$ ordered tuples (orbit–stabilizer), and dividing gives
 $\sum_q P(q \leftarrow p) = 1$. $\blacksquare$
 
+## Density operators in infinite dimensions
+
+> Code: `IndivisibleStochasticMechanics/ForMathlib/Analysis/DensityOperator.lean`
+
+Mathlib has the trace only in finite dimensions. For a positive operator $\rho$ on a Hilbert
+space we define it in a Hilbert basis $(e_i)$ as
+$\operatorname{tr}\rho = \sum_i \langle e_i, \rho e_i\rangle \in [0, \infty]$, and prove that it
+does not depend on the basis (`ContinuousLinearMap.traceIn_eq`). The proof writes
+$\langle e_i, \rho e_i\rangle = \|\sqrt\rho\, e_i\|^2$ and expands with Parseval in a second
+basis $(f_j)$:
+
+$$\sum_i \|\sqrt\rho\, e_i\|^2 = \sum_i \sum_j |\langle f_j, \sqrt\rho\, e_i\rangle|^2
+= \sum_j \sum_i |\langle e_i, \sqrt\rho\, f_j\rangle|^2 = \sum_j \|\sqrt\rho\, f_j\|^2.$$
+
+A **density operator** is a positive operator of trace one
+(`ContinuousLinearMap.IsDensityOperator`), as in von Neumann's formulation. Two facts follow:
+the **Born rule** holds in any basis, that is, the numbers $\langle e_i, \rho e_i\rangle$ are
+probabilities (`IsDensityOperator.hasSum_re_inner`), and **unitary channels**
+$\rho \mapsto U\rho U^*$ preserve density operators (`IsDensityOperator.conj_unitary`). Trace-class
+operators that are not positive, and general channels, are still missing.
+
 ## What is still missing
 
 - **Why only bosons and fermions?** In three dimensions the configuration space of identical

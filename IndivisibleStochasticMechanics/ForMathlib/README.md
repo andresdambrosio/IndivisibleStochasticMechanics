@@ -27,6 +27,7 @@ The FLT project and others follow the same pattern.
 | `Matrix.sum_norm_sq_col_eq_conjTranspose_mul_self` | `Matrix/Unitary.lean` | not yet proposed; check whether Mathlib already has it in another form |
 | `StronglyContSemigroup` and its basic theory | `Analysis/StronglyContSemigroup.lean` | not yet proposed; ask on Zulip first |
 | Hille–Yosida for contraction semigroups | `Analysis/HilleYosida.lean` | not yet proposed; ask on Zulip first |
+| Density operators, basis-independent trace of positive operators | `Analysis/DensityOperator.lean` | not yet proposed; ask on Zulip first |
 | Stone's theorem (both directions) | `Analysis/Stone.lean` | not yet proposed; ask on Zulip first |
 
 ## What Mathlib is missing for infinite-dimensional quantum mechanics

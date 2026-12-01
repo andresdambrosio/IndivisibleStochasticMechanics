@@ -214,8 +214,8 @@ contributions, by Andrés D'Ambrosio, are these:
   processes and the proof that their division events agree with the matrix ones on finite
   spaces; the stochasticity of the two-boson and two-fermion processes, and of the $N$-fermion
   Slater and $N$-boson permanent processes; the basics of C₀
-  semigroups, both halves of Hille–Yosida for contractions, and Stone's theorem
-  in both directions in `ForMathlib/`. The kernel
+  semigroups, both halves of Hille–Yosida for contractions, Stone's theorem
+  in both directions, and density operators with a basis-independent trace in `ForMathlib/`. The kernel
   formalism is Mathlib's, the configuration-space view of identical particles is Leinaas and
   Myrheim's, and the amplitudes are textbook.
 - **The exposition:** the course itself, its organization, its exercises and its

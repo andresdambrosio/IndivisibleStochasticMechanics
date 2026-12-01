@@ -163,6 +163,11 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `IsSelfAdjoint.resolventSA` | the resolvent `(l − c H)⁻¹` as a bounded operator | standard | `0` for `l ≤ 0` (junk value) | ⏳ |
 | `IsSelfAdjoint.hilleYosidaData` | for self-adjoint `H` and purely imaginary `c ≠ 0`, `c H` satisfies the Hille–Yosida hypotheses | Engel–Nagel (2000), ch. II | uses Mathlib's unbounded adjoint `LinearPMap.adjoint` and `IsSelfAdjoint` | ⏳ |
 | `StronglyContSemigroup.starSemigroup` | the adjoints `(U t)*` of a unitary C₀ semigroup, as a C₀ semigroup | standard | | ⏳ |
+| `HilbertBasis.map` | the image of a Hilbert basis under a linear isometric equivalence | standard | | ⏳ |
+| `ContinuousLinearMap.traceIn` | `∑ ⟪b i, ρ (b i)⟫` in a Hilbert basis `b`, in `[0, ∞]` | von Neumann (1932) | meaningful for positive `ρ`; uses the real part | ⏳ |
+| `ContinuousLinearMap.someHilbertBasis` | a chosen Hilbert basis of `E` | — | auxiliary (choice) | ⏳ |
+| `ContinuousLinearMap.traceENN` | the trace of a positive operator, in `[0, ∞]` | standard | computed in `someHilbertBasis`; basis-independent for `ρ ≥ 0` (`traceIn_eq`) | ⏳ |
+| `ContinuousLinearMap.IsDensityOperator` | a density operator: `0 ≤ ρ` and trace one | von Neumann (1932) | Hilbert space of any dimension | ⏳ |
 
 ## Main theorems
 
@@ -276,6 +281,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `StronglyContSemigroup.mul_eq_one_of_generator_neg` | contraction semigroups with opposite generators are inverse: `S t * T t = 1` | standard | via a product rule for right derivatives | ⏳ |
 | `StronglyContSemigroup.exists_unitary_of_isSelfAdjoint` | **Stone's theorem, hard half:** a self-adjoint `H` generates a C₀ semigroup of unitaries `U t` whose generator is `−i H` | Stone (1932); Engel–Nagel (2000), ch. II | time `t ≥ 0`; `U(−t) = U(t)*` gives the group | ⏳ |
 | `StronglyContSemigroup.exists_isSelfAdjoint_of_unitary` | **Stone's theorem, converse:** the generator of a C₀ semigroup of unitaries is `−i H` with `H` self-adjoint | Stone (1932); Engel–Nagel (2000), ch. II | | ⏳ |
+| `ContinuousLinearMap.traceIn_eq` | the trace of a positive operator does not depend on the Hilbert basis | standard | via `√ρ` and Parseval | ⏳ |
+| `ContinuousLinearMap.IsDensityOperator.hasSum_re_inner` | **Born rule** for density operators: in any Hilbert basis, `⟪b i, ρ (b i)⟫` are probabilities | Born (1926), von Neumann (1932) | | ⏳ |
+| `ContinuousLinearMap.IsDensityOperator.conj_unitary` | unitary channels `ρ ↦ U ρ U*` preserve density operators | standard | general channels not yet | ⏳ |
 
 ## References
 

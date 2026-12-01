@@ -219,7 +219,8 @@ proyecto, de Andrés D'Ambrosio, son estos:
   en espacios finitos; la estocasticidad de los procesos de dos bosones y de dos fermiones, y de los procesos de
   Slater de $N$ fermiones y de permanentes de $N$ bosones;
   lo básico de los semigrupos C₀, las dos mitades de Hille–Yosida para contracciones y el
-  teorema de Stone en ambas direcciones en `ForMathlib/`.
+  teorema de Stone en ambas direcciones y los operadores densidad con una traza independiente
+  de la base en `ForMathlib/`.
   El formalismo de núcleos es de Mathlib, la visión de las partículas idénticas desde el
   espacio de configuraciones es de Leinaas y Myrheim, y las amplitudes son de manual.
 - **La exposición:** el curso en sí, su organización, sus ejercicios y sus discusiones.

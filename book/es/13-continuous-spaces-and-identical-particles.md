@@ -207,6 +207,28 @@ cuenta los pares de permutaciones que coinciden sobre $p$. Cada configuración $
 $N!/|\mathrm{Stab}\,q|$ tuplas ordenadas (órbita–estabilizador), y dividiendo queda
 $\sum_q P(q \leftarrow p) = 1$. $\blacksquare$
 
+## Operadores densidad en dimensión infinita
+
+> Código: `IndivisibleStochasticMechanics/ForMathlib/Analysis/DensityOperator.lean`
+
+Mathlib tiene la traza solo en dimensión finita. Para un operador positivo $\rho$ en un espacio
+de Hilbert la definimos en una base de Hilbert $(e_i)$ como
+$\operatorname{tr}\rho = \sum_i \langle e_i, \rho e_i\rangle \in [0, \infty]$, y probamos que no
+depende de la base (`ContinuousLinearMap.traceIn_eq`). La demostración escribe
+$\langle e_i, \rho e_i\rangle = \|\sqrt\rho\, e_i\|^2$ y desarrolla con Parseval en una segunda
+base $(f_j)$:
+
+$$\sum_i \|\sqrt\rho\, e_i\|^2 = \sum_i \sum_j |\langle f_j, \sqrt\rho\, e_i\rangle|^2
+= \sum_j \sum_i |\langle e_i, \sqrt\rho\, f_j\rangle|^2 = \sum_j \|\sqrt\rho\, f_j\|^2.$$
+
+Un **operador densidad** es un operador positivo de traza uno
+(`ContinuousLinearMap.IsDensityOperator`), como en la formulación de von Neumann. De ahí salen
+dos cosas: la **regla de Born** vale en cualquier base, es decir, los números
+$\langle e_i, \rho e_i\rangle$ son probabilidades (`IsDensityOperator.hasSum_re_inner`), y los
+**canales unitarios** $\rho \mapsto U\rho U^*$ preservan los operadores densidad
+(`IsDensityOperator.conj_unitary`). Todavía faltan los operadores de traza no positivos y los
+canales generales.
+
 ## Lo que todavía falta
 
 - **¿Por qué solo bosones y fermiones?** En tres dimensiones, el espacio de configuraciones

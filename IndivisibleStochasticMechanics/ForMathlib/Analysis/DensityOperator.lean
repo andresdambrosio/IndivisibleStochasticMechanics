@@ -1,0 +1,148 @@
+/-
+Copyright (c) 2026 Indivisible Stochastic Mechanics contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import Mathlib
+
+/-!
+# Density operators on a Hilbert space
+
+Candidate for upstreaming to Mathlib, which has trace only in finite dimensions.
+
+For a positive operator `ρ` on a complex Hilbert space and a Hilbert basis `b`, the trace
+`∑ ⟪b i, ρ (b i)⟫` takes values in `[0, ∞]` (`ContinuousLinearMap.traceIn`). It does not
+depend on the basis (`ContinuousLinearMap.traceIn_eq`): writing `⟪v, ρ v⟫ = ‖√ρ v‖²` and
+expanding both norms with Parseval turns the trace in `b` into a double sum that is symmetric
+in the two bases. A **density operator** is a positive operator of trace one
+(`ContinuousLinearMap.IsDensityOperator`). We prove
+
+* the **Born rule**: in any Hilbert basis the numbers `⟪b i, ρ (b i)⟫` are probabilities
+  (`IsDensityOperator.hasSum_re_inner`);
+* **unitary channels** `ρ ↦ U ρ U*` preserve density operators
+  (`IsDensityOperator.conj_unitary`).
+
+## Not yet here
+
+Trace-class operators that are not positive, the trace as a linear functional, and general
+channels (Kraus decompositions with infinitely many operators).
+-/
+
+@[expose] public section
+
+open scoped InnerProductSpace ENNReal
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+  {ι κ : Type*}
+
+namespace HilbertBasis
+
+omit [CompleteSpace E] in
+/-- Parseval, in `ℝ≥0∞`: `‖x‖² = ∑ |⟪b i, x⟫|²`. -/
+theorem ofReal_norm_sq_eq_tsum (b : HilbertBasis ι ℂ E) (x : E) :
+    ENNReal.ofReal (‖x‖ ^ 2) = ∑' i, ENNReal.ofReal (‖⟪b i, x⟫_ℂ‖ ^ 2) := by
+  have h := (b.hasSum_inner_mul_inner x x).mapL Complex.reCLM
+  have e : ∀ i, Complex.reCLM (⟪x, b i⟫_ℂ * ⟪b i, x⟫_ℂ) = ‖⟪b i, x⟫_ℂ‖ ^ 2 := fun i => by
+    rw [← inner_conj_symm, Complex.reCLM_apply, ← Complex.normSq_eq_conj_mul_self,
+      Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+  simp only [e, Complex.reCLM_apply, inner_self_eq_norm_sq_to_K] at h
+  have h' : HasSum (fun i => ‖⟪b i, x⟫_ℂ‖ ^ 2) (‖x‖ ^ 2) := by
+    convert h using 1
+    exact_mod_cast (Complex.ofReal_re _).symm
+  rw [← h'.tsum_eq, ENNReal.ofReal_tsum_of_nonneg (fun _ => by positivity) h'.summable]
+
+/-- The image of a Hilbert basis under a linear isometric equivalence. -/
+protected noncomputable def map (b : HilbertBasis ι ℂ E) (e : E ≃ₗᵢ[ℂ] E) : HilbertBasis ι ℂ E :=
+  ⟨e.symm.trans b.repr⟩
+
+omit [CompleteSpace E] in
+@[simp] theorem map_apply (b : HilbertBasis ι ℂ E) (e : E ≃ₗᵢ[ℂ] E) (i : ι) :
+    b.map e i = e (b i) := by
+  classical
+  rw [← HilbertBasis.repr_symm_single, ← HilbertBasis.repr_symm_single]
+  rfl
+
+end HilbertBasis
+
+namespace ContinuousLinearMap
+
+/-- The trace of an operator in a Hilbert basis, `∑ ⟪b i, ρ (b i)⟫`, as an element of `[0, ∞]`
+(meaningful for positive `ρ`). -/
+noncomputable def traceIn (b : HilbertBasis ι ℂ E) (ρ : E →L[ℂ] E) : ℝ≥0∞ :=
+  ∑' i, ENNReal.ofReal (⟪b i, ρ (b i)⟫_ℂ).re
+
+/-- For positive `ρ`, `re ⟪v, ρ v⟫ = ‖√ρ v‖²`. -/
+theorem re_inner_eq_norm_sqrt_sq {ρ : E →L[ℂ] E} (hρ : 0 ≤ ρ) (v : E) :
+    (⟪v, ρ v⟫_ℂ).re = ‖CFC.sqrt ρ v‖ ^ 2 := by
+  set s := CFC.sqrt ρ
+  have hs : adjoint s = s :=
+    (ContinuousLinearMap.isSelfAdjoint_iff' (A := s)).mp (CFC.sqrt_nonneg ρ).isSelfAdjoint
+  have e : ρ v = s (s v) := by
+    rw [← CFC.sqrt_mul_sqrt_self ρ hρ]; rfl
+  rw [e, ← adjoint_inner_left, hs]
+  exact inner_self_eq_norm_sq (𝕜 := ℂ) (s v)
+
+/-- **The trace of a positive operator does not depend on the Hilbert basis.** -/
+theorem traceIn_eq {ρ : E →L[ℂ] E} (hρ : 0 ≤ ρ) (b : HilbertBasis ι ℂ E)
+    (f : HilbertBasis κ ℂ E) : traceIn b ρ = traceIn f ρ := by
+  set s := CFC.sqrt ρ
+  have hs : adjoint s = s :=
+    (ContinuousLinearMap.isSelfAdjoint_iff' (A := s)).mp (CFC.sqrt_nonneg ρ).isSelfAdjoint
+  have hsym : ∀ u v : E, ‖⟪u, s v⟫_ℂ‖ = ‖⟪v, s u⟫_ℂ‖ := fun u v => by
+    rw [← adjoint_inner_left, hs, ← inner_conj_symm, RCLike.norm_conj]
+  simp only [traceIn, re_inner_eq_norm_sqrt_sq hρ]
+  rw [tsum_congr fun i => f.ofReal_norm_sq_eq_tsum (s (b i)),
+    tsum_congr fun j => b.ofReal_norm_sq_eq_tsum (s (f j))]
+  rw [tsum_comm]
+  refine tsum_congr fun j => tsum_congr fun i => ?_
+  rw [hsym]
+
+variable (E) in
+/-- A chosen Hilbert basis of `E`. -/
+noncomputable def someHilbertBasis : HilbertBasis (exists_hilbertBasis ℂ E).choose ℂ E :=
+  (exists_hilbertBasis ℂ E).choose_spec.choose
+
+/-- The trace of a positive operator, in `[0, ∞]`. -/
+noncomputable def traceENN (ρ : E →L[ℂ] E) : ℝ≥0∞ := traceIn (someHilbertBasis E) ρ
+
+/-- The trace can be computed in any Hilbert basis. -/
+theorem traceENN_eq_traceIn {ρ : E →L[ℂ] E} (hρ : 0 ≤ ρ) (b : HilbertBasis ι ℂ E) :
+    traceENN ρ = traceIn b ρ :=
+  traceIn_eq hρ _ b
+
+/-- A **density operator** on a Hilbert space: positive, with trace one. -/
+def IsDensityOperator (ρ : E →L[ℂ] E) : Prop := 0 ≤ ρ ∧ traceENN ρ = 1
+
+/-- **Born rule** for a density operator: in any Hilbert basis, the probabilities
+`⟪b i, ρ (b i)⟫` are nonnegative and sum to one. -/
+theorem IsDensityOperator.hasSum_re_inner {ρ : E →L[ℂ] E} (h : IsDensityOperator ρ)
+    (b : HilbertBasis ι ℂ E) :
+    (∀ i, 0 ≤ (⟪b i, ρ (b i)⟫_ℂ).re) ∧ HasSum (fun i => (⟪b i, ρ (b i)⟫_ℂ).re) 1 := by
+  have hnn : ∀ i, 0 ≤ (⟪b i, ρ (b i)⟫_ℂ).re := fun i => by
+    rw [re_inner_eq_norm_sqrt_sq h.1]; positivity
+  refine ⟨hnn, ?_⟩
+  have h1 : ∑' i, ENNReal.ofReal (⟪b i, ρ (b i)⟫_ℂ).re = 1 :=
+    (traceENN_eq_traceIn h.1 b).symm.trans h.2
+  have hs := ENNReal.summable_toReal (f := fun i => ENNReal.ofReal (⟪b i, ρ (b i)⟫_ℂ).re)
+    (by rw [h1]; exact ENNReal.one_ne_top)
+  simp only [ENNReal.toReal_ofReal (hnn _)] at hs
+  convert hs.hasSum using 1
+  rw [← ENNReal.toReal_one, ← h1, ENNReal.tsum_toReal_eq (fun _ => ENNReal.ofReal_ne_top)]
+  simp only [ENNReal.toReal_ofReal (hnn _)]
+
+/-- **Unitary channels** preserve density operators: `ρ ↦ U ρ U*`. -/
+theorem IsDensityOperator.conj_unitary {ρ : E →L[ℂ] E} (h : IsDensityOperator ρ)
+    {U : E →L[ℂ] E} (hU : U ∈ unitary (E →L[ℂ] E)) : IsDensityOperator (U * ρ * star U) := by
+  have hpos : 0 ≤ U * ρ * star U := star_right_conjugate_nonneg h.1 U
+  refine ⟨hpos, ?_⟩
+  set e := Unitary.linearIsometryEquiv (⟨star U, Unitary.star_mem hU⟩ : unitary (E →L[ℂ] E))
+  set b := someHilbertBasis E
+  rw [traceENN_eq_traceIn hpos b, ← h.2, traceENN_eq_traceIn h.1 (b.map e)]
+  refine tsum_congr fun i => ?_
+  rw [HilbertBasis.map_apply]
+  congr 2
+  change ⟪b i, U (ρ (star U (b i)))⟫_ℂ = ⟪star U (b i), ρ (star U (b i))⟫_ℂ
+  rw [star_eq_adjoint, ← adjoint_inner_left]
+
+end ContinuousLinearMap

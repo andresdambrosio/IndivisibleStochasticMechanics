@@ -173,7 +173,11 @@ each item is in parentheses.
 - [x] C₀ semigroups: the resolvent bound `‖R(l)‖ ≤ M / (l − ω)`
 - [x] C₀ semigroups: the converse (generation) half of Hille–Yosida, for contractions
       (Yosida approximations); the general `M e^{ωt}` case is still open
-- [ ] Density operators and channels on separable Hilbert spaces
+- [x] Density operators on Hilbert spaces (`ForMathlib/Analysis/DensityOperator`): the trace
+      of a positive operator is basis-independent, the Born rule in any basis, and unitary
+      channels preserve density operators
+- [ ] General trace-class operators and general channels (Kraus decompositions with
+      infinitely many operators) on Hilbert spaces
 
 ### II.3 Infinite dimensions, physics
 
