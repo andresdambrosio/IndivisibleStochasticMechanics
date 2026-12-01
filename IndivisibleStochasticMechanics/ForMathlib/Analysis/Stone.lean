@@ -118,6 +118,63 @@ theorem mul_eq_one_of_generator_neg (S T : StronglyContSemigroup 𝕜 E) (hS : �
   ext x
   exact congrFun this x
 
+/-- Product rule on an invariant core: if `S` is a contraction semigroup whose generator is
+`-T.generator` on a `T`-invariant set `D ⊆ dom T.generator`, then `u ↦ S(u) T(u) x` has zero
+right derivative for `x ∈ D`. -/
+theorem hasDerivWithinAt_orbit_orbit_of_core (S T : StronglyContSemigroup 𝕜 E)
+    (hS : ∀ t, ‖S t‖ ≤ 1) {D : Set E} (hDT : D ⊆ T.generator.domain)
+    (hDinv : ∀ t, ∀ x ∈ D, T t x ∈ D)
+    (hST : ∀ x (hx : x ∈ D),
+      ∃ hx' : x ∈ S.generator.domain, S.generator ⟨x, hx'⟩ = -T.generator ⟨x, hDT hx⟩)
+    (x : T.generator.domain) (hxD : (x : E) ∈ D) {s : ℝ} (hs : 0 ≤ s) :
+    HasDerivWithinAt (fun u => S.orbit (T.orbit x u) u) 0 (Ioi s) s := by
+  obtain ⟨hw, hAw⟩ := T.generator_apply_map s.toNNReal x
+  set w : T.generator.domain := ⟨T s.toNNReal x, hw⟩
+  obtain ⟨hwS, hBw⟩ := hST w (hDinv _ _ hxD)
+  set L := T.orbit (T.generator x) s
+  have q1 := (hasDerivWithinAt_iff_tendsto_slope' (lt_irrefl s)).mp
+    (T.hasDerivWithinAt_orbit x hs)
+  have q2 := (hasDerivWithinAt_iff_tendsto_slope' (lt_irrefl s)).mp
+    (S.hasDerivWithinAt_orbit ⟨w, hwS⟩ hs)
+  have q3 : Tendsto (fun u => S.orbit L u) (𝓝[>] s) (𝓝 (S.orbit L s)) :=
+    ((S.continuous_orbit L).tendsto s).mono_left nhdsWithin_le_nhds
+  have q4 : Tendsto (fun u => S.orbit (slope (T.orbit x) s u - L) u) (𝓝[>] s) (𝓝 0) := by
+    rw [tendsto_zero_iff_norm_tendsto_zero]
+    refine squeeze_zero (fun _ => norm_nonneg _) (fun u => ?_)
+      (tendsto_iff_norm_sub_tendsto_zero.mp q1)
+    exact (S _).le_of_opNorm_le (hS _) _ |>.trans_eq (one_mul _)
+  rw [hasDerivWithinAt_iff_tendsto_slope' (lt_irrefl s)]
+  have hlim := (q4.add q3).add q2
+  have e0 : (0 : E) + S.orbit L s + S.orbit (S.generator ⟨w, hwS⟩) s = 0 := by
+    rw [hBw]
+    have : T.generator ⟨(w : E), hDT (hDinv _ _ hxD)⟩ = L := hAw
+    rw [this, orbit, orbit, map_neg]; abel
+  rw [e0] at hlim
+  refine hlim.congr fun u => ?_
+  simp only [slope, vsub_eq_sub, orbit, map_sub, ContinuousLinearMap.map_smul_of_tower, w]
+  module
+
+/-- If `S` is a contraction semigroup whose generator is `-T.generator` on a dense
+`T`-invariant core `D`, then `S t * T t = 1`. -/
+theorem mul_eq_one_of_generator_neg_of_core (S T : StronglyContSemigroup 𝕜 E)
+    (hS : ∀ t, ‖S t‖ ≤ 1) {D : Set E} (hD : Dense D) (hDT : D ⊆ T.generator.domain)
+    (hDinv : ∀ t, ∀ x ∈ D, T t x ∈ D)
+    (hST : ∀ x (hx : x ∈ D),
+      ∃ hx' : x ∈ S.generator.domain, S.generator ⟨x, hx'⟩ = -T.generator ⟨x, hDT hx⟩)
+    (t : ℝ≥0) : S t * T t = 1 := by
+  have hE : ∀ x (hx : x ∈ D), S t (T t x) = x := by
+    intro x hx
+    have hc : ContinuousOn (fun u => S.orbit (T.orbit x u) u) (Icc 0 t) :=
+      (S.continuous_orbit_comp hS (T.continuous_orbit x)).continuousOn
+    have := constant_of_has_deriv_right_zero hc
+      (fun u hu => hasDerivWithinAt_Ioi_iff_Ici.mp
+        (S.hasDerivWithinAt_orbit_orbit_of_core T hS hDT hDinv hST ⟨x, hDT hx⟩ hx hu.1))
+      t ⟨t.coe_nonneg, le_rfl⟩
+    simpa [orbit, orbit_zero] using this
+  have := Continuous.ext_on hD (S t * T t).continuous continuous_id hE
+  ext x
+  exact congrFun this x
+
 end General
 
 end StronglyContSemigroup

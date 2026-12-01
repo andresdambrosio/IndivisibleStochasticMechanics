@@ -168,7 +168,9 @@ each item is in parentheses.
         `1/(x + i)` to `(H + i)⁻¹` (`ForMathlib/Analysis/SpectralTheorem.lean`)
   - [x] C. spectral measures `μₓ` with `∫ f dμₓ = ⟪x, f(H) x⟫` (Riesz–Markov–Kakutani),
         finite with `μₓ(ℝ) ≤ ‖x‖²` (`IsSelfAdjoint.spectralMeasure`)
-  - [ ] D. bounded Borel functional calculus; `e^{-itH}` is Stone's group
+  - [x] D1. bounded continuous calculus `f(H)` (`IsSelfAdjoint.fb`); `e^{-itH}` from it is
+        Stone's group (`IsSelfAdjoint.exists_generator_eq_fb`)
+  - [ ] D2. bounded Borel functional calculus and the projection-valued measure
 - [x] Stone's theorem, hard half: a self-adjoint `H` generates unitaries `U t = exp(−itH)`
       with generator `−iH` (`ForMathlib/Analysis/Stone`,
       `StronglyContSemigroup.exists_unitary_of_isSelfAdjoint`), via Hille–Yosida

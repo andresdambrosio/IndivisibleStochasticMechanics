@@ -253,8 +253,29 @@ $$\langle x, f(H)x\rangle = \int f\,d\mu_x \qquad\text{y}\qquad \mu_x(\mathbb R)
 
 (`IsSelfAdjoint.inner_fc_eq_integral`, `spectralMeasure_univ_le`). Es el teorema espectral en
 forma de medidas: para un vector unitario, $\mu_x$ es la distribución de probabilidad de la
-energía en el estado $x$. Falta todavía: el cálculo de Borel acotado, y comprobar que
-$e^{-itH}$ es el grupo que da el teorema de Stone.
+energía en el estado $x$.
+
+Después el cálculo se extiende a $f$ continuas **acotadas**, como $e^{-itx}$, que no se anula en
+el infinito. El truco es multiplicar por la resolvente $r(x) = (x+i)^{-1}$, que sí se anula:
+$f r$ está en $C_0$, así que $(fr)(H)$ ya está definido, y ponemos $f(H)\,r(H)z := (fr)(H)z$. El
+rango de $r(H)$ es denso, y la positividad de $(\|f\|^2|r|^2 - |fr|^2)(H)$ da
+$\|(fr)(H)z\| \le \|f\|_\infty \|r(H)z\|$, así que $f(H)$ se extiende por continuidad a un
+operador acotado (`IsSelfAdjoint.fb`). Es lineal, multiplicativo y respeta $*$, con
+$\|f(H)\| \le \|f\|_\infty$.
+
+Con $f(x) = e^{itx}$ sale un grupo unitario $e^{itH}$ (`IsSelfAdjoint.expGroup`). Su generador es
+$iH$ sobre los vectores $r(H)^2 z$, porque ahí el cociente incremental es $(H+i)^{-2}$ por
+$(e^{ihx} - 1)/h - ix$, que es a lo sumo $3h$. Una regla del producto sobre este núcleo muestra
+que **cualquier** semigrupo de contracciones generado por $-iH$, en particular el de Stone,
+cumple $U(t)\,e^{itH} = 1$, así que
+
+$$U(t) = e^{-itH} \quad\text{(cálculo funcional)}$$
+
+(`IsSelfAdjoint.eq_fb_expI_of_generator`, `exists_generator_eq_fb`). Esto muestra además que el
+grupo es único. La construcción es la estándar (Reed–Simon 1980, §VIII.3–4); el camino por la
+transformada de Cayley y el núcleo $r(H)^2E$ es la forma que elegimos para formalizarla. Falta
+todavía: el cálculo de Borel para $f$ acotadas *medibles*, que da las
+proyecciones espectrales.
 
 ## Operadores densidad en dimensión infinita
 
