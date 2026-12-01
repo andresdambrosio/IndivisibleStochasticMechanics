@@ -287,16 +287,70 @@ discrepancia `qCor` de Barandes, Hasan y Kagan, y con la medida de divisibilidad
 [Rivas, Huelga y Plenio, 2010](https://doi.org/10.1103/PhysRevLett.105.050403), sigue
 abierto.
 
+## Mediciones en cualquier base
+
+> Código: `IndivisibleStochasticMechanics/Quantum/GeneralMeasurement.lean`
+
+El teorema del evento de división de arriba es para mediciones de la configuración
+($V = \mathbb 1$). En una base general el sistema solo no tiene por qué dividirse:
+$\Gamma_{\text{sis}}(t_1) = |V|^2|V^\dagger U|^2$. El enunciado natural es sobre **el sistema
+y el puntero juntos**, con el puntero listo al principio. Sus probabilidades de transición
+de $(j, \text{listo})$ a $(i, b)$ forman una matriz rectangular, y la condición de división
+también tiene sentido para ella (`ISM.IsDivisionTime`).
+
+**Teorema.** Si todos los operadores de Kraus del aparato tienen rango uno,
+$K_b = v_b\,w_b^\dagger$ con $\|v_b\| = 1$, entonces el instante de la medición $t_1$ divide
+las transiciones de sistema ⊗ puntero (`ISM.isDivisionTime_of_rankOne`). En particular
+**una medición ideal en cualquier base crea un evento de división**
+(`ISM.IsIdealMeasurement.isDivisionTime`).
+
+*Demostración.* Después de $t_1$ la amplitud se factoriza:
+$(W\,v_b)_i \cdot (w_b^\dagger U(t_1))_j$. Entonces
+$\Delta_{(i,b),(k,b')} = \delta_{bb'}\,|(W v_b)_i|^2$ es estocástica y lleva las
+probabilidades en $t_1$ a las de $t$. $\blacksquare$
+
+Para mediciones degeneradas (de Lüders) esto puede fallar. Un proyector de rango dos
+conserva la coherencia dentro de su autoespacio, y esa coherencia todavía puede interferir
+más tarde. Que la medición crea eventos de división es de Barandes
+([Barandes, 2023a](https://arxiv.org/abs/2302.10778)); la formulación con rango uno y la
+demostración son nuestras.
+
+## Registros que se acumulan
+
+> Código: `IndivisibleStochasticMechanics/Quantum/Decoherence.lean`
+
+La decoherencia real no es un registro perfecto sino muchos malos: fotones, moléculas de
+aire. Que $M$ fragmentos del entorno registren cada uno la configuración, con el fragmento
+$r$ guardando $\varphi^{(r)}_k$. El registro conjunto es el producto
+$\varphi_k = \varphi^{(1)}_k \otimes \cdots \otimes \varphi^{(M)}_k$, y los solapamientos se
+multiplican:
+
+$$\langle \varphi_l, \varphi_k\rangle = \prod_r \langle \varphi^{(r)}_l, \varphi^{(r)}_k\rangle .$$
+
+Es el mecanismo de [Joos y Zeh, 1985]. Si cada fragmento tiene solapamientos de a lo sumo
+$\varepsilon < 1$, el registro conjunto los tiene de a lo sumo $\varepsilon^M$, y la cota de
+la sección anterior da
+
+$$\text{defecto de división} \;\le\; \frac{(N-1)\,\varepsilon^M}{2} \;\xrightarrow[M\to\infty]{}\; 0$$
+
+(`recordedAt_divisionDefect_le_pow`, `tendsto_decoherenceBound`). El evento de división se
+vuelve exacto solo en el límite. La cota del defecto es nuestra.
+
+## La interferencia mide el defecto
+
+Barandes, Hasan y Kagan parten la regla de Born en un instante intermedio $t'$ en un
+término "markoviano" y un resto que llaman $\mathrm{qCor}(t \leftarrow t' \leftarrow t_0)$
+([Barandes, Hasan y Kagan, 2025](https://arxiv.org/abs/2512.18105), ec. 20). Es el término
+de interferencia del capítulo 6. Si es chico en cada columna,
+$\sum_i |\mathrm{qCor}_{ij}| \le 2\delta$ para todo $t \ge t'$, entonces el defecto de división
+de $t'$ es a lo sumo $\delta$ (`ofUnitary_divisionDefect_le_of_interference`). Así, su
+discrepancia y nuestro defecto miden lo mismo desde dos lados.
+
 ## Lo que todavía falta
 
-- **Observables arbitrarios.** El teorema del evento de división vale para mediciones de
-  la configuración ($V = \mathbb 1$). Para $V$ general, $\Gamma_{\text{sis}}(t_1) =
-  |V|^2|V^\dagger U|^2$ y la factorización no es inmediata. El enunciado natural es sobre el
-  proceso compuesto sistema + puntero.
-- **Mediciones repetidas** y el efecto Zeno cuántico.
-- **Decoherencia continua.** Registros que se acumulan en el tiempo. La cota de arriba
-  trata un registro hecho en un instante; para $M$ fotones falta formalizar que los
-  solapamientos se multiplican.
+- **El efecto Zeno cuántico:** mediciones frecuentes congelan la evolución.
+- **La medida de Rivas–Huelga–Plenio** de no markovianidad cuántica, y cómo se compara con
+  el defecto de división (Etapa III).
 
 ## En Lean
 

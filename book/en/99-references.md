@@ -50,6 +50,13 @@
 
 ## Channels, dilations and divisibility
 
+- **[Naimark, 1940]** M. A. Naimark, *Spectral functions of a symmetric operator*, Izv.
+  Akad. Nauk SSSR Ser. Mat. 4, 277 (1940). Every POVM is the compression of a projective
+  measurement.
+- **[Lüders, 1951]** G. Lüders, *Über die Zustandsänderung durch den Meßprozeß*, Ann.
+  Phys. (Leipzig) 8, 322 (1951). The state change in degenerate measurements.
+- **[Wigner, 1963]** E. P. Wigner, *The problem of measurement*, Am. J. Phys. 31, 6 (1963).
+  Probabilities of sequential measurements.
 - W. F. Stinespring, *Positive Functions on C\*-Algebras*, Proc. Amer. Math. Soc. 6, 211
   (1955), [doi:10.2307/2032342](https://doi.org/10.2307/2032342).
 - K. Kraus, *General State Changes in Quantum Theory*, Ann. Phys. 64, 311 (1971),
@@ -94,7 +101,8 @@
   (1970), [doi:10.1007/BF00708656](https://doi.org/10.1007/BF00708656).
 - E. Joos and H. D. Zeh, *The Emergence of Classical Properties Through Interaction with the
   Environment*, Z. Phys. B 59, 223 (1985),
-  [doi:10.1007/BF01725541](https://doi.org/10.1007/BF01725541).
+  [doi:10.1007/BF01725541](https://doi.org/10.1007/BF01725541). Overlaps of independent records multiply
+  (chapter 10).
 - W. H. Zurek, *Decoherence, Einselection, and the Quantum Origins of the Classical*, Rev.
   Mod. Phys. 75, 715 (2003), [arXiv:quant-ph/0105127](https://arxiv.org/abs/quant-ph/0105127).
 - M. Schlosshauer, *Decoherence and the Quantum-to-Classical Transition* (Springer, 2007),
@@ -176,5 +184,13 @@ contributions, by Andrés D'Ambrosio, are these:
   continuous in $t$ with $U(0) = \mathbb{1}$ (Barandes notes that $U(0) = \mathbb{1}$ can be
   arranged); and the environment sizes $N$ (always) and $1$ (iff unistochastic). As far
   as we know, these precise statements are new; their ingredients are standard.
+- **Measurement and decoherence, completed in finite dimensions** (chapters 9 and 10):
+  the division-event theorem for measurements with rank-one Kraus operators, which covers
+  ideal measurements in any basis (Barandes states that measurements create division
+  events); the bound $(N-1)\varepsilon^M/2$ on the division defect for $M$ accumulating
+  records (the product of overlaps is Joos and Zeh's); and the bound of the division defect
+  by the interference matrix, which is the $\mathrm{qCor}$ of [Barandes, Hasan and Kagan,
+  2025]. The general measurement theory itself (Kraus, Naimark, Lüders, Wigner) is
+  standard; we only formalize it.
 - **The exposition:** the course itself, its organization, its exercises and its
   discussions.

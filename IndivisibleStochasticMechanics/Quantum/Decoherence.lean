@@ -52,6 +52,12 @@ from the physical correlation between system and environment.
   overlaps at most `ε`, makes `t₁` an approximate division event: its division defect
   (`ISM.GenStochasticProcess.divisionDefect`) is at most `(N - 1) ε / 2`. This quantitative
   statement is original to this project.
+* `ISM.GenStochasticProcess.recordedAt_divisionDefect_le_pow`: **records that accumulate**.
+  With `M` environment fragments each recording with overlaps at most `ε`, the overlap of
+  the joint record is at most `εᴹ` (`norm_overlap_prodRecord_le`), so the defect is at most
+  `(N - 1) εᴹ / 2`, which tends to `0` (`tendsto_decoherenceBound`). The division event
+  becomes exact only in the limit. The product of overlaps is the classic mechanism of
+  Joos and Zeh; the bound on the division defect is ours.
 
 ## References
 
@@ -59,11 +65,13 @@ from the physical correlation between system and environment.
   (decoherence and division events).
 * W. H. Zurek, *Decoherence, einselection, and the quantum origins of the classical*,
   Rev. Mod. Phys. 75, 715 (2003).
+* E. Joos, H. D. Zeh, *The emergence of classical properties through interaction with the
+  environment*, Z. Phys. B 59, 223 (1985).
 -/
 
 @[expose] public section
 
-open Matrix Kronecker
+open Matrix Kronecker Filter Topology
 
 namespace ISM
 
@@ -360,5 +368,68 @@ theorem recordedAt_divisionDefect_le [Nonempty n] {φ : n → m → ℂ} (hEφ :
   linarith
 
 end GenStochasticProcess
+
+/-! ### Records that accumulate -/
+
+section Accumulation
+
+variable {M : ℕ}
+
+/-- `M` environment fragments, each recording the configuration: fragment `r` stores
+`φ r k`. The joint record is the product `⊗ᵣ φ r k`. -/
+def prodRecord (φ : Fin M → n → m → ℂ) (k : n) (e : Fin M → m) : ℂ := ∏ r, φ r k (e r)
+
+omit [Fintype n] [DecidableEq n] [DecidableEq m] in
+/-- The overlap of product records is the product of the overlaps. -/
+theorem overlap_prodRecord (φ : Fin M → n → m → ℂ) (k l : n) :
+    overlap (prodRecord φ) k l = ∏ r, overlap (φ r) k l := by
+  simp only [overlap, prodRecord, star_prod, ← Finset.prod_mul_distrib]
+  exact (Fintype.prod_sum fun r e => φ r k e * star (φ r l e)).symm
+
+omit [Fintype n] [DecidableEq n] [DecidableEq m] in
+/-- Product records are normalized. -/
+theorem sum_norm_sq_prodRecord {φ : Fin M → n → m → ℂ}
+    (hφ : ∀ r j, ∑ e, ‖φ r j e‖ ^ 2 = 1) (j : n) : ∑ e, ‖prodRecord φ j e‖ ^ 2 = 1 := by
+  simp only [prodRecord, norm_prod]
+  simp_rw [← Finset.prod_pow]
+  rw [← Fintype.prod_sum fun r e => ‖φ r j e‖ ^ 2]
+  simp [hφ]
+
+omit [Fintype n] [DecidableEq n] [DecidableEq m] in
+/-- If each fragment has overlaps at most `ε`, the product has overlaps at most `εᴹ`. -/
+theorem norm_overlap_prodRecord_le {φ : Fin M → n → m → ℂ} {ε : ℝ}
+    (hε : ∀ r k l, k ≠ l → ‖overlap (φ r) k l‖ ≤ ε) {k l : n} (hkl : k ≠ l) :
+    ‖overlap (prodRecord φ) k l‖ ≤ ε ^ M := by
+  rw [overlap_prodRecord, norm_prod]
+  calc ∏ r, ‖overlap (φ r) k l‖ ≤ ∏ _r : Fin M, ε :=
+        Finset.prod_le_prod₀ (fun r _ => norm_nonneg _) (fun r _ => hε r k l hkl)
+    _ = ε ^ M := by simp
+
+namespace GenStochasticProcess
+
+variable {U : ℝ → Matrix n n ℂ} {hU : ∀ t, U t ∈ unitaryGroup n ℂ} {h0 : U 0 = 1}
+  {t₁ : ℝ} {ht₁ : 0 < t₁}
+
+/-- **Decoherence by accumulating records** (Joos–Zeh). If each of `M` environment fragments
+records the configuration with overlaps at most `ε`, the division defect of the recording
+time is at most `(N - 1) εᴹ / 2`. -/
+theorem recordedAt_divisionDefect_le_pow [Nonempty n] {φ : Fin M → n → m → ℂ}
+    {E : Matrix (n × (Fin M → m)) (n × (Fin M → m)) ℂ}
+    {hE : E ∈ unitaryGroup (n × (Fin M → m)) ℂ} {e₀ : Fin M → m}
+    (hEφ : IsRecording (prodRecord φ) E e₀) (hunit : ∀ r j, ∑ e, ‖φ r j e‖ ^ 2 = 1) {ε : ℝ}
+    (hε0 : 0 ≤ ε) (hε : ∀ r k l, k ≠ l → ‖overlap (φ r) k l‖ ≤ ε) :
+    (recordedAt U hU h0 E hE e₀ t₁ ht₁).divisionDefect t₁ ≤ (Fintype.card n - 1) * ε ^ M / 2 :=
+  recordedAt_divisionDefect_le hEφ (sum_norm_sq_prodRecord hunit) (pow_nonneg hε0 M)
+    fun _ _ hkl => norm_overlap_prodRecord_le hε hkl
+
+end GenStochasticProcess
+
+/-- The bound `(N - 1) εᴹ / 2` tends to `0` as the number of records grows, if `ε < 1`. -/
+theorem tendsto_decoherenceBound {N ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε < 1) :
+    Tendsto (fun M : ℕ => (N - 1) * ε ^ M / 2) atTop (𝓝 0) := by
+  have := (tendsto_pow_atTop_nhds_zero_of_lt_one hε0 hε1).const_mul (N - 1)
+  simpa using this.div_const 2
+
+end Accumulation
 
 end ISM

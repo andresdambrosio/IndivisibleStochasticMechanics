@@ -110,16 +110,23 @@ each item is in parentheses.
 - [x] Every non-degenerate observable admits an ideal (von Neumann) measurement interaction
 - [x] **Born rule for arbitrary observables, derived:** pointer-configuration probabilities
       equal `‖⟨v a, ψ⟩‖²`
-- [ ] Degenerate observables (projectors of higher rank)
-- [ ] Non-ideal measurements and POVMs
+- [x] Degenerate observables (projectors of higher rank): spectral projectors form a Kraus
+      family, with Born rule `‖P_b ψ‖² = ∑_{a : f a = b} |⟨v_a, ψ⟩|²` (Lüders measurement,
+      `Quantum/GeneralMeasurement`, book ch. 9)
+- [x] Non-ideal measurements and POVMs: any measurement interaction has Kraus operators
+      `K_b`, the pointer reads `b` with probability `⟨ψ, K_bᴴ K_b ψ⟩`, and **every POVM is
+      realized by pointer configurations** (`exists_measurement_of_isPOVM`; Naimark, 1940)
 - [x] **Collapse, derived:** after evolve–measure–evolve, `P(i, a | j) = |(W v_a)ᵢ|² · |⟨v_a|U|j⟩|²`;
       later evolution depends only on the recorded outcome (`collapse_apply`)
 - [x] Measurement removes interference: `Γ_sys = |W V|² · |Vᴴ U|²`
 - [x] **Collapse as a division event:** measuring the configuration at `t₁` makes `t₁` a
       division event, for any unitary dynamics (`measuredAt_isDivisionEvent`); for the qubit,
       measuring at `π/4` turns a non-division time into a division event
-- [ ] Division events from measurements of arbitrary observables (`V ≠ 1`), and repeated
-      measurements
+- [x] Division events from measurements of arbitrary observables (`V ≠ 1`), and repeated
+      measurements: an ideal measurement in any basis makes its time a division time of
+      system ⊗ pointer (`IsIdealMeasurement.isDivisionTime`; more generally any measurement
+      with rank-one Kraus operators); two measurements in sequence give Wigner's formula
+      `(K₂_c W K₁_b U)ᵢⱼ`, and a repeated Lüders measurement gives the same outcome
 - [x] **Decoherence:** an environment that records configurations perfectly creates a
       division event, with no one reading it (`recordedAt_isDivisionEvent`); the general
       formula weights interference by the overlaps of the records
@@ -127,17 +134,20 @@ each item is in parentheses.
       division event iff the record is perfect
 - [x] **Approximate division events** (original to this project): `divisionDefect`, zero iff
       division event; a record with overlaps `≤ ε` gives defect `≤ (N − 1) ε / 2`, attained
-      by the qubit (`|cos θ| / 2`) (book ch. 10). Still to do: relate it to `qCor` and to
-      RHP. Background: Barandes, Hasan and
+      by the qubit (`|cos θ| / 2`) (book ch. 10). Related to `qCor`: Barandes, Hasan and
+      Kagan's `qCor(t ← t' ← t₀)` is our interference matrix, and small `qCor` bounds the
+      defect (`ofUnitary_divisionDefect_le_of_interference`). The relation to the RHP measure
+      of quantum CP-divisibility is moved to Stage III (open systems). Background: Barandes, Hasan and
       Kagan say division events "are often only approximate or effective" and hold up to
       "some given level of precision", but give no measure (PRA 114, 022208 (2026),
       [arXiv:2512.18105](https://arxiv.org/abs/2512.18105) §3.1; their discrepancy `qCor`,
       eqs. 19–20). RHP divisibility measure: Rivas, Huelga, Plenio, PRL 105, 050403 (2010).
       No measure adapted to Barandes' definition was found in the literature (search of
       November 2026)
-- [ ] Continuous decoherence: records that build up over time, and division events that
-      become exact only in the limit. With `M` independent records the overlap is a product,
-      so the defect bound decays like `εᴹ` (Joos–Zeh); formalize that
+- [x] Continuous decoherence: records that build up, and division events that become exact
+      only in the limit. With `M` independent records the overlap is a product, so the
+      defect is at most `(N − 1) εᴹ / 2 → 0` (`recordedAt_divisionDefect_le_pow`;
+      Joos–Zeh, 1985)
 - [x] Composite systems and a Bell pair (book ch. 11)
 - [x] No signalling for any local operation (unitary on system + own ancilla), in particular
       local measurements with an apparatus (book ch. 11)
@@ -171,7 +181,8 @@ each item is in parentheses.
 - [ ] Locality: a precise, formal statement of Barandes' claim of a causally local account
 - [ ] Multi-time statistics: the theory leaves multi-time joint probabilities
       unspecified. Should they be fixed, and would fixing them change predictions?
-- [ ] Open systems and thermodynamics: link to non-Markovian dynamics and CP-divisibility
+- [ ] Open systems and thermodynamics: link to non-Markovian dynamics and CP-divisibility,
+      including how `divisionDefect` relates to the Rivas–Huelga–Plenio measure
 - [ ] Which indivisible processes are "physical"? If only a subclass, there may be new physics
 - [ ] Minimal environment: for an `n`-configuration process, what is the smallest
       environment that dilates every `Γ`? We know `n` suffices, and `1` does not for

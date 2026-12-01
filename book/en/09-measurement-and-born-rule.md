@@ -1,7 +1,8 @@
 # 9. Measurement and the Born rule
 
 > Code: `IndivisibleStochasticMechanics/Quantum/Measurement.lean`,
-> `IndivisibleStochasticMechanics/Quantum/Observables.lean`
+> `IndivisibleStochasticMechanics/Quantum/Observables.lean`,
+> `IndivisibleStochasticMechanics/Quantum/GeneralMeasurement.lean`
 
 ## The problem
 
@@ -91,9 +92,7 @@ and the physics of the interaction.
 This is the first step, not the complete argument. It is recorded in `TRUSTED.md` and on
 the roadmap.
 
-- **Degenerate observables:** here each outcome has a single eigenvector. The general
-  case requires projectors of higher rank.
-- **Non-ideal measurements and POVMs:** noisy or imperfect apparatuses.
+- **Degenerate observables and POVMs:** done below, in "Any apparatus".
 - **"Collapse":** we want to prove that after the measurement there is a **division
   event**. The composite system "restarts" and later evolution depends only on the
   recorded outcome. In this theory, collapse is nothing but conditioning ordinary
@@ -126,6 +125,45 @@ theorem IsIdealMeasurement.prob_after_evolution (hV : V ∈ unitaryGroup n ℂ)
 
 `(Vᴴ *ᵥ ψ) a` is $\langle v_a, \psi\rangle$, and `U ⊗ₖ 1` is the Kronecker product
 $U \otimes \mathbb{1}$: the system evolves and the pointer stays put.
+
+## Any apparatus: Kraus operators and POVMs
+
+> Code: `IndivisibleStochasticMechanics/Quantum/GeneralMeasurement.lean`
+
+The ideal measurement is a special case. Let the apparatus be **any** unitary interaction
+$M$ between the system and a pointer with configurations $b \in \kappa$, the pointer starting
+in $e_0$. Everything follows from its **Kraus operators**
+
+$$(K_b)_{ij} = M_{(i,b),(j,e_0)},$$
+
+the amplitudes for "system $j \to i$ while the pointer moves to $b$". Unitarity of $M$ gives
+$\sum_b K_b^\dagger K_b = \mathbb{1}$, and the pointer reads $b$ with probability
+
+$$P(b) = \sum_i \big|(K_b\psi)_i\big|^2 = \langle \psi, E_b\,\psi\rangle, \qquad E_b = K_b^\dagger K_b .$$
+
+The **effects** $E_b$ are positive semidefinite and sum to $\mathbb 1$: a POVM. The
+converse is the important direction: **every POVM is realized by the configurations of some
+pointer** (`ISM.exists_measurement_of_isPOVM`). Write $E_b = X_b^\dagger X_b$; the columns
+$\sum_{i,b}(X_b)_{ij}|i,b\rangle$ are orthonormal, and any unitary that completes them is an
+apparatus with those effects. This is Naimark's dilation theorem
+([Naimark, 1940]) in Stinespring's form, read stochastically: generalized measurements need
+no new postulate; they are ordinary configuration readings of a larger system.
+
+**Degenerate observables.** If several eigenvectors share an outcome, label each eigenvector
+$v_a$ with its outcome $f(a)$. The spectral projectors
+$P_b = \sum_{a: f(a) = b} |v_a\rangle\langle v_a|$ form a Kraus family (the Lüders
+measurement, [Lüders, 1951]), and the Born rule becomes
+
+$$P(b) = \|P_b\psi\|^2 = \sum_{a:\ f(a) = b} |\langle v_a, \psi\rangle|^2$$
+
+(`ISM.sum_norm_sq_projector_mulVec`).
+
+**Repeated measurements.** Two apparatuses in sequence, each with its own pointer, give the
+joint amplitude $(K^{(2)}_c\,W\,K^{(1)}_b\,U)_{ij}$ (`ISM.twoMeasurements_apply`): Wigner's
+formula for sequential measurements ([Wigner, 1963]), here derived from pointer
+configurations. For a Lüders measurement repeated at once, $P_c P_b = 0$ for $b \neq c$, so
+the two pointers never disagree (`ISM.twoMeasurements_projector_eq_zero`): von Neumann's
+repeatability.
 
 ## Noncommuting observables, without noncommuting quantities
 

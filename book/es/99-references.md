@@ -51,6 +51,13 @@
 
 ## Canales, dilataciones y divisibilidad
 
+- **[Naimark, 1940]** M. A. Naimark, *Spectral functions of a symmetric operator*, Izv.
+  Akad. Nauk SSSR Ser. Mat. 4, 277 (1940). Todo POVM es la compresión de una medición
+  proyectiva.
+- **[Lüders, 1951]** G. Lüders, *Über die Zustandsänderung durch den Meßprozeß*, Ann.
+  Phys. (Leipzig) 8, 322 (1951). El cambio de estado en mediciones degeneradas.
+- **[Wigner, 1963]** E. P. Wigner, *The problem of measurement*, Am. J. Phys. 31, 6 (1963).
+  Probabilidades de mediciones sucesivas.
 - W. F. Stinespring, *Positive Functions on C\*-Algebras*, Proc. Amer. Math. Soc. 6, 211
   (1955), [doi:10.2307/2032342](https://doi.org/10.2307/2032342).
 - K. Kraus, *General State Changes in Quantum Theory*, Ann. Phys. 64, 311 (1971),
@@ -95,7 +102,8 @@
   (1970), [doi:10.1007/BF00708656](https://doi.org/10.1007/BF00708656).
 - E. Joos y H. D. Zeh, *The Emergence of Classical Properties Through Interaction with the
   Environment*, Z. Phys. B 59, 223 (1985),
-  [doi:10.1007/BF01725541](https://doi.org/10.1007/BF01725541).
+  [doi:10.1007/BF01725541](https://doi.org/10.1007/BF01725541). Los solapamientos de registros independientes se
+  multiplican (capítulo 10).
 - W. H. Zurek, *Decoherence, Einselection, and the Quantum Origins of the Classical*, Rev.
   Mod. Phys. 75, 715 (2003), [arXiv:quant-ph/0105127](https://arxiv.org/abs/quant-ph/0105127).
 - M. Schlosshauer, *Decoherence and the Quantum-to-Classical Transition* (Springer, 2007),
@@ -180,4 +188,12 @@ proyecto, de Andrés D'Ambrosio, son estos:
   lograr $U(0) = \mathbb{1}$); y los tamaños de entorno $N$ (siempre) y $1$ (si y solo si es
   uniestocástica). Hasta donde sabemos, estos enunciados precisos son nuevos; sus
   ingredientes son estándar.
+- **Medición y decoherencia, completas en dimensión finita** (capítulos 9 y 10): el
+  teorema del evento de división para mediciones con operadores de Kraus de rango uno, que
+  incluye las mediciones ideales en cualquier base (Barandes afirma que las mediciones crean
+  eventos de división); la cota $(N-1)\varepsilon^M/2$ del defecto de división para $M$
+  registros que se acumulan (el producto de solapamientos es de Joos y Zeh); y la cota del
+  defecto de división por la matriz de interferencia, que es la $\mathrm{qCor}$ de
+  [Barandes, Hasan y Kagan, 2025]. La teoría general de la medición (Kraus, Naimark,
+  Lüders, Wigner) es estándar; solo la formalizamos.
 - **La exposición:** el curso en sí, su organización, sus ejercicios y sus discusiones.

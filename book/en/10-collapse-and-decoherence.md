@@ -287,16 +287,68 @@ Kagan, and to the divisibility measure of
 [Rivas, Huelga and Plenio, 2010](https://doi.org/10.1103/PhysRevLett.105.050403), is still
 open.
 
+## Measurements in any basis
+
+> Code: `IndivisibleStochasticMechanics/Quantum/GeneralMeasurement.lean`
+
+The division-event theorem above is for measurements of the configuration ($V = \mathbb 1$).
+For a general basis the system alone need not divide: $\Gamma_{\text{sys}}(t_1) =
+|V|^2|V^\dagger U|^2$. The natural statement is about **system and pointer together**,
+pointer initially ready. Their transition probabilities from $(j, \text{ready})$ to
+$(i, b)$ form a rectangular matrix, and the division condition makes sense for it too
+(`ISM.IsDivisionTime`).
+
+**Theorem.** If every Kraus operator of the apparatus has rank one,
+$K_b = v_b\,w_b^\dagger$ with $\|v_b\| = 1$, then the measurement time $t_1$ divides the
+transitions of system ⊗ pointer (`ISM.isDivisionTime_of_rankOne`). In particular **an ideal
+measurement in any basis creates a division event** (`ISM.IsIdealMeasurement.isDivisionTime`).
+
+*Proof.* After $t_1$ the amplitude factorizes:
+$(W\,v_b)_i \cdot (w_b^\dagger U(t_1))_j$. So
+$\Delta_{(i,b),(k,b')} = \delta_{bb'}\,|(W v_b)_i|^2$ is stochastic and sends the
+probabilities at $t_1$ to those at $t$. $\blacksquare$
+
+For degenerate (Lüders) measurements this can fail. A projector of rank two keeps the
+coherence inside its eigenspace, and that coherence can still interfere later. The
+statement that measurement creates division events is Barandes'
+([Barandes, 2023a](https://arxiv.org/abs/2302.10778)); the rank-one formulation and the
+proof are ours.
+
+## Records that accumulate
+
+> Code: `IndivisibleStochasticMechanics/Quantum/Decoherence.lean`
+
+Real decoherence is not one perfect record but many poor ones: photons, air molecules.
+Let $M$ environment fragments each record the configuration, fragment $r$ storing
+$\varphi^{(r)}_k$. The joint record is the product
+$\varphi_k = \varphi^{(1)}_k \otimes \cdots \otimes \varphi^{(M)}_k$, and overlaps multiply:
+
+$$\langle \varphi_l, \varphi_k\rangle = \prod_r \langle \varphi^{(r)}_l, \varphi^{(r)}_k\rangle .$$
+
+This is the mechanism of [Joos and Zeh, 1985]. If each fragment has overlaps at most
+$\varepsilon < 1$, the joint record has overlaps at most $\varepsilon^M$, and the bound of the
+previous section gives
+
+$$\text{division defect} \;\le\; \frac{(N-1)\,\varepsilon^M}{2} \;\xrightarrow[M\to\infty]{}\; 0$$
+
+(`recordedAt_divisionDefect_le_pow`, `tendsto_decoherenceBound`). The division event
+becomes exact only in the limit. The bound on the defect is ours.
+
+## Interference measures the defect
+
+Barandes, Hasan and Kagan split the Born rule at an intermediate time $t'$ into a
+"Markovian" term and a remainder they call $\mathrm{qCor}(t \leftarrow t' \leftarrow t_0)$
+([Barandes, Hasan and Kagan, 2025](https://arxiv.org/abs/2512.18105), eq. 20). It is the
+interference term of chapter 6. If it is small in every column,
+$\sum_i |\mathrm{qCor}_{ij}| \le 2\delta$ for all $t \ge t'$, then the division defect of
+$t'$ is at most $\delta$ (`ofUnitary_divisionDefect_le_of_interference`). So their
+discrepancy and our defect measure the same thing from two sides.
+
 ## What is still missing
 
-- **Arbitrary observables.** The division-event theorem holds for measurements of the
-  configuration ($V = \mathbb 1$). For general $V$,
-  $\Gamma_{\text{sys}}(t_1) = |V|^2|V^\dagger U|^2$ and the factorization is not
-  immediate. The natural statement is about the composite system + pointer process.
-- **Repeated measurements** and the quantum Zeno effect.
-- **Continuous decoherence.** Records that build up over time. The bound above handles a
-  record made at one instant; for $M$ photons it still has to be formalized that the
-  overlaps multiply.
+- **The quantum Zeno effect:** frequent measurements freeze the evolution.
+- **The Rivas–Huelga–Plenio measure** of quantum non-Markovianity, and how it compares with
+  the division defect (Stage III).
 
 ## In Lean
 

@@ -19,10 +19,12 @@ public import IndivisibleStochasticMechanics.Quantum.Channel
 public import IndivisibleStochasticMechanics.Quantum.Measurement
 public import IndivisibleStochasticMechanics.Quantum.Observables
 public import IndivisibleStochasticMechanics.Quantum.Collapse
+public import IndivisibleStochasticMechanics.Quantum.GeneralMeasurement
 public import IndivisibleStochasticMechanics.Examples.MeasuredQubit
 public import IndivisibleStochasticMechanics.Quantum.Decoherence
 public import IndivisibleStochasticMechanics.Examples.DecoheredQubit
 public import IndivisibleStochasticMechanics.ForMathlib.Matrix.Stochastic
+public import IndivisibleStochasticMechanics.ForMathlib.Matrix.PosSemidef
 public import IndivisibleStochasticMechanics.Quantum.Composite
 public import IndivisibleStochasticMechanics.Quantum.Bell
 public import IndivisibleStochasticMechanics.Examples.BellPair

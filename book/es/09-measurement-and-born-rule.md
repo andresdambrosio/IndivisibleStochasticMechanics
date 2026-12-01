@@ -1,7 +1,8 @@
 # 9. La medición y la regla de Born
 
 > Código: `IndivisibleStochasticMechanics/Quantum/Measurement.lean`,
-> `IndivisibleStochasticMechanics/Quantum/Observables.lean`
+> `IndivisibleStochasticMechanics/Quantum/Observables.lean`,
+> `IndivisibleStochasticMechanics/Quantum/GeneralMeasurement.lean`
 
 ## El problema
 
@@ -91,9 +92,7 @@ probabilidades de transición, y la física de la interacción.
 Este es el primer paso, no el argumento completo. Está anotado en `TRUSTED.md` y en el
 roadmap.
 
-- **Observables degenerados:** acá cada resultado tiene un único autovector. El caso
-  general requiere proyectores de rango mayor.
-- **Mediciones no ideales y POVM:** aparatos ruidosos o imperfectos.
+- **Observables degenerados y POVM:** resuelto más abajo, en "Cualquier aparato".
 - **El "colapso":** queremos demostrar que después de la medición hay un **evento de
   división**. El sistema compuesto "se reinicia" y la evolución posterior depende solo
   del resultado registrado. En esta teoría, el colapso no es más que condicionar
@@ -126,6 +125,47 @@ theorem IsIdealMeasurement.prob_after_evolution (hV : V ∈ unitaryGroup n ℂ)
 
 `(Vᴴ *ᵥ ψ) a` es $\langle v_a, \psi\rangle$, y `U ⊗ₖ 1` es el producto de Kronecker
 $U \otimes \mathbb{1}$: el sistema evoluciona y el puntero queda quieto.
+
+## Cualquier aparato: operadores de Kraus y POVM
+
+> Código: `IndivisibleStochasticMechanics/Quantum/GeneralMeasurement.lean`
+
+La medición ideal es un caso particular. Sea el aparato **cualquier** interacción unitaria
+$M$ entre el sistema y un puntero con configuraciones $b \in \kappa$, con el puntero
+empezando en $e_0$. Todo sale de sus **operadores de Kraus**
+
+$$(K_b)_{ij} = M_{(i,b),(j,e_0)},$$
+
+las amplitudes para "el sistema pasa de $j$ a $i$ mientras el puntero va a $b$". La
+unitariedad de $M$ da $\sum_b K_b^\dagger K_b = \mathbb{1}$, y el puntero marca $b$ con
+probabilidad
+
+$$P(b) = \sum_i \big|(K_b\psi)_i\big|^2 = \langle \psi, E_b\,\psi\rangle, \qquad E_b = K_b^\dagger K_b .$$
+
+Los **efectos** $E_b$ son semidefinidos positivos y suman $\mathbb 1$: un POVM. La
+dirección importante es la recíproca: **todo POVM se realiza con las configuraciones de
+algún puntero** (`ISM.exists_measurement_of_isPOVM`). Escribí $E_b = X_b^\dagger X_b$; las
+columnas $\sum_{i,b}(X_b)_{ij}|i,b\rangle$ son ortonormales, y cualquier unitaria que las
+complete es un aparato con esos efectos. Es el teorema de dilatación de Naimark
+([Naimark, 1940]) en la forma de Stinespring, leído estocásticamente: las mediciones
+generalizadas no necesitan un postulado nuevo; son lecturas ordinarias de configuraciones
+de un sistema más grande.
+
+**Observables degenerados.** Si varios autovectores comparten un resultado, etiquetá cada
+autovector $v_a$ con su resultado $f(a)$. Los proyectores espectrales
+$P_b = \sum_{a: f(a) = b} |v_a\rangle\langle v_a|$ forman una familia de Kraus (la medición
+de Lüders, [Lüders, 1951]), y la regla de Born queda
+
+$$P(b) = \|P_b\psi\|^2 = \sum_{a:\ f(a) = b} |\langle v_a, \psi\rangle|^2$$
+
+(`ISM.sum_norm_sq_projector_mulVec`).
+
+**Mediciones repetidas.** Dos aparatos en secuencia, cada uno con su puntero, dan la
+amplitud conjunta $(K^{(2)}_c\,W\,K^{(1)}_b\,U)_{ij}$ (`ISM.twoMeasurements_apply`): la
+fórmula de Wigner para mediciones sucesivas ([Wigner, 1963]), acá deducida de
+configuraciones de punteros. Para una medición de Lüders repetida enseguida,
+$P_c P_b = 0$ si $b \neq c$, así que los dos punteros nunca discrepan
+(`ISM.twoMeasurements_projector_eq_zero`): la repetibilidad de von Neumann.
 
 ## Observables que no conmutan, sin magnitudes que no conmuten
 

@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import IndivisibleStochasticMechanics.Quantum.UnitaryProcess
+public import IndivisibleStochasticMechanics.Stochastic.ApproxDivision
 
 /-!
 # Interference as the cross terms of `|Θ|²`
@@ -26,12 +27,17 @@ indivisibility are linked.
 * `ISM.GenStochasticProcess.ofUnitary_Γ_eq_add_interference`: `Γ(t) = |W|² Γ(t') + I`.
 * `ISM.GenStochasticProcess.ofUnitary_isDivisionEvent_of_interference_eq_zero`: no
   interference after `t'` makes `t'` a division event.
+* `ISM.GenStochasticProcess.ofUnitary_divisionDefect_le_of_interference`: small
+  interference bounds the division defect. The interference matrix is the `qCor` of
+  Barandes, Hasan and Kagan (arXiv:2512.18105, eq. 20).
 * `ISM.Qubit.interference_pi_div_four` (in `Examples/Qubit`): for the qubit,
   `I₀₀(π/2, π/4) = -1/2`.
 
 ## References
 
 * J. A. Barandes, *The Stochastic-Quantum Correspondence*, arXiv:2302.10778.
+* J. A. Barandes, M. Hasan, D. Kagan, *The CHSH Game, Tsirelson's Bound, and Causal
+  Locality*, Phys. Rev. A 114, 022208 (2026), arXiv:2512.18105.
 -/
 
 @[expose] public section
@@ -95,6 +101,26 @@ theorem ofUnitary_isDivisionEvent_of_interference_eq_zero (U : ℝ → Matrix n 
     exact (isUnistochastic_normSq hm).mem_colStochastic
   · ext i j
     rw [ofUnitary_Γ_eq_add_interference U hU h0 t t' i j, hI t ht i j, add_zero]
+
+/-- **Interference bounds the division defect.** If, for every `t ≥ t'` and every initial
+configuration `j`, the interference terms satisfy `∑ᵢ |Iᵢⱼ(t, t')| ≤ 2δ`, then the division
+defect of `t'` is at most `δ`. The interference matrix is the `qCor(t ← t' ← t₀)` of
+Barandes, Hasan and Kagan (arXiv:2512.18105, eq. 20), so this bounds our division defect by
+the size of their discrepancy. -/
+theorem ofUnitary_divisionDefect_le_of_interference (U : ℝ → Matrix n n ℂ)
+    (hU : ∀ t, U t ∈ unitaryGroup n ℂ) (h0 : U 0 = 1) {t' δ : ℝ} (hδ : 0 ≤ δ)
+    (hI : ∀ t, t' ≤ t → ∀ j, ∑ i, |interference (U t * (U t')ᴴ) (U t') i j| ≤ 2 * δ) :
+    (ofUnitary U hU h0).divisionDefect t' ≤ δ := by
+  refine divisionDefect_le _ hδ fun t ht => ?_
+  have hm : U t * (U t')ᴴ ∈ unitaryGroup n ℂ := by
+    rw [← star_eq_conjTranspose]; exact Submonoid.mul_mem _ (hU t) (Unitary.star_mem (hU t'))
+  refine ((ofUnitary U hU h0).factorDefect_le (isUnistochastic_normSq hm).mem_colStochastic).trans
+    (colTV_le hδ fun j => ?_)
+  have : ∀ i, |(ofUnitary U hU h0).Γ t i j - ((Matrix.of fun i k => ‖(U t * (U t')ᴴ) i k‖ ^ 2) *
+      (ofUnitary U hU h0).Γ t') i j| = |interference (U t * (U t')ᴴ) (U t') i j| := fun i => by
+    rw [ofUnitary_Γ_eq_add_interference U hU h0 t t' i j, add_sub_cancel_left]
+  simp_rw [this]
+  linarith [hI t ht j]
 
 end GenStochasticProcess
 

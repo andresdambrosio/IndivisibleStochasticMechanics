@@ -49,9 +49,10 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Quantum/Channel` | quantum channels ⇔ stochastic matrices |
 | `Quantum/Measurement` | **the Born rule for arbitrary observables, derived** from pointer-configuration probabilities |
 | `Quantum/Observables` | noncommutative observables: expectations as traces, and emergeables `V diag(c) V†` from pointer statistics |
+| `Quantum/GeneralMeasurement` | **any measurement**: Kraus operators and POVMs (every POVM is realized by pointer configurations), degenerate observables, repeated measurements, and division events from measurements in any basis |
 | `Quantum/Collapse` | **collapse as a division event**: after a measurement, later evolution depends only on the outcome, and interference between outcomes disappears |
 | `Examples/MeasuredQubit` | measuring the qubit at `π/4` turns a non-division time into a division event |
-| `Quantum/Decoherence` | **decoherence creates division events**: an environment that records the configuration removes interference, with no one reading it; an imperfect record gives an approximate division event, with defect at most `(N − 1) ε / 2` |
+| `Quantum/Decoherence` | **decoherence creates division events**: an environment that records the configuration removes interference, with no one reading it; an imperfect record gives an approximate division event, with defect at most `(N − 1) ε / 2`, and `M` accumulating records give `(N − 1) εᴹ / 2` |
 | `Examples/DecoheredQubit` | partial decoherence of the qubit: a division event appears iff the record is perfect, and the defect is exactly `\|cos θ\| / 2` |
 | `Quantum/Composite` | composite systems: independent systems give product processes; **no signalling** for any local operation, including measurements |
 | `Quantum/Bell` | the CHSH inequality for local hidden-variable models; Tsirelson's bound `2√2`, also for transition probabilities and for local apparatuses' pointers |

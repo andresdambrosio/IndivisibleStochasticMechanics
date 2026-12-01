@@ -105,6 +105,18 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.GenStochasticProcess.dilation` | the explicit dilation family `rotDilation (Γ (max t 0))` of a process | — (this project) | `Γ` is only constrained for `t ≥ 0`, hence `max t 0` | ⏳ |
 | `ISM.GenStochasticProcess.IsUnistochasticProcess` | every `Γ(t)`, `t ≥ 0`, is unistochastic | arXiv:2309.03085 §3.5 | **Interpretive choice:** conditioned on `t = 0` only, as are all our processes | ⏳ |
 | `ISM.GenStochasticProcess.IsSubsystem` | `P` is the marginal of `Q` on `n × m`, the other subsystem starting in `e₀` | arXiv:2309.03085 §3.4 | **Interpretive choice:** a fixed initial `e₀`; Barandes calls its value irrelevant | ⏳ |
+| `ISM.IsDivisionTime` | `t'` divides a family of (possibly rectangular) transition matrices: `Γ t = Δ t Γ t'` with `Δ t` stochastic for `t ≥ t'` | arXiv:2302.10778 | same condition as `IsDivisionEvent`; used for system ⊗ apparatus with the apparatus initially ready | ⏳ |
+| `ISM.measKraus` | the Kraus operators `K b i j = M (i, b) (j, e₀)` of a measurement interaction `M` with pointer ready in `e₀` | standard (Kraus 1971) | **Interpretive choice:** an outcome is a pointer configuration `b` | ⏳ |
+| `ISM.IsPOVM` | a POVM: positive semidefinite effects summing to `1` | standard | finitely many outcomes | ⏳ |
+| `ISM.prepState` | composite state "system in `ψ`, pointer in `e₀`" | — | | ⏳ |
+| `ISM.krausVec` | auxiliary: columns `∑ (i, b), K b i j ∣i, b⟩` of a measurement unitary | — | auxiliary construction | ⏳ |
+| `ISM.projector` | the spectral projector `V diag(1_{f a = b}) V†` of a (possibly degenerate) observable | standard | `f` assigns each eigenvector `v a` its outcome; degeneracy = `f` not injective | ⏳ |
+| `ISM.liftFst` | the first apparatus acting on system ⊗ first pointer, identity on the second pointer | — | | ⏳ |
+| `ISM.swapEquiv` | auxiliary reordering `n × κ₁ × κ₂ ≃ (n × κ₂) × κ₁` | — | auxiliary | ⏳ |
+| `ISM.liftSnd` | the second apparatus acting on system ⊗ second pointer, identity on the first | — | | ⏳ |
+| `ISM.twoMeasurements` | evolve by `U`, measure with `M₁`, evolve by `W`, measure with `M₂`; each pointer is frozen outside its measurement | Wigner (1963) | **Interpretive choice:** instantaneous measurements | ⏳ |
+| `ISM.readyProb` | transition probabilities of system ⊗ pointer from `(j, e₀)` | — | only the ready-pointer columns, as in an experiment | ⏳ |
+| `ISM.prodRecord` | the joint record `∏ᵣ φ r k (e r)` stored by `M` independent environment fragments | Joos–Zeh (1985) | fragments record independently | ⏳ |
 
 ## Main theorems
 
@@ -187,6 +199,19 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.sum_mul_mulVec_eq_trace` | expectation values are traces, `⟨A(t)⟩ = tr(A ρ(t))` | arXiv:2302.10778, eq. 18 | | ⏳ |
 | `ISM.IsIdealMeasurement.pointer_expect` | the expected pointer reading of an ideal measurement in basis `V` is `⟨ψ, V diag(c) V† ψ⟩` | standard; arXiv:2302.10778 §4.1 | | ⏳ |
 | `ISM.Qubit.not_commute_σy_σz` | with `U(π/4)† σ_z U(π/4) = σ_y`: the same configuration variable at two times gives noncommuting operators | standard | | ⏳ |
+| `Matrix.PosSemidef.exists_eq_conjTranspose_mul_self` | a positive semidefinite matrix is `Xᴴ X` | standard | in `ForMathlib/` | ⏳ |
+| `ISM.measKraus_isKrausFamily` | the Kraus operators of any measurement interaction form a Kraus family | standard | | ⏳ |
+| `ISM.pointer_prob_eq` | **Born rule for any measurement:** pointer reads `b` with probability `⟨ψ, K_bᴴ K_b ψ⟩` | standard; arXiv:2302.10778 | | ⏳ |
+| `ISM.exists_measKraus_eq` | every Kraus family is realized by a measurement interaction | Stinespring (1955) | | ⏳ |
+| `ISM.exists_measurement_of_isPOVM` | **every POVM is realized by pointer configurations** | Naimark (1940) | pointer has as many configurations as outcomes | ⏳ |
+| `ISM.projector_isKrausFamily` | spectral projectors of a degenerate observable form a Kraus family (Lüders measurement) | Lüders (1951) | | ⏳ |
+| `ISM.sum_norm_sq_projector_mulVec` | **Born rule for degenerate observables:** `‖P_b ψ‖² = ∑_{a : f a = b} \|⟨v_a, ψ⟩\|²` | standard | | ⏳ |
+| `ISM.twoMeasurements_apply` | two measurements in sequence: amplitude `(K₂_c W K₁_b U)ᵢⱼ` | Wigner (1963) | | ⏳ |
+| `ISM.twoMeasurements_projector_eq_zero` | a Lüders measurement repeated at once never gives a different outcome | von Neumann (1932); Lüders (1951) | | ⏳ |
+| `ISM.isDivisionTime_of_rankOne` | a measurement with rank-one Kraus operators makes its time a division time of system ⊗ pointer | — (this project) | does not hold in general for degenerate (Lüders) measurements | ⏳ |
+| `ISM.IsIdealMeasurement.isDivisionTime` | **an ideal measurement in any basis creates a division event** for system ⊗ pointer | arXiv:2302.10778 (claim); proof ours | extends `measuredAt_isDivisionEvent` (`V = 1`, system alone) | ⏳ |
+| `ISM.GenStochasticProcess.recordedAt_divisionDefect_le_pow` | **accumulating records:** `M` fragments with overlaps `≤ ε` give division defect `≤ (N − 1) εᴹ / 2` | Joos–Zeh (1985) for the overlap product; bound ours | | ⏳ |
+| `ISM.GenStochasticProcess.ofUnitary_divisionDefect_le_of_interference` | small interference (`∑ᵢ \|Iᵢⱼ\| ≤ 2δ` for all `t ≥ t'`, `j`) gives division defect `≤ δ` | — (this project) | the interference matrix is `qCor` of arXiv:2512.18105, eq. 20 | ⏳ |
 
 ## References
 
@@ -207,5 +232,8 @@ exists, and that it says what we cite it for).
 | Ahmadi, Belk, Tamon, Wendler, *On mixing in continuous-time quantum walks on some circulant graphs*, arXiv:quant-ph/0209106 | code, book | ⏳ |
 | Bengtsson, Ericsson, Kuś, Tadej, Życzkowski, *Birkhoff's polytope and unistochastic matrices, N = 3 and N = 4*, Commun. Math. Phys. 259, 307 (2005), arXiv:math/0402325 | code, book | ⏳ |
 | Zimborás et al., *Quantum transport enhancement by time-reversal symmetry breaking*, Sci. Rep. 3, 2361 (2013), arXiv:1208.4049 | code, book | ⏳ |
+| Kraus, Ann. Phys. 64, 311 (1971); Naimark, Izv. Akad. Nauk SSSR Ser. Mat. 4, 277 (1940); Lüders, Ann. Phys. (Leipzig) 8, 322 (1951); Wigner, Am. J. Phys. 31, 6 (1963); von Neumann (1932) | code, book | ⏳ |
+| Joos, Zeh, Z. Phys. B 59, 223 (1985) | code, book | ⏳ |
+| Barandes, Hasan, Kagan, *The CHSH Game, Tsirelson's Bound, and Causal Locality*, Phys. Rev. A 114, 022208 (2026), arXiv:2512.18105 (qCor, eq. 20) | code, book | ⏳ |
 | Benatti, Chruściński, Nichele, *Quantum versus classical P-divisibility*, Phys. Rev. A 110, 052212 (2024), arXiv:2405.05794 | code, book | ⏳ |
 | arXiv:2602.01043, 2603.27369, 2608.04354, 2601.18720 (Calvo); Horsocrates (Rocq) | ROADMAP (2602.01043 also code, book) | ⏳ |

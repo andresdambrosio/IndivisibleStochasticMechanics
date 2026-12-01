@@ -22,6 +22,8 @@ A generic indivisible process admits such factorizations only at special times, 
 * `ISM.GenStochasticProcess.IsDivisionEvent`: `t'` is a time through which the dynamics
   factor stochastically.
 * `ISM.GenStochasticProcess.IsDivisible`: every time is a division event (Markovian case).
+* `ISM.IsDivisionTime`: the same factorization condition for a family of rectangular
+  transition matrices.
 
 ## References
 
@@ -41,6 +43,15 @@ structure GenStochasticProcess (n : Type*) [Fintype n] [DecidableEq n] where
   Γ : ℝ → Matrix n n ℝ
   stochastic : ∀ t, 0 ≤ t → Γ t ∈ colStochastic ℝ n
   init : Γ 0 = 1
+
+/-- `t'` *divides* a family `Γ t` of transition matrices from `n` initial configurations to
+`m` configurations: for every `t ≥ t'`, `Γ t = Δ t * Γ t'` with `Δ t` stochastic. This is
+the condition in `GenStochasticProcess.IsDivisionEvent`, for families that need not be
+square, such as the transitions of system ⊗ apparatus with the apparatus initially
+ready. -/
+def IsDivisionTime {n m : Type*} [Fintype m] [DecidableEq m] (Γ : ℝ → Matrix m n ℝ)
+    (t' : ℝ) : Prop :=
+  ∃ Δ : ℝ → Matrix m m ℝ, ∀ t, t' ≤ t → Δ t ∈ colStochastic ℝ m ∧ Γ t = Δ t * Γ t'
 
 namespace GenStochasticProcess
 
@@ -68,6 +79,10 @@ def evolve (p₀ : n → ℝ) (t : ℝ) : n → ℝ := P.Γ t *ᵥ p₀
 theorem evolve_isProbDist {p₀ : n → ℝ} (hp : IsProbDist p₀) {t : ℝ} (ht : 0 ≤ t) :
     IsProbDist (P.evolve p₀ t) :=
   hp.mulVec (P.stochastic t ht)
+
+/-- A division event is a nonnegative division time of `Γ`. -/
+theorem isDivisionEvent_iff_isDivisionTime (t' : ℝ) :
+    P.IsDivisionEvent t' ↔ 0 ≤ t' ∧ IsDivisionTime P.Γ t' := Iff.rfl
 
 end GenStochasticProcess
 
