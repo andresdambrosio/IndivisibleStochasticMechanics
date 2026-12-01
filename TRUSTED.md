@@ -259,7 +259,8 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.boseMatrixN_mem_colStochastic` | **`N` bosons under any unitary: the permanent matrix is stochastic** | — (this project) | orbit counting over ordered tuples | ⏳ |
 | `StronglyContSemigroup.dense_generator_domain` | **the domain of the generator is dense** | Engel–Nagel (2000), ch. II | | ⏳ |
 | `StronglyContSemigroup.isClosed_generator` | **the generator is a closed operator** | Engel–Nagel (2000), ch. II | | ⏳ |
-| `StronglyContSemigroup.bijective_sub_generator` | **Hille–Yosida, necessary half:** above the growth bound, `l − A` is a bijection from the domain onto `E` | Hille (1948), Yosida (1948); Engel–Nagel (2000), ch. II | the resolvent bound is not yet proved | ⏳ |
+| `StronglyContSemigroup.bijective_sub_generator` | **Hille–Yosida, necessary half:** above the growth bound, `l − A` is a bijection from the domain onto `E` | Hille (1948), Yosida (1948); Engel–Nagel (2000), ch. II | bound in `norm_resolvent_le` | ⏳ |
+| `StronglyContSemigroup.norm_resolvent_le` | the resolvent bound `‖R(l) y‖ ≤ M ‖y‖ / (l − ω)` | Engel–Nagel (2000), ch. II | | ⏳ |
 
 ## References
 

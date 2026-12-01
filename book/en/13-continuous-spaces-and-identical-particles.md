@@ -79,7 +79,8 @@ vector $x$ ([Engel and Nagel, 2000]). Mathlib does not have them yet, so we star
 - **the necessary half of the Hille–Yosida theorem** ([Engel and Nagel, 2000]): above the
   growth bound $\omega$, $\lambda - A$ is a bijection from its domain onto the whole space,
   inverted by the Laplace transform $R(\lambda)y = \int_0^\infty e^{-\lambda s}T(s)y\,ds$
-  (`bijective_sub_generator`).
+  (`bijective_sub_generator`), with $\|R(\lambda)\| \le M/(\lambda-\omega)$
+  (`norm_resolvent_le`).
 
 The results are textbook; the formalization is ours. Still missing are the converse half of
 Hille–Yosida (which operators generate semigroups), and the hard half of Stone's theorem (every self-adjoint

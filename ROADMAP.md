@@ -169,7 +169,8 @@ each item is in parentheses.
 - [x] C₀ semigroups: the generator is densely defined and closed
 - [x] C₀ semigroups: Hille–Yosida, necessary half (`l − A` is invertible above the growth
       bound, inverted by the Laplace transform of the orbit)
-- [ ] C₀ semigroups: the resolvent bound and the converse (generation) half of Hille–Yosida
+- [x] C₀ semigroups: the resolvent bound `‖R(l)‖ ≤ M / (l − ω)`
+- [ ] C₀ semigroups: the converse (generation) half of Hille–Yosida
 - [ ] Density operators and channels on separable Hilbert spaces
 
 ### II.3 Infinite dimensions, physics

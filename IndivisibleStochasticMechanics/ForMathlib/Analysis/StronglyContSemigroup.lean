@@ -30,15 +30,15 @@ Semigroups for Linear Evolution Equations*, Springer, 2000, ch. I and II).
   and `StronglyContSemigroup.isClosed_generator`: **the generator is closed**.
 * `StronglyContSemigroup.bijective_sub_generator`: **the necessary half of Hille–Yosida**:
   above the growth bound `ω`, `l - A` is a bijection from the domain onto `E`, inverted by the
-  resolvent `R(l) y = ∫₀^∞ e^{-l s} T s y ds` (`resolvent_mem_domain`).
+  resolvent `R(l) y = ∫₀^∞ e^{-l s} T s y ds` (`resolvent_mem_domain`), with
+  `‖R(l) y‖ ≤ M ‖y‖ / (l - ω)` (`norm_resolvent_le`).
 * `StronglyContSemigroup.inner_generator_add_inner_generator`: the generator of a semigroup
   of isometries is skew-symmetric, so `H = i A` is symmetric (the easy half of Stone's
   theorem).
 
 ## Not yet here
 
-The resolvent bound `‖R(l)‖ ≤ M / (l - ω)` and the converse (generation) half of
-Hille–Yosida, and the hard
+The converse (generation) half of Hille–Yosida, and the hard
 half of Stone's theorem (every self-adjoint `H` generates a unitary group).
 -/
 
@@ -645,5 +645,27 @@ theorem bijective_sub_generator {M ω : ℝ} (hb : ∀ t : ℝ≥0, ‖T t‖ �
   · intro y
     obtain ⟨hx, hA⟩ := T.resolvent_mem_domain hb hl y
     exact ⟨⟨_, hx⟩, by simp only [hA]; abel⟩
+
+omit [IsScalarTower ℝ 𝕜 E] [CompleteSpace E] in
+/-- **The resolvent bound** `‖R(l) y‖ ≤ M ‖y‖ / (l - ω)`. -/
+theorem norm_resolvent_le {M ω : ℝ} (hb : ∀ t : ℝ≥0, ‖T t‖ ≤ M * Real.exp (ω * t))
+    {l : ℝ} (hl : ω < l) (y : E) : ‖T.resolvent l y‖ ≤ M * ‖y‖ / (l - ω) := by
+  have hbound : ∀ᵐ s ∂(volume.restrict (Ioi (0 : ℝ))),
+      ‖T.laplaceIntegrand l y s‖ ≤ M * ‖y‖ * Real.exp ((-(l - ω)) * s) := by
+    refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun s (hs : 0 < s) => ?_)
+    calc ‖T.laplaceIntegrand l y s‖ = Real.exp (-l * s) * ‖T (Real.toNNReal s) y‖ := by
+          rw [laplaceIntegrand, norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]; rfl
+      _ ≤ Real.exp (-l * s) * (M * Real.exp (ω * s) * ‖y‖) := by
+          gcongr
+          refine (ContinuousLinearMap.le_opNorm _ _).trans ?_
+          gcongr
+          exact (hb _).trans (le_of_eq (by rw [Real.coe_toNNReal _ hs.le]))
+      _ = M * ‖y‖ * Real.exp ((-(l - ω)) * s) := by
+          rw [show -(l - ω) * s = -l * s + ω * s by ring, Real.exp_add]; ring
+  have hint : IntegrableOn (fun s : ℝ => M * ‖y‖ * Real.exp (-(l - ω) * s)) (Ioi 0) :=
+    (exp_neg_integrableOn_Ioi 0 (b := l - ω) (by linarith)).const_mul (M * ‖y‖)
+  refine (norm_integral_le_of_norm_le hint hbound).trans (le_of_eq ?_)
+  rw [integral_const_mul, integral_exp_mul_Ioi (by linarith), mul_zero, Real.exp_zero]
+  field_simp
 
 end StronglyContSemigroup

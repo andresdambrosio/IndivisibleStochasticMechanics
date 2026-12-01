@@ -83,7 +83,8 @@ en `ForMathlib/`, escritos para llevarlos a Mathlib:
 - **la mitad necesaria del teorema de Hille–Yosida** ([Engel y Nagel, 2000]): por encima de
   la cota de crecimiento $\omega$, $\lambda - A$ es una biyección de su dominio sobre todo el
   espacio, invertida por la transformada de Laplace
-  $R(\lambda)y = \int_0^\infty e^{-\lambda s}T(s)y\,ds$ (`bijective_sub_generator`).
+  $R(\lambda)y = \int_0^\infty e^{-\lambda s}T(s)y\,ds$ (`bijective_sub_generator`), con
+  $\|R(\lambda)\| \le M/(\lambda-\omega)$ (`norm_resolvent_le`).
 
 Los resultados son de manual; la formalización es nuestra. Todavía faltan la mitad recíproca
 de Hille–Yosida (qué operadores generan semigrupos) y la mitad difícil del teorema de Stone (todo $H$
