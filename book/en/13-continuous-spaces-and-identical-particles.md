@@ -118,10 +118,29 @@ stochastic picture; it is a choice of configuration space.
 The formulas are textbook quantum mechanics restricted to two particles. The stochastic
 reading and the formalization are ours.
 
+## `N` fermions
+
+The same works for any number of fermions. A configuration is a set $S$ of $N$ occupied sites
+(`ISM.FermiConfigN`), and the amplitude from $T$ to $S$ is the **Slater determinant**
+$\det U[S, T]$ of the $N \times N$ minor. Its squared modulus is again a stochastic matrix
+(`ISM.slaterMatrix_mem_colStochastic`), so $N$ fermions moving under a one-particle unitary
+family form a generalized stochastic process (`ISM.slaterProcess`).
+
+*Proof.* Sum over *ordered* tuples $r$ of rows instead of sets. Expanding both determinants
+over permutations and summing over $r$ factorizes into column inner products of $U$:
+
+$$\sum_{r} \big|\det U[r, T]\big|^2 = \sum_{\sigma,\tau} \operatorname{sgn}\sigma\,
+\operatorname{sgn}\tau \prod_{i} \delta_{\sigma(i)\tau(i)} = N!.$$
+
+Tuples with a repeated site give a zero determinant (Pauli again), and each set $S$ appears
+as $N!$ ordered tuples, all with the same $|\det|^2$. Dividing by $N!$ gives
+$\sum_S |\det U[S, T]|^2 = 1$. $\blacksquare$ This avoids the Cauchy–Binet formula, which
+Mathlib does not have.
+
 ## What is still missing
 
-- **$N$ identical particles.** Configurations are multisets of $N$ sites; amplitudes are
-  $N \times N$ permanents and determinants.
+- **$N$ identical bosons.** Configurations are multisets of $N$ sites; amplitudes are
+  $N \times N$ permanents, with factorials for multiply occupied sites.
 - **Why only bosons and fermions?** In three dimensions the configuration space of identical
   particles allows only these two (Leinaas and Myrheim); in two dimensions anyons appear.
   Here the two sign choices are put in by hand.

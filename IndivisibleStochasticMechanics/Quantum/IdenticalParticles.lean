@@ -28,9 +28,12 @@ anyway: Pauli exclusion.
 * `ISM.fermiMatrix_mem_colStochastic`, `ISM.boseMatrix_mem_colStochastic`.
 * `ISM.fermiProcess`, `ISM.boseProcess`: the two-particle processes of a one-particle
   unitary family.
+* `ISM.slaterMatrix_mem_colStochastic`, `ISM.slaterProcess`: `N` fermions, with transition
+  probabilities `|det U[S, T]|²` (Slater determinants). The proof sums over ordered tuples
+  and uses unitarity, without the Cauchy–Binet formula, which Mathlib lacks.
 
 The formulas are textbook second quantization restricted to two particles; the
-stochastic reading and the formalization are ours. The general `N`-particle case and the
+stochastic reading and the formalization are ours. `N` bosons (permanents) and the
 superselection of symmetry types are still open.
 
 ## References
@@ -284,5 +287,182 @@ noncomputable def boseProcess (U : ℝ → Matrix n n ℂ) (hU : ∀ t, U t ∈ 
   Γ t := boseMatrix (U t)
   stochastic t _ := boseMatrix_mem_colStochastic (hU t)
   init := by rw [h0, boseMatrix_one]
+
+
+/-! ### `N` identical fermions -/
+
+variable {N : ℕ}
+
+/-- The determinant as a sum over permutations, with the permutation on the columns. -/
+theorem det_eq_sum_prod_perm_col {N : ℕ} (M : Matrix (Fin N) (Fin N) ℂ) :
+    M.det = ∑ σ : Equiv.Perm (Fin N), (Equiv.Perm.sign σ : ℂ) * ∏ i, M i (σ i) := by
+  rw [← det_transpose, det_apply]
+  simp [Units.smul_def]
+
+/-- `∑_r |det U[r, c]|² = N!` over all ordered `N`-tuples of rows. -/
+theorem sum_normSq_det_submatrix {U : Matrix n n ℂ} (hU : U ∈ unitaryGroup n ℂ) {N : ℕ}
+    {c : Fin N → n} (hc : Function.Injective c) :
+    ∑ r : Fin N → n, star (U.submatrix r c).det * (U.submatrix r c).det = N.factorial := by
+  simp_rw [det_eq_sum_prod_perm_col, star_sum, star_mul', Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  have key : ∀ τ σ : Equiv.Perm (Fin N), ∑ r : Fin N → n,
+      star ((Equiv.Perm.sign τ : ℂ) * ∏ i, U (r i) (c (τ i))) *
+        ((Equiv.Perm.sign σ : ℂ) * ∏ i, U (r i) (c (σ i))) =
+      if τ = σ then 1 else 0 := by
+    intro τ σ
+    have hs : ∀ (s : Equiv.Perm (Fin N)), star (Equiv.Perm.sign s : ℂ) = Equiv.Perm.sign s := by
+      intro s; rcases Int.units_eq_one_or (Equiv.Perm.sign s) with h | h <;> simp [h]
+    simp_rw [star_mul', hs, star_prod]
+    have : ∀ r : Fin N → n, (Equiv.Perm.sign τ : ℂ) * (∏ i, star (U (r i) (c (τ i)))) *
+        ((Equiv.Perm.sign σ : ℂ) * ∏ i, U (r i) (c (σ i))) =
+        (Equiv.Perm.sign τ : ℂ) * Equiv.Perm.sign σ *
+          ∏ i, (star (U (r i) (c (τ i))) * U (r i) (c (σ i))) := by
+      intro r; rw [Finset.prod_mul_distrib]; ring
+    simp_rw [this, ← Finset.mul_sum]
+    rw [← Fintype.prod_sum (fun i k => star (U k (c (τ i))) * U k (c (σ i)))]
+    simp_rw [unitary_col_inner hU, hc.eq_iff]
+    by_cases h : τ = σ
+    · subst h
+      simp only [ite_true, Finset.prod_const_one, mul_one]
+      rcases Int.units_eq_one_or (Equiv.Perm.sign τ) with h | h <;> simp [h]
+    · obtain ⟨i, hi⟩ : ∃ i, τ i ≠ σ i := by
+        by_contra! h'; exact h (Equiv.ext h')
+      rw [ite_eq_right_iff.mpr (fun h' => absurd h' h),
+        Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi]), mul_zero]
+  simp only [submatrix_apply, ← star_mul']
+  have : ∀ τ : Equiv.Perm (Fin N), ∑ r : Fin N → n, ∑ σ : Equiv.Perm (Fin N),
+      star ((Equiv.Perm.sign τ : ℂ) * ∏ i, U (r i) (c (τ i))) *
+        ((Equiv.Perm.sign σ : ℂ) * ∏ i, U (r i) (c (σ i))) = 1 := by
+    intro τ
+    rw [Finset.sum_comm]; simp_rw [key]; simp
+  rw [Finset.sum_congr rfl fun τ _ => this τ]
+  simp [Fintype.card_perm]
+
+/-- Configurations of `N` identical fermions: sets of `N` occupied sites. -/
+abbrev FermiConfigN (n : Type*) (N : ℕ) := {s : Finset n // s.card = N}
+
+
+/-- The occupied sites of a configuration, in increasing order. -/
+noncomputable def FermiConfigN.sites (S : FermiConfigN n N) : Fin N ↪o n :=
+  S.1.orderEmbOfFin S.2
+
+omit [Fintype n] in
+/-- Ordered tuples with distinct entries are sets with an ordering. -/
+theorem bijective_sites_comp :
+    Function.Bijective fun p : FermiConfigN n N × Equiv.Perm (Fin N) =>
+      (⟨p.1.sites ∘ p.2, p.1.sites.injective.comp p.2.injective⟩ :
+        {r : Fin N → n // Function.Injective r}) := by
+  constructor
+  · rintro ⟨S, σ⟩ ⟨T, τ⟩ h
+    have h' : S.sites ∘ σ = T.sites ∘ τ := congr_arg Subtype.val h
+    have hST : S = T := by
+      apply Subtype.ext
+      apply Finset.coe_injective
+      have hr := congr_arg Set.range h'
+      simpa [Set.range_comp, FermiConfigN.sites, Finset.range_orderEmbOfFin] using hr
+    subst hST
+    have : σ = τ := Equiv.ext fun i => S.sites.injective (congr_fun h' i)
+    rw [this]
+  · rintro ⟨r, hr⟩
+    let S : FermiConfigN n N := ⟨Finset.univ.image r, by
+      rw [Finset.card_image_of_injective _ hr, Finset.card_univ, Fintype.card_fin]⟩
+    have mem : ∀ i, r i ∈ S.1 := fun i => Finset.mem_image_of_mem r (Finset.mem_univ i)
+    let f : Fin N → Fin N := fun i => (S.1.orderIsoOfFin S.2).symm ⟨r i, mem i⟩
+    have hf : Function.Injective f := by
+      intro i j hij
+      have := congr_arg (fun x => ((S.1.orderIsoOfFin S.2) x : n)) hij
+      simp only [f, OrderIso.apply_symm_apply] at this
+      exact hr this
+    refine ⟨(S, Equiv.ofBijective f (Finite.injective_iff_bijective.mp hf)), ?_⟩
+    apply Subtype.ext
+    funext i
+    simp only [Function.comp_apply, Equiv.ofBijective_apply, FermiConfigN.sites, f]
+    rw [← Finset.coe_orderIsoOfFin_apply, OrderIso.apply_symm_apply]
+
+/-- `N` fermions: the probability of `T → S` is `|det U[S, T]|²`, a Slater determinant. -/
+noncomputable def slaterMatrix (U : Matrix n n ℂ) :
+    Matrix (FermiConfigN n N) (FermiConfigN n N) ℝ :=
+  Matrix.of fun S T => ‖(U.submatrix S.sites T.sites).det‖ ^ 2
+
+/-- Unitarity of `U` gives `∑_S |det U[S, T]|² = 1`. -/
+theorem sum_star_det_sites {U : Matrix n n ℂ} (hU : U ∈ unitaryGroup n ℂ)
+    (T : FermiConfigN n N) :
+    ∑ S : FermiConfigN n N, star (U.submatrix S.sites T.sites).det *
+      (U.submatrix S.sites T.sites).det = 1 := by
+  set g : (Fin N → n) → ℂ := fun r =>
+    star (U.submatrix r T.sites).det * (U.submatrix r T.sites).det
+  have h1 : ∑ r, g r = N.factorial := sum_normSq_det_submatrix hU T.sites.injective
+  have h0 : ∀ r : Fin N → n, ¬ Function.Injective r → g r = 0 := by
+    intro r hr
+    obtain ⟨i, j, hij, hne⟩ := Function.not_injective_iff.mp hr
+    have : (U.submatrix r T.sites).det = 0 :=
+      Matrix.det_zero_of_row_eq hne (by ext k; simp [hij])
+    simp [g, this]
+  have h2 : ∑ r, g r = ∑ r : {r : Fin N → n // Function.Injective r}, g r := by
+    rw [← Fintype.sum_subtype_add_sum_subtype (fun r => Function.Injective r) g]
+    rw [Finset.sum_eq_zero (s := Finset.univ)
+      (fun (r : {r : Fin N → n // ¬ Function.Injective r}) _ => h0 r.1 r.2), add_zero]
+  have h3 : ∑ r : {r : Fin N → n // Function.Injective r}, g r =
+      ∑ p : FermiConfigN n N × Equiv.Perm (Fin N), g (p.1.sites ∘ p.2) :=
+    (Fintype.sum_bijective _ bijective_sites_comp _ _ fun _ => rfl).symm
+  have h4 : ∀ (S : FermiConfigN n N) (σ : Equiv.Perm (Fin N)),
+      g (S.sites ∘ σ) = g S.sites := by
+    intro S σ
+    have e : U.submatrix (S.sites ∘ σ) T.sites =
+        (U.submatrix S.sites T.sites).submatrix σ id := rfl
+    simp only [g, e, Matrix.det_permute, star_mul']
+    rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h]
+  rw [h2, h3, Fintype.sum_prod_type] at h1
+  simp_rw [h4, Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
+    nsmul_eq_mul] at h1
+  rw [← Finset.mul_sum] at h1
+  have hN : (N.factorial : ℂ) ≠ 0 := by exact_mod_cast N.factorial_ne_zero
+  exact mul_right_injective₀ hN (h1.trans (mul_one _).symm)
+
+/-- **`N` fermions under any unitary give a stochastic matrix.** -/
+theorem slaterMatrix_mem_colStochastic {U : Matrix n n ℂ} (hU : U ∈ unitaryGroup n ℂ) :
+    slaterMatrix (N := N) U ∈ colStochastic ℝ (FermiConfigN n N) := by
+  refine mem_colStochastic_iff_sum.mpr ⟨fun _ _ => by simp [slaterMatrix],
+    fun T => ?_⟩
+  have h := sum_star_det_sites hU T
+  have e : ∀ z : ℂ, star z * z = ((‖z‖ ^ 2 : ℝ) : ℂ) := fun z => by
+    rw [Complex.star_def, Complex.conj_mul']; push_cast; rfl
+  simp_rw [e] at h
+  simp only [slaterMatrix, of_apply]
+  exact_mod_cast h
+
+omit [Fintype n] in
+/-- The listed sites are occupied. -/
+theorem mem_sites (S : FermiConfigN n N) (i : Fin N) : S.sites i ∈ S.1 :=
+  Finset.orderEmbOfFin_mem _ _ _
+
+omit [Fintype n] in
+/-- No motion, no transitions. -/
+theorem slaterMatrix_one : slaterMatrix (N := N) (1 : Matrix n n ℂ) = 1 := by
+  ext S T
+  by_cases h : S = T
+  · subst h
+    have : (1 : Matrix n n ℂ).submatrix S.sites S.sites = 1 :=
+      Matrix.submatrix_one _ S.sites.injective
+    simp [slaterMatrix, this]
+  · have hsub : ¬ S.1 ⊆ T.1 := fun hs =>
+      h (Subtype.ext (Finset.eq_of_subset_of_card_le hs (by rw [S.2, T.2])))
+    obtain ⟨x, hxS, hxT⟩ := Finset.not_subset.mp hsub
+    have hx : x ∈ Set.range S.sites := by
+      simpa [FermiConfigN.sites, Finset.range_orderEmbOfFin] using hxS
+    obtain ⟨i, rfl⟩ := hx
+    have : ((1 : Matrix n n ℂ).submatrix S.sites T.sites).det = 0 := by
+      refine Matrix.det_eq_zero_of_row_eq_zero i fun j => ?_
+      simp only [submatrix_apply, Matrix.one_apply]
+      exact ite_eq_right_iff.mpr fun e => absurd (e ▸ mem_sites T j) hxT
+    simp [slaterMatrix, this, h]
+
+/-- `N` identical fermions moving under a one-particle unitary family. -/
+noncomputable def slaterProcess (N : ℕ) (U : ℝ → Matrix n n ℂ)
+    (hU : ∀ t, U t ∈ unitaryGroup n ℂ) (h0 : U 0 = 1) :
+    GenStochasticProcess (FermiConfigN n N) where
+  Γ t := slaterMatrix (U t)
+  stochastic t _ := slaterMatrix_mem_colStochastic (hU t)
+  init := by rw [h0, slaterMatrix_one]
 
 end ISM

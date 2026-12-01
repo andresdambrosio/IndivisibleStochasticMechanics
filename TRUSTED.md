@@ -138,6 +138,10 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `StronglyContSemigroup.quot` | the difference quotient `(T h x − x) / h` | standard | auxiliary | ⏳ |
 | `StronglyContSemigroup.generatorDomain` | the `x` whose difference quotients converge as `h → 0⁺` | Engel–Nagel (2000), ch. II | | ⏳ |
 | `StronglyContSemigroup.generator` | the generator `A x = lim (T h x − x) / h`, as a `LinearPMap` | Engel–Nagel (2000), ch. II | value via `limUnder`; meaningful on the domain | ⏳ |
+| `ISM.FermiConfigN` | configurations of `N` identical fermions: sets of `N` occupied sites | Leinaas–Myrheim (1977) | | ⏳ |
+| `ISM.FermiConfigN.sites` | the occupied sites in increasing order | — | auxiliary; the order fixes the sign convention, which drops out of `\|det\|²` | ⏳ |
+| `ISM.slaterMatrix` | `N`-fermion transition probabilities `\|det U[S, T]\|²` | standard (Slater determinant) | | ⏳ |
+| `ISM.slaterProcess` | the `N`-fermion process of a one-particle unitary family | — (this project) | | ⏳ |
 
 ## Main theorems
 
@@ -241,6 +245,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `StronglyContSemigroup.continuous_apply` | `t ↦ T t x` is continuous | Engel–Nagel (2000), ch. I | | ⏳ |
 | `StronglyContSemigroup.ofBounded_generator` | the generator of `exp(t A)` is `A`, on the whole space | standard | | ⏳ |
 | `StronglyContSemigroup.inner_generator_add_inner_generator` | **the generator of isometries is skew-symmetric**, so `H = iA` is symmetric | Stone (1932), easy half | | ⏳ |
+| `ISM.slaterMatrix_mem_colStochastic` | **`N` fermions under any unitary: the Slater matrix is stochastic** | — (this project) | proved without Cauchy–Binet | ⏳ |
 
 ## References
 

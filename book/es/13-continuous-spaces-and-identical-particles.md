@@ -126,10 +126,32 @@ encima del cuadro estocástico; es una elección del espacio de configuraciones.
 Las fórmulas son mecánica cuántica de manual restringida a dos partículas. La lectura
 estocástica y la formalización son nuestras.
 
+## `N` fermiones
+
+Lo mismo funciona para cualquier número de fermiones. Una configuración es un conjunto $S$ de
+$N$ sitios ocupados (`ISM.FermiConfigN`), y la amplitud de $T$ a $S$ es el **determinante de
+Slater** $\det U[S, T]$ del menor de $N \times N$. Su módulo al cuadrado vuelve a ser una
+matriz estocástica (`ISM.slaterMatrix_mem_colStochastic`), así que $N$ fermiones que se mueven
+con una familia unitaria de una partícula forman un proceso estocástico generalizado
+(`ISM.slaterProcess`).
+
+*Demostración.* Sumá sobre tuplas *ordenadas* $r$ de filas en lugar de conjuntos. Al
+desarrollar los dos determinantes en permutaciones y sumar sobre $r$, todo se factoriza en
+productos internos de columnas de $U$:
+
+$$\sum_{r} \big|\det U[r, T]\big|^2 = \sum_{\sigma,\tau} \operatorname{sgn}\sigma\,
+\operatorname{sgn}\tau \prod_{i} \delta_{\sigma(i)\tau(i)} = N!.$$
+
+Las tuplas con un sitio repetido dan determinante cero (Pauli otra vez), y cada conjunto $S$
+aparece como $N!$ tuplas ordenadas, todas con el mismo $|\det|^2$. Dividiendo por $N!$ queda
+$\sum_S |\det U[S, T]|^2 = 1$. $\blacksquare$ Así evitamos la fórmula de Cauchy–Binet, que
+Mathlib no tiene.
+
 ## Lo que todavía falta
 
-- **$N$ partículas idénticas.** Las configuraciones son multiconjuntos de $N$ sitios; las
-  amplitudes son permanentes y determinantes de $N \times N$.
+- **$N$ bosones idénticos.** Las configuraciones son multiconjuntos de $N$ sitios; las
+  amplitudes son permanentes de $N \times N$, con factoriales para los sitios con varias
+  partículas.
 - **¿Por qué solo bosones y fermiones?** En tres dimensiones, el espacio de configuraciones
   de partículas idénticas admite solo estos dos (Leinaas y Myrheim); en dos dimensiones
   aparecen los aniones. Acá las dos elecciones de signo se ponen a mano.

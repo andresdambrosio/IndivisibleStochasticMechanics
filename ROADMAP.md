@@ -183,7 +183,9 @@ each item is in parentheses.
 - [x] Identical particles, two of them: unordered pairs as configurations, and the
       two-boson and two-fermion processes are stochastic (`Quantum/IdenticalParticles.lean`,
       book ch. 13)
-- [ ] Identical particles, `N` of them; why only bosons and fermions
+- [x] `N` identical fermions: the Slater-determinant process is stochastic
+      (`ISM.slaterMatrix_mem_colStochastic`)
+- [ ] `N` identical bosons (permanents); why only bosons and fermions
 - [x] Bell, CHSH and the Tsirelson bound, formally verified
 
 ## Stage III: Extend the theory (open research)
