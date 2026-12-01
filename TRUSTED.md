@@ -398,6 +398,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.oscillator_bornKernel_periodic` | in every countable configuration basis the oscillator's Born kernels satisfy `Γ(t + 2π/ω) = Γ(t)` | this project | elementary consequence of `oscillator_period` | ⏳ |
 | `ISM.oscillator_bornKernel_period` | `Γ(2π/ω)` is the identity kernel in every basis | this project | | ⏳ |
 | `ISM.bornKernel_diagOp_self` | in the energy basis the Born process is trivial (`Γ(t) = id`) | Barandes (2023) | stationary states | ⏳ |
+| `StronglyContSemigroup.norm_resolvent_iterate_le` | **Hille–Yosida, necessary half for all powers**: `‖T t‖ ≤ M e^{ω t}` and `l > ω` give `‖R(l)ⁿ y‖ ≤ M ‖y‖ / (l − ω)ⁿ` | Hille (1948), Yosida (1948); Engel–Nagel (2000), ch. II, Thm. 3.8 | `R(l)ⁿ` is the iterate of the Laplace-transform resolvent | ⏳ |
 
 ## References
 

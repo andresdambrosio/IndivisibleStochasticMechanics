@@ -31,7 +31,8 @@ Semigroups for Linear Evolution Equations*, Springer, 2000, ch. I and II).
 * `StronglyContSemigroup.bijective_sub_generator`: **the necessary half of Hille–Yosida**:
   above the growth bound `ω`, `l - A` is a bijection from the domain onto `E`, inverted by the
   resolvent `R(l) y = ∫₀^∞ e^{-l s} T s y ds` (`resolvent_mem_domain`), with
-  `‖R(l) y‖ ≤ M ‖y‖ / (l - ω)` (`norm_resolvent_le`).
+  `‖R(l) y‖ ≤ M ‖y‖ / (l - ω)` (`norm_resolvent_le`), and for all powers
+  `‖R(l)ⁿ y‖ ≤ M ‖y‖ / (l - ω)ⁿ` (`norm_resolvent_iterate_le`).
 * `StronglyContSemigroup.inner_generator_add_inner_generator`: the generator of a semigroup
   of isometries is skew-symmetric, so `H = i A` is symmetric (the easy half of Stone's
   theorem).
@@ -667,5 +668,67 @@ theorem norm_resolvent_le {M ω : ℝ} (hb : ∀ t : ℝ≥0, ‖T t‖ ≤ M * 
   refine (norm_integral_le_of_norm_le hint hbound).trans (le_of_eq ?_)
   rw [integral_const_mul, integral_exp_mul_Ioi (by linarith), mul_zero, Real.exp_zero]
   field_simp
+
+omit [IsScalarTower ℝ 𝕜 E] [CompleteSpace E] in
+/-- `‖R(l) y‖ ≤ C / (l - ω)` when the orbit of `y` satisfies `‖T t y‖ ≤ C e^{ω t}`. -/
+theorem norm_resolvent_le_of_orbit {ω : ℝ} {l : ℝ} (hl : ω < l) {y : E} {C : ℝ}
+    (hy : ∀ t : ℝ≥0, ‖T t y‖ ≤ C * Real.exp (ω * t)) :
+    ‖T.resolvent l y‖ ≤ C / (l - ω) := by
+  have hbound : ∀ᵐ s ∂(volume.restrict (Ioi (0 : ℝ))),
+      ‖T.laplaceIntegrand l y s‖ ≤ C * Real.exp ((-(l - ω)) * s) := by
+    refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun s (hs : 0 < s) => ?_)
+    calc ‖T.laplaceIntegrand l y s‖ = Real.exp (-l * s) * ‖T (Real.toNNReal s) y‖ := by
+          rw [laplaceIntegrand, norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]; rfl
+      _ ≤ Real.exp (-l * s) * (C * Real.exp (ω * s)) := by
+          gcongr
+          exact (hy _).trans (le_of_eq (by rw [Real.coe_toNNReal _ hs.le]))
+      _ = C * Real.exp ((-(l - ω)) * s) := by
+          rw [show -(l - ω) * s = -l * s + ω * s by ring, Real.exp_add]; ring
+  have hint : IntegrableOn (fun s : ℝ => C * Real.exp (-(l - ω) * s)) (Ioi 0) :=
+    (exp_neg_integrableOn_Ioi 0 (b := l - ω) (by linarith)).const_mul C
+  refine (norm_integral_le_of_norm_le hint hbound).trans (le_of_eq ?_)
+  rw [integral_const_mul, integral_exp_mul_Ioi (by linarith), mul_zero, Real.exp_zero]
+  field_simp
+
+omit [IsScalarTower ℝ 𝕜 E] in
+/-- `T s` commutes with the resolvent. -/
+theorem map_resolvent_comm {M ω : ℝ} (hb : ∀ t : ℝ≥0, ‖T t‖ ≤ M * Real.exp (ω * t))
+    {l : ℝ} (hl : ω < l) (s : ℝ≥0) (y : E) :
+    T s (T.resolvent l y) = T.resolvent l (T s y) := by
+  rw [resolvent, ← (T s).integral_comp_comm (T.integrableOn_laplaceIntegrand hb hl y 0 le_rfl),
+    resolvent]
+  refine integral_congr_ae (Eventually.of_forall fun t => ?_)
+  simp only [laplaceIntegrand, orbit, ContinuousLinearMap.map_smul_of_tower]
+  congr 1
+  exact DFunLike.congr_fun (T.comm _ _) y
+
+omit [IsScalarTower ℝ 𝕜 E] in
+/-- **Hille–Yosida, necessary half, all powers**: for a C₀ semigroup with
+`‖T t‖ ≤ M e^{ω t}` and `l > ω`, `‖R(l)ⁿ y‖ ≤ M ‖y‖ / (l - ω)ⁿ`. -/
+theorem norm_resolvent_iterate_le {M ω : ℝ} (hb : ∀ t : ℝ≥0, ‖T t‖ ≤ M * Real.exp (ω * t))
+    {l : ℝ} (hl : ω < l) (n : ℕ) (y : E) :
+    ‖(T.resolvent l)^[n] y‖ ≤ M * ‖y‖ / (l - ω) ^ n := by
+  have key : ∀ n : ℕ, ∀ t : ℝ≥0,
+      ‖T t ((T.resolvent l)^[n] y)‖ ≤ M * ‖y‖ / (l - ω) ^ n * Real.exp (ω * t) := by
+    intro n
+    induction n with
+    | zero =>
+      intro t
+      simpa [mul_comm, mul_left_comm, mul_assoc] using
+        (T t).le_of_opNorm_le (hb t) y
+    | succ n ih =>
+      intro t
+      rw [Function.iterate_succ_apply', T.map_resolvent_comm hb hl]
+      have h := T.norm_resolvent_le_of_orbit hl (y := T t ((T.resolvent l)^[n] y))
+        (C := M * ‖y‖ / (l - ω) ^ n * Real.exp (ω * t)) fun u => by
+          have e : T u (T t ((T.resolvent l)^[n] y)) = T (u + t) ((T.resolvent l)^[n] y) := by
+            rw [T.map_add]; rfl
+          rw [e]
+          refine (ih (u + t)).trans (le_of_eq ?_)
+          rw [NNReal.coe_add, mul_add, Real.exp_add]; ring
+      refine h.trans (le_of_eq ?_)
+      have : l - ω ≠ 0 := by linarith
+      field_simp; ring
+  simpa using key n 0
 
 end StronglyContSemigroup

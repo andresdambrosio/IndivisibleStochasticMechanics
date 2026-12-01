@@ -107,7 +107,12 @@ $B + \omega$ genera un semigrupo con $\|T(t)\| \le e^{\omega t}$
 $M e^{\omega t}$, si la condición sobre la resolvente se refuerza a todas sus potencias,
 $\|R(\lambda)^n\| \le M/\lambda^n$ (Engel–Nagel 2000, Teo. II.3.8). Sumando término a término
 la serie de $e^{t\lambda^2 R(\lambda)}$ sale $\|e^{tA_\lambda}\| \le M$, y el resto arrastra la
-constante $M$. Así se evita el desvío habitual por una norma equivalente.
+constante $M$. Así se evita el desvío habitual por una norma equivalente. Recíprocamente, todo semigrupo C₀
+con $\|T(t)\| \le M e^{\omega t}$ cumple estas cotas para las potencias,
+$\|R(\lambda)^n\| \le M/(\lambda-\omega)^n$ (`StronglyContSemigroup.norm_resolvent_iterate_le`).
+La prueba es por inducción: $R(\lambda)$ conmuta con $T(s)$, así que una cota
+$\|T(t)z\| \le C e^{\omega t}$ en toda la órbita de $z$ pasa a $R(\lambda)z$ con $C$ dividido por
+$\lambda - \omega$.
 
 - **la mitad difícil del teorema de Stone** ([Stone, 1932]): si $H$ es autoadjunto,
   entonces $-iH$ genera un semigrupo C₀ de **unitarios** $U(t) = e^{-itH}$

@@ -102,7 +102,12 @@ $\|T(t)\| \le e^{\omega t}$ (`StronglyContSemigroup.exists_generator_eq_add`). T
 handles the general bound $M e^{\omega t}$, if the condition on the resolvent is strengthened to
 all its powers, $\|R(\lambda)^n\| \le M/\lambda^n$ (Engel–Nagel 2000, Thm. II.3.8). Summing the
 series of $e^{t\lambda^2 R(\lambda)}$ term by term gives $\|e^{tA_\lambda}\| \le M$, and the rest
-carries the constant $M$ along. This avoids the usual detour through an equivalent norm.
+carries the constant $M$ along. This avoids the usual detour through an equivalent norm. Conversely, every C₀ semigroup with
+$\|T(t)\| \le M e^{\omega t}$ satisfies these power bounds,
+$\|R(\lambda)^n\| \le M/(\lambda-\omega)^n$ (`StronglyContSemigroup.norm_resolvent_iterate_le`).
+The proof is an induction: $R(\lambda)$ commutes with $T(s)$, so a bound
+$\|T(t)z\| \le C e^{\omega t}$ on the whole orbit of $z$ passes to $R(\lambda)z$ with $C$ divided
+by $\lambda - \omega$.
 
 - **the hard half of Stone's theorem** ([Stone, 1932]): if $H$ is self-adjoint, then
   $-iH$ generates a C₀ semigroup of **unitaries** $U(t) = e^{-itH}$

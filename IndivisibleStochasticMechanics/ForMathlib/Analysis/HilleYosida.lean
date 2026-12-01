@@ -34,8 +34,8 @@ The main statement is `StronglyContSemigroup.exists_generator_eq`. The necessary
 Rescaling by `e^{ω t}` (`StronglyContSemigroup.expShift`) shifts the generator by `ω`
 (`generator_expShift`), which gives the general growth bound `‖T t‖ ≤ M e^{ω t}`
 (`exists_generator_eq_add`). Working with the power bounds directly avoids the usual
-renorming argument. The necessary half for the powers (`‖R(l)ⁿ‖ ≤ M / (l - ω)ⁿ` for a given
-semigroup) is proved here only for `n = 1` (`norm_resolvent_le`).
+renorming argument. Conversely, every C₀ semigroup with `‖T t‖ ≤ M e^{ω t}` satisfies the
+power bounds `‖R(l)ⁿ‖ ≤ M / (l - ω)ⁿ` (`norm_resolvent_iterate_le`).
 -/
 
 @[expose] public section

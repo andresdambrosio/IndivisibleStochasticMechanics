@@ -191,8 +191,9 @@ each item is in parentheses.
 - [x] C₀ semigroups: the resolvent bound `‖R(l)‖ ≤ M / (l − ω)`
 - [x] C₀ semigroups: the converse (generation) half of Hille–Yosida (Yosida approximations),
       in general: power bounds `‖R(l)ⁿ‖ ≤ M / lⁿ` give `‖T t‖ ≤ M`, and rescaling gives
-      `M e^{ωt}` (`StronglyContSemigroup.exists_generator_eq_add`), without renorming. The
-      necessary half is proved for `n = 1` only
+      `M e^{ωt}` (`StronglyContSemigroup.exists_generator_eq_add`), without renorming; and
+      conversely every C₀ semigroup satisfies the power bounds
+      (`StronglyContSemigroup.norm_resolvent_iterate_le`)
 - [x] Density operators on Hilbert spaces (`ForMathlib/Analysis/DensityOperator`): the trace
       of a positive operator is basis-independent, the Born rule in any basis, and unitary
       channels and channels with finitely or countably many Kraus operators preserve density
