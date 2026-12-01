@@ -80,8 +80,13 @@ en `ForMathlib/`, escritos para llevarlos a Mathlib:
   (`dense_generator_domain`), y $T(h)x - x = \int_0^h T(s)Ax\,ds$ pasa al límite
   (`isClosed_generator`).
 
-Los resultados son de manual; la formalización es nuestra. Todavía faltan el teorema de
-Hille–Yosida y la mitad difícil del teorema de Stone (todo $H$
+- **la mitad necesaria del teorema de Hille–Yosida** ([Engel y Nagel, 2000]): por encima de
+  la cota de crecimiento $\omega$, $\lambda - A$ es una biyección de su dominio sobre todo el
+  espacio, invertida por la transformada de Laplace
+  $R(\lambda)y = \int_0^\infty e^{-\lambda s}T(s)y\,ds$ (`bijective_sub_generator`).
+
+Los resultados son de manual; la formalización es nuestra. Todavía faltan la mitad recíproca
+de Hille–Yosida (qué operadores generan semigrupos) y la mitad difícil del teorema de Stone (todo $H$
 autoadjunto genera un grupo unitario), que es lo que necesita la representación de Born
 continua.
 

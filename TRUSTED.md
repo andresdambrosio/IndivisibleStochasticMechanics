@@ -150,6 +150,8 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.boseProcessN` | the `N`-boson process of a one-particle unitary family | — (this project) | | ⏳ |
 | `StronglyContSemigroup.orbit` | the orbit `s ↦ T s x`, extended by `x` to `s < 0` | — | auxiliary, so that interval integrals over `ℝ` apply | ⏳ |
 | `StronglyContSemigroup.integralOrbit` | `∫₀ᵗ T s x ds` | standard | Bochner integral; needs `NormedSpace ℝ E` compatible with `𝕜` | ⏳ |
+| `StronglyContSemigroup.laplaceIntegrand` | `s ↦ e^{-l s} T s y` | standard | | ⏳ |
+| `StronglyContSemigroup.resolvent` | the resolvent `R(l) y = ∫₀^∞ e^{-l s} T s y ds` (Laplace transform of the orbit) | Engel–Nagel (2000), ch. II | Bochner integral over `(0, ∞)`; meaningful above the growth bound | ⏳ |
 
 ## Main theorems
 
@@ -257,6 +259,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.boseMatrixN_mem_colStochastic` | **`N` bosons under any unitary: the permanent matrix is stochastic** | — (this project) | orbit counting over ordered tuples | ⏳ |
 | `StronglyContSemigroup.dense_generator_domain` | **the domain of the generator is dense** | Engel–Nagel (2000), ch. II | | ⏳ |
 | `StronglyContSemigroup.isClosed_generator` | **the generator is a closed operator** | Engel–Nagel (2000), ch. II | | ⏳ |
+| `StronglyContSemigroup.bijective_sub_generator` | **Hille–Yosida, necessary half:** above the growth bound, `l − A` is a bijection from the domain onto `E` | Hille (1948), Yosida (1948); Engel–Nagel (2000), ch. II | the resolvent bound is not yet proved | ⏳ |
 
 ## References
 
@@ -284,3 +287,4 @@ exists, and that it says what we cite it for).
 | arXiv:2602.01043, 2603.27369, 2608.04354, 2601.18720 (Calvo); Horsocrates (Rocq) | ROADMAP (2602.01043 also code, book) | ⏳ |
 | Leinaas, Myrheim, *On the theory of identical particles*, Nuovo Cimento B 37, 1 (1977) | code, book | ⏳ |
 | Engel, Nagel, *One-Parameter Semigroups for Linear Evolution Equations* (Springer, 2000); Stone, Ann. Math. 33, 643 (1932) | code, book | ⏳ |
+| Hille, *Functional Analysis and Semi-Groups* (AMS, 1948); Yosida, J. Math. Soc. Japan 1, 15 (1948) | code | ⏳ |

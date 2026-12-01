@@ -28,19 +28,23 @@ Semigroups for Linear Evolution Equations*, Springer, 2000, ch. I and II).
   `∫₀ᵗ T s x ds` is in it, mapped to `T t x - x` (`integralOrbit_mem_domain`).
 * `StronglyContSemigroup.orbit_sub_eq_integral`: `T h x - x = ∫₀ʰ T s (A x) ds` on the domain,
   and `StronglyContSemigroup.isClosed_generator`: **the generator is closed**.
+* `StronglyContSemigroup.bijective_sub_generator`: **the necessary half of Hille–Yosida**:
+  above the growth bound `ω`, `l - A` is a bijection from the domain onto `E`, inverted by the
+  resolvent `R(l) y = ∫₀^∞ e^{-l s} T s y ds` (`resolvent_mem_domain`).
 * `StronglyContSemigroup.inner_generator_add_inner_generator`: the generator of a semigroup
   of isometries is skew-symmetric, so `H = i A` is symmetric (the easy half of Stone's
   theorem).
 
 ## Not yet here
 
-The Hille–Yosida theorem, and the hard
+The resolvent bound `‖R(l)‖ ≤ M / (l - ω)` and the converse (generation) half of
+Hille–Yosida, and the hard
 half of Stone's theorem (every self-adjoint `H` generates a unitary group).
 -/
 
 @[expose] public section
 
-open Filter Topology NNReal
+open Filter Topology NNReal MeasureTheory
 
 variable (𝕜 E : Type*) [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
@@ -481,5 +485,165 @@ theorem isClosed_generator : T.generator.IsClosed := by
     rw [← key h]
     simp [orbit])
   exact (LinearPMap.mem_graph_iff _).mpr ⟨⟨q.1, hdom⟩, rfl, hval⟩
+
+open Set
+
+omit [CompleteSpace E] in
+/-- Translating an integral over `(0, ∞)`. -/
+theorem integral_Ioi_comp_add {F : ℝ → E} (h : ℝ) :
+    ∫ t in Ioi (0 : ℝ), F (t + h) = ∫ s in Ioi h, F s := by
+  rw [← integral_indicator measurableSet_Ioi, ← integral_indicator measurableSet_Ioi]
+  rw [← integral_add_right_eq_self (μ := volume) (fun s => (Ioi h).indicator F s) h]
+  congr 1; funext t
+  by_cases ht : 0 < t
+  · rw [indicator_of_mem (show t ∈ Ioi 0 from ht),
+      indicator_of_mem (show t + h ∈ Ioi h by simp [ht])]
+  · rw [indicator_of_notMem (show t ∉ Ioi 0 from ht),
+      indicator_of_notMem (show t + h ∉ Ioi h by simpa using ht)]
+
+/-- **Injectivity of `λ - A`** for `λ` above the growth bound. -/
+theorem eq_zero_of_generator_eq_smul {M ω : ℝ} (hb : ∀ t : ℝ≥0, ‖T t‖ ≤ M * Real.exp (ω * t))
+    {l : ℝ} (hl : ω < l) (x : T.generator.domain)
+    (hx : T.generator x = (l : 𝕜) • (x : E)) : (x : E) = 0 := by
+  -- `s ↦ e^{-l s} T s x` has zero right derivative, hence is constant.
+  have hconst : ∀ s : ℝ, 0 ≤ s → Real.exp (-l * s) • T.orbit x s = x := by
+    intro s hs
+    have hd : ∀ u ∈ Ioo (0 : ℝ) s, HasDerivWithinAt (fun u => Real.exp (-l * u) • T.orbit x u)
+        (0 : E) (Ioi u) u := by
+      intro u hu
+      have h1 := T.hasDerivWithinAt_orbit x hu.1.le
+      have h2 : HasDerivWithinAt (fun u => Real.exp (-l * u)) (Real.exp (-l * u) * -l) (Ioi u) u :=
+        ((hasDerivAt_id u).const_mul (-l)).exp.hasDerivWithinAt |>.congr_deriv (by simp)
+      convert h2.smul h1 using 1
+      rw [hx]
+      simp only [orbit, map_smul]
+      rw [← RCLike.real_smul_eq_coe_smul (K := 𝕜), smul_smul, ← add_smul]
+      simp
+    have hc : Continuous fun u : ℝ => Real.exp (-l * u) • T.orbit x u :=
+      (Real.continuous_exp.comp (continuous_const.mul continuous_id)).smul (T.continuous_orbit x)
+    have := intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le hs hc.continuousOn hd
+      (by simp)
+    simp only [intervalIntegral.integral_zero, mul_zero, Real.exp_zero, one_smul,
+      T.orbit_zero] at this
+    exact (sub_eq_zero.mp this.symm)
+  -- so `‖x‖ ≤ M e^{(ω - l) s} ‖x‖ → 0`.
+  have hlim : Tendsto (fun s : ℝ => M * Real.exp ((ω - l) * s) * ‖(x : E)‖) atTop (𝓝 0) := by
+    have : Tendsto (fun s : ℝ => Real.exp ((ω - l) * s)) atTop (𝓝 0) := by
+      refine Real.tendsto_exp_atBot.comp ?_
+      exact tendsto_id.const_mul_atTop_of_neg (by linarith)
+    simpa using (this.const_mul M).mul_const ‖(x : E)‖
+  refine norm_eq_zero.mp (le_antisymm (ge_of_tendsto hlim ?_) (norm_nonneg _))
+  filter_upwards [eventually_ge_atTop 0] with s hs
+  calc ‖(x : E)‖ = ‖Real.exp (-l * s) • T.orbit x s‖ := by rw [hconst s hs]
+    _ = Real.exp (-l * s) * ‖T (Real.toNNReal s) x‖ := by
+        rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]; rfl
+    _ ≤ Real.exp (-l * s) * (M * Real.exp (ω * s) * ‖(x : E)‖) := by
+        gcongr
+        refine (ContinuousLinearMap.le_opNorm _ _).trans ?_
+        gcongr
+        exact (hb _).trans (le_of_eq (by rw [Real.coe_toNNReal _ hs]))
+    _ = M * Real.exp ((ω - l) * s) * ‖(x : E)‖ := by
+        rw [show (ω - l) * s = -l * s + ω * s by ring, Real.exp_add]; ring
+
+/-- The Laplace integrand `e^{-l s} T s y`. -/
+noncomputable def laplaceIntegrand (l : ℝ) (y : E) (s : ℝ) : E :=
+  Real.exp (-l * s) • T.orbit y s
+
+omit [IsScalarTower ℝ 𝕜 E] in
+/-- The Laplace integrand is continuous. -/
+theorem continuous_laplaceIntegrand (l : ℝ) (y : E) : Continuous (T.laplaceIntegrand l y) :=
+  (Real.continuous_exp.comp (continuous_const.mul continuous_id)).smul (T.continuous_orbit y)
+
+omit [IsScalarTower ℝ 𝕜 E] in
+/-- Above the growth bound, the Laplace integrand is integrable on `(a, ∞)`. -/
+theorem integrableOn_laplaceIntegrand {M ω : ℝ} (hb : ∀ t : ℝ≥0, ‖T t‖ ≤ M * Real.exp (ω * t))
+    {l : ℝ} (hl : ω < l) (y : E) (a : ℝ) (ha : 0 ≤ a) :
+    IntegrableOn (T.laplaceIntegrand l y) (Ioi a) := by
+  have hi : IntegrableOn (fun s : ℝ => M * ‖y‖ * Real.exp (-(l - ω) * s)) (Ioi a) :=
+    (exp_neg_integrableOn_Ioi a (by linarith)).const_mul _
+  refine hi.mono' (T.continuous_laplaceIntegrand l y).aestronglyMeasurable ?_
+  refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun s (hs : a < s) => ?_)
+  have hs0 : 0 ≤ s := ha.trans hs.le
+  calc ‖T.laplaceIntegrand l y s‖ = Real.exp (-l * s) * ‖T (Real.toNNReal s) y‖ := by
+        rw [laplaceIntegrand, norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]; rfl
+    _ ≤ Real.exp (-l * s) * (M * Real.exp (ω * s) * ‖y‖) := by
+        gcongr
+        refine (ContinuousLinearMap.le_opNorm _ _).trans ?_
+        gcongr
+        exact (hb _).trans (le_of_eq (by rw [Real.coe_toNNReal _ hs0]))
+    _ = M * ‖y‖ * Real.exp (-(l - ω) * s) := by
+        rw [show -(l - ω) * s = -l * s + ω * s by ring, Real.exp_add]; ring
+
+/-- The resolvent `R(l) y = ∫₀^∞ e^{-l s} T s y ds`. -/
+noncomputable def resolvent (l : ℝ) (y : E) : E := ∫ s in Ioi (0 : ℝ), T.laplaceIntegrand l y s
+
+/-- `T h R(l) y = e^{l h} (R(l) y - ∫₀ʰ e^{-l s} T s y ds)`. -/
+theorem map_resolvent {M ω : ℝ} (hb : ∀ t : ℝ≥0, ‖T t‖ ≤ M * Real.exp (ω * t))
+    {l : ℝ} (hl : ω < l) (y : E) (h : ℝ≥0) :
+    T h (T.resolvent l y) = Real.exp (l * h) •
+      (T.resolvent l y - ∫ s in (0 : ℝ)..h, T.laplaceIntegrand l y s) := by
+  have hi := T.integrableOn_laplaceIntegrand hb hl y
+  rw [resolvent, ← (T h).integral_comp_comm (hi 0 le_rfl)]
+  have e : ∀ t ∈ Ioi (0 : ℝ), T h (T.laplaceIntegrand l y t) =
+      Real.exp (l * h) • T.laplaceIntegrand l y (t + h) := by
+    intro t ht
+    simp only [laplaceIntegrand, ContinuousLinearMap.map_smul_of_tower,
+      T.map_orbit y h (le_of_lt ht), smul_smul, ← Real.exp_add]
+    congr 2; ring
+  rw [setIntegral_congr_fun measurableSet_Ioi e, integral_smul, integral_Ioi_comp_add,
+    ← intervalIntegral.integral_interval_add_Ioi (hi 0 le_rfl) (hi h h.coe_nonneg)]
+  congr 1; abel
+
+/-- **`R(l) y` is in the domain, and `(l - A) R(l) y = y`.** -/
+theorem resolvent_mem_domain {M ω : ℝ} (hb : ∀ t : ℝ≥0, ‖T t‖ ≤ M * Real.exp (ω * t))
+    {l : ℝ} (hl : ω < l) (y : E) :
+    ∃ hx : T.resolvent l y ∈ T.generator.domain,
+      T.generator ⟨_, hx⟩ = l • T.resolvent l y - y := by
+  apply T.mem_domain_of_tendsto
+  set x := T.resolvent l y
+  set J : ℝ → E := fun u => ∫ s in (0 : ℝ)..u, T.laplaceIntegrand l y s
+  have ha : Tendsto (fun u : ℝ => u⁻¹ • (Real.exp (l * (0 + u)) - Real.exp (l * 0)))
+      (𝓝[>] 0) (𝓝 l) := by
+    have hd : HasDerivAt (fun u : ℝ => Real.exp (l * u)) (Real.exp (l * 0) * l) 0 :=
+      ((hasDerivAt_id (0 : ℝ)).const_mul l).exp.congr_deriv (by simp)
+    simpa using hd.tendsto_slope_zero_right
+  have hbexp : Tendsto (fun u : ℝ => Real.exp (l * u)) (𝓝[>] 0) (𝓝 1) := by
+    have hc : Continuous fun u : ℝ => Real.exp (l * u) :=
+      Real.continuous_exp.comp (continuous_const.mul continuous_id)
+    have := (hc.tendsto (0 : ℝ)).mono_left (nhdsWithin_le_nhds (s := Ioi 0))
+    simpa using this
+  have hc : Tendsto (fun u : ℝ => u⁻¹ • (J (0 + u) - J 0)) (𝓝[>] 0) (𝓝 y) := by
+    have hd : HasDerivAt J (T.laplaceIntegrand l y 0) 0 :=
+      ((T.continuous_laplaceIntegrand l y).integral_hasStrictDerivAt 0 0).hasDerivAt
+    have := hd.tendsto_slope_zero_right
+    simpa [laplaceIntegrand, T.orbit_zero] using this
+  have hlim := ((ha.smul_const x).sub (hbexp.smul hc)).comp tendsto_nnrealCoe_nhdsGT
+  rw [one_smul] at hlim
+  refine hlim.congr fun h => ?_
+  have hm := T.map_resolvent hb hl y h
+  simp only [Function.comp_apply, quot, smul_eq, J, zero_add,
+    intervalIntegral.integral_same, sub_zero, mul_zero, Real.exp_zero]
+  change _ = (h : ℝ)⁻¹ • (T h x - x)
+  rw [hm]
+  module
+
+/-- **Hille–Yosida, the necessary half**: above the growth bound, `l - A` is a bijection from
+the domain of the generator onto `E`, with inverse the resolvent `R(l)`. -/
+theorem bijective_sub_generator {M ω : ℝ} (hb : ∀ t : ℝ≥0, ‖T t‖ ≤ M * Real.exp (ω * t))
+    {l : ℝ} (hl : ω < l) :
+    Function.Bijective fun x : T.generator.domain => l • (x : E) - T.generator x := by
+  constructor
+  · intro x x' hxx'
+    simp only at hxx'
+    have h0 := T.eq_zero_of_generator_eq_smul hb hl (x - x') (by
+      rw [LinearPMap.map_sub, Submodule.coe_sub, ← RCLike.real_smul_eq_coe_smul (K := 𝕜),
+        smul_sub]
+      rw [← sub_eq_zero] at hxx' ⊢
+      rw [← neg_eq_zero, ← hxx']
+      abel)
+    exact Subtype.ext (sub_eq_zero.mp (by simpa using h0))
+  · intro y
+    obtain ⟨hx, hA⟩ := T.resolvent_mem_domain hb hl y
+    exact ⟨⟨_, hx⟩, by simp only [hA]; abel⟩
 
 end StronglyContSemigroup

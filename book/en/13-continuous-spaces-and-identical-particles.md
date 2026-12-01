@@ -76,8 +76,13 @@ vector $x$ ([Engel and Nagel, 2000]). Mathlib does not have them yet, so we star
   (`dense_generator_domain`), and $T(h)x - x = \int_0^h T(s)Ax\,ds$ passes to limits
   (`isClosed_generator`).
 
-The results are textbook; the formalization is ours. Still missing are the Hille–Yosida
-theorem, and the hard half of Stone's theorem (every self-adjoint
+- **the necessary half of the Hille–Yosida theorem** ([Engel and Nagel, 2000]): above the
+  growth bound $\omega$, $\lambda - A$ is a bijection from its domain onto the whole space,
+  inverted by the Laplace transform $R(\lambda)y = \int_0^\infty e^{-\lambda s}T(s)y\,ds$
+  (`bijective_sub_generator`).
+
+The results are textbook; the formalization is ours. Still missing are the converse half of
+Hille–Yosida (which operators generate semigroups), and the hard half of Stone's theorem (every self-adjoint
 $H$ generates a unitary group), which is what the continuous Born representation needs.
 
 ## Two identical particles
