@@ -273,9 +273,28 @@ $$U(t) = e^{-itH} \quad\text{(cálculo funcional)}$$
 
 (`IsSelfAdjoint.eq_fb_expI_of_generator`, `exists_generator_eq_fb`). Esto muestra además que el
 grupo es único. La construcción es la estándar (Reed–Simon 1980, §VIII.3–4); el camino por la
-transformada de Cayley y el núcleo $r(H)^2E$ es la forma que elegimos para formalizarla. Falta
-todavía: el cálculo de Borel para $f$ acotadas *medibles*, que da las
-proyecciones espectrales.
+transformada de Cayley y el núcleo $r(H)^2E$ es la forma que elegimos para formalizarla.
+
+Por último, el **cálculo de Borel** para $\varphi$ acotadas *medibles*, como la indicadora $1_A$
+de un conjunto de energías. La polarización define $\int\varphi\,d\mu_{x,y} :=
+\tfrac14\sum_{c\in\{\pm1,\pm i\}}\bar c\int\varphi\,d\mu_{x+cy}$. Toda identidad que esta forma
+necesita (sesquilineal, acotada, multiplicativa) vale para $\varphi$ continuas de soporte
+compacto, y una medida finita sobre $\mathbb R$ queda determinada por sus integrales de esas
+funciones (unicidad de Riesz–Markov–Kakutani), así que las identidades pasan a toda $\varphi$
+acotada medible. La representación de Riesz da entonces un operador $\varphi(H)$
+(`IsSelfAdjoint.borel`) con $\langle x,\varphi(H)x\rangle = \int\varphi\,d\mu_x$ y
+$(\varphi\psi)(H) = \varphi(H)\psi(H)$. Un argumento de cortes muestra que
+$\mu_x(\mathbb R) = \|x\|^2$. Las **proyecciones espectrales** $E(A) = 1_A(H)$
+(`IsSelfAdjoint.spectralProj`) son proyecciones ortogonales con $E(A\cap B) = E(A)E(B)$,
+$E(\mathbb R) = 1$, y
+
+$$\langle\psi, E(A)\psi\rangle = \mu_\psi(A).$$
+
+Es la regla de Born para un observable de espectro continuo: en el estado $\psi$, la energía
+está en $A$ con probabilidad $\mu_\psi(A)$, y $\mu_\psi$ es una medida de probabilidad. Con
+esto queda completo, en el proyecto, el teorema espectral para operadores autoadjuntos no
+acotados. La organización de las pruebas por transferencia de unicidad es nuestra; el teorema es
+de von Neumann (1930).
 
 ## Operadores densidad en dimensión infinita
 

@@ -170,7 +170,9 @@ each item is in parentheses.
         finite with `μₓ(ℝ) ≤ ‖x‖²` (`IsSelfAdjoint.spectralMeasure`)
   - [x] D1. bounded continuous calculus `f(H)` (`IsSelfAdjoint.fb`); `e^{-itH}` from it is
         Stone's group (`IsSelfAdjoint.exists_generator_eq_fb`)
-  - [ ] D2. bounded Borel functional calculus and the projection-valued measure
+  - [x] D2. bounded Borel functional calculus (`IsSelfAdjoint.borel`, multiplicative) and the
+        projection-valued measure `E(A) = 1_A(H)` with `⟪x, E(A) x⟫ = μₓ(A)`, `μₓ(ℝ) = ‖x‖²`
+        (`ForMathlib/Analysis/BorelCalculus`)
 - [x] Stone's theorem, hard half: a self-adjoint `H` generates unitaries `U t = exp(−itH)`
       with generator `−iH` (`ForMathlib/Analysis/Stone`,
       `StronglyContSemigroup.exists_unitary_of_isSelfAdjoint`), via Hille–Yosida

@@ -260,9 +260,26 @@ $$U(t) = e^{-itH} \quad\text{(functional calculus)}$$
 
 (`IsSelfAdjoint.eq_fb_expI_of_generator`, `exists_generator_eq_fb`). This also shows that the
 group is unique. The construction is the standard one (Reed–Simon 1980, §VIII.3–4); the route
-through the Cayley transform and the core $r(H)^2E$ is how we chose to formalize it. Still to
-do: the Borel calculus for bounded *measurable* $f$, which gives the
-spectral projections.
+through the Cayley transform and the core $r(H)^2E$ is how we chose to formalize it.
+
+Last, the **Borel calculus** for bounded *measurable* $\varphi$, such as the indicator $1_A$ of
+a set of energies. Polarization defines $\int\varphi\,d\mu_{x,y} :=
+\tfrac14\sum_{c\in\{\pm1,\pm i\}}\bar c\int\varphi\,d\mu_{x+cy}$. Every identity this form
+needs (sesquilinear, bounded, multiplicative) holds for compactly supported continuous
+$\varphi$, and a finite measure on $\mathbb R$ is determined by its integrals of those
+(Riesz–Markov–Kakutani uniqueness), so the identities pass to all bounded measurable $\varphi$.
+The Riesz representation then gives an operator $\varphi(H)$ (`IsSelfAdjoint.borel`) with
+$\langle x,\varphi(H)x\rangle = \int\varphi\,d\mu_x$ and $(\varphi\psi)(H) = \varphi(H)\psi(H)$.
+A cutoff argument shows $\mu_x(\mathbb R) = \|x\|^2$. The **spectral projections**
+$E(A) = 1_A(H)$ (`IsSelfAdjoint.spectralProj`) are orthogonal projections with
+$E(A\cap B) = E(A)E(B)$, $E(\mathbb R) = 1$, and
+
+$$\langle\psi, E(A)\psi\rangle = \mu_\psi(A).$$
+
+That is the Born rule for an observable with continuous spectrum: in the state $\psi$, the
+energy lies in $A$ with probability $\mu_\psi(A)$, and $\mu_\psi$ is a probability measure.
+This completes the spectral theorem for unbounded self-adjoint operators in the project. The
+uniqueness-transfer organization of the proofs is ours; the theorem is von Neumann's (1930).
 
 ## Density operators in infinite dimensions
 
