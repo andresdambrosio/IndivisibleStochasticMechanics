@@ -166,7 +166,8 @@ each item is in parentheses.
       the converse are open
 - [x] Strongly continuous (C₀) semigroups, basics (`ForMathlib/Analysis/StronglyContSemigroup`):
       exponential bound, continuity, `exp(tA)`, the generator and its commutation with `T t`
-- [ ] C₀ semigroups, the rest: dense and closed domain, Hille–Yosida
+- [x] C₀ semigroups: the generator is densely defined and closed
+- [ ] C₀ semigroups: the Hille–Yosida theorem
 - [ ] Density operators and channels on separable Hilbert spaces
 
 ### II.3 Infinite dimensions, physics

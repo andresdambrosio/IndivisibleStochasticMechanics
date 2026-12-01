@@ -24,13 +24,17 @@ Semigroups for Linear Evolution Equations*, Springer, 2000, ch. I and II).
   (`ofBounded_generator`).
 * `StronglyContSemigroup.generator`: the generator, as an unbounded operator (`LinearPMap`);
   `T t` preserves its domain and commutes with it (`generator_apply_map`).
+* `StronglyContSemigroup.dense_generator_domain`: the domain of the generator is dense; and
+  `∫₀ᵗ T s x ds` is in it, mapped to `T t x - x` (`integralOrbit_mem_domain`).
+* `StronglyContSemigroup.orbit_sub_eq_integral`: `T h x - x = ∫₀ʰ T s (A x) ds` on the domain,
+  and `StronglyContSemigroup.isClosed_generator`: **the generator is closed**.
 * `StronglyContSemigroup.inner_generator_add_inner_generator`: the generator of a semigroup
   of isometries is skew-symmetric, so `H = i A` is symmetric (the easy half of Stone's
   theorem).
 
 ## Not yet here
 
-Density of the domain, closedness of the generator, the Hille–Yosida theorem, and the hard
+The Hille–Yosida theorem, and the hard
 half of Stone's theorem (every self-adjoint `H` generates a unitary group).
 -/
 
@@ -292,5 +296,190 @@ theorem inner_generator_add_inner_generator
   simp only [quot, inner_smul_left, inner_smul_right, map_inv₀, RCLike.conj_ofReal, inner_sub_left,
     inner_sub_right, hT]
   ring
+
+end StronglyContSemigroup
+
+namespace StronglyContSemigroup
+
+variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [CompleteSpace E]
+  (T : StronglyContSemigroup 𝕜 E)
+
+/-- The orbit `s ↦ T s x`, extended by `x` to negative times. -/
+noncomputable def orbit (x : E) (s : ℝ) : E := T (Real.toNNReal s) x
+
+omit [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] in
+/-- The orbit is continuous. -/
+theorem continuous_orbit (x : E) : Continuous (T.orbit x) :=
+  (T.continuous_apply x).comp continuous_real_toNNReal
+
+omit [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [CompleteSpace E] in
+/-- The orbit starts at `x`. -/
+theorem orbit_zero (x : E) : T.orbit x 0 = x := by simp [orbit]
+
+omit [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [CompleteSpace E] in
+/-- `T h` shifts the orbit by `h`. -/
+theorem map_orbit (x : E) (h : ℝ≥0) {s : ℝ} (hs : 0 ≤ s) :
+    T h (T.orbit x s) = T.orbit x (s + h) := by
+  simp only [orbit]
+  have e : Real.toNNReal (s + h) = h + Real.toNNReal s := by
+    ext; rw [Real.coe_toNNReal _ (by positivity)]; push_cast
+    rw [Real.coe_toNNReal _ hs]; ring
+  rw [e, T.map_add]; rfl
+
+/-- `∫₀ᵗ T s x ds`. -/
+noncomputable def integralOrbit (x : E) (t : ℝ) : E := ∫ s in (0 : ℝ)..t, T.orbit x s
+
+omit [IsScalarTower ℝ 𝕜 E] in
+/-- Fundamental theorem of calculus for the orbit. -/
+theorem hasDerivAt_integralOrbit (x : E) (t : ℝ) :
+    HasDerivAt (T.integralOrbit x) (T.orbit x t) t :=
+  ((T.continuous_orbit x).integral_hasStrictDerivAt 0 t).hasDerivAt
+
+omit [CompleteSpace E] in
+/-- Real and `𝕜` scalars agree. -/
+theorem smul_eq (h : ℝ≥0) (v : E) : ((h : ℝ) : 𝕜)⁻¹ • v = (h : ℝ)⁻¹ • v := by
+  rw [RCLike.real_smul_eq_coe_smul (K := 𝕜), RCLike.ofReal_inv]
+
+/-- `ℝ≥0 → ℝ` maps right neighbourhoods of `0` to right neighbourhoods of `0`. -/
+theorem tendsto_nnrealCoe_nhdsGT :
+    Tendsto (fun h : ℝ≥0 => (h : ℝ)) (𝓝[>] 0) (𝓝[>] 0) := by
+  refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+  · exact (NNReal.continuous_coe.tendsto 0).mono_left nhdsWithin_le_nhds
+  · filter_upwards [self_mem_nhdsWithin] with h (hh : 0 < h)
+    exact_mod_cast hh
+
+/-- The difference quotient of `∫₀ᵗ T s x ds`. -/
+theorem quot_integralOrbit (x : E) {t : ℝ} (ht : 0 ≤ t) (h : ℝ≥0) :
+    T.quot h (T.integralOrbit x t) =
+      (h : ℝ)⁻¹ • (T.integralOrbit x (t + h) - T.integralOrbit x t) -
+        (h : ℝ)⁻¹ • (T.integralOrbit x (0 + h) - T.integralOrbit x 0) := by
+  rw [quot, smul_eq, ← smul_sub]
+  congr 1
+  have hT : T h (T.integralOrbit x t) = ∫ s in (0 : ℝ)..t, T.orbit x (s + h) := by
+    rw [integralOrbit, ← (T h).intervalIntegral_comp_comm
+      ((T.continuous_orbit x).intervalIntegrable _ _)]
+    refine intervalIntegral.integral_congr fun s hs => ?_
+    simp only [Set.uIcc_of_le ht, Set.mem_Icc] at hs
+    exact T.map_orbit x h hs.1
+  rw [hT, intervalIntegral.integral_comp_add_right]
+  simp only [integralOrbit, zero_add, intervalIntegral.integral_same, sub_zero]
+  have hi : ∀ a b : ℝ, IntervalIntegrable (T.orbit x) MeasureTheory.volume a b :=
+    fun a b => (T.continuous_orbit x).intervalIntegrable a b
+  rw [← intervalIntegral.integral_add_adjacent_intervals (hi 0 h) (hi h (t + h))]
+  abel
+
+/-- `∫₀ᵗ T s x ds` is in the domain of the generator, which maps it to `T t x - x`. -/
+theorem integralOrbit_mem_domain (x : E) {t : ℝ} (ht : 0 ≤ t) :
+    ∃ hx : T.integralOrbit x t ∈ T.generator.domain,
+      T.generator ⟨_, hx⟩ = T.orbit x t - T.orbit x 0 := by
+  apply T.mem_domain_of_tendsto
+  have h1 := ((T.hasDerivAt_integralOrbit x t).tendsto_slope_zero_right).comp
+    tendsto_nnrealCoe_nhdsGT
+  have h2 := ((T.hasDerivAt_integralOrbit x 0).tendsto_slope_zero_right).comp
+    tendsto_nnrealCoe_nhdsGT
+  refine (h1.sub h2).congr fun h => ?_
+  simp only [Function.comp_apply]
+  rw [T.quot_integralOrbit x ht h]
+
+/-- **The domain of the generator is dense.** -/
+theorem dense_generator_domain : Dense (T.generator.domain : Set E) := by
+  intro x
+  have h2 := ((T.hasDerivAt_integralOrbit x 0).tendsto_slope_zero_right).comp
+    tendsto_nnrealCoe_nhdsGT
+  rw [T.orbit_zero] at h2
+  refine mem_closure_of_tendsto h2 (Eventually.of_forall fun h => ?_)
+  simp only [Function.comp_apply, SetLike.mem_coe]
+  obtain ⟨hm, -⟩ := T.integralOrbit_mem_domain x (t := 0 + h) (by positivity)
+  obtain ⟨hm0, -⟩ := T.integralOrbit_mem_domain x (t := 0) le_rfl
+  exact Submodule.smul_of_tower_mem _ _ (Submodule.sub_mem _ hm hm0)
+
+/-- `u ↦ (u - s)⁺` maps right neighbourhoods of `s` to right neighbourhoods of `0`. -/
+theorem tendsto_toNNReal_sub_nhdsGT (s : ℝ) :
+    Tendsto (fun u : ℝ => (u - s).toNNReal) (𝓝[>] s) (𝓝[>] 0) := by
+  refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+  · have : Continuous fun u : ℝ => (u - s).toNNReal :=
+      continuous_real_toNNReal.comp (continuous_id.sub continuous_const)
+    simpa using (this.tendsto s).mono_left nhdsWithin_le_nhds
+  · filter_upwards [self_mem_nhdsWithin] with u (hu : s < u)
+    simpa using hu
+
+omit [CompleteSpace E] in
+/-- On the domain, the orbit has right derivative `T s (A x)`. -/
+theorem hasDerivWithinAt_orbit (x : T.generator.domain) {s : ℝ} (hs : 0 ≤ s) :
+    HasDerivWithinAt (T.orbit x) (T.orbit (T.generator x) s) (Set.Ioi s) s := by
+  rw [hasDerivWithinAt_iff_tendsto_slope' (lt_irrefl s)]
+  have := ((T s.toNNReal).continuous.tendsto _).comp
+    ((T.tendsto_generator x).comp (tendsto_toNNReal_sub_nhdsGT s))
+  refine this.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with u (hu : s < u)
+  simp only [Function.comp_apply, slope_def_module, quot, smul_eq, orbit]
+  have e : u.toNNReal = s.toNNReal + (u - s).toNNReal := by
+    ext; push_cast
+    rw [Real.coe_toNNReal _ (by linarith), Real.coe_toNNReal _ hs,
+      Real.coe_toNNReal _ (by linarith)]; ring
+  rw [Real.coe_toNNReal _ (by linarith), e, T.map_add]
+  rw [ContinuousLinearMap.map_smul_of_tower, map_sub]; rfl
+
+/-- **`T h x - x = ∫₀ʰ T s (A x) ds`** on the domain of the generator. -/
+theorem orbit_sub_eq_integral (x : T.generator.domain) {h : ℝ} (hh : 0 ≤ h) :
+    T.orbit x h - x = ∫ s in (0 : ℝ)..h, T.orbit (T.generator x) s := by
+  rw [intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le hh
+    (T.continuous_orbit _).continuousOn (fun s hs => T.hasDerivWithinAt_orbit x hs.1.le)
+    ((T.continuous_orbit _).intervalIntegrable _ _), T.orbit_zero]
+
+omit [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [CompleteSpace E] in
+/-- The orbit is additive in the initial vector. -/
+theorem orbit_sub (u v : E) (s : ℝ) : T.orbit (u - v) s = T.orbit u s - T.orbit v s :=
+  map_sub _ u v
+
+/-- **The generator is closed.** -/
+theorem isClosed_generator : T.generator.IsClosed := by
+  refine isSeqClosed_iff_isClosed.mp fun p q hp hq => ?_
+  choose xs hxs using fun k => (LinearPMap.mem_graph_iff _).mp (hp k)
+  have hx : Tendsto (fun k => (p k).1) atTop (𝓝 q.1) := (continuous_fst.tendsto _).comp hq
+  have hy : Tendsto (fun k => (p k).2) atTop (𝓝 q.2) := (continuous_snd.tendsto _).comp hq
+  have key : ∀ h : ℝ≥0, T.orbit q.1 h - q.1 = ∫ s in (0 : ℝ)..h, T.orbit q.2 s := by
+    intro h
+    have hcont : Continuous fun v : E => T.orbit v h - v :=
+      (T (Real.toNNReal h)).continuous.sub continuous_id
+    have h1 := (hcont.tendsto _).comp hx
+    have h2 : Tendsto (fun k => ∫ s in (0 : ℝ)..h, T.orbit (p k).2 s) atTop
+        (𝓝 (∫ s in (0 : ℝ)..h, T.orbit q.2 s)) := by
+      rw [tendsto_iff_norm_sub_tendsto_zero]
+      obtain ⟨M, hM, ω, hω, hb⟩ := T.exists_norm_le_exp
+      have hbound : ∀ k, ‖(∫ s in (0 : ℝ)..h, T.orbit (p k).2 s) -
+          ∫ s in (0 : ℝ)..h, T.orbit q.2 s‖ ≤ M * Real.exp (ω * h) * h * ‖(p k).2 - q.2‖ := by
+        intro k
+        rw [← intervalIntegral.integral_sub ((T.continuous_orbit _).intervalIntegrable _ _)
+          ((T.continuous_orbit _).intervalIntegrable _ _)]
+        simp_rw [← T.orbit_sub]
+        have := intervalIntegral.norm_integral_le_of_norm_le_const (a := 0) (b := h)
+          (C := M * Real.exp (ω * h) * ‖(p k).2 - q.2‖) (f := T.orbit ((p k).2 - q.2))
+          fun s hs => by
+            rw [Set.uIoc_of_le h.coe_nonneg] at hs
+            refine (ContinuousLinearMap.le_opNorm _ _).trans ?_
+            gcongr
+            refine (hb _).trans ?_
+            gcongr
+            exact Real.toNNReal_le_iff_le_coe.mpr hs.2
+        rw [sub_zero, abs_of_nonneg h.coe_nonneg] at this
+        linarith
+      refine squeeze_zero (fun _ => norm_nonneg _) hbound ?_
+      have := ((tendsto_iff_norm_sub_tendsto_zero.mp hy).const_mul (M * Real.exp (ω * h) * h))
+      simpa using this
+    refine tendsto_nhds_unique h1 (h2.congr fun k => ?_)
+    simp only [Function.comp_apply]
+    rw [← (hxs k).2, ← (hxs k).1, T.orbit_sub_eq_integral (xs k) h.coe_nonneg]
+  obtain ⟨hdom, hval⟩ := T.mem_domain_of_tendsto (x := q.1) (y := q.2) (by
+    have h2 := ((T.hasDerivAt_integralOrbit q.2 0).tendsto_slope_zero_right).comp
+      tendsto_nnrealCoe_nhdsGT
+    rw [T.orbit_zero] at h2
+    refine h2.congr fun h => ?_
+    simp only [Function.comp_apply, quot, smul_eq, integralOrbit, zero_add,
+      intervalIntegral.integral_same, sub_zero]
+    rw [← key h]
+    simp [orbit])
+  exact (LinearPMap.mem_graph_iff _).mpr ⟨⟨q.1, hdom⟩, rfl, hval⟩
 
 end StronglyContSemigroup

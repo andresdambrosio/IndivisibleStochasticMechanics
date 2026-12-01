@@ -37,6 +37,6 @@ whether someone is already working on it.
 |---|---|---|
 | Spectral measures and the spectral theorem for unbounded self-adjoint operators | observables like position, momentum, energy | compact and finite-dimensional cases only |
 | Stone's theorem | `U(t) = exp(-itH)` for unbounded `H` | missing (easy half in `Analysis/StronglyContSemigroup.lean`) |
-| Strongly continuous (C₀) semigroups | time evolution in infinite dimensions | missing (basics in `Analysis/StronglyContSemigroup.lean`) |
+| Strongly continuous (C₀) semigroups | time evolution in infinite dimensions | missing (basics, dense closed generator in `Analysis/StronglyContSemigroup.lean`) |
 | Density operators and quantum channels on Hilbert spaces | open systems, measurement | partial (trace class) |
 | Markov kernels on continuous configuration spaces | the stochastic side | present (`ProbabilityTheory.Kernel`) |

@@ -71,8 +71,13 @@ vector $x$ ([Engel and Nagel, 2000]). Mathlib does not have them yet, so we star
   $\langle Ax, y\rangle + \langle x, Ay\rangle = 0$, so $H = iA$ is symmetric
   (`inner_generator_add_inner_generator`).
 
-The results are textbook; the formalization is ours. Still missing are the density of the
-domain, the Hille–Yosida theorem, and the hard half of Stone's theorem (every self-adjoint
+- the generator is **densely defined and closed**, as an unbounded operator should be: the
+  averages $\tfrac1t\int_0^t T(s)x\,ds$ lie in its domain and tend to $x$
+  (`dense_generator_domain`), and $T(h)x - x = \int_0^h T(s)Ax\,ds$ passes to limits
+  (`isClosed_generator`).
+
+The results are textbook; the formalization is ours. Still missing are the Hille–Yosida
+theorem, and the hard half of Stone's theorem (every self-adjoint
 $H$ generates a unitary group), which is what the continuous Born representation needs.
 
 ## Two identical particles

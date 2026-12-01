@@ -148,6 +148,8 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.fiberCard` | auxiliary: number of `(q, π)` with `q.out ∘ π = r` | — | auxiliary | ⏳ |
 | `ISM.boseMatrixN` | `N`-boson transition probabilities `\|perm U[q, p]\|² / (#Stab q · #Stab p)` | standard (permanents) | normalization by occupation factorials | ⏳ |
 | `ISM.boseProcessN` | the `N`-boson process of a one-particle unitary family | — (this project) | | ⏳ |
+| `StronglyContSemigroup.orbit` | the orbit `s ↦ T s x`, extended by `x` to `s < 0` | — | auxiliary, so that interval integrals over `ℝ` apply | ⏳ |
+| `StronglyContSemigroup.integralOrbit` | `∫₀ᵗ T s x ds` | standard | Bochner integral; needs `NormedSpace ℝ E` compatible with `𝕜` | ⏳ |
 
 ## Main theorems
 
@@ -253,6 +255,8 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `StronglyContSemigroup.inner_generator_add_inner_generator` | **the generator of isometries is skew-symmetric**, so `H = iA` is symmetric | Stone (1932), easy half | | ⏳ |
 | `ISM.slaterMatrix_mem_colStochastic` | **`N` fermions under any unitary: the Slater matrix is stochastic** | — (this project) | proved without Cauchy–Binet | ⏳ |
 | `ISM.boseMatrixN_mem_colStochastic` | **`N` bosons under any unitary: the permanent matrix is stochastic** | — (this project) | orbit counting over ordered tuples | ⏳ |
+| `StronglyContSemigroup.dense_generator_domain` | **the domain of the generator is dense** | Engel–Nagel (2000), ch. II | | ⏳ |
+| `StronglyContSemigroup.isClosed_generator` | **the generator is a closed operator** | Engel–Nagel (2000), ch. II | | ⏳ |
 
 ## References
 

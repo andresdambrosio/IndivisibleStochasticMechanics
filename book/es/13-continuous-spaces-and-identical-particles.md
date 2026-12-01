@@ -75,8 +75,13 @@ en `ForMathlib/`, escritos para llevarlos a Mathlib:
   entonces $\langle Ax, y\rangle + \langle x, Ay\rangle = 0$, así que $H = iA$ es simétrico
   (`inner_generator_add_inner_generator`).
 
-Los resultados son de manual; la formalización es nuestra. Todavía faltan la densidad del
-dominio, el teorema de Hille–Yosida y la mitad difícil del teorema de Stone (todo $H$
+- el generador está **densamente definido y es cerrado**, como corresponde a un operador no
+  acotado: los promedios $\tfrac1t\int_0^t T(s)x\,ds$ están en su dominio y tienden a $x$
+  (`dense_generator_domain`), y $T(h)x - x = \int_0^h T(s)Ax\,ds$ pasa al límite
+  (`isClosed_generator`).
+
+Los resultados son de manual; la formalización es nuestra. Todavía faltan el teorema de
+Hille–Yosida y la mitad difícil del teorema de Stone (todo $H$
 autoadjunto genera un grupo unitario), que es lo que necesita la representación de Born
 continua.
 
