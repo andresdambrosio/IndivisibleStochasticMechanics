@@ -379,11 +379,37 @@ $L^2(\mathbb R)$ need not have a kernel $\Theta(x,y)$ for which $|\Theta(x,y)|^2
 density in $x$. For the Fourier transform $|\Theta|^2$ is constant. So the continuum needs a
 different formulation, which is still open.
 
+## The harmonic oscillator
+
+> Code: `IndivisibleStochasticMechanics/Examples/Oscillator.lean`,
+> `IndivisibleStochasticMechanics/ForMathlib/Analysis/PointSpectrum.lean`
+
+In the number representation, the oscillator lives on a Hilbert space with a Hilbert basis
+$(e_n)_{n\ge 0}$ of number states, and $H e_n = \omega(n + \tfrac12) e_n$. $H$ is unbounded, so
+we have to say on which domain it is self-adjoint. We avoid computing its adjoint by hand. The
+diagonal unitaries $e^{-itH} e_n = e^{-it\omega(n+1/2)} e_n$ form a strongly continuous unitary
+group; strong continuity is dominated convergence for $\sum_n |e^{-it\lambda_n} - 1|^2|x_n|^2$.
+The converse half of Stone's theorem then provides the self-adjoint generator, and each $e_n$
+is in its domain with the right eigenvalue (`HilbertBasis.exists_isSelfAdjoint_diag`,
+`ISM.exists_oscillator`). The same construction works for any real sequence $\lambda_n$, that is,
+for any Hamiltonian with pure point spectrum.
+
+For indivisible stochastic mechanics, two facts. In the energy basis the Born process is
+trivial: $\Gamma(t)$ is the identity, because stationary states never jump
+(`ISM.bornKernel_diagOp_self`). After one period $T = 2\pi/\omega$ the evolution is
+$e^{-iTH} = -1$, since $e^{-i\pi(2n+1)} = -1$ (`ISM.oscillator_period`). The global sign drops out
+of $|\langle e_i, U e_j\rangle|^2$, so in **every** countable configuration basis the oscillator's
+process is periodic, $\Gamma(t + T) = \Gamma(t)$, and $\Gamma(T)$ is the identity
+(`ISM.oscillator_bornKernel_periodic`, `ISM.oscillator_bornKernel_period`). These two
+observations are elementary consequences of the spectrum, added here. The position
+representation, with Hermite functions on $L^2(\mathbb R)$, needs the continuum Born
+representation and remains open.
+
 ## What is still missing
 
 - **Why only bosons and fermions?** In three dimensions the configuration space of identical
   particles allows only these two (Leinaas and Myrheim); in two dimensions anyons appear.
   Here the two sign choices are put in by hand.
 - **The Born representation on a continuum** and the systems that need it in position
-  space: the harmonic oscillator and the hydrogen atom. Their energy levels are a countable
-  configuration space, which the previous section covers once the evolution is given.
+  space: the oscillator in the position representation and the hydrogen atom. The oscillator
+  in the number representation is done above.

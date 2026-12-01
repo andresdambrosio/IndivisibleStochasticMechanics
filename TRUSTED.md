@@ -208,6 +208,13 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `IsSelfAdjoint.pCut` | `t ↦ (t + i) gₙ(t)` in `C₀(ℝ, ℂ)` | — | auxiliary | ⏳ |
 | `ContinuousLinearMap.rankOne` | the rank-one operator `|y⟩⟨x| : z ↦ ⟪x, z⟫ y` | standard | | ⏳ |
 | `ContinuousLinearMap.rankOneTC` | `|y⟩⟨x|` as an element of the trace class | — | auxiliary | ⏳ |
+| `lp.mulFun` | pointwise multiplication of an `ℓ²` sequence by a unimodular sequence | — | auxiliary | ⏳ |
+| `lp.mulUnimodular` | multiplication by a unimodular sequence as an isometric isomorphism of `ℓ²` | standard | | ⏳ |
+| `HilbertBasis.diagIso` | the diagonal unitary `bᵢ ↦ cᵢ bᵢ` (`|cᵢ| = 1`) in a Hilbert basis | standard | | ⏳ |
+| `HilbertBasis.phase` | the phases `e^{-i t λᵢ}` | — | auxiliary | ⏳ |
+| `HilbertBasis.diagOp` | `e^{-i t Λ}` with `Λ bᵢ = λᵢ bᵢ`, for real time `t` | standard | | ⏳ |
+| `HilbertBasis.diagGroup` | `t ↦ e^{-i t Λ}` as a strongly continuous unitary semigroup | standard | | ⏳ |
+| `ISM.oscEnergy` | the oscillator energies `ω (n + ½)` | textbook | number representation | ⏳ |
 
 ## Main theorems
 
@@ -385,6 +392,12 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.norm_le_of_norm_trace_mul_le` | `|tr (A T)| ≤ C ‖T‖₁` for all `T` implies `‖A‖ ≤ C` (the pairing is isometric) | standard | | ⏳ |
 | `ContinuousLinearMap.eq_of_trace_mul_eq` | `T ↦ tr (A T)` determines `A` | standard | | ⏳ |
 | `StronglyContSemigroup.norm_pow_le_of_norm_le_inv` | `‖R‖ ≤ 1/l → ‖Rⁿ‖ ≤ 1/lⁿ`: the contraction case of the Hille–Yosida power bounds | standard | | ⏳ |
+| `HilbertBasis.exists_isSelfAdjoint_diag` | for real `λᵢ` there is a self-adjoint `Λ` with `Λ bᵢ = λᵢ bᵢ`, generating `e^{-i t Λ}` | standard | via Stone's theorem (converse), no adjoint computed by hand | ⏳ |
+| `ISM.exists_oscillator` | **harmonic oscillator** (number representation): a self-adjoint `H` with `H eₙ = ω (n + ½) eₙ` generating `e^{-i t H}` | textbook | position representation not done | ⏳ |
+| `ISM.oscillator_period` | `e^{-i (2π/ω) H} = -1` | textbook | | ⏳ |
+| `ISM.oscillator_bornKernel_periodic` | in every countable configuration basis the oscillator's Born kernels satisfy `Γ(t + 2π/ω) = Γ(t)` | this project | elementary consequence of `oscillator_period` | ⏳ |
+| `ISM.oscillator_bornKernel_period` | `Γ(2π/ω)` is the identity kernel in every basis | this project | | ⏳ |
+| `ISM.bornKernel_diagOp_self` | in the energy basis the Born process is trivial (`Γ(t) = id`) | Barandes (2023) | stationary states | ⏳ |
 
 ## References
 

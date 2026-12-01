@@ -224,7 +224,11 @@ each item is in parentheses.
 - [ ] Where does the Schrödinger equation come from? The stochastic counterpart of the
       Hamiltonian, i.e. what principle selects `Γ(t)`
 - [x] Worked system: spin-½ in a field (the qubit, `Examples/Qubit.lean`, `H = σₓ`)
-- [ ] Worked systems: harmonic oscillator, hydrogen atom (need II.2)
+- [x] Worked system: the harmonic oscillator in the number representation, `H eₙ = ω (n + ½) eₙ`
+      self-adjoint via a diagonal unitary group and Stone (`ISM.exists_oscillator`,
+      `Examples/Oscillator.lean`); its Born process is `2π/ω`-periodic in every countable basis
+- [ ] Worked systems: the oscillator in the position representation (`L²(ℝ)`, Hermite
+      functions; needs the continuum Born representation), the hydrogen atom
 - [x] Identical particles, two of them: unordered pairs as configurations, and the
       two-boson and two-fermion processes are stochastic (`Quantum/IdenticalParticles.lean`,
       book ch. 13)

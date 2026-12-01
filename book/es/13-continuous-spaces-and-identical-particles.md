@@ -394,12 +394,38 @@ $L^2(\mathbb R)$ no tiene por qué tener un núcleo $\Theta(x,y)$ con $|\Theta(x
 probabilidad en $x$. Para la transformada de Fourier, $|\Theta|^2$ es constante. Así que el
 continuo necesita otra formulación, que sigue abierta.
 
+## El oscilador armónico
+
+> Código: `IndivisibleStochasticMechanics/Examples/Oscillator.lean`,
+> `IndivisibleStochasticMechanics/ForMathlib/Analysis/PointSpectrum.lean`
+
+En la representación de números, el oscilador vive en un espacio de Hilbert con una base de
+Hilbert $(e_n)_{n\ge 0}$ de estados de número, y $H e_n = \omega(n + \tfrac12) e_n$. $H$ no es
+acotado, así que hay que decir en qué dominio es autoadjunto. Evitamos calcular su adjunto a
+mano. Los unitarios diagonales $e^{-itH} e_n = e^{-it\omega(n+1/2)} e_n$ forman un grupo unitario
+fuertemente continuo; la continuidad fuerte es convergencia dominada para
+$\sum_n |e^{-it\lambda_n} - 1|^2|x_n|^2$. La mitad recíproca del teorema de Stone da entonces el
+generador autoadjunto, y cada $e_n$ está en su dominio con el autovalor correcto
+(`HilbertBasis.exists_isSelfAdjoint_diag`, `ISM.exists_oscillator`). La misma construcción sirve
+para cualquier sucesión real $\lambda_n$, es decir, para cualquier hamiltoniano con espectro
+puramente puntual.
+
+Para la mecánica estocástica indivisible, dos hechos. En la base de energía el proceso de
+Born es trivial: $\Gamma(t)$ es la identidad, porque los estados estacionarios nunca saltan
+(`ISM.bornKernel_diagOp_self`). Después de un período $T = 2\pi/\omega$ la evolución es
+$e^{-iTH} = -1$, porque $e^{-i\pi(2n+1)} = -1$ (`ISM.oscillator_period`). El signo global
+desaparece en $|\langle e_i, U e_j\rangle|^2$, así que en **toda** base de configuraciones numerable
+el proceso del oscilador es periódico, $\Gamma(t + T) = \Gamma(t)$, y $\Gamma(T)$ es la identidad
+(`ISM.oscillator_bornKernel_periodic`, `ISM.oscillator_bornKernel_period`). Estas dos
+observaciones son consecuencias elementales del espectro, agregadas acá. La representación de
+posiciones, con funciones de Hermite en $L^2(\mathbb R)$, necesita la representación de Born en
+el continuo y sigue abierta.
+
 ## Lo que todavía falta
 
 - **¿Por qué solo bosones y fermiones?** En tres dimensiones, el espacio de configuraciones
   de partículas idénticas admite solo estos dos (Leinaas y Myrheim); en dos dimensiones
   aparecen los aniones. Acá las dos elecciones de signo se ponen a mano.
 - **La representación de Born en un continuo** y los sistemas que la necesitan en el
-  espacio de posiciones: el oscilador armónico y el átomo de hidrógeno. Sus niveles de energía
-  forman un espacio de configuraciones numerable, que cubre la sección anterior una vez dada
-  la evolución.
+  espacio de posiciones: el oscilador en la representación de posiciones y el átomo de
+  hidrógeno. El oscilador en la representación de números está hecho arriba.

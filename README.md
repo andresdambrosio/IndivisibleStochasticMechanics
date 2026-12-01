@@ -59,6 +59,7 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Quantum/IdenticalParticles` | two identical particles: unordered pairs as configurations; the two-boson, two-fermion, `N`-fermion (Slater) and `N`-boson (permanent) processes of a unitary are stochastic |
 | `Quantum/Composite` | composite systems: independent systems give product processes; **no signalling** for any local operation, including measurements |
 | `Quantum/Bell` | the CHSH inequality for local hidden-variable models; Tsirelson's bound `2√2`, also for transition probabilities and for local apparatuses' pointers |
+| `Examples/Oscillator` | the harmonic oscillator in the number representation: `H eₙ = ω (n + ½) eₙ` is self-adjoint, and its Born process is periodic with period `2π/ω` in every countable configuration basis |
 | `Examples/BellPair` | a Bell pair: correlations that survive a local change of basis only without a division event |
 | `ForMathlib/` | general results we build for Mathlib and upstream ([details](IndivisibleStochasticMechanics/ForMathlib/README.md)) |
 

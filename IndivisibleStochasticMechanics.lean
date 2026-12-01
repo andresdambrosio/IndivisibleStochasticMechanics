@@ -33,6 +33,8 @@ public import IndivisibleStochasticMechanics.ForMathlib.Analysis.Cayley
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.SpectralTheorem
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.BorelCalculus
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.DensityOperator
+public import IndivisibleStochasticMechanics.ForMathlib.Analysis.PointSpectrum
+public import IndivisibleStochasticMechanics.Examples.Oscillator
 public import IndivisibleStochasticMechanics.Quantum.Composite
 public import IndivisibleStochasticMechanics.Quantum.Bell
 public import IndivisibleStochasticMechanics.Quantum.IdenticalParticles
