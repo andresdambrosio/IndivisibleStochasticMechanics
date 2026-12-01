@@ -152,7 +152,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `StronglyContSemigroup.integralOrbit` | `∫₀ᵗ T s x ds` | standard | Bochner integral; needs `NormedSpace ℝ E` compatible with `𝕜` | ⏳ |
 | `StronglyContSemigroup.laplaceIntegrand` | `s ↦ e^{-l s} T s y` | standard | | ⏳ |
 | `StronglyContSemigroup.resolvent` | the resolvent `R(l) y = ∫₀^∞ e^{-l s} T s y ds` (Laplace transform of the orbit) | Engel–Nagel (2000), ch. II | Bochner integral over `(0, ∞)`; meaningful above the growth bound | ⏳ |
-| `StronglyContSemigroup.HilleYosidaData` | hypotheses of Hille–Yosida for contractions: `A` densely defined, `R l` a two-sided inverse of `l − A` on the domain with `‖R l‖ ≤ 1 / l`, for all `l > 0` | Hille (1948), Yosida (1948); Engel–Nagel (2000), ch. II | closedness of `A` is not assumed: it follows | ⏳ |
+| `StronglyContSemigroup.HilleYosidaData` | hypotheses of Hille–Yosida: `A` densely defined, `R l` a two-sided inverse of `l − A` on the domain with `‖R(l)ⁿ‖ ≤ M / lⁿ` for all `l > 0` and `n` (contractions: `M = 1`) | Hille (1948), Yosida (1948); Engel–Nagel (2000), ch. II | closedness of `A` is not assumed: it follows | ⏳ |
 | `StronglyContSemigroup.HilleYosidaData.yosida` | the Yosida approximation `A_l = l² R(l) − l` | Yosida (1948) | bounded | ⏳ |
 | `StronglyContSemigroup.HilleYosidaData.approx` | `T_l(t) = exp (t A_l)` | Yosida (1948) | needs a `ℚ`-algebra instance on the operators | ⏳ |
 | `StronglyContSemigroup.HilleYosidaData.limFun` | `lim_{l → ∞} T_l(t) y` | Yosida (1948) | via `limUnder`; the limit exists (`exists_tendsto_approx`) | ⏳ |
@@ -317,7 +317,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `StronglyContSemigroup.isClosed_generator` | **the generator is a closed operator** | Engel–Nagel (2000), ch. II | | ⏳ |
 | `StronglyContSemigroup.bijective_sub_generator` | **Hille–Yosida, necessary half:** above the growth bound, `l − A` is a bijection from the domain onto `E` | Hille (1948), Yosida (1948); Engel–Nagel (2000), ch. II | bound in `norm_resolvent_le` | ⏳ |
 | `StronglyContSemigroup.norm_resolvent_le` | the resolvent bound `‖R(l) y‖ ≤ M ‖y‖ / (l − ω)` | Engel–Nagel (2000), ch. II | | ⏳ |
-| `StronglyContSemigroup.exists_generator_eq` | **Hille–Yosida, generation half (contractions):** under `HilleYosidaData A`, some C₀ semigroup of contractions has generator exactly `A` | Hille (1948), Yosida (1948); Engel–Nagel (2000), ch. II | Yosida's proof; the general `‖R(l)ⁿ‖ ≤ M/(l − ω)ⁿ` case is not done | ⏳ |
+| `StronglyContSemigroup.exists_generator_eq` | **Hille–Yosida, generation half:** under `HilleYosidaData A`, some C₀ semigroup with `‖T t‖ ≤ M` has generator exactly `A` | Hille (1948), Yosida (1948); Engel–Nagel (2000), ch. II, Thm. 3.8 | Yosida's proof with the power bounds, no renorming | ⏳ |
 | `StronglyContSemigroup.mul_eq_one_of_generator_neg` | contraction semigroups with opposite generators are inverse: `S t * T t = 1` | standard | via a product rule for right derivatives | ⏳ |
 | `StronglyContSemigroup.exists_unitary_of_isSelfAdjoint` | **Stone's theorem, hard half:** a self-adjoint `H` generates a C₀ semigroup of unitaries `U t` whose generator is `−i H` | Stone (1932); Engel–Nagel (2000), ch. II | time `t ≥ 0`; `U(−t) = U(t)*` gives the group | ⏳ |
 | `StronglyContSemigroup.exists_isSelfAdjoint_of_unitary` | **Stone's theorem, converse:** the generator of a C₀ semigroup of unitaries is `−i H` with `H` self-adjoint | Stone (1932); Engel–Nagel (2000), ch. II | | ⏳ |
@@ -332,7 +332,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.tsum_bornWeight_row` | for unitary `V`, every row of Born weights sums to one (doubly stochastic) | standard | | ⏳ |
 | `ISM.bornProcess_apply` | `Γ t j {i} = |⟪e i, U t (e j)⟫|²` | Barandes, arXiv:2302.10778 | the Born representation on countable spaces | ⏳ |
 | `StronglyContSemigroup.generator_expShift` | the generator of `e^{ω t} S t` is `B + ω` on the same domain | standard | | ⏳ |
-| `StronglyContSemigroup.exists_generator_eq_add` | **Hille–Yosida for quasi-contractions**: `B + ω` generates a C₀ semigroup with `‖T t‖ ≤ e^{ω t}` | Hille (1948), Yosida (1948) | `B` satisfies the contraction resolvent conditions; `M > 1` not covered | ⏳ |
+| `StronglyContSemigroup.exists_generator_eq_add` | **Hille–Yosida, general growth bound**: `B + ω` generates a C₀ semigroup with `‖T t‖ ≤ M e^{ω t}` | Hille (1948), Yosida (1948); Engel–Nagel (2000), ch. II, Thm. 3.8 | `B` satisfies `HilleYosidaData` with constant `M` | ⏳ |
 | `ContinuousLinearMap.polarV_comp_absOp` | **polar decomposition** `T = V |T|` | standard | | ⏳ |
 | `ContinuousLinearMap.adjoint_polarV_comp` | `V* T = |T|` | standard | | ⏳ |
 | `ContinuousLinearMap.mem_traceClass_iff` | **the two definitions of trace class agree**: `T ∈ traceClass ↔ tr |T| < ∞` | Reed–Simon I, §VI.6 | ties `traceClass` to the textbook definition | ⏳ |
@@ -384,6 +384,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.exists_eq_trace_mul` | **dual of the trace class**: a linear `φ` with `|φ T| ≤ C ‖T‖₁` is `T ↦ tr (A T)` with `‖A‖ ≤ C` | Schatten–von Neumann; Reed–Simon (1980) Thm VI.26 | observables as the dual of states | ⏳ |
 | `ContinuousLinearMap.norm_le_of_norm_trace_mul_le` | `|tr (A T)| ≤ C ‖T‖₁` for all `T` implies `‖A‖ ≤ C` (the pairing is isometric) | standard | | ⏳ |
 | `ContinuousLinearMap.eq_of_trace_mul_eq` | `T ↦ tr (A T)` determines `A` | standard | | ⏳ |
+| `StronglyContSemigroup.norm_pow_le_of_norm_le_inv` | `‖R‖ ≤ 1/l → ‖Rⁿ‖ ≤ 1/lⁿ`: the contraction case of the Hille–Yosida power bounds | standard | | ⏳ |
 
 ## References
 

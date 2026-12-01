@@ -98,8 +98,11 @@ $1 - A$ is already onto, it cannot be any larger.
 Rescaling extends this to **quasi-contractions**: $e^{\omega t} S(t)$ is again a C₀ semigroup,
 and its generator is $B + \omega$ on the same domain (`StronglyContSemigroup.generator_expShift`).
 So if $B$ satisfies the conditions above, $B + \omega$ generates a semigroup with
-$\|T(t)\| \le e^{\omega t}$ (`StronglyContSemigroup.exists_generator_eq_add`). The general bound
-$M e^{\omega t}$ with $M > 1$ needs an equivalent norm and is still missing.
+$\|T(t)\| \le e^{\omega t}$ (`StronglyContSemigroup.exists_generator_eq_add`). The same proof
+handles the general bound $M e^{\omega t}$, if the condition on the resolvent is strengthened to
+all its powers, $\|R(\lambda)^n\| \le M/\lambda^n$ (Engel–Nagel 2000, Thm. II.3.8). Summing the
+series of $e^{t\lambda^2 R(\lambda)}$ term by term gives $\|e^{tA_\lambda}\| \le M$, and the rest
+carries the constant $M$ along. This avoids the usual detour through an equivalent norm.
 
 - **the hard half of Stone's theorem** ([Stone, 1932]): if $H$ is self-adjoint, then
   $-iH$ generates a C₀ semigroup of **unitaries** $U(t) = e^{-itH}$

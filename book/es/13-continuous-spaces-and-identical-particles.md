@@ -103,8 +103,11 @@ Reescalando se extiende a las **cuasi-contracciones**: $e^{\omega t} S(t)$ es ot
 semigrupo C₀, y su generador es $B + \omega$ en el mismo dominio
 (`StronglyContSemigroup.generator_expShift`). Así, si $B$ cumple las condiciones de arriba,
 $B + \omega$ genera un semigrupo con $\|T(t)\| \le e^{\omega t}$
-(`StronglyContSemigroup.exists_generator_eq_add`). La cota general $M e^{\omega t}$ con $M > 1$
-necesita una norma equivalente y todavía falta.
+(`StronglyContSemigroup.exists_generator_eq_add`). La misma prueba sirve para la cota general
+$M e^{\omega t}$, si la condición sobre la resolvente se refuerza a todas sus potencias,
+$\|R(\lambda)^n\| \le M/\lambda^n$ (Engel–Nagel 2000, Teo. II.3.8). Sumando término a término
+la serie de $e^{t\lambda^2 R(\lambda)}$ sale $\|e^{tA_\lambda}\| \le M$, y el resto arrastra la
+constante $M$. Así se evita el desvío habitual por una norma equivalente.
 
 - **la mitad difícil del teorema de Stone** ([Stone, 1932]): si $H$ es autoadjunto,
   entonces $-iH$ genera un semigrupo C₀ de **unitarios** $U(t) = e^{-itH}$

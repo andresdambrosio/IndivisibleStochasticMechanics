@@ -357,9 +357,10 @@ noncomputable def hilleYosidaData (hH : IsSelfAdjoint H) {c : ℂ} (hc : c.re = 
   R_apply l hl x := by
     rw [resolventSA_apply hH hc hc0 hl]
     exact resolventAux_subSmul hH hc hc0 hl x
-  norm_R_le l hl := by
+  M := 1
+  norm_R_pow_le l hl := StronglyContSemigroup.norm_pow_le_of_norm_le_inv (by
     simp only [resolventSA, hl, dite_true]
-    exact LinearMap.mkContinuous_norm_le _ (by positivity) _
+    exact LinearMap.mkContinuous_norm_le _ (by positivity) _)
   dense := hH.dense_domain
 
 end IsSelfAdjoint
