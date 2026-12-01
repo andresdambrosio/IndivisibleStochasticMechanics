@@ -170,7 +170,8 @@ each item is in parentheses.
 - [x] C₀ semigroups: Hille–Yosida, necessary half (`l − A` is invertible above the growth
       bound, inverted by the Laplace transform of the orbit)
 - [x] C₀ semigroups: the resolvent bound `‖R(l)‖ ≤ M / (l − ω)`
-- [ ] C₀ semigroups: the converse (generation) half of Hille–Yosida
+- [x] C₀ semigroups: the converse (generation) half of Hille–Yosida, for contractions
+      (Yosida approximations); the general `M e^{ωt}` case is still open
 - [ ] Density operators and channels on separable Hilbert spaces
 
 ### II.3 Infinite dimensions, physics

@@ -82,9 +82,23 @@ vector $x$ ([Engel and Nagel, 2000]). Mathlib does not have them yet, so we star
   (`bijective_sub_generator`), with $\|R(\lambda)\| \le M/(\lambda-\omega)$
   (`norm_resolvent_le`).
 
-The results are textbook; the formalization is ours. Still missing are the converse half of
-Hille–Yosida (which operators generate semigroups), and the hard half of Stone's theorem (every self-adjoint
-$H$ generates a unitary group), which is what the continuous Born representation needs.
+- **the converse half of Hille–Yosida, for contractions** ([Hille, 1948], [Yosida, 1948]):
+  if $A$ is densely defined and $\lambda - A$ is invertible with
+  $\|(\lambda - A)^{-1}\| \le 1/\lambda$ for every $\lambda > 0$, then $A$ generates a
+  C₀ semigroup of contractions (`StronglyContSemigroup.exists_generator_eq`).
+
+The last proof is Yosida's. The **Yosida approximations**
+$A_\lambda = \lambda^2 R(\lambda) - \lambda$ are bounded, so $e^{tA_\lambda}$ is an
+ordinary exponential, and $A_\lambda x \to Ax$ on the domain. Each $e^{tA_\lambda}$ is a
+contraction, and the mean value inequality gives
+$\|e^{tA_\lambda}x - e^{tA_\mu}x\| \le t\,\|A_\lambda x - A_\mu x\|$, so the
+exponentials converge; the limit is the semigroup. Its generator extends $A$, and because
+$1 - A$ is already onto, it cannot be any larger.
+
+The results are textbook; the formalization is ours. Still missing is the hard half of
+Stone's theorem (every self-adjoint $H$ generates a unitary group), which is what the
+continuous Born representation needs. With Hille–Yosida in hand, what remains for it is to
+show that $\pm iH$ satisfy these hypotheses when $H$ is self-adjoint.
 
 ## Two identical particles
 

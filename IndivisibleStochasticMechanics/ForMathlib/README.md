@@ -26,6 +26,7 @@ The FLT project and others follow the same pattern.
 | `Matrix.sum_norm_sq_mulVec_of_mem_unitaryGroup` | `Matrix/Unitary.lean` | not yet proposed; Mathlib may have it for `EuclideanSpace` via `LinearIsometry` |
 | `Matrix.sum_norm_sq_col_eq_conjTranspose_mul_self` | `Matrix/Unitary.lean` | not yet proposed; check whether Mathlib already has it in another form |
 | `StronglyContSemigroup` and its basic theory | `Analysis/StronglyContSemigroup.lean` | not yet proposed; ask on Zulip first |
+| Hille–Yosida for contraction semigroups | `Analysis/HilleYosida.lean` | not yet proposed; ask on Zulip first |
 
 ## What Mathlib is missing for infinite-dimensional quantum mechanics
 
@@ -37,6 +38,6 @@ whether someone is already working on it.
 |---|---|---|
 | Spectral measures and the spectral theorem for unbounded self-adjoint operators | observables like position, momentum, energy | compact and finite-dimensional cases only |
 | Stone's theorem | `U(t) = exp(-itH)` for unbounded `H` | missing (easy half in `Analysis/StronglyContSemigroup.lean`) |
-| Strongly continuous (C₀) semigroups | time evolution in infinite dimensions | missing (basics, dense closed generator in `Analysis/StronglyContSemigroup.lean`) |
+| Strongly continuous (C₀) semigroups | time evolution in infinite dimensions | missing (basics, dense closed generator, Hille–Yosida for contractions in `Analysis/`) |
 | Density operators and quantum channels on Hilbert spaces | open systems, measurement | partial (trace class) |
 | Markov kernels on continuous configuration spaces | the stochastic side | present (`ProbabilityTheory.Kernel`) |

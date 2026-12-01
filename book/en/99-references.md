@@ -136,6 +136,11 @@
   Math. 33, 643 (1932). Unitary groups and self-adjoint generators (chapter 13).
 - **[Engel and Nagel, 2000]** K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear
   Evolution Equations* (Springer, 2000). C₀ semigroups and their generators (chapter 13).
+- **[Hille, 1948]** E. Hille, *Functional Analysis and Semi-Groups*, AMS Colloquium
+  Publications 31 (1948). The generation theorem (chapter 13).
+- **[Yosida, 1948]** K. Yosida, *On the differentiability and the representation of
+  one-parameter semi-group of linear operators*, J. Math. Soc. Japan 1, 15 (1948). The
+  generation theorem and the Yosida approximations (chapter 13).
 
 ## Identical particles
 
@@ -209,7 +214,8 @@ contributions, by Andrés D'Ambrosio, are these:
   processes and the proof that their division events agree with the matrix ones on finite
   spaces; the stochasticity of the two-boson and two-fermion processes, and of the $N$-fermion
   Slater and $N$-boson permanent processes; the basics of C₀
-  semigroups and the easy half of Stone's theorem in `ForMathlib/`. The kernel
+  semigroups, both halves of Hille–Yosida for contractions, and the easy half of Stone's
+  theorem in `ForMathlib/`. The kernel
   formalism is Mathlib's, the configuration-space view of identical particles is Leinaas and
   Myrheim's, and the amplitudes are textbook.
 - **The exposition:** the course itself, its organization, its exercises and its

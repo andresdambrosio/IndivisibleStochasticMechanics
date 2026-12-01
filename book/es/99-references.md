@@ -138,6 +138,11 @@
   Math. 33, 643 (1932). Grupos unitarios y generadores autoadjuntos (capítulo 13).
 - **[Engel y Nagel, 2000]** K.-J. Engel y R. Nagel, *One-Parameter Semigroups for Linear
   Evolution Equations* (Springer, 2000). Semigrupos C₀ y sus generadores (capítulo 13).
+- **[Hille, 1948]** E. Hille, *Functional Analysis and Semi-Groups*, AMS Colloquium
+  Publications 31 (1948). El teorema de generación (capítulo 13).
+- **[Yosida, 1948]** K. Yosida, *On the differentiability and the representation of
+  one-parameter semi-group of linear operators*, J. Math. Soc. Japan 1, 15 (1948). El
+  teorema de generación y las aproximaciones de Yosida (capítulo 13).
 
 ## Partículas idénticas
 
@@ -213,7 +218,8 @@ proyecto, de Andrés D'Ambrosio, son estos:
   con núcleos y la demostración de que sus eventos de división coinciden con los matriciales
   en espacios finitos; la estocasticidad de los procesos de dos bosones y de dos fermiones, y de los procesos de
   Slater de $N$ fermiones y de permanentes de $N$ bosones;
-  lo básico de los semigrupos C₀ y la mitad fácil del teorema de Stone en `ForMathlib/`.
+  lo básico de los semigrupos C₀, las dos mitades de Hille–Yosida para contracciones y la
+  mitad fácil del teorema de Stone en `ForMathlib/`.
   El formalismo de núcleos es de Mathlib, la visión de las partículas idénticas desde el
   espacio de configuraciones es de Leinaas y Myrheim, y las amplitudes son de manual.
 - **La exposición:** el curso en sí, su organización, sus ejercicios y sus discusiones.

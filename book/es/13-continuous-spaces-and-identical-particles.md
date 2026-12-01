@@ -86,10 +86,23 @@ en `ForMathlib/`, escritos para llevarlos a Mathlib:
   $R(\lambda)y = \int_0^\infty e^{-\lambda s}T(s)y\,ds$ (`bijective_sub_generator`), con
   $\|R(\lambda)\| \le M/(\lambda-\omega)$ (`norm_resolvent_le`).
 
-Los resultados son de manual; la formalización es nuestra. Todavía faltan la mitad recíproca
-de Hille–Yosida (qué operadores generan semigrupos) y la mitad difícil del teorema de Stone (todo $H$
-autoadjunto genera un grupo unitario), que es lo que necesita la representación de Born
-continua.
+- **la mitad recíproca de Hille–Yosida, para contracciones** ([Hille, 1948], [Yosida, 1948]):
+  si $A$ está densamente definido y $\lambda - A$ es invertible con
+  $\|(\lambda - A)^{-1}\| \le 1/\lambda$ para todo $\lambda > 0$, entonces $A$ genera un
+  semigrupo C₀ de contracciones (`StronglyContSemigroup.exists_generator_eq`).
+
+Esta última demostración es la de Yosida. Las **aproximaciones de Yosida**
+$A_\lambda = \lambda^2 R(\lambda) - \lambda$ son acotadas, así que $e^{tA_\lambda}$ es una
+exponencial común, y $A_\lambda x \to Ax$ en el dominio. Cada $e^{tA_\lambda}$ es una
+contracción, y la desigualdad del valor medio da
+$\|e^{tA_\lambda}x - e^{tA_\mu}x\| \le t\,\|A_\lambda x - A_\mu x\|$, así que las
+exponenciales convergen; el límite es el semigrupo. Su generador extiende a $A$, y como
+$1 - A$ ya es sobreyectivo, no puede ser más grande.
+
+Los resultados son de manual; la formalización es nuestra. Todavía falta la mitad difícil
+del teorema de Stone (todo $H$ autoadjunto genera un grupo unitario), que es lo que necesita
+la representación de Born continua. Con Hille–Yosida ya probado, lo que queda para eso es
+mostrar que $\pm iH$ cumplen estas hipótesis cuando $H$ es autoadjunto.
 
 ## Dos partículas idénticas
 
