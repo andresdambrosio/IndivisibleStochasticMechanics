@@ -28,13 +28,16 @@ anyway: Pauli exclusion.
 * `ISM.fermiMatrix_mem_colStochastic`, `ISM.boseMatrix_mem_colStochastic`.
 * `ISM.fermiProcess`, `ISM.boseProcess`: the two-particle processes of a one-particle
   unitary family.
+* `ISM.boseMatrixN_mem_colStochastic`, `ISM.boseProcessN`: `N` bosons, with transition
+  probabilities `|perm U[q, p]|² / (#Stab q · #Stab p)` (permanents; the stabilizer sizes are
+  the products of occupation factorials, a fact we do not formalize), via an orbit-counting argument.
 * `ISM.slaterMatrix_mem_colStochastic`, `ISM.slaterProcess`: `N` fermions, with transition
   probabilities `|det U[S, T]|²` (Slater determinants). The proof sums over ordered tuples
   and uses unitarity, without the Cauchy–Binet formula, which Mathlib lacks.
 
 The formulas are textbook second quantization restricted to two particles; the
-stochastic reading and the formalization are ours. `N` bosons (permanents) and the
-superselection of symmetry types are still open.
+stochastic reading and the formalization are ours. Why only these two symmetry types
+occur is still open.
 
 ## References
 
@@ -464,5 +467,225 @@ noncomputable def slaterProcess (N : ℕ) (U : ℝ → Matrix n n ℂ)
   Γ t := slaterMatrix (U t)
   stochastic t _ := slaterMatrix_mem_colStochastic (hU t)
   init := by rw [h0, slaterMatrix_one]
+
+
+/-! ### `N` identical bosons -/
+
+/-- Number of permutations fixing a tuple. -/
+def stabCard (c : Fin N → n) : ℕ := #{π : Equiv.Perm (Fin N) | c ∘ π = c}
+
+/-- The permanent as a sum over permutations of the columns. -/
+theorem permanent_eq_sum_prod_col (M : Matrix (Fin N) (Fin N) ℂ) :
+    M.permanent = ∑ σ : Equiv.Perm (Fin N), ∏ i, M i (σ i) := by
+  rw [← permanent_transpose]; rfl
+
+omit [Fintype n] in
+/-- The permutations sending `c` to `c ∘ τ` are a coset of the stabilizer. -/
+theorem card_comp_eq (c : Fin N → n) (τ : Equiv.Perm (Fin N)) :
+    #{σ : Equiv.Perm (Fin N) | c ∘ σ = c ∘ τ} = stabCard c := by
+  refine Finset.card_nbij' (fun σ => σ * τ⁻¹) (fun π => π * τ) ?_ ?_ ?_ ?_
+  · intro σ hσ
+    simp only [coe_filter, Set.mem_ofPred_eq, mem_univ, true_and] at hσ ⊢
+    funext x
+    have := congr_fun hσ (τ⁻¹ x)
+    simpa using this
+  · intro π hπ
+    simp only [coe_filter, Set.mem_ofPred_eq, mem_univ, true_and] at hπ ⊢
+    funext x
+    have := congr_fun hπ (τ x)
+    simpa using this
+  · intro σ _; simp
+  · intro π _; simp
+
+/-- `∑_r |perm U[r, c]|² = N! · #Stab(c)` over all ordered tuples of rows. -/
+theorem sum_star_permanent {U : Matrix n n ℂ} (hU : U ∈ unitaryGroup n ℂ) (c : Fin N → n) :
+    ∑ r : Fin N → n, star (U.submatrix r c).permanent * (U.submatrix r c).permanent =
+      N.factorial * stabCard c := by
+  simp_rw [permanent_eq_sum_prod_col, star_sum, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  have key : ∀ τ σ : Equiv.Perm (Fin N), ∑ r : Fin N → n,
+      star (∏ i, U (r i) (c (τ i))) * ∏ i, U (r i) (c (σ i)) =
+      if c ∘ σ = c ∘ τ then 1 else 0 := by
+    intro τ σ
+    simp_rw [star_prod, ← Finset.prod_mul_distrib]
+    rw [← Fintype.prod_sum (fun i k => star (U k (c (τ i))) * U k (c (σ i)))]
+    simp_rw [unitary_col_inner hU]
+    by_cases h : c ∘ σ = c ∘ τ
+    · simp only [h, ite_true]; refine Finset.prod_eq_one fun i _ => ?_
+      have := (congr_fun h i).symm
+      simp only [Function.comp_apply] at this
+      simp [this]
+    · simp only [h, ite_false]
+      obtain ⟨i, hi⟩ : ∃ i, c (τ i) ≠ c (σ i) := by
+        by_contra! h'; exact h (funext fun i => (h' i).symm)
+      exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi])
+  simp only [submatrix_apply]
+  have : ∀ τ : Equiv.Perm (Fin N), ∑ r : Fin N → n, ∑ σ : Equiv.Perm (Fin N),
+      star (∏ i, U (r i) (c (τ i))) * ∏ i, U (r i) (c (σ i)) = stabCard c := by
+    intro τ
+    rw [Finset.sum_comm]; simp_rw [key]
+    rw [Finset.sum_boole]; exact_mod_cast card_comp_eq c τ
+  rw [Finset.sum_congr rfl fun τ _ => this τ]
+  simp [Fintype.card_perm]
+
+/-- Two tuples are the same boson configuration if they differ by a permutation. -/
+def tupleSetoid (n : Type*) (N : ℕ) : Setoid (Fin N → n) where
+  r r s := ∃ π : Equiv.Perm (Fin N), s = r ∘ π
+  iseqv :=
+    ⟨fun r => ⟨1, by simp⟩,
+     fun ⟨π, h⟩ => ⟨π⁻¹, by rw [h]; funext x; simp⟩,
+     fun ⟨π, h⟩ ⟨ρ, h'⟩ => ⟨π * ρ, by rw [h', h]; rfl⟩⟩
+
+/-- Configurations of `N` identical bosons: tuples up to permutation (multisets of sites). -/
+abbrev BoseConfigN (n : Type*) (N : ℕ) := Quotient (tupleSetoid n N)
+
+noncomputable instance : Fintype (BoseConfigN n N) := by
+  classical exact Quotient.fintype _
+
+noncomputable instance : DecidableEq (BoseConfigN n N) := Classical.decEq _
+
+omit [Fintype n] [LinearOrder n] in
+/-- A permuted representative determines its configuration. -/
+theorem out_comp_eq_out {q p : BoseConfigN n N} {π : Equiv.Perm (Fin N)}
+    (h : q.out ∘ π = p.out) : q = p := by
+  rw [← Quotient.out_eq q, ← Quotient.out_eq p]
+  exact Quotient.sound ⟨π, h.symm⟩
+
+/-- Number of ways to write `r` as `q.out ∘ π`. -/
+noncomputable def fiberCard (r : Fin N → n) : ℕ :=
+  #{p : BoseConfigN n N × Equiv.Perm (Fin N) | p.1.out ∘ p.2 = r}
+
+/-- At a representative, the fiber has the size of the stabilizer. -/
+theorem fiberCard_out (q : BoseConfigN n N) : fiberCard q.out = stabCard q.out := by
+  classical
+  refine Finset.card_nbij' (fun p => p.2) (fun π => (q, π)) ?_ ?_ ?_ ?_
+  · intro p hp; simp only [coe_filter, Set.mem_ofPred_eq, mem_univ, true_and] at hp ⊢
+    have := out_comp_eq_out hp; rw [this] at hp; exact hp
+  · intro π hπ; simpa using hπ
+  · intro p hp
+    simp only [coe_filter, Set.mem_ofPred_eq, mem_univ, true_and] at hp
+    have := out_comp_eq_out hp
+    ext <;> simp [this]
+  · intro π _; rfl
+
+/-- The fiber size is invariant under permutations. -/
+theorem fiberCard_comp (r : Fin N → n) (π₀ : Equiv.Perm (Fin N)) :
+    fiberCard (r ∘ π₀) = fiberCard r := by
+  classical
+  refine Finset.card_nbij' (fun p => (p.1, p.2 * π₀⁻¹)) (fun p => (p.1, p.2 * π₀)) ?_ ?_ ?_ ?_
+  · intro p hp; simp only [coe_filter, Set.mem_ofPred_eq, mem_univ, true_and] at hp ⊢
+    funext x; have := congr_fun hp (π₀⁻¹ x); simpa using this
+  · intro p hp; simp only [coe_filter, Set.mem_ofPred_eq, mem_univ, true_and] at hp ⊢
+    rw [← hp]; rfl
+  · intro p _; simp
+  · intro p _; simp
+
+/-- Every tuple is a permuted representative. -/
+theorem fiberCard_pos (r : Fin N → n) : 0 < fiberCard r := by
+  classical
+  obtain ⟨π, hπ⟩ := Quotient.exact (Quotient.out_eq (⟦r⟧ : BoseConfigN n N))
+  refine Finset.card_pos.mpr ⟨(⟦r⟧, π), ?_⟩
+  simp only [mem_filter, mem_univ, true_and]
+  exact hπ.symm
+
+/-- Orbit counting: `∑_r fiberCard r · F r = ∑_{q, π} F (q.out ∘ π)`. -/
+theorem sum_fiberCard_mul (F : (Fin N → n) → ℝ) :
+    ∑ r, (fiberCard r : ℝ) * F r =
+      ∑ p : BoseConfigN n N × Equiv.Perm (Fin N), F (p.1.out ∘ p.2) := by
+  classical
+  rw [← Finset.sum_fiberwise Finset.univ (fun p : BoseConfigN n N × Equiv.Perm (Fin N) =>
+    p.1.out ∘ p.2)]
+  refine Finset.sum_congr rfl fun r _ => ?_
+  rw [Finset.sum_congr rfl fun p hp => by rw [(Finset.mem_filter.mp hp).2]]
+  simp [fiberCard, Finset.sum_const, nsmul_eq_mul]
+
+/-- `N` bosons: the probability of `p → q` is `|perm U[q, p]|² / (#Stab q · #Stab p)`. -/
+noncomputable def boseMatrixN (U : Matrix n n ℂ) :
+    Matrix (BoseConfigN n N) (BoseConfigN n N) ℝ :=
+  Matrix.of fun q p => ‖(U.submatrix q.out p.out).permanent‖ ^ 2 /
+    ((stabCard q.out : ℝ) * stabCard p.out)
+
+/-- Stabilizers are nonempty. -/
+theorem stabCard_out_pos (q : BoseConfigN n N) : 0 < stabCard q.out := by
+  rw [← fiberCard_out]; exact fiberCard_pos _
+
+/-- **`N` bosons under any unitary give a stochastic matrix.** -/
+theorem boseMatrixN_mem_colStochastic {U : Matrix n n ℂ} (hU : U ∈ unitaryGroup n ℂ) :
+    boseMatrixN (N := N) U ∈ colStochastic ℝ (BoseConfigN n N) := by
+  refine mem_colStochastic_iff_sum.mpr ⟨fun _ _ => ?_, fun p => ?_⟩
+  · simp only [boseMatrixN, of_apply]; positivity
+  set c := p.out
+  set P : (Fin N → n) → ℝ := fun r => ‖(U.submatrix r c).permanent‖ ^ 2
+  have ha : ∑ r, P r = N.factorial * stabCard c := by
+    have h := sum_star_permanent hU c
+    have e : ∀ z : ℂ, star z * z = ((‖z‖ ^ 2 : ℝ) : ℂ) := fun z => by
+      rw [Complex.star_def, Complex.conj_mul']; push_cast; rfl
+    simp_rw [e] at h
+    exact_mod_cast h
+  have hb : ∀ r (π : Equiv.Perm (Fin N)), P (r ∘ π) = P r := by
+    intro r π
+    have : U.submatrix (r ∘ π) c = (U.submatrix r c).submatrix π id := rfl
+    simp only [P, this, permanent_permute_cols]
+  have hc : ∑ r, P r = N.factorial * ∑ q : BoseConfigN n N, P q.out / stabCard q.out := by
+    have h1 : ∑ r, P r = ∑ r, (fiberCard r : ℝ) * (P r / fiberCard r) := by
+      refine Finset.sum_congr rfl fun r _ => ?_
+      have := fiberCard_pos r
+      field_simp
+    rw [h1, sum_fiberCard_mul, Fintype.sum_prod_type]
+    simp_rw [hb, fiberCard_comp, fiberCard_out, Finset.sum_const, Finset.card_univ,
+      Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul, Finset.mul_sum]
+  have hpos : (0 : ℝ) < stabCard c := by exact_mod_cast stabCard_out_pos p
+  have hN : (0 : ℝ) < N.factorial := by exact_mod_cast N.factorial_pos
+  have key : ∑ q : BoseConfigN n N, P q.out / stabCard q.out = stabCard c := by
+    have := ha.symm.trans hc
+    exact (mul_left_cancel₀ hN.ne' this).symm
+  simp only [boseMatrixN, of_apply]
+  calc ∑ q : BoseConfigN n N, ‖(U.submatrix q.out c).permanent‖ ^ 2 /
+        ((stabCard q.out : ℝ) * stabCard c)
+      = (∑ q : BoseConfigN n N, P q.out / stabCard q.out) / stabCard c := by
+        rw [Finset.sum_div]; refine Finset.sum_congr rfl fun q _ => ?_
+        rw [div_div]
+    _ = 1 := by rw [key, div_self hpos.ne']
+
+omit [Fintype n] in
+/-- Permanents of minors of the identity count permutations. -/
+theorem permanent_one_submatrix (r c : Fin N → n) :
+    ((1 : Matrix n n ℂ).submatrix r c).permanent =
+      #{σ : Equiv.Perm (Fin N) | c ∘ σ = r} := by
+  rw [permanent_eq_sum_prod_col, Finset.card_filter, Nat.cast_sum]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  simp only [submatrix_apply, Matrix.one_apply]
+  by_cases h : c ∘ σ = r
+  · simp only [h, ite_true]; push_cast
+    exact Finset.prod_eq_one fun i _ => by simp [← congr_fun h i]
+  · simp only [h, ite_false]; push_cast
+    obtain ⟨i, hi⟩ : ∃ i, r i ≠ c (σ i) := by
+      by_contra! h'; exact h (funext fun i => (h' i).symm)
+    exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi])
+
+/-- No motion, no transitions. -/
+theorem boseMatrixN_one : boseMatrixN (N := N) (1 : Matrix n n ℂ) = 1 := by
+  ext q p
+  simp only [boseMatrixN, of_apply, permanent_one_submatrix, Matrix.one_apply]
+  by_cases h : q = p
+  · subst h
+    have hpos : (0 : ℝ) < stabCard q.out := by exact_mod_cast stabCard_out_pos q
+    simp only [ite_true]
+    simp only [Complex.norm_natCast]
+    change ((stabCard q.out : ℕ) : ℝ) ^ 2 / _ = 1
+    rw [sq, div_self (mul_pos hpos hpos).ne']
+  · simp only [h, ite_false]
+    have : #{σ : Equiv.Perm (Fin N) | p.out ∘ σ = q.out} = 0 := by
+      refine Finset.card_eq_zero.mpr (Finset.filter_eq_empty_iff.mpr fun σ _ hσ => h ?_)
+      exact (out_comp_eq_out hσ).symm
+    simp [this]
+
+/-- `N` identical bosons moving under a one-particle unitary family. -/
+noncomputable def boseProcessN (N : ℕ) (U : ℝ → Matrix n n ℂ)
+    (hU : ∀ t, U t ∈ unitaryGroup n ℂ) (h0 : U 0 = 1) :
+    GenStochasticProcess (BoseConfigN n N) where
+  Γ t := boseMatrixN (U t)
+  stochastic t _ := boseMatrixN_mem_colStochastic (hU t)
+  init := by rw [h0, boseMatrixN_one]
 
 end ISM

@@ -142,6 +142,12 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.FermiConfigN.sites` | the occupied sites in increasing order | — | auxiliary; the order fixes the sign convention, which drops out of `\|det\|²` | ⏳ |
 | `ISM.slaterMatrix` | `N`-fermion transition probabilities `\|det U[S, T]\|²` | standard (Slater determinant) | | ⏳ |
 | `ISM.slaterProcess` | the `N`-fermion process of a one-particle unitary family | — (this project) | | ⏳ |
+| `ISM.stabCard` | the number of permutations fixing a tuple of sites | — | equals `∏ᵢ mᵢ!` for occupation numbers `mᵢ` (not formalized) | ⏳ |
+| `ISM.tupleSetoid` | tuples of sites up to permutation | — | | ⏳ |
+| `ISM.BoseConfigN` | configurations of `N` identical bosons: tuples up to permutation (multisets of sites) | Leinaas–Myrheim (1977) | a quotient, not Mathlib's `Sym`; any representative may be used | ⏳ |
+| `ISM.fiberCard` | auxiliary: number of `(q, π)` with `q.out ∘ π = r` | — | auxiliary | ⏳ |
+| `ISM.boseMatrixN` | `N`-boson transition probabilities `\|perm U[q, p]\|² / (#Stab q · #Stab p)` | standard (permanents) | normalization by occupation factorials | ⏳ |
+| `ISM.boseProcessN` | the `N`-boson process of a one-particle unitary family | — (this project) | | ⏳ |
 
 ## Main theorems
 
@@ -246,6 +252,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `StronglyContSemigroup.ofBounded_generator` | the generator of `exp(t A)` is `A`, on the whole space | standard | | ⏳ |
 | `StronglyContSemigroup.inner_generator_add_inner_generator` | **the generator of isometries is skew-symmetric**, so `H = iA` is symmetric | Stone (1932), easy half | | ⏳ |
 | `ISM.slaterMatrix_mem_colStochastic` | **`N` fermions under any unitary: the Slater matrix is stochastic** | — (this project) | proved without Cauchy–Binet | ⏳ |
+| `ISM.boseMatrixN_mem_colStochastic` | **`N` bosons under any unitary: the permanent matrix is stochastic** | — (this project) | orbit counting over ordered tuples | ⏳ |
 
 ## References
 

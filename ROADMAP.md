@@ -185,7 +185,9 @@ each item is in parentheses.
       book ch. 13)
 - [x] `N` identical fermions: the Slater-determinant process is stochastic
       (`ISM.slaterMatrix_mem_colStochastic`)
-- [ ] `N` identical bosons (permanents); why only bosons and fermions
+- [x] `N` identical bosons: the permanent process is stochastic
+      (`ISM.boseMatrixN_mem_colStochastic`)
+- [ ] Why only bosons and fermions (a topological question about configuration space)
 - [x] Bell, CHSH and the Tsirelson bound, formally verified
 
 ## Stage III: Extend the theory (open research)

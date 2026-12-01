@@ -147,11 +147,26 @@ aparece como $N!$ tuplas ordenadas, todas con el mismo $|\det|^2$. Dividiendo po
 $\sum_S |\det U[S, T]|^2 = 1$. $\blacksquare$ Así evitamos la fórmula de Cauchy–Binet, que
 Mathlib no tiene.
 
+## `N` bosones
+
+Para bosones una configuración es una tupla de sitios salvo reordenamiento, un
+multiconjunto (`ISM.BoseConfigN`). La amplitud es el **permanente** del menor, y la
+probabilidad es
+
+$$P(q \leftarrow p) = \frac{|\operatorname{perm} U[q, p]|^2}{|\mathrm{Stab}\,q|\;|\mathrm{Stab}\,p|},$$
+
+donde $|\mathrm{Stab}\,q|$ es la cantidad de permutaciones que fijan la tupla: el producto de
+los factoriales de los números de ocupación. Esta matriz también es estocástica
+(`ISM.boseMatrixN_mem_colStochastic`), y da el proceso de $N$ bosones `ISM.boseProcessN`.
+
+*Demostración.* El mismo desarrollo da, sobre tuplas ordenadas, $\sum_r |\operatorname{perm}
+U[r, p]|^2 = N!\,|\mathrm{Stab}\,p|$: ahora los sitios repetidos no se cancelan, y la suma
+cuenta los pares de permutaciones que coinciden sobre $p$. Cada configuración $q$ aparece como
+$N!/|\mathrm{Stab}\,q|$ tuplas ordenadas (órbita–estabilizador), y dividiendo queda
+$\sum_q P(q \leftarrow p) = 1$. $\blacksquare$
+
 ## Lo que todavía falta
 
-- **$N$ bosones idénticos.** Las configuraciones son multiconjuntos de $N$ sitios; las
-  amplitudes son permanentes de $N \times N$, con factoriales para los sitios con varias
-  partículas.
 - **¿Por qué solo bosones y fermiones?** En tres dimensiones, el espacio de configuraciones
   de partículas idénticas admite solo estos dos (Leinaas y Myrheim); en dos dimensiones
   aparecen los aniones. Acá las dos elecciones de signo se ponen a mano.

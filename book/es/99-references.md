@@ -211,8 +211,8 @@ proyecto, de Andrés D'Ambrosio, son estos:
   Lüders, Wigner) es estándar; solo la formalizamos.
 - **Espacios continuos y partículas idénticas, primeros pasos** (capítulo 13): los procesos
   con núcleos y la demostración de que sus eventos de división coinciden con los matriciales
-  en espacios finitos; la estocasticidad de los procesos de dos bosones y de dos fermiones, y del proceso de
-  Slater de $N$ fermiones;
+  en espacios finitos; la estocasticidad de los procesos de dos bosones y de dos fermiones, y de los procesos de
+  Slater de $N$ fermiones y de permanentes de $N$ bosones;
   lo básico de los semigrupos C₀ y la mitad fácil del teorema de Stone en `ForMathlib/`.
   El formalismo de núcleos es de Mathlib, la visión de las partículas idénticas desde el
   espacio de configuraciones es de Leinaas y Myrheim, y las amplitudes son de manual.

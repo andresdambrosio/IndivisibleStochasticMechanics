@@ -137,10 +137,25 @@ as $N!$ ordered tuples, all with the same $|\det|^2$. Dividing by $N!$ gives
 $\sum_S |\det U[S, T]|^2 = 1$. $\blacksquare$ This avoids the Cauchy–Binet formula, which
 Mathlib does not have.
 
+## `N` bosons
+
+For bosons a configuration is a tuple of sites up to reordering, a multiset
+(`ISM.BoseConfigN`). The amplitude is the **permanent** of the minor, and the probability is
+
+$$P(q \leftarrow p) = \frac{|\operatorname{perm} U[q, p]|^2}{|\mathrm{Stab}\,q|\;|\mathrm{Stab}\,p|},$$
+
+where $|\mathrm{Stab}\,q|$ is the number of permutations that fix the tuple: the product of
+the factorials of the occupation numbers. This matrix is stochastic too
+(`ISM.boseMatrixN_mem_colStochastic`), giving the $N$-boson process `ISM.boseProcessN`.
+
+*Proof.* The same expansion gives, over ordered tuples, $\sum_r |\operatorname{perm}
+U[r, p]|^2 = N!\,|\mathrm{Stab}\,p|$: now repeated sites do not cancel, and the sum counts the
+pairs of permutations that agree on $p$. Each configuration $q$ appears as
+$N!/|\mathrm{Stab}\,q|$ ordered tuples (orbit–stabilizer), and dividing gives
+$\sum_q P(q \leftarrow p) = 1$. $\blacksquare$
+
 ## What is still missing
 
-- **$N$ identical bosons.** Configurations are multisets of $N$ sites; amplitudes are
-  $N \times N$ permanents, with factorials for multiply occupied sites.
 - **Why only bosons and fermions?** In three dimensions the configuration space of identical
   particles allows only these two (Leinaas and Myrheim); in two dimensions anyons appear.
   Here the two sign choices are put in by hand.

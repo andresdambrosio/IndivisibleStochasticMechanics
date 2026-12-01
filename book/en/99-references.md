@@ -208,7 +208,7 @@ contributions, by Andrés D'Ambrosio, are these:
 - **Continuous spaces and identical particles, first steps** (chapter 13): kernel
   processes and the proof that their division events agree with the matrix ones on finite
   spaces; the stochasticity of the two-boson and two-fermion processes, and of the $N$-fermion
-  Slater process; the basics of C₀
+  Slater and $N$-boson permanent processes; the basics of C₀
   semigroups and the easy half of Stone's theorem in `ForMathlib/`. The kernel
   formalism is Mathlib's, the configuration-space view of identical particles is Leinaas and
   Myrheim's, and the amplitudes are textbook.
