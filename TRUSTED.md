@@ -187,6 +187,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `Complex.circleFun` | `f ∘ invCayley` on the circle, `0` at `1`, for `f ∈ C₀(ℝ, ℂ)` | von Neumann (1930) | | ⏳ |
 | `Complex.resolventFun` | `x ↦ 1/(x + i)` as an element of `C₀(ℝ, ℂ)` | — | | ⏳ |
 | `IsSelfAdjoint.fc` | the functional calculus `f(H) = g(U)` for `f ∈ C₀(ℝ, ℂ)` | von Neumann (1930) | via Mathlib's `cfc` for the Cayley transform | ⏳ |
+| `CompactlySupportedContinuousMap.ofRealC₀` | a real compactly supported function as an element of `C₀(ℝ, ℂ)` | — | auxiliary | ⏳ |
+| `IsSelfAdjoint.spectralFunctional` | the positive functional `f ↦ Re ⟪x, f(H) x⟫` on `C_c(ℝ, ℝ)` | standard | | ⏳ |
+| `IsSelfAdjoint.spectralMeasure` | the spectral measure `μₓ` of `H` at `x`, by Riesz–Markov–Kakutani | von Neumann (1930); Riesz–Markov–Kakutani | | ⏳ |
 
 ## Main theorems
 
@@ -331,6 +334,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `IsSelfAdjoint.fc_mul` | `(f g)(H) = f(H) g(H)` (with `fc_add`, `fc_smul`, `fc_star`: a `*`-homomorphism) | standard | | ⏳ |
 | `IsSelfAdjoint.norm_fc_le` | `‖f(H)‖ ≤ ‖f‖∞` | standard | | ⏳ |
 | `IsSelfAdjoint.fc_resolvent_spec` | for `f(x) = 1/(x + i)`, `f(H) = (H + i)⁻¹` | standard | ties the calculus to `H` | ⏳ |
+| `IsSelfAdjoint.fc_nonneg` | `f ≥ 0 → f(H) ≥ 0` | standard | | ⏳ |
+| `IsSelfAdjoint.inner_fc_eq_integral` | **spectral theorem, measure form**: `⟪x, f(H) x⟫ = ∫ f dμₓ` for `f ∈ C_c(ℝ, ℝ)` | von Neumann (1930) | | ⏳ |
+| `IsSelfAdjoint.spectralMeasure_univ_le` | `μₓ(ℝ) ≤ ‖x‖²` | standard | so `μₓ` is finite | ⏳ |
 
 ## References
 

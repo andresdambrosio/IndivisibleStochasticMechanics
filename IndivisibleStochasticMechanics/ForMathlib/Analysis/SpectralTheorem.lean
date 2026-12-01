@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.Cayley
+public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 
 /-!
 # The spectral theorem for unbounded self-adjoint operators: functional calculus
@@ -28,7 +29,17 @@ continuous on the circle because `f` vanishes at infinity and `i (1 + z)/(1 - z)
 * `fc_resolvent_spec`: for `f(x) = 1/(x + i)` (`Complex.resolventFun`), `f(H) = (H + i)⁻¹`,
   which ties the calculus to `H`.
 
-Spectral measures and the bounded Borel calculus are not here yet.
+## Spectral measures
+
+For each `x`, `f ↦ ⟪x, f(H) x⟫` is a positive functional on `C_c(ℝ, ℝ)`, so the
+Riesz–Markov–Kakutani theorem (Mathlib's `RealRMK.rieszMeasure`) gives a finite measure `μₓ` on
+`ℝ`, the **spectral measure** (`IsSelfAdjoint.spectralMeasure`), with
+
+* `⟪x, f(H) x⟫ = ∫ f dμₓ` (`IsSelfAdjoint.inner_fc_eq_integral`), the spectral theorem in
+  measure form;
+* `μₓ(ℝ) ≤ ‖x‖²` (`IsSelfAdjoint.spectralMeasure_univ_le`).
+
+The bounded Borel calculus and the projection-valued measure are not here yet.
 -/
 
 @[expose] public section
@@ -281,5 +292,127 @@ theorem fc_resolvent_spec (hH : IsSelfAdjoint H) (f : C₀(ℝ, ℂ))
     rw [Complex.inv_I]
     simp only [neg_smul, smul_neg, smul_smul, Complex.I_mul_I]
     module
+
+end IsSelfAdjoint
+
+open scoped CompactlySupported ComplexOrder InnerProductSpace
+open MeasureTheory
+
+namespace CompactlySupportedContinuousMap
+
+/-- A real compactly supported function, as a complex function vanishing at infinity. -/
+noncomputable def ofRealC₀ (f : C_c(ℝ, ℝ)) : C₀(ℝ, ℂ) where
+  toFun x := (f x : ℂ)
+  continuous_toFun := Complex.continuous_ofReal.comp f.continuous
+  zero_at_infty' := by
+    have h : Tendsto f (cocompact ℝ) (𝓝 0) := f.hasCompactSupport.is_zero_at_infty
+    have := (Complex.continuous_ofReal.tendsto 0).comp h
+    rw [Complex.ofReal_zero] at this
+    exact this
+
+@[simp] theorem ofRealC₀_apply (f : C_c(ℝ, ℝ)) (x : ℝ) : ofRealC₀ f x = (f x : ℂ) := rfl
+
+theorem ofRealC₀_add (f g : C_c(ℝ, ℝ)) : ofRealC₀ (f + g) = ofRealC₀ f + ofRealC₀ g := by
+  ext x; simp
+
+theorem ofRealC₀_smul (r : ℝ) (f : C_c(ℝ, ℝ)) :
+    ofRealC₀ (r • f) = (r : ℂ) • ofRealC₀ f := by
+  ext x; simp
+
+theorem star_ofRealC₀ (f : C_c(ℝ, ℝ)) : star (ofRealC₀ f) = ofRealC₀ f := by
+  ext x; simp
+
+end CompactlySupportedContinuousMap
+
+namespace IsSelfAdjoint
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+  {H : E →ₗ.[ℂ] E}
+
+open Complex CompactlySupportedContinuousMap
+
+/-- `f(H) ≥ 0` when `f ≥ 0`. -/
+theorem fc_nonneg (hH : IsSelfAdjoint H) (f : C₀(ℝ, ℂ)) (hf : ∀ x, 0 ≤ f x) :
+    0 ≤ hH.fc f := by
+  have := hH.isStarNormal_cayley
+  refine cfc_nonneg fun z _ => ?_
+  unfold circleFun
+  split_ifs
+  · exact le_rfl
+  · exact hf _
+
+/-- For real `f`, `f(H)` is self-adjoint. -/
+theorem isSelfAdjoint_fc_ofReal (hH : IsSelfAdjoint H) (f : C_c(ℝ, ℝ)) :
+    _root_.IsSelfAdjoint (hH.fc (ofRealC₀ f)) := by
+  rw [_root_.IsSelfAdjoint, ← hH.fc_star, star_ofRealC₀]
+
+/-- The positive functional `f ↦ ⟪x, f(H) x⟫` on `C_c(ℝ, ℝ)`. -/
+noncomputable def spectralFunctional (hH : IsSelfAdjoint H) (x : E) : C_c(ℝ, ℝ) →ₚ[ℝ] ℝ :=
+  PositiveLinearMap.mk₀
+    { toFun := fun f => (⟪x, hH.fc (ofRealC₀ f) x⟫_ℂ).re
+      map_add' := fun f g => by
+        rw [ofRealC₀_add, hH.fc_add, _root_.add_apply, inner_add_right,
+          Complex.add_re]
+      map_smul' := fun r f => by
+        rw [ofRealC₀_smul, hH.fc_smul, _root_.smul_apply, inner_smul_right,
+          Complex.re_ofReal_mul]
+        rfl }
+    (fun f hf => by
+      have hpos : 0 ≤ hH.fc (ofRealC₀ f) :=
+        hH.fc_nonneg _ fun t => Complex.zero_le_real.mpr (hf t)
+      have := (ContinuousLinearMap.nonneg_iff_isPositive.mp hpos).2 x
+      change 0 ≤ (⟪x, hH.fc (ofRealC₀ f) x⟫_ℂ).re
+      have e : (⟪x, hH.fc (ofRealC₀ f) x⟫_ℂ).re = (⟪hH.fc (ofRealC₀ f) x, x⟫_ℂ).re := by
+        rw [← inner_conj_symm (𝕜 := ℂ) x (hH.fc (ofRealC₀ f) x), Complex.conj_re]
+      rw [e]; exact this)
+
+/-- The **spectral measure** `μₓ` of `H` at the vector `x`. -/
+noncomputable def spectralMeasure (hH : IsSelfAdjoint H) (x : E) : Measure ℝ :=
+  RealRMK.rieszMeasure (hH.spectralFunctional x)
+
+/-- **Spectral theorem (measure form)**: `⟪x, f(H) x⟫ = ∫ f dμₓ` for `f ∈ C_c(ℝ)`. -/
+theorem inner_fc_eq_integral (hH : IsSelfAdjoint H) (x : E) (f : C_c(ℝ, ℝ)) :
+    ⟪x, hH.fc (ofRealC₀ f) x⟫_ℂ = ((∫ t, f t ∂(hH.spectralMeasure x) : ℝ) : ℂ) := by
+  rw [spectralMeasure, RealRMK.integral_rieszMeasure]
+  have him : (⟪x, hH.fc (ofRealC₀ f) x⟫_ℂ).im = 0 := by
+    have h := (hH.isSelfAdjoint_fc_ofReal f)
+    have e : ⟪hH.fc (ofRealC₀ f) x, x⟫_ℂ = ⟪x, hH.fc (ofRealC₀ f) x⟫_ℂ := by
+      rw [← ContinuousLinearMap.adjoint_inner_right, ← ContinuousLinearMap.star_eq_adjoint,
+        h.star_eq]
+    have := congrArg Complex.im ((inner_conj_symm (𝕜 := ℂ) (hH.fc (ofRealC₀ f) x) x).trans e)
+    simp only [Complex.conj_im] at this
+    linarith
+  exact Complex.ext (by rfl) (by simpa using him)
+
+instance (hH : IsSelfAdjoint H) (x : E) : (hH.spectralMeasure x).Regular :=
+  RealRMK.regular_rieszMeasure _
+
+/-- The total mass of `μₓ` is at most `‖x‖²`. -/
+theorem spectralMeasure_univ_le (hH : IsSelfAdjoint H) (x : E) :
+    hH.spectralMeasure x Set.univ ≤ ENNReal.ofReal (‖x‖ ^ 2) := by
+  rw [isOpen_univ.measure_eq_iSup_isCompact]
+  refine iSup₂_le fun K _ => iSup_le fun hK => ?_
+  obtain ⟨f, hf1, -, hcs, hf01⟩ :=
+    exists_continuous_one_zero_of_isCompact hK isClosed_empty (Set.disjoint_empty K)
+  set g : C_c(ℝ, ℝ) := ⟨f, hcs⟩
+  refine (RealRMK.rieszMeasure_le_of_eq_one (hH.spectralFunctional x) (f := g)
+    (fun t => (hf01 t).1) hK fun t ht => hf1 ht).trans (ENNReal.ofReal_le_ofReal ?_)
+  change (⟪x, hH.fc (ofRealC₀ g) x⟫_ℂ).re ≤ ‖x‖ ^ 2
+  have hn : ‖ofRealC₀ g‖ ≤ 1 := by
+    rw [← ZeroAtInftyContinuousMap.norm_toBCF_eq_norm]
+    refine (BoundedContinuousFunction.norm_le zero_le_one).mpr fun t => ?_
+    change ‖((f t : ℝ) : ℂ)‖ ≤ 1
+    rw [Complex.norm_real, Real.norm_of_nonneg (hf01 t).1]
+    exact (hf01 t).2
+  have hA : ‖hH.fc (ofRealC₀ g)‖ ≤ 1 := (hH.norm_fc_le _).trans hn
+  calc (⟪x, hH.fc (ofRealC₀ g) x⟫_ℂ).re ≤ ‖⟪x, hH.fc (ofRealC₀ g) x⟫_ℂ‖ :=
+        Complex.re_le_norm _
+    _ ≤ ‖x‖ * ‖hH.fc (ofRealC₀ g) x‖ := norm_inner_le_norm _ _
+    _ ≤ ‖x‖ * (‖hH.fc (ofRealC₀ g)‖ * ‖x‖) := by gcongr; exact ContinuousLinearMap.le_opNorm _ _
+    _ ≤ ‖x‖ * (1 * ‖x‖) := by gcongr
+    _ = ‖x‖ ^ 2 := by ring
+
+instance (hH : IsSelfAdjoint H) (x : E) : IsFiniteMeasure (hH.spectralMeasure x) :=
+  ⟨(hH.spectralMeasure_univ_le x).trans_lt ENNReal.ofReal_lt_top⟩
 
 end IsSelfAdjoint

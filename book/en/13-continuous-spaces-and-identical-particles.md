@@ -229,8 +229,19 @@ $z \to 1$ along the circle, $i(1 + z)/(1 - z) \to \pm\infty$, so $g$ is continuo
 operator $U$ gives $f(H) := g(U)$ (`IsSelfAdjoint.fc`). It is a $*$-homomorphism with
 $\|f(H)\| \le \sup|f|$ (`fc_mul`, `fc_star`, `norm_fc_le`), and for $f(x) = 1/(x + i)$ it gives
 exactly the resolvent $(H + i)^{-1}$ (`IsSelfAdjoint.fc_resolvent_spec`): on the circle $g$ is
-$(1 - z)/(2i)$, and $(1 - U)/(2i) = (H + i)^{-1}$. Still to do: the spectral measures and the
-bounded Borel calculus.
+$(1 - z)/(2i)$, and $(1 - U)/(2i) = (H + i)^{-1}$.
+
+Then the **spectral measures**. For a vector $x$, $f \mapsto \langle x, f(H)x\rangle$ is a
+positive linear functional on the compactly supported continuous functions, because $f \ge 0$
+gives $f(H) \ge 0$. The Riesz–Markov–Kakutani theorem, which Mathlib has, turns it into a
+measure $\mu_x$ on $\mathbb R$ (`IsSelfAdjoint.spectralMeasure`) with
+
+$$\langle x, f(H)x\rangle = \int f\,d\mu_x \qquad\text{and}\qquad \mu_x(\mathbb R) \le \|x\|^2$$
+
+(`IsSelfAdjoint.inner_fc_eq_integral`, `spectralMeasure_univ_le`). This is the spectral theorem
+in measure form: for a unit vector, $\mu_x$ is the probability distribution of the energy in
+the state $x$. Still to do: the bounded Borel calculus, and checking that $e^{-itH}$ is the group
+Stone's theorem gives.
 
 ## Density operators in infinite dimensions
 

@@ -166,7 +166,8 @@ each item is in parentheses.
   - [x] B. the functional calculus `f(H)` for `f ∈ C₀(ℝ)`, through Mathlib's continuous
         functional calculus for `U`: a `*`-homomorphism with `‖f(H)‖ ≤ ‖f‖∞`, sending
         `1/(x + i)` to `(H + i)⁻¹` (`ForMathlib/Analysis/SpectralTheorem.lean`)
-  - [ ] C. spectral measures `μₓ` with `∫ f dμₓ = ⟪x, f(H) x⟫` (Riesz–Markov–Kakutani)
+  - [x] C. spectral measures `μₓ` with `∫ f dμₓ = ⟪x, f(H) x⟫` (Riesz–Markov–Kakutani),
+        finite with `μₓ(ℝ) ≤ ‖x‖²` (`IsSelfAdjoint.spectralMeasure`)
   - [ ] D. bounded Borel functional calculus; `e^{-itH}` is Stone's group
 - [x] Stone's theorem, hard half: a self-adjoint `H` generates unitaries `U t = exp(−itH)`
       with generator `−iH` (`ForMathlib/Analysis/Stone`,

@@ -242,8 +242,19 @@ Cuando $z \to 1$ por el círculo, $i(1 + z)/(1 - z) \to \pm\infty$, así que $g$
 normal $U$ da $f(H) := g(U)$ (`IsSelfAdjoint.fc`). Es un $*$-homomorfismo con
 $\|f(H)\| \le \sup|f|$ (`fc_mul`, `fc_star`, `norm_fc_le`), y para $f(x) = 1/(x + i)$ da
 exactamente el resolvente $(H + i)^{-1}$ (`IsSelfAdjoint.fc_resolvent_spec`): en el círculo $g$ es
-$(1 - z)/(2i)$, y $(1 - U)/(2i) = (H + i)^{-1}$. Falta todavía: las medidas espectrales y el
-cálculo de Borel acotado.
+$(1 - z)/(2i)$, y $(1 - U)/(2i) = (H + i)^{-1}$.
+
+Después vienen las **medidas espectrales**. Para un vector $x$, $f \mapsto \langle x, f(H)x\rangle$
+es un funcional lineal positivo sobre las funciones continuas de soporte compacto, porque
+$f \ge 0$ da $f(H) \ge 0$. El teorema de Riesz–Markov–Kakutani, que Mathlib tiene, lo convierte
+en una medida $\mu_x$ sobre $\mathbb R$ (`IsSelfAdjoint.spectralMeasure`) con
+
+$$\langle x, f(H)x\rangle = \int f\,d\mu_x \qquad\text{y}\qquad \mu_x(\mathbb R) \le \|x\|^2$$
+
+(`IsSelfAdjoint.inner_fc_eq_integral`, `spectralMeasure_univ_le`). Es el teorema espectral en
+forma de medidas: para un vector unitario, $\mu_x$ es la distribución de probabilidad de la
+energía en el estado $x$. Falta todavía: el cálculo de Borel acotado, y comprobar que
+$e^{-itH}$ es el grupo que da el teorema de Stone.
 
 ## Operadores densidad en dimensión infinita
 
