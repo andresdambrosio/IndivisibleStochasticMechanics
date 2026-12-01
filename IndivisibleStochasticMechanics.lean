@@ -33,4 +33,5 @@ public import IndivisibleStochasticMechanics.ForMathlib.Analysis.DensityOperator
 public import IndivisibleStochasticMechanics.Quantum.Composite
 public import IndivisibleStochasticMechanics.Quantum.Bell
 public import IndivisibleStochasticMechanics.Quantum.IdenticalParticles
+public import IndivisibleStochasticMechanics.Quantum.BornKernel
 public import IndivisibleStochasticMechanics.Examples.BellPair

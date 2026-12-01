@@ -239,10 +239,34 @@ generador positivo y pasa a las combinaciones lineales. Eso da la traza como fun
 con $|T| = \sqrt{T^*T}$ [Reed y Simon, 1980, §VI.6]; probar que ambas definiciones coinciden
 necesita la descomposición polar, que todavía falta.
 
+## La representación de Born en espacios numerables
+
+> Código: `IndivisibleStochasticMechanics/Quantum/BornKernel.lean`
+
+Con una base de Hilbert $(e_i)$ indexada por las configuraciones, la correspondencia de
+Barandes [Barandes, 2023a] lee las probabilidades de transición en una evolución unitaria:
+
+$$\Gamma_{ij}(t) = |\langle e_i, U(t) e_j\rangle|^2.$$
+
+Ahora las configuraciones pueden ser infinitas numerables (niveles de energía, estados
+ligados, sitios de una red). Para un unitario $V$, Parseval da
+$\sum_i |\langle e_i, V e_j\rangle|^2 = \|V e_j\|^2 = 1$ y
+$\sum_j |\langle e_i, V e_j\rangle|^2 = \|V^* e_i\|^2 = 1$, así que la matriz infinita es
+doblemente estocástica (`ISM.tsum_bornWeight_col`, `ISM.tsum_bornWeight_row`). Una evolución
+unitaria con $U(0) = 1$, por ejemplo la que da el teorema de Stone a partir de un hamiltoniano
+autoadjunto, define entonces un proceso estocástico generalizado (`ISM.bornProcess`).
+
+En un continuo como $\mathbb R$ esta fórmula no se traslada directamente: un unitario en
+$L^2(\mathbb R)$ no tiene por qué tener un núcleo $\Theta(x,y)$ con $|\Theta(x,y)|^2$ densidad de
+probabilidad en $x$. Para la transformada de Fourier, $|\Theta|^2$ es constante. Así que el
+continuo necesita otra formulación, que sigue abierta.
+
 ## Lo que todavía falta
 
 - **¿Por qué solo bosones y fermiones?** En tres dimensiones, el espacio de configuraciones
   de partículas idénticas admite solo estos dos (Leinaas y Myrheim); en dos dimensiones
   aparecen los aniones. Acá las dos elecciones de signo se ponen a mano.
-- **La representación de Born continua** y los sistemas que la necesitan: el oscilador
-  armónico y el átomo de hidrógeno.
+- **La representación de Born en un continuo** y los sistemas que la necesitan en el
+  espacio de posiciones: el oscilador armónico y el átomo de hidrógeno. Sus niveles de energía
+  forman un espacio de configuraciones numerable, que cubre la sección anterior una vez dada
+  la evolución.

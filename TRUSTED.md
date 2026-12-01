@@ -171,6 +171,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.traceClass` | trace-class operators: the complex span of positive operators with finite trace | von Neumann (1932) | **definition chosen here**; equivalence with `tr √(T*T) < ∞` not yet proved | ⏳ |
 | `ContinuousLinearMap.trace` | `∑ ⟪b i, T (b i)⟫` in a chosen Hilbert basis | standard | meaningful for trace-class `T` | ⏳ |
 | `ContinuousLinearMap.traceLM` | the trace as a linear functional on trace-class operators | standard | | ⏳ |
+| `ISM.bornWeight` | `|⟪e i, V (e j)⟫|²` for a Hilbert basis `e` indexed by configurations | Barandes, arXiv:2302.10778 | Born weights; configurations may be countably infinite | ⏳ |
+| `ISM.bornKernel` | the Markov kernel `j ↦ ∑ᵢ |⟪e i, V (e j)⟫|² δᵢ` | Barandes, arXiv:2302.10778 | countable discrete configuration space | ⏳ |
+| `ISM.bornProcess` | the kernel process `Γ t = bornKernel e (U t)` of a unitary evolution with `U 0 = 1` | Barandes, arXiv:2302.10778 | negative times use `U 0`; continuum not covered | ⏳ |
 
 ## Main theorems
 
@@ -291,6 +294,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.IsDensityOperator.kraus_hasSum` | channels with countably many Kraus operators (`∑ ‖Kᵢ v‖² = ‖v‖²`, `σ = ∑ Kᵢ ρ Kᵢ*` strongly) preserve density operators | Kraus (1971) | sums converge pointwise (strong topology) | ⏳ |
 | `ContinuousLinearMap.hasSum_trace` | for trace-class `T` the diagonal sum converges in every Hilbert basis to `trace T` | standard | basis independence | ⏳ |
 | `ContinuousLinearMap.IsDensityOperator.mem_traceClass` | density operators are trace class with trace one | standard | | ⏳ |
+| `ISM.tsum_bornWeight_col` | for unitary `V`, every column of Born weights sums to one | standard (Parseval) | | ⏳ |
+| `ISM.tsum_bornWeight_row` | for unitary `V`, every row of Born weights sums to one (doubly stochastic) | standard | | ⏳ |
+| `ISM.bornProcess_apply` | `Γ t j {i} = |⟪e i, U t (e j)⟫|²` | Barandes, arXiv:2302.10778 | the Born representation on countable spaces | ⏳ |
 
 ## References
 

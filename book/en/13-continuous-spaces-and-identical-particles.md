@@ -228,10 +228,32 @@ generator and passes to linear combinations. This gives the trace as a linear fu
 with $|T| = \sqrt{T^*T}$ [Reed and Simon, 1980, §VI.6]; proving that both definitions agree needs
 the polar decomposition, which is still missing.
 
+## The Born representation on countable spaces
+
+> Code: `IndivisibleStochasticMechanics/Quantum/BornKernel.lean`
+
+With a Hilbert basis $(e_i)$ indexed by the configurations, Barandes' correspondence
+[Barandes, 2023a] reads the transition probabilities off a unitary evolution:
+
+$$\Gamma_{ij}(t) = |\langle e_i, U(t) e_j\rangle|^2.$$
+
+The configurations may now be countably infinite (energy levels, bound states, lattice sites).
+For a unitary $V$, Parseval gives $\sum_i |\langle e_i, V e_j\rangle|^2 = \|V e_j\|^2 = 1$ and
+$\sum_j |\langle e_i, V e_j\rangle|^2 = \|V^* e_i\|^2 = 1$, so the infinite matrix is doubly
+stochastic (`ISM.tsum_bornWeight_col`, `ISM.tsum_bornWeight_row`). A unitary evolution with
+$U(0) = 1$, for example the one Stone's theorem gives from a self-adjoint Hamiltonian, then
+defines a generalized stochastic process (`ISM.bornProcess`).
+
+On a continuum such as $\mathbb R$ this formula does not carry over directly: a unitary on
+$L^2(\mathbb R)$ need not have a kernel $\Theta(x,y)$ for which $|\Theta(x,y)|^2$ is a probability
+density in $x$. For the Fourier transform $|\Theta|^2$ is constant. So the continuum needs a
+different formulation, which is still open.
+
 ## What is still missing
 
 - **Why only bosons and fermions?** In three dimensions the configuration space of identical
   particles allows only these two (Leinaas and Myrheim); in two dimensions anyons appear.
   Here the two sign choices are put in by hand.
-- **The continuous Born representation** and the systems that need it: the harmonic
-  oscillator and the hydrogen atom.
+- **The Born representation on a continuum** and the systems that need it in position
+  space: the harmonic oscillator and the hydrogen atom. Their energy levels are a countable
+  configuration space, which the previous section covers once the evolution is given.

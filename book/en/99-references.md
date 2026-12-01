@@ -217,7 +217,8 @@ contributions, by Andrés D'Ambrosio, are these:
   spaces; the stochasticity of the two-boson and two-fermion processes, and of the $N$-fermion
   Slater and $N$-boson permanent processes; the basics of C₀
   semigroups, both halves of Hille–Yosida for contractions, Stone's theorem
-  in both directions, and density operators with a basis-independent trace in `ForMathlib/`; the
+  in both directions, and density operators with a basis-independent trace in `ForMathlib/`, and the
+  Born representation on countably infinite configuration spaces (`Quantum/BornKernel`); the
   definition of trace class as the span of positive operators with finite trace is ours. The kernel
   formalism is Mathlib's, the configuration-space view of identical particles is Leinaas and
   Myrheim's, and the amplitudes are textbook.

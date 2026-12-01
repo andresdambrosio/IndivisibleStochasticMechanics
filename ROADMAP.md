@@ -188,7 +188,10 @@ each item is in parentheses.
       Markov kernels (`ProbabilityTheory.Kernel`): `KernelProcess`, division events, and
       the theorem that on finite spaces they agree with the matrix definitions
       (`Stochastic/Kernel.lean`, book ch. 13)
-- [ ] The Born representation `Γ = |Θ|²` on continuous spaces (needs II.2)
+- [x] The Born representation `Γ = |⟪e i, U t (e j)⟫|²` on countably infinite configuration
+      spaces: doubly stochastic, and a `KernelProcess` (`Quantum/BornKernel.lean`)
+- [ ] The Born representation on continuous spaces such as `ℝ` (for a general unitary on
+      `L²(ℝ)`, `|Θ(x, y)|²` need not be a probability density, so this needs a new formulation)
 - [ ] Where does the Schrödinger equation come from? The stochastic counterpart of the
       Hamiltonian, i.e. what principle selects `Γ(t)`
 - [x] Worked system: spin-½ in a field (the qubit, `Examples/Qubit.lean`, `H = σₓ`)

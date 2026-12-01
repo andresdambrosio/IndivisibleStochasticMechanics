@@ -222,7 +222,8 @@ proyecto, de Andrés D'Ambrosio, son estos:
   Slater de $N$ fermiones y de permanentes de $N$ bosones;
   lo básico de los semigrupos C₀, las dos mitades de Hille–Yosida para contracciones y el
   teorema de Stone en ambas direcciones y los operadores densidad con una traza independiente
-  de la base en `ForMathlib/`; la definición de la clase de traza como el subespacio generado
+  de la base en `ForMathlib/`, y la representación de Born en espacios de configuraciones
+  infinitos numerables (`Quantum/BornKernel`); la definición de la clase de traza como el subespacio generado
   por los operadores positivos de traza finita es nuestra.
   El formalismo de núcleos es de Mathlib, la visión de las partículas idénticas desde el
   espacio de configuraciones es de Leinaas y Myrheim, y las amplitudes son de manual.
