@@ -162,6 +162,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `IsSelfAdjoint.resolventAux` | the inverse of `l − c H` (self-adjoint `H`, purely imaginary `c ≠ 0`, `l > 0`), into `E` | standard | auxiliary | ⏳ |
 | `IsSelfAdjoint.resolventSA` | the resolvent `(l − c H)⁻¹` as a bounded operator | standard | `0` for `l ≤ 0` (junk value) | ⏳ |
 | `IsSelfAdjoint.hilleYosidaData` | for self-adjoint `H` and purely imaginary `c ≠ 0`, `c H` satisfies the Hille–Yosida hypotheses | Engel–Nagel (2000), ch. II | uses Mathlib's unbounded adjoint `LinearPMap.adjoint` and `IsSelfAdjoint` | ⏳ |
+| `StronglyContSemigroup.starSemigroup` | the adjoints `(U t)*` of a unitary C₀ semigroup, as a C₀ semigroup | standard | | ⏳ |
 
 ## Main theorems
 
@@ -274,6 +275,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `StronglyContSemigroup.exists_generator_eq` | **Hille–Yosida, generation half (contractions):** under `HilleYosidaData A`, some C₀ semigroup of contractions has generator exactly `A` | Hille (1948), Yosida (1948); Engel–Nagel (2000), ch. II | Yosida's proof; the general `‖R(l)ⁿ‖ ≤ M/(l − ω)ⁿ` case is not done | ⏳ |
 | `StronglyContSemigroup.mul_eq_one_of_generator_neg` | contraction semigroups with opposite generators are inverse: `S t * T t = 1` | standard | via a product rule for right derivatives | ⏳ |
 | `StronglyContSemigroup.exists_unitary_of_isSelfAdjoint` | **Stone's theorem, hard half:** a self-adjoint `H` generates a C₀ semigroup of unitaries `U t` whose generator is `−i H` | Stone (1932); Engel–Nagel (2000), ch. II | time `t ≥ 0`; `U(−t) = U(t)*` gives the group | ⏳ |
+| `StronglyContSemigroup.exists_isSelfAdjoint_of_unitary` | **Stone's theorem, converse:** the generator of a C₀ semigroup of unitaries is `−i H` with `H` self-adjoint | Stone (1932); Engel–Nagel (2000), ch. II | | ⏳ |
 
 ## References
 

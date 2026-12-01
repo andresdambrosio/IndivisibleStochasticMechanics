@@ -163,9 +163,8 @@ each item is in parentheses.
 - [x] Stone's theorem, hard half: a self-adjoint `H` generates unitaries `U t = exp(−itH)`
       with generator `−iH` (`ForMathlib/Analysis/Stone`,
       `StronglyContSemigroup.exists_unitary_of_isSelfAdjoint`), via Hille–Yosida
-- [ ] Stone's theorem, converse: the generator of a unitary group is `−i` times a
-      self-adjoint operator. Done so far: it is skew-symmetric
-      (`StronglyContSemigroup.inner_generator_add_inner_generator`)
+- [x] Stone's theorem, converse: the generator of a unitary C₀ semigroup is `−iH` with `H`
+      self-adjoint (`StronglyContSemigroup.exists_isSelfAdjoint_of_unitary`)
 - [x] Strongly continuous (C₀) semigroups, basics (`ForMathlib/Analysis/StronglyContSemigroup`):
       exponential bound, continuity, `exp(tA)`, the generator and its commutation with `T t`
 - [x] C₀ semigroups: the generator is densely defined and closed

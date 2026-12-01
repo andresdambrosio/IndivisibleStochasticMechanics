@@ -112,9 +112,15 @@ Una regla del producto muestra que $\tfrac{d}{dt}V(t)U(t)x = 0$, así que $V(t)U
 del mismo modo $U(t)V(t) = 1$. Un operador invertible cuyo inverso también es una
 contracción preserva la norma, así que cada $U(t)$ es unitario.
 
-Los resultados son de manual; la formalización es nuestra. Todavía falta la recíproca
-completa de Stone (solo mostramos que el generador de un grupo unitario es antisimétrico,
-no que sea antiautoadjunto).
+- **la recíproca del teorema de Stone**: el generador de un semigrupo C₀ de unitarios es
+  $-iH$ con $H$ autoadjunto (`StronglyContSemigroup.exists_isSelfAdjoint_of_unitary`). Los
+  adjuntos $U(t)^*$ forman otro semigrupo C₀ cuyo generador es $-A$, así que $1 - A$ y
+  $1 + A$ son sobreyectivos. Junto con $\langle Ax, y\rangle + \langle x, Ay\rangle = 0$,
+  eso obliga a que $(iA)^\dagger = iA$.
+
+Así el teorema de Stone queda completo: los hamiltonianos autoadjuntos y las evoluciones
+unitarias se determinan mutuamente. Los resultados son de manual; la formalización es
+nuestra.
 
 ## Dos partículas idénticas
 

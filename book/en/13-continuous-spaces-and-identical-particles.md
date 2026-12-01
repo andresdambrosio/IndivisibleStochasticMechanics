@@ -108,9 +108,14 @@ and $iH$. A product rule shows that $\tfrac{d}{dt}V(t)U(t)x = 0$, so $V(t)U(t) =
 likewise $U(t)V(t) = 1$. An invertible operator whose inverse is also a contraction
 preserves norms, so each $U(t)$ is unitary.
 
-The results are textbook; the formalization is ours. Still missing is the converse of
-Stone's theorem in full (we only show that the generator of a unitary group is
-skew-symmetric, not that it is skew-adjoint).
+- **the converse of Stone's theorem**: the generator of a C₀ semigroup of unitaries is
+  $-iH$ with $H$ self-adjoint (`StronglyContSemigroup.exists_isSelfAdjoint_of_unitary`).
+  The adjoints $U(t)^*$ form another C₀ semigroup whose generator is $-A$, so both
+  $1 - A$ and $1 + A$ are onto. Together with $\langle Ax, y\rangle + \langle x, Ay\rangle = 0$
+  this forces $(iA)^\dagger = iA$.
+
+So Stone's theorem is complete: self-adjoint Hamiltonians and unitary time evolutions
+determine each other. The results are textbook; the formalization is ours.
 
 ## Two identical particles
 

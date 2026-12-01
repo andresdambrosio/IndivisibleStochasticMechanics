@@ -215,7 +215,7 @@ contributions, by Andrés D'Ambrosio, are these:
   spaces; the stochasticity of the two-boson and two-fermion processes, and of the $N$-fermion
   Slater and $N$-boson permanent processes; the basics of C₀
   semigroups, both halves of Hille–Yosida for contractions, and Stone's theorem
-  (self-adjoint operators generate unitary semigroups) in `ForMathlib/`. The kernel
+  in both directions in `ForMathlib/`. The kernel
   formalism is Mathlib's, the configuration-space view of identical particles is Leinaas and
   Myrheim's, and the amplitudes are textbook.
 - **The exposition:** the course itself, its organization, its exercises and its
