@@ -2,6 +2,7 @@ module
 
 public import IndivisibleStochasticMechanics.Stochastic.Basic
 public import IndivisibleStochasticMechanics.Stochastic.Indivisible
+public import IndivisibleStochasticMechanics.Stochastic.Kernel
 public import IndivisibleStochasticMechanics.Stochastic.ApproxDivision
 public import IndivisibleStochasticMechanics.Stochastic.Unistochastic
 public import IndivisibleStochasticMechanics.Quantum.UnitaryProcess
@@ -27,4 +28,5 @@ public import IndivisibleStochasticMechanics.ForMathlib.Matrix.Stochastic
 public import IndivisibleStochasticMechanics.ForMathlib.Matrix.PosSemidef
 public import IndivisibleStochasticMechanics.Quantum.Composite
 public import IndivisibleStochasticMechanics.Quantum.Bell
+public import IndivisibleStochasticMechanics.Quantum.IdenticalParticles
 public import IndivisibleStochasticMechanics.Examples.BellPair

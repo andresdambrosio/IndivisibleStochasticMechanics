@@ -166,12 +166,19 @@ each item is in parentheses.
 
 ### II.3 Infinite dimensions, physics
 
-- [ ] Continuous configuration spaces (ℝ, ℝ³) using Mathlib's measure theory and
-      Markov kernels (`ProbabilityTheory.Kernel`)
+- [x] Continuous configuration spaces (ℝ, ℝ³) using Mathlib's measure theory and
+      Markov kernels (`ProbabilityTheory.Kernel`): `KernelProcess`, division events, and
+      the theorem that on finite spaces they agree with the matrix definitions
+      (`Stochastic/Kernel.lean`, book ch. 13)
+- [ ] The Born representation `Γ = |Θ|²` on continuous spaces (needs II.2)
 - [ ] Where does the Schrödinger equation come from? The stochastic counterpart of the
       Hamiltonian, i.e. what principle selects `Γ(t)`
-- [ ] Worked systems: harmonic oscillator, hydrogen atom, spin-½
-- [ ] Identical particles: bosons and fermions as configuration-space structure
+- [x] Worked system: spin-½ in a field (the qubit, `Examples/Qubit.lean`, `H = σₓ`)
+- [ ] Worked systems: harmonic oscillator, hydrogen atom (need II.2)
+- [x] Identical particles, two of them: unordered pairs as configurations, and the
+      two-boson and two-fermion processes are stochastic (`Quantum/IdenticalParticles.lean`,
+      book ch. 13)
+- [ ] Identical particles, `N` of them; why only bosons and fermions
 - [x] Bell, CHSH and the Tsirelson bound, formally verified
 
 ## Stage III: Extend the theory (open research)

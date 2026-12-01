@@ -132,6 +132,14 @@
   breaking*, Sci. Rep. 3, 2361 (2013), [arXiv:1208.4049](https://arxiv.org/abs/1208.4049).
   Chiral quantum walks: edge phases, gauge freedom and loop invariants.
 
+## Identical particles
+
+- **[Leinaas and Myrheim, 1977]** J. M. Leinaas and J. Myrheim, *On the theory of identical
+  particles*, Nuovo Cimento B 37, 1 (1977),
+  [doi:10.1007/BF02727953](https://doi.org/10.1007/BF02727953). Identical particles as a
+  configuration space of unordered tuples; only bosons and fermions in three dimensions
+  (chapter 13).
+
 ## Lean and Mathlib
 
 - L. de Moura and S. Ullrich, *The Lean 4 Theorem Prover and Programming Language*, CADE-28,
@@ -146,7 +154,7 @@
 The physical ideas in this book belong to the authors cited above. The project's own
 contributions, by Andrés D'Ambrosio, are these:
 
-- **The Lean 4 formalization** of all the results of chapters 3 to 12, with
+- **The Lean 4 formalization** of all the results of chapters 3 to 13, with
   computer-checked proofs. The interpretive choices we made when formalizing are in
   [`TRUSTED.md`](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/TRUSTED.md).
 - **Concrete constructions:** the unitary dilation with environment `Option n`
@@ -192,5 +200,10 @@ contributions, by Andrés D'Ambrosio, are these:
   by the interference matrix, which is the $\mathrm{qCor}$ of [Barandes, Hasan and Kagan,
   2025]. The general measurement theory itself (Kraus, Naimark, Lüders, Wigner) is
   standard; we only formalize it.
+- **Continuous spaces and identical particles, first steps** (chapter 13): kernel
+  processes and the proof that their division events agree with the matrix ones on finite
+  spaces; the stochasticity of the two-boson and two-fermion processes. The kernel
+  formalism is Mathlib's, the configuration-space view of identical particles is Leinaas and
+  Myrheim's, and the amplitudes are textbook.
 - **The exposition:** the course itself, its organization, its exercises and its
   discussions.

@@ -26,7 +26,7 @@
 
 # Parte IV: Más allá
 
-- [Espacios de configuraciones continuos]()
+- [Espacios de configuraciones continuos y partículas idénticas](13-continuous-spaces-and-identical-particles.md)
 - [Hacia la relatividad y los campos]()
 - [Problemas abiertos]()
 

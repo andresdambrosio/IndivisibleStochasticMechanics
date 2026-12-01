@@ -1,0 +1,102 @@
+# 13. Continuous configuration spaces and identical particles
+
+> Code: `IndivisibleStochasticMechanics/Stochastic/Kernel.lean` and
+> `IndivisibleStochasticMechanics/Quantum/IdenticalParticles.lean`
+
+Up to now every configuration space has been finite. Real particles live in $\mathbb R^3$, and
+real particles of the same kind cannot be told apart. This chapter takes the first step in
+each direction: what a generalized stochastic process is when configurations form a
+continuum, and what changes when two particles are identical.
+
+## Processes on a continuum
+
+When there are infinitely many configurations, a transition matrix $\Gamma_{ij}$ no longer
+makes sense: the probability of landing on one exact point is usually zero. The right object
+is a **Markov kernel**. For each starting configuration $x$, $\Gamma(t)(x)$ is a probability
+measure, and $\Gamma(t)(x)(A)$ is the probability of being in the region $A$ at time $t$ given
+$x$ at time $0$. Matrix multiplication becomes composition of kernels:
+
+$$(\Delta \circ \Gamma)(x)(A) = \int \Delta(y)(A)\; \Gamma(x)(dy).$$
+
+Mathlib has all of this (`ProbabilityTheory.Kernel`, with composition `∘ₖ`). Barandes'
+definitions ([Barandes, 2023a](https://arxiv.org/abs/2302.10778)) then carry over word for
+word:
+
+- a **kernel process** (`ISM.KernelProcess`) is a family of Markov kernels $\Gamma(t)$ for
+  $t \ge 0$ with $\Gamma(0) = \mathrm{id}$;
+- $t'$ is a **division event** if $\Gamma(t) = \Delta(t) \circ \Gamma(t')$ for some Markov
+  kernels $\Delta(t)$, for all $t \ge t'$.
+
+Is this the right generalization? A test: on a finite space it should say nothing new. Every
+finite process $P$ gives a kernel process `P.toKernel`, whose kernel puts mass $\Gamma_{ij}$
+on the point $i$ when starting from $j$.
+
+**Theorem** (`ISM.GenStochasticProcess.isDivisionEvent_toKernel_iff`). *On a finite space, $t'$
+is a division event of the kernel process exactly when it is one of the matrix process.*
+
+The proof is a dictionary. On a finite space, composing kernels is multiplying their
+matrices, $(\eta \circ \kappa)(j)(\{i\}) = \sum_k \eta(k)(\{i\})\,\kappa(j)(\{k\})$, and Markov
+kernels correspond to stochastic matrices. So everything proved for finite processes, the
+indivisibility of the qubit for instance, holds unchanged for their kernel versions.
+
+The simplest continuous example is uniform motion on the line: $x \mapsto x + vt$, a
+deterministic kernel. It is divisible, with $\Delta(t)$ the translation by $v(t - t')$
+(`ISM.KernelProcess.translation_isDivisible`).
+
+What is still missing on a continuum is the quantum side: writing $\Gamma(t)$ as $|\Theta(t)|^2$
+with $\Theta(t)$ an integral kernel, the continuous Born representation. That needs unitary
+operators on $L^2(\mathbb R^3)$ and their generators, which Mathlib does not have yet (Stage II.2
+of the roadmap).
+
+## Two identical particles
+
+Two particles hop on the sites $n$. If they are distinguishable, a configuration is an
+ordered pair $(i, j)$. If they are **identical**, there is no fact about which one is where:
+a configuration is an *unordered* pair $\{i, j\}$. This configuration-space view of identical
+particles is due to Leinaas and Myrheim ([Leinaas and Myrheim, 1977]). It fits Barandes'
+framework well, because there a system is nothing but its configurations and their
+transition probabilities. In Lean, unordered pairs are Mathlib's `Sym2 n`.
+
+- **Bosons:** any unordered pair, including $\{i, i\}$ (both on the same site).
+- **Fermions:** only pairs of *distinct* sites (`ISM.FermiConfig`).
+
+Let each particle alone evolve by a unitary $U$. Textbook quantum mechanics gives the
+two-particle amplitude from $\{k, l\}$ to $\{i, j\}$ as the symmetrized or antisymmetrized
+product,
+
+$$U_{ik}U_{jl} + U_{il}U_{jk} \quad\text{(bosons, a permanent)},\qquad
+U_{ik}U_{jl} - U_{il}U_{jk} \quad\text{(fermions, a determinant)}.$$
+
+For fermions with $i = j$ the determinant vanishes: two fermions are never on the same site.
+That is **Pauli exclusion**, and it is why the fermionic configuration space can leave out the
+diagonal. We take the squared modulus as the transition probability (for bosons, divided by
+$2$ for each doubly occupied pair: `ISM.boseWeight`).
+
+**Theorem** (`ISM.fermiMatrix_mem_colStochastic`, `ISM.boseMatrix_mem_colStochastic`). *For
+any unitary $U$, these transition probabilities form a stochastic matrix.*
+
+*Proof.* Expand the square and use the orthonormality of the columns of $U$:
+
+$$\sum_{i,j} \big|U_{ik}U_{jl} \pm U_{il}U_{jk}\big|^2 = 2 \pm 2\,\delta_{kl}.$$
+
+Each unordered pair $\{i, j\}$ with $i \ne j$ appears twice in the sum over ordered pairs. For
+fermions ($k \ne l$) the sum over unordered pairs is therefore $2/2 = 1$. For bosons the
+factors $1/2$ for doubly occupied pairs make the count come out to $1$ as well. $\blacksquare$
+
+With $U(0) = 1$ these matrices start at the identity, so a one-particle unitary family gives
+a two-boson and a two-fermion generalized stochastic process (`ISM.boseProcess`,
+`ISM.fermiProcess`). Indistinguishability is not an extra postulate on top of the
+stochastic picture; it is a choice of configuration space.
+
+The formulas are textbook quantum mechanics restricted to two particles. The stochastic
+reading and the formalization are ours.
+
+## What is still missing
+
+- **$N$ identical particles.** Configurations are multisets of $N$ sites; amplitudes are
+  $N \times N$ permanents and determinants.
+- **Why only bosons and fermions?** In three dimensions the configuration space of identical
+  particles allows only these two (Leinaas and Myrheim); in two dimensions anyons appear.
+  Here the two sign choices are put in by hand.
+- **The continuous Born representation** and the systems that need it: the harmonic
+  oscillator and the hydrogen atom.

@@ -50,7 +50,7 @@ Chapters marked ✅ match code that is already verified. Chapters marked 🚧 ar
 
 **Part IV: Beyond** 🚧
 
-13. 🚧 Continuous configuration spaces
+13. 🚧 [Continuous configuration spaces and identical particles](13-continuous-spaces-and-identical-particles.md) (first steps)
 14. 🚧 Towards relativity and fields
 15. 🚧 Open problems
 

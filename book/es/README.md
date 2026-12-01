@@ -51,7 +51,7 @@ planes.
 
 **Parte IV: Más allá** 🚧
 
-13. 🚧 Espacios de configuraciones continuos
+13. 🚧 [Espacios de configuraciones continuos y partículas idénticas](13-continuous-spaces-and-identical-particles.md) (primeros pasos)
 14. 🚧 Hacia la relatividad y los campos
 15. 🚧 Problemas abiertos
 

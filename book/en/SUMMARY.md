@@ -26,7 +26,7 @@
 
 # Part IV: Beyond
 
-- [Continuous configuration spaces]()
+- [Continuous configuration spaces and identical particles](13-continuous-spaces-and-identical-particles.md)
 - [Towards relativity and fields]()
 - [Open problems]()
 

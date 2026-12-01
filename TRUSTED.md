@@ -117,6 +117,22 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.twoMeasurements` | evolve by `U`, measure with `M₁`, evolve by `W`, measure with `M₂`; each pointer is frozen outside its measurement | Wigner (1963) | **Interpretive choice:** instantaneous measurements | ⏳ |
 | `ISM.readyProb` | transition probabilities of system ⊗ pointer from `(j, e₀)` | — | only the ready-pointer columns, as in an experiment | ⏳ |
 | `ISM.prodRecord` | the joint record `∏ᵣ φ r k (e r)` stored by `M` independent environment fragments | Joos–Zeh (1985) | fragments record independently | ⏳ |
+| `ISM.KernelProcess` | a generalized stochastic process on a measurable configuration space: Markov kernels `Γ t` for `t ≥ 0`, `Γ 0 = id` | arXiv:2302.10778 | continuous analogue of `GenStochasticProcess`; `Γ t x` is the law at time `t` given `x` at `0` | ⏳ |
+| `ISM.KernelProcess.IsDivisionEvent` | `Γ t = Δ t ∘ₖ Γ t'` with Markov `Δ t`, for all `t ≥ t'` | arXiv:2302.10778 | same interpretive choice as the finite version | ⏳ |
+| `ISM.KernelProcess.IsDivisible` | every `t' ≥ 0` is a division event | arXiv:2302.10778 | | ⏳ |
+| `ISM.KernelProcess.IsIndivisible` | not divisible | arXiv:2302.10778 | | ⏳ |
+| `ISM.matrixKernel` | the kernel of a matrix on a finite space: from `j`, weight `A i j` on `i` | — | bridge; meaningful for nonnegative `A` | ⏳ |
+| `ISM.kernelMatrix` | the matrix `κ j {i}` of a kernel on a finite space | — | bridge | ⏳ |
+| `ISM.GenStochasticProcess.toKernel` | a finite process as a kernel process | — | | ⏳ |
+| `ISM.KernelProcess.translation` | uniform motion `x ↦ x + v t` on `ℝ` | standard | deterministic example | ⏳ |
+| `ISM.FermiConfig` | configurations of two identical fermions: unordered pairs of distinct sites | Leinaas–Myrheim (1977) | **Interpretive choice:** labels are not part of the configuration | ⏳ |
+| `ISM.fermiWeight` | `\|Uᵢₖ Uⱼₗ − Uᵢₗ Uⱼₖ\|²` | standard (Slater determinant) | | ⏳ |
+| `ISM.fermiMatrix` | two-fermion transition probabilities `{k, l} → {i, j}` | standard | | ⏳ |
+| `ISM.sym2DiagEquiv` | auxiliary: sites ≃ doubly occupied pairs | — | auxiliary | ⏳ |
+| `ISM.boseWeight` | `\|Uᵢₖ Uⱼₗ + Uᵢₗ Uⱼₖ\|² / ((1 + δᵢⱼ)(1 + δₖₗ))` | standard (permanent) | normalization of doubly occupied sites | ⏳ |
+| `ISM.boseMatrix` | two-boson transition probabilities on `Sym2 n` | standard | | ⏳ |
+| `ISM.fermiProcess` | the two-fermion process of a one-particle unitary family | — (this project) | | ⏳ |
+| `ISM.boseProcess` | the two-boson process of a one-particle unitary family | — (this project) | | ⏳ |
 
 ## Main theorems
 
@@ -212,6 +228,10 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.IsIdealMeasurement.isDivisionTime` | **an ideal measurement in any basis creates a division event** for system ⊗ pointer | arXiv:2302.10778 (claim); proof ours | extends `measuredAt_isDivisionEvent` (`V = 1`, system alone) | ⏳ |
 | `ISM.GenStochasticProcess.recordedAt_divisionDefect_le_pow` | **accumulating records:** `M` fragments with overlaps `≤ ε` give division defect `≤ (N − 1) εᴹ / 2` | Joos–Zeh (1985) for the overlap product; bound ours | | ⏳ |
 | `ISM.GenStochasticProcess.ofUnitary_divisionDefect_le_of_interference` | small interference (`∑ᵢ \|Iᵢⱼ\| ≤ 2δ` for all `t ≥ t'`, `j`) gives division defect `≤ δ` | — (this project) | the interference matrix is `qCor` of arXiv:2512.18105, eq. 20 | ⏳ |
+| `ISM.GenStochasticProcess.isDivisionEvent_toKernel_iff` | **on a finite space, kernel division events are matrix division events** | — (this project) | justifies the kernel definitions | ⏳ |
+| `ISM.KernelProcess.translation_isDivisible` | uniform motion on `ℝ` is divisible | — | | ⏳ |
+| `ISM.fermiMatrix_mem_colStochastic` | the two-fermion matrix of a unitary is stochastic | — (this project) | | ⏳ |
+| `ISM.boseMatrix_mem_colStochastic` | the two-boson matrix of a unitary is stochastic | — (this project) | | ⏳ |
 
 ## References
 
@@ -237,3 +257,4 @@ exists, and that it says what we cite it for).
 | Barandes, Hasan, Kagan, *The CHSH Game, Tsirelson's Bound, and Causal Locality*, Phys. Rev. A 114, 022208 (2026), arXiv:2512.18105 (qCor, eq. 20) | code, book | ⏳ |
 | Benatti, Chruściński, Nichele, *Quantum versus classical P-divisibility*, Phys. Rev. A 110, 052212 (2024), arXiv:2405.05794 | code, book | ⏳ |
 | arXiv:2602.01043, 2603.27369, 2608.04354, 2601.18720 (Calvo); Horsocrates (Rocq) | ROADMAP (2602.01043 also code, book) | ⏳ |
+| Leinaas, Myrheim, *On the theory of identical particles*, Nuovo Cimento B 37, 1 (1977) | code, book | ⏳ |

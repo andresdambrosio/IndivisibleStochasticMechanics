@@ -134,6 +134,14 @@
   Caminatas cuánticas quirales: fases en las aristas, libertad de gauge e invariantes de
   lazo.
 
+## Partículas idénticas
+
+- **[Leinaas y Myrheim, 1977]** J. M. Leinaas y J. Myrheim, *On the theory of identical
+  particles*, Nuovo Cimento B 37, 1 (1977),
+  [doi:10.1007/BF02727953](https://doi.org/10.1007/BF02727953). Las partículas idénticas
+  como un espacio de configuraciones de tuplas no ordenadas; en tres dimensiones, solo
+  bosones y fermiones (capítulo 13).
+
 ## Lean y Mathlib
 
 - L. de Moura y S. Ullrich, *The Lean 4 Theorem Prover and Programming Language*, CADE-28,
@@ -148,7 +156,7 @@
 Las ideas físicas de este libro son de los autores citados arriba. Los aportes propios del
 proyecto, de Andrés D'Ambrosio, son estos:
 
-- **La formalización en Lean 4** de todos los resultados de los capítulos 3 a 12, con
+- **La formalización en Lean 4** de todos los resultados de los capítulos 3 a 13, con
   demostraciones verificadas por computadora. Las decisiones de interpretación que tomamos
   al formalizar están en [`TRUSTED.md`](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/TRUSTED.md).
 - **Construcciones concretas:** la dilatación unitaria con entorno `Option n` (capítulo 8),
@@ -196,4 +204,9 @@ proyecto, de Andrés D'Ambrosio, son estos:
   defecto de división por la matriz de interferencia, que es la $\mathrm{qCor}$ de
   [Barandes, Hasan y Kagan, 2025]. La teoría general de la medición (Kraus, Naimark,
   Lüders, Wigner) es estándar; solo la formalizamos.
+- **Espacios continuos y partículas idénticas, primeros pasos** (capítulo 13): los procesos
+  con núcleos y la demostración de que sus eventos de división coinciden con los matriciales
+  en espacios finitos; la estocasticidad de los procesos de dos bosones y de dos fermiones.
+  El formalismo de núcleos es de Mathlib, la visión de las partículas idénticas desde el
+  espacio de configuraciones es de Leinaas y Myrheim, y las amplitudes son de manual.
 - **La exposición:** el curso en sí, su organización, sus ejercicios y sus discusiones.
