@@ -202,6 +202,26 @@ pairs of permutations that agree on $p$. Each configuration $q$ appears as
 $N!/|\mathrm{Stab}\,q|$ ordered tuples (orbit–stabilizer), and dividing gives
 $\sum_q P(q \leftarrow p) = 1$. $\blacksquare$
 
+## Towards the spectral theorem: the Cayley transform
+
+> Code: `IndivisibleStochasticMechanics/ForMathlib/Analysis/Cayley.lean`
+
+The spectral theorem for an unbounded self-adjoint $H$ is what the harmonic oscillator and the
+hydrogen atom need in position space. Mathlib has it only for bounded normal operators, as a
+continuous functional calculus. We follow von Neumann's route [von Neumann, 1930], which reduces
+the unbounded case to a unitary one through the **Cayley transform**
+
+$$U = (H - i)(H + i)^{-1} = 1 - 2(1 - iH)^{-1},$$
+
+the analogue of the Möbius map $x \mapsto (x - i)/(x + i)$ from the real line to the unit circle.
+For $x$ in the domain, $\|(1 + iH)x\| = \|(1 - iH)x\|$ because $\langle x, Hx\rangle$ is real, so $U$
+is an isometry; it is onto because $1 + iH$ is, so it is unitary
+(`IsSelfAdjoint.cayley_mem_unitary`). The point $1$, the image of $\infty$, is not an eigenvalue
+(`IsSelfAdjoint.eq_zero_of_cayley_apply_eq`), the domain of $H$ is the range of $1 - U$, and
+$H(1 - U)y = i(1 + U)y$ (`IsSelfAdjoint.cayley_inverse`): $U$ determines $H$. The next steps,
+still to do, are the functional calculus $f(H) = g(U)$ for $f \in C_0(\mathbb R)$ and the spectral
+measures.
+
 ## Density operators in infinite dimensions
 
 > Code: `IndivisibleStochasticMechanics/ForMathlib/Analysis/DensityOperator.lean`

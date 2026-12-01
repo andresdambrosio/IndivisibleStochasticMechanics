@@ -29,6 +29,7 @@ public import IndivisibleStochasticMechanics.ForMathlib.Matrix.PosSemidef
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.StronglyContSemigroup
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.HilleYosida
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.Stone
+public import IndivisibleStochasticMechanics.ForMathlib.Analysis.Cayley
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.DensityOperator
 public import IndivisibleStochasticMechanics.Quantum.Composite
 public import IndivisibleStochasticMechanics.Quantum.Bell

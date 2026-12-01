@@ -159,7 +159,14 @@ each item is in parentheses.
       distribution equals rotate-then-read, Tsirelson holds, and the Bell pair reaches `2√2`
 
 ### II.2 Infrastructure for infinite dimensions (in `ForMathlib/`, to be upstreamed)
-- [ ] Spectral measures; the spectral theorem for unbounded self-adjoint operators
+- [ ] Spectral measures; the spectral theorem for unbounded self-adjoint operators, following
+      von Neumann's Cayley-transform proof:
+  - [x] A. the Cayley transform `U = (H - i)(H + i)⁻¹` is unitary, `1` is not an eigenvalue,
+        and `U` determines `H` (`ForMathlib/Analysis/Cayley.lean`)
+  - [ ] B. the functional calculus `f(H)` for `f ∈ C₀(ℝ)`, through Mathlib's continuous
+        functional calculus for `U`
+  - [ ] C. spectral measures `μₓ` with `∫ f dμₓ = ⟪x, f(H) x⟫` (Riesz–Markov–Kakutani)
+  - [ ] D. bounded Borel functional calculus; `e^{-itH}` is Stone's group
 - [x] Stone's theorem, hard half: a self-adjoint `H` generates unitaries `U t = exp(−itH)`
       with generator `−iH` (`ForMathlib/Analysis/Stone`,
       `StronglyContSemigroup.exists_unitary_of_isSelfAdjoint`), via Hille–Yosida

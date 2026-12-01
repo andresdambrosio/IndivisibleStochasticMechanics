@@ -181,6 +181,8 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.polarW` | the isometry `|T| x ↦ T x` on `absRange T` | standard | extended by continuity | ⏳ |
 | `ContinuousLinearMap.polarV` | the partial isometry of the polar decomposition `T = V |T|` | standard (e.g. Reed–Simon I, §VI.4) | zero on the orthogonal complement of `absRange T` | ⏳ |
 | `ContinuousLinearMap.traceNorm` | the trace norm `‖T‖₁ = tr |T|` | standard (Reed–Simon I, §VI.6) | real-valued; meaningful for trace-class `T` | ⏳ |
+| `IsSelfAdjoint.cayleyR` | `(1 - i H)⁻¹` for self-adjoint `H` | standard | via `resolventSA` | ⏳ |
+| `IsSelfAdjoint.cayley` | the Cayley transform `U = (H - i)(H + i)⁻¹ = 1 - 2 (1 - i H)⁻¹` | von Neumann (1930) | | ⏳ |
 
 ## Main theorems
 
@@ -317,6 +319,10 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.mul_mem_traceClass` | trace class is a left ideal: `A T` trace class with `‖A T‖₁ ≤ ‖A‖ ‖T‖₁` | standard | | ⏳ |
 | `ContinuousLinearMap.norm_trace_mul_le` | `|tr (A T)| ≤ ‖A‖ ‖T‖₁` | standard | | ⏳ |
 | `ContinuousLinearMap.IsDensityOperator.norm_trace_mul_le` | expectation values: `|tr (A ρ)| ≤ ‖A‖` for a density operator `ρ` | von Neumann (1932) | | ⏳ |
+| `IsSelfAdjoint.cayley_mem_unitary` | the Cayley transform of a self-adjoint operator is unitary | von Neumann (1930) | | ⏳ |
+| `IsSelfAdjoint.eq_zero_of_cayley_apply_eq` | `1` is not an eigenvalue of the Cayley transform | von Neumann (1930) | | ⏳ |
+| `IsSelfAdjoint.cayley_inverse` | `H ((1 - U) y) = i (1 + U) y` | von Neumann (1930) | `U` determines `H` | ⏳ |
+| `IsSelfAdjoint.exists_eq_sub_cayley` | the domain of `H` is the range of `1 - U` | von Neumann (1930) | | ⏳ |
 
 ## References
 

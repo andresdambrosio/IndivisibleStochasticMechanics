@@ -37,6 +37,9 @@
 - M. Born, *Zur Quantenmechanik der Stoßvorgänge*, Z. Phys. 37, 863 (1926),
   [doi:10.1007/BF01397477](https://doi.org/10.1007/BF01397477). The Born rule.
 - P. A. M. Dirac, *The Principles of Quantum Mechanics* (Oxford, 1930).
+- **[von Neumann, 1930]** J. von Neumann, *Allgemeine Eigenwerttheorie Hermitescher
+  Funktionaloperatoren*, Math. Ann. 102, 49 (1930). The spectral theorem for unbounded
+  self-adjoint operators, through the Cayley transform.
 - J. von Neumann, *Mathematische Grundlagen der Quantenmechanik* (Springer, 1932). English
   edition: *Mathematical Foundations of Quantum Mechanics* (Princeton, 1955; new edition
   2018), [doi:10.1515/9781400889921](https://doi.org/10.1515/9781400889921). The ideal

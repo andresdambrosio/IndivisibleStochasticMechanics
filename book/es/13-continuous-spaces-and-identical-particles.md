@@ -214,6 +214,27 @@ cuenta los pares de permutaciones que coinciden sobre $p$. Cada configuración $
 $N!/|\mathrm{Stab}\,q|$ tuplas ordenadas (órbita–estabilizador), y dividiendo queda
 $\sum_q P(q \leftarrow p) = 1$. $\blacksquare$
 
+## Hacia el teorema espectral: la transformada de Cayley
+
+> Código: `IndivisibleStochasticMechanics/ForMathlib/Analysis/Cayley.lean`
+
+El teorema espectral para un $H$ autoadjunto no acotado es lo que necesitan el oscilador
+armónico y el átomo de hidrógeno en el espacio de posiciones. Mathlib lo tiene solo para
+operadores normales acotados, como un cálculo funcional continuo. Seguimos el camino de von
+Neumann [von Neumann, 1930], que reduce el caso no acotado a uno unitario mediante la
+**transformada de Cayley**
+
+$$U = (H - i)(H + i)^{-1} = 1 - 2(1 - iH)^{-1},$$
+
+el análogo de la transformación de Möbius $x \mapsto (x - i)/(x + i)$ de la recta real al
+círculo unidad. Para $x$ en el dominio, $\|(1 + iH)x\| = \|(1 - iH)x\|$ porque
+$\langle x, Hx\rangle$ es real, así que $U$ es una isometría; es sobreyectiva porque $1 + iH$ lo
+es, así que es unitaria (`IsSelfAdjoint.cayley_mem_unitary`). El punto $1$, la imagen de
+$\infty$, no es autovalor (`IsSelfAdjoint.eq_zero_of_cayley_apply_eq`), el dominio de $H$ es el
+rango de $1 - U$, y $H(1 - U)y = i(1 + U)y$ (`IsSelfAdjoint.cayley_inverse`): $U$ determina a $H$.
+Los pasos que siguen, todavía por hacer, son el cálculo funcional $f(H) = g(U)$ para
+$f \in C_0(\mathbb R)$ y las medidas espectrales.
+
 ## Operadores densidad en dimensión infinita
 
 > Código: `IndivisibleStochasticMechanics/ForMathlib/Analysis/DensityOperator.lean`
