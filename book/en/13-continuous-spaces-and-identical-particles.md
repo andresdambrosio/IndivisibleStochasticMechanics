@@ -424,15 +424,47 @@ $e^{-iTH} = -1$, since $e^{-i\pi(2n+1)} = -1$ (`ISM.oscillator_period`). The glo
 of $|\langle e_i, U e_j\rangle|^2$, so in **every** countable configuration basis the oscillator's
 process is periodic, $\Gamma(t + T) = \Gamma(t)$, and $\Gamma(T)$ is the identity
 (`ISM.oscillator_bornKernel_periodic`, `ISM.oscillator_bornKernel_period`). These two
-observations are elementary consequences of the spectrum, added here. The position
-representation, with Hermite functions on $L^2(\mathbb R)$, needs the continuum Born
-representation and remains open.
+observations are elementary consequences of the spectrum, added here.
+
+### The oscillator in the position representation
+
+> Code: `IndivisibleStochasticMechanics/Examples/OscillatorPosition.lean`,
+> `IndivisibleStochasticMechanics/ForMathlib/Analysis/HermiteBasis.lean`
+
+In position space the configurations are the points $x \in \mathbb R$ and the Hilbert space is
+$L^2(\mathbb R)$. We measure lengths in units of the oscillator length $\sqrt{\hbar/m\omega}$.
+The construction above needs only a Hilbert basis, and the **Hermite functions** are one.
+We obtain them by Gram–Schmidt from $x^n e^{-x^2/2}$ (`hermiteBasis`). Their completeness is
+classical (see e.g. Reed and Simon, vol. I, ch. V); the formal proof follows the usual
+argument. Suppose $F \in L^2$ is orthogonal to every $x^n e^{-x^2/2}$. Expand $e^{ixt}$ in its
+power series; the bound $e^{-x^2/2 + |t||x|}|F(x)|$ is integrable, so the series can be
+integrated term by term, and the Fourier transform of $e^{-x^2/2}F$ vanishes. Fourier
+uniqueness then gives $F = 0$ (`ae_eq_zero_of_moments`). We deduce Fourier uniqueness from
+Mathlib's uniqueness of characteristic functions of finite measures, applied to the positive
+and negative parts. The first $n+1$ Hermite functions span exactly the functions
+$p(x)e^{-x^2/2}$ with $\deg p \le n$ (`span_hermiteBasis_Iic`). So there is a self-adjoint $H$ on
+$L^2(\mathbb R)$ with $H h_n = \omega(n+\tfrac12) h_n$ (`ISM.exists_oscillator_position`).
+
+With the localized Born kernels of the previous section, the oscillator gets a genuine
+stochastic process on the continuum. For every continuous family of unit states $\varphi_y$,
+$\Gamma(t)(A \mid y) = \int_A |(e^{-itH}\varphi_y)(x)|^2\,dx$ is a Markov kernel at every time
+(`ISM.isMarkovKernel_oscillator_localBornKernel`). It is periodic with the classical period,
+$\Gamma(t + 2\pi/\omega) = \Gamma(t)$, because a global sign does not change Born probabilities
+(`ISM.localBornKernel_neg`, `ISM.oscillator_localBornKernel_periodic`). Unlike the countable
+case, after one period the process is back at $\Gamma(0)$, which is *not* the identity
+(`ISM.oscillator_localBornKernel_period`): it returns to the initial spread of the localized
+states, never to exact positions. These continuum statements are original to this project.
+
+One step is still open: proving that this $H$ *is* the differential operator
+$-\tfrac12 \tfrac{d^2}{dx^2} + \tfrac12 x^2$, i.e. that the Hermite functions are its
+eigenfunctions. Here $H$ is defined by its spectrum.
 
 ## What is still missing
 
 - **Why only bosons and fermions?** In three dimensions the configuration space of identical
   particles allows only these two (Leinaas and Myrheim); in two dimensions anyons appear.
   Here the two sign choices are put in by hand.
-- **The Born representation on a continuum** and the systems that need it in position
-  space: the oscillator in the position representation and the hydrogen atom. The oscillator
-  in the number representation is done above.
+- **The sharp continuum limit**: whether the localized Born kernels have a limit as the
+  states $\varphi_y$ concentrate at $y$, for physical Hamiltonians.
+- **Differential operators**: that the oscillator's $H$ is $-\tfrac12 \tfrac{d^2}{dx^2} +
+  \tfrac12 x^2$, and the hydrogen atom, which needs the Kato–Rellich theorem.

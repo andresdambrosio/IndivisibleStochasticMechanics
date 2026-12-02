@@ -440,15 +440,49 @@ $e^{-iTH} = -1$, porque $e^{-i\pi(2n+1)} = -1$ (`ISM.oscillator_period`). El sig
 desaparece en $|\langle e_i, U e_j\rangle|^2$, así que en **toda** base de configuraciones numerable
 el proceso del oscilador es periódico, $\Gamma(t + T) = \Gamma(t)$, y $\Gamma(T)$ es la identidad
 (`ISM.oscillator_bornKernel_periodic`, `ISM.oscillator_bornKernel_period`). Estas dos
-observaciones son consecuencias elementales del espectro, agregadas acá. La representación de
-posiciones, con funciones de Hermite en $L^2(\mathbb R)$, necesita la representación de Born en
-el continuo y sigue abierta.
+observaciones son consecuencias elementales del espectro, agregadas acá.
+
+### El oscilador en la representación de posiciones
+
+> Código: `IndivisibleStochasticMechanics/Examples/OscillatorPosition.lean`,
+> `IndivisibleStochasticMechanics/ForMathlib/Analysis/HermiteBasis.lean`
+
+En el espacio de posiciones las configuraciones son los puntos $x \in \mathbb R$ y el espacio de
+Hilbert es $L^2(\mathbb R)$. Medimos longitudes en unidades de la longitud del oscilador
+$\sqrt{\hbar/m\omega}$. La construcción de arriba solo necesita una base de Hilbert, y las
+**funciones de Hermite** son una. Las obtenemos por Gram–Schmidt a partir de $x^n e^{-x^2/2}$
+(`hermiteBasis`). Su completitud es clásica (ver por ejemplo Reed y Simon, vol. I, cap. V); la
+prueba formal sigue el argumento usual. Supongamos que $F \in L^2$ es ortogonal a todas las
+$x^n e^{-x^2/2}$. Desarrollá $e^{ixt}$ en su serie de potencias; la cota
+$e^{-x^2/2 + |t||x|}|F(x)|$ es integrable, así que la serie se puede integrar término a término,
+y la transformada de Fourier de $e^{-x^2/2}F$ se anula. La unicidad de Fourier da entonces
+$F = 0$ (`ae_eq_zero_of_moments`). Deducimos la unicidad de Fourier de la unicidad de las
+funciones características de medidas finitas de Mathlib, aplicada a las partes positiva y
+negativa. Las primeras $n+1$ funciones de Hermite generan exactamente las funciones
+$p(x)e^{-x^2/2}$ con $\deg p \le n$ (`span_hermiteBasis_Iic`). Entonces hay un $H$ autoadjunto en
+$L^2(\mathbb R)$ con $H h_n = \omega(n+\tfrac12) h_n$ (`ISM.exists_oscillator_position`).
+
+Con los núcleos de Born localizados de la sección anterior, el oscilador tiene un proceso
+estocástico genuino en el continuo. Para toda familia continua de estados unitarios $\varphi_y$,
+$\Gamma(t)(A \mid y) = \int_A |(e^{-itH}\varphi_y)(x)|^2\,dx$ es un núcleo de Markov en todo tiempo
+(`ISM.isMarkovKernel_oscillator_localBornKernel`). Es periódico con el período clásico,
+$\Gamma(t + 2\pi/\omega) = \Gamma(t)$, porque un signo global no cambia las probabilidades de Born
+(`ISM.localBornKernel_neg`, `ISM.oscillator_localBornKernel_periodic`). A diferencia del caso
+numerable, después de un período el proceso vuelve a $\Gamma(0)$, que *no* es la identidad
+(`ISM.oscillator_localBornKernel_period`): vuelve a la dispersión inicial de los estados
+localizados, nunca a posiciones exactas. Estos enunciados en el continuo son originales de
+este proyecto.
+
+Queda un paso abierto: probar que este $H$ *es* el operador diferencial
+$-\tfrac12 \tfrac{d^2}{dx^2} + \tfrac12 x^2$, es decir, que las funciones de Hermite son sus
+autofunciones. Acá $H$ está definido por su espectro.
 
 ## Lo que todavía falta
 
 - **¿Por qué solo bosones y fermiones?** En tres dimensiones, el espacio de configuraciones
   de partículas idénticas admite solo estos dos (Leinaas y Myrheim); en dos dimensiones
   aparecen los aniones. Acá las dos elecciones de signo se ponen a mano.
-- **La representación de Born en un continuo** y los sistemas que la necesitan en el
-  espacio de posiciones: el oscilador en la representación de posiciones y el átomo de
-  hidrógeno. El oscilador en la representación de números está hecho arriba.
+- **El límite nítido en el continuo**: si los núcleos de Born localizados tienen un límite
+  cuando los estados $\varphi_y$ se concentran en $y$, para hamiltonianos físicos.
+- **Operadores diferenciales**: que el $H$ del oscilador es $-\tfrac12 \tfrac{d^2}{dx^2} +
+  \tfrac12 x^2$, y el átomo de hidrógeno, que necesita el teorema de Kato–Rellich.

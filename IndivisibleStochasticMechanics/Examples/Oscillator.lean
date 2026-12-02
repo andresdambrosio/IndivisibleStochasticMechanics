@@ -26,9 +26,8 @@ For indivisible stochastic mechanics:
 
 ## Not here
 
-The position representation (`L²(ℝ)`, Hermite functions, `H = -½ d²/dx² + ½ ω² x²`) and its
-continuum Born process; the equivalence with the number representation (Stone–von Neumann);
-ladder operators.
+The position representation is in `Examples/OscillatorPosition.lean`. Not here: the
+equivalence with the number representation (Stone–von Neumann); ladder operators.
 
 ## References
 

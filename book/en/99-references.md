@@ -45,8 +45,8 @@
   2018), [doi:10.1515/9781400889921](https://doi.org/10.1515/9781400889921). The ideal
   measurement model (ch. VI).
 - M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
-  revised edition (Academic Press, 1980). The polar decomposition (§VI.4) and trace-class
-  operators (§VI.6).
+  revised edition (Academic Press, 1980). The polar decomposition (§VI.4), trace-class
+  operators (§VI.6), and the Hermite functions (ch. V).
 - I. I. Rabi, *Space Quantization in a Gyrating Magnetic Field*, Phys. Rev. 51, 652 (1937),
   [doi:10.1103/PhysRev.51.652](https://doi.org/10.1103/PhysRev.51.652). Rabi
   oscillations.

@@ -33,6 +33,7 @@ The FLT project and others follow the same pattern.
 | `C₀` functional calculus for unbounded self-adjoint operators | `Analysis/SpectralTheorem.lean` | not yet proposed; ask on Zulip first |
 | Borel functional calculus and spectral projections | `Analysis/BorelCalculus.lean` | not yet proposed; ask on Zulip first |
 | Self-adjoint operators with pure point spectrum (diagonal unitary groups) | `Analysis/PointSpectrum.lean` | not yet proposed; ask on Zulip first |
+| The Hermite basis of `L²(ℝ)` (density of `xⁿ e^{-x²/2}`, Fourier uniqueness) | `Analysis/HermiteBasis.lean` | not yet proposed; ask on Zulip first |
 
 ## What Mathlib is missing for infinite-dimensional quantum mechanics
 

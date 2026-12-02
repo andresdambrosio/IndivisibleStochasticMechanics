@@ -46,8 +46,8 @@
   2018), [doi:10.1515/9781400889921](https://doi.org/10.1515/9781400889921). El modelo de
   medición ideal (cap. VI).
 - M. Reed y B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
-  edición revisada (Academic Press, 1980). La descomposición polar (§VI.4) y los operadores de
-  clase de traza (§VI.6).
+  edición revisada (Academic Press, 1980). La descomposición polar (§VI.4), los operadores de
+  clase de traza (§VI.6) y las funciones de Hermite (cap. V).
 - I. I. Rabi, *Space Quantization in a Gyrating Magnetic Field*, Phys. Rev. 51, 652 (1937),
   [doi:10.1103/PhysRev.51.652](https://doi.org/10.1103/PhysRev.51.652). Las oscilaciones de
   Rabi.

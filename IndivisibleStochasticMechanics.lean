@@ -34,7 +34,9 @@ public import IndivisibleStochasticMechanics.ForMathlib.Analysis.SpectralTheorem
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.BorelCalculus
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.DensityOperator
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.PointSpectrum
+public import IndivisibleStochasticMechanics.ForMathlib.Analysis.HermiteBasis
 public import IndivisibleStochasticMechanics.Examples.Oscillator
+public import IndivisibleStochasticMechanics.Examples.OscillatorPosition
 public import IndivisibleStochasticMechanics.Quantum.ContinuumBorn
 public import IndivisibleStochasticMechanics.Quantum.Composite
 public import IndivisibleStochasticMechanics.Quantum.Bell

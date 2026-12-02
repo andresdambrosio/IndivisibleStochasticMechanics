@@ -233,8 +233,14 @@ each item is in parentheses.
 - [x] Worked system: the harmonic oscillator in the number representation, `H eₙ = ω (n + ½) eₙ`
       self-adjoint via a diagonal unitary group and Stone (`ISM.exists_oscillator`,
       `Examples/Oscillator.lean`); its Born process is `2π/ω`-periodic in every countable basis
-- [ ] Worked systems: the oscillator in the position representation (`L²(ℝ)`, Hermite
-      functions; needs the continuum Born representation), the hydrogen atom
+- [x] Worked system: the oscillator in the position representation: the Hermite functions are
+      a Hilbert basis of `L²(ℝ)` (`hermiteBasis`, `ForMathlib/Analysis/HermiteBasis.lean`),
+      `H hₙ = ω (n + ½) hₙ` is self-adjoint on `L²(ℝ)`, and its localized Born process on `ℝ`
+      is Markov and `2π/ω`-periodic, returning to `Γ(0) ≠ id`
+      (`Examples/OscillatorPosition.lean`)
+- [ ] Identify the oscillator's `H` with the differential operator `-½ d²/dx² + ½ x²`
+      (Hermite functions as eigenfunctions)
+- [ ] Worked system: the hydrogen atom (Kato–Rellich)
 - [x] Identical particles, two of them: unordered pairs as configurations, and the
       two-boson and two-fermion processes are stochastic (`Quantum/IdenticalParticles.lean`,
       book ch. 13)

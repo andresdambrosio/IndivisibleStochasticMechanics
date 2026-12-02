@@ -218,6 +218,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.bornMeasure` | the Born distribution `|ψ(x)|² dμ(x)` of `ψ ∈ L²(X, μ)` | Born rule | | ⏳ |
 | `ISM.localBornKernel` | localized Born kernel: from `y`, distribution `|(V φ_y)(x)|² dμ(x)`, for a unitary `V` and continuous localized states `y ↦ φ_y` | this project | continuum version of Barandes' `Γ = |Θ|²`; `Γ(0)` is the spread of `φ_y` | ⏳ |
 | `ISM.pointState` | the normalized point states `δₓ` in `L²` of counting measure | standard | | ⏳ |
+| `gaussMoment` | the functions `xⁿ e^{-x²/2}` on `ℝ` | standard | | ⏳ |
+| `gaussMomentLp` | `xⁿ e^{-x²/2}` as vectors of `L²(ℝ)` | standard | | ⏳ |
+| `hermiteBasis` | the Hermite functions: Gram–Schmidt of `xⁿ e^{-x²/2}`, a Hilbert basis of `L²(ℝ)` | textbook (e.g. Reed–Simon I) | equal to the usual Hermite functions up to the normalization convention; oscillator length `1` | ⏳ |
 
 ## Main theorems
 
@@ -396,7 +399,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ContinuousLinearMap.eq_of_trace_mul_eq` | `T ↦ tr (A T)` determines `A` | standard | | ⏳ |
 | `StronglyContSemigroup.norm_pow_le_of_norm_le_inv` | `‖R‖ ≤ 1/l → ‖Rⁿ‖ ≤ 1/lⁿ`: the contraction case of the Hille–Yosida power bounds | standard | | ⏳ |
 | `HilbertBasis.exists_isSelfAdjoint_diag` | for real `λᵢ` there is a self-adjoint `Λ` with `Λ bᵢ = λᵢ bᵢ`, generating `e^{-i t Λ}` | standard | via Stone's theorem (converse), no adjoint computed by hand | ⏳ |
-| `ISM.exists_oscillator` | **harmonic oscillator** (number representation): a self-adjoint `H` with `H eₙ = ω (n + ½) eₙ` generating `e^{-i t H}` | textbook | position representation not done | ⏳ |
+| `ISM.exists_oscillator` | **harmonic oscillator** (number representation): a self-adjoint `H` with `H eₙ = ω (n + ½) eₙ` generating `e^{-i t H}` | textbook | position representation: `exists_oscillator_position` | ⏳ |
 | `ISM.oscillator_period` | `e^{-i (2π/ω) H} = -1` | textbook | | ⏳ |
 | `ISM.oscillator_bornKernel_periodic` | in every countable configuration basis the oscillator's Born kernels satisfy `Γ(t + 2π/ω) = Γ(t)` | this project | elementary consequence of `oscillator_period` | ⏳ |
 | `ISM.oscillator_bornKernel_period` | `Γ(2π/ω)` is the identity kernel in every basis | this project | | ⏳ |
@@ -406,6 +409,14 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.localBornKernel_pointState_singleton` | with exact point states on a countable space it gives the Born weights `|⟪δₓ, V δ_y⟫|²` | this project | consistency with `bornKernel` | ⏳ |
 | `ISM.localBornKernel_pointState_one` | ... and the identity kernel for `V = 1` | this project | | ⏳ |
 | `ISM.localBornKernel_ne_id` | if `μ` has no atoms the localized Born kernel is never the identity: no exact localization on a continuum | this project | | ⏳ |
+| `ae_eq_zero_of_integral_mul_exp_eq_zero'` | Fourier uniqueness: an integrable `g` on `ℝ` with vanishing Fourier transform is `0` a.e. | standard | deduced from uniqueness of characteristic functions | ⏳ |
+| `ae_eq_zero_of_moments` | an `F ∈ L²(ℝ)` orthogonal to every `xⁿ e^{-x²/2}` vanishes a.e. | standard (Reed–Simon I) | the analytic core of the completeness of Hermite functions | ⏳ |
+| `linearIndependent_gaussMomentLp` | the `xⁿ e^{-x²/2}` are linearly independent in `L²(ℝ)` | standard | | ⏳ |
+| `span_hermiteBasis_Iic` | the first `n + 1` Hermite functions span the `p(x) e^{-x²/2}` with `deg p ≤ n` | standard | | ⏳ |
+| `ISM.exists_oscillator_position` | **harmonic oscillator on `L²(ℝ)`**: a self-adjoint `H` with `H hₙ = ω (n + ½) hₙ` for the Hermite functions | textbook | identification with `-½ d²/dx² + ½ x²` not proved | ⏳ |
+| `ISM.localBornKernel_neg` | a global sign of the evolution does not change the localized Born kernel | this project | | ⏳ |
+| `ISM.oscillator_localBornKernel_periodic` | the oscillator's localized Born process on `ℝ` satisfies `Γ(t + 2π/ω) = Γ(t)` | this project | | ⏳ |
+| `ISM.oscillator_localBornKernel_period` | `Γ(2π/ω) = Γ(0)`, and it is not the identity kernel on `ℝ` | this project | returns to the spread of the localized states | ⏳ |
 
 ## References
 
