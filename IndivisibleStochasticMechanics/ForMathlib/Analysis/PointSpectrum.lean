@@ -249,3 +249,47 @@ theorem exists_isSelfAdjoint_diag [CompleteSpace E] (b : HilbertBasis ι ℂ E) 
   exact smul_right_injective E (neg_ne_zero.mpr Complex.I_ne_zero) he
 
 end HilbertBasis
+
+namespace HilbertBasis
+
+variable {ι E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+  {H : E →ₗ.[ℂ] E} (b : HilbertBasis ι ℂ E) (lam : ι → ℝ)
+
+omit [CompleteSpace E] in
+/-- Finite combinations of eigenvectors are in the domain, and `H` acts diagonally on them. -/
+theorem exists_mem_domain_sum (hb : ∀ i, ∃ hi : b i ∈ H.domain, H ⟨b i, hi⟩ = (lam i : ℂ) • b i)
+    (c : ι → ℂ) (s : Finset ι) :
+    ∃ h : ∑ i ∈ s, c i • b i ∈ H.domain,
+      H ⟨∑ i ∈ s, c i • b i, h⟩ = ∑ i ∈ s, (c i * lam i) • b i := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    refine ⟨by simp, ?_⟩
+    have e : (⟨∑ i ∈ (∅ : Finset ι), c i • b i, by simp⟩ : H.domain) =
+        0 := Subtype.ext (by simp)
+    rw [e, LinearPMap.map_zero, Finset.sum_empty]
+  | insert a s ha ih =>
+    obtain ⟨hs, hHs⟩ := ih
+    obtain ⟨hba, hHa⟩ := hb a
+    have hmem : ∑ i ∈ insert a s, c i • b i ∈ H.domain := by
+      rw [Finset.sum_insert ha]; exact add_mem (Submodule.smul_mem _ _ hba) hs
+    refine ⟨hmem, ?_⟩
+    have e : (⟨∑ i ∈ insert a s, c i • b i, hmem⟩ : H.domain) =
+        c a • ⟨b a, hba⟩ + ⟨∑ i ∈ s, c i • b i, hs⟩ :=
+      Subtype.ext (by simp [Finset.sum_insert ha])
+    rw [e, LinearPMap.map_add, LinearPMap.map_smul, hHa, hHs, Finset.sum_insert ha, smul_smul]
+
+/-- **The span of an eigenbasis is a core**: for `x` in the domain of a self-adjoint `H` with a
+Hilbert basis of eigenvectors, the finite truncations `∑_{i ∈ s} ⟪bᵢ, x⟫ bᵢ` converge to `x`
+and their images `∑_{i ∈ s} λᵢ ⟪bᵢ, x⟫ bᵢ` converge to `H x`. -/
+theorem hasSum_eigen (hH : IsSelfAdjoint H)
+    (hb : ∀ i, ∃ hi : b i ∈ H.domain, H ⟨b i, hi⟩ = (lam i : ℂ) • b i) (x : H.domain) :
+    HasSum (fun i => ⟪b i, (x : E)⟫_ℂ • b i) x ∧
+      HasSum (fun i => (⟪b i, (x : E)⟫_ℂ * lam i) • b i) (H x) := by
+  refine ⟨by simpa [b.repr_apply_apply] using b.hasSum_repr (x : E), ?_⟩
+  convert b.hasSum_repr (H x) using 2 with i
+  obtain ⟨hi, hHi⟩ := hb i
+  rw [b.repr_apply_apply, ← hH.inner_map_eq ⟨b i, hi⟩ x, hHi, inner_smul_left,
+    Complex.conj_ofReal, mul_comm]
+
+end HilbertBasis

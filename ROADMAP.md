@@ -241,7 +241,8 @@ each item is in parentheses.
 - [x] Identify the oscillator's `H` with the differential operator: the Hermite functions are
       eigenfunctions of `-½ d²/dx² + ½ x²` (`hermiteBasis_eigenfunction`), and `H` acts as
       `ω (-½ d²/dx² + ½ x²)` on every `p(x) e^{-x²/2}` (`ISM.exists_oscillator_position_oscDiff`)
-- [ ] That the `p(x) e^{-x²/2}` form a core for the oscillator (essential self-adjointness)
+- [x] The `p(x) e^{-x²/2}` form a core for the oscillator: `H` is the closure of the
+      differential operator on them (`HilbertBasis.hasSum_eigen`)
 - [ ] Worked system: the hydrogen atom (Kato–Rellich)
 - [x] Identical particles, two of them: unordered pairs as configurations, and the
       two-boson and two-fermion processes are stochastic (`Quantum/IdenticalParticles.lean`,

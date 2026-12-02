@@ -467,8 +467,12 @@ also triangular on degrees. So for the $n$-th Gram–Schmidt polynomial $q$, the
 $\tfrac12(-q'' + 2xq' + q) - (n+\tfrac12)q$ has degree $< n$ and is orthogonal to everything of
 degree $< n$, hence zero. It follows that every $p(x)e^{-x^2/2}$ is in the domain of $H$ and
 $Hg = \omega(-\tfrac12 g'' + \tfrac12 x^2 g)$ there (`ISM.exists_oscillator_position_oscDiff`).
-Not yet formalized is the remaining step: these functions form a core, so that $H$ is exactly
-the closure of the differential operator on them.
+These functions also form a *core*, so $H$ is exactly the closure of the differential operator
+on them. Every $x$ in the domain of $H$ is the limit of the truncations
+$\sum_{n \in s}\langle h_n, x\rangle h_n$, which are of the form $p(x)e^{-x^2/2}$, and their images
+$\sum_{n\in s} \omega(n+\tfrac12)\langle h_n, x\rangle h_n$ converge to $Hx$. This holds because
+self-adjointness gives $\langle h_n, Hx\rangle = \omega(n+\tfrac12)\langle h_n, x\rangle$
+(`HilbertBasis.hasSum_eigen`).
 
 ## What is still missing
 
@@ -477,5 +481,4 @@ the closure of the differential operator on them.
   Here the two sign choices are put in by hand.
 - **The sharp continuum limit**: whether the localized Born kernels have a limit as the
   states $\varphi_y$ concentrate at $y$, for physical Hamiltonians.
-- **Cores and the hydrogen atom**: that the $p(x)e^{-x^2/2}$ are a core for the oscillator,
-  and the hydrogen atom, which needs the Kato–Rellich theorem.
+- **The hydrogen atom**, which needs the Kato–Rellich theorem.

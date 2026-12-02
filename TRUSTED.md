@@ -422,7 +422,8 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `oscDiff_gPoly` | on `p(x) e^{-x²/2}` the oscillator acts as `hermiteOp` on `p` | standard | pointwise derivatives | ⏳ |
 | `inner_polyLp_hermiteOp` | `hermiteOp` is symmetric for the Gaussian inner product | standard | via the moment recursion `2 M(k+2) = (k+1) M(k)` | ⏳ |
 | `hermiteBasis_eigenfunction` | **the Hermite functions are eigenfunctions of the oscillator**: `hₙ = q(x) e^{-x²/2}` a.e. with `-½ g'' + ½ x² g = (n + ½) g` | textbook | | ⏳ |
-| `ISM.exists_oscillator_position_oscDiff` | **the position-space oscillator is the differential operator**: every `p(x) e^{-x²/2}` is in the domain of `H` and `H g = ω (-½ g'' + ½ x² g)` there | textbook | that this space is a core for `H` is not proved | ⏳ |
+| `ISM.exists_oscillator_position_oscDiff` | **the position-space oscillator is the differential operator**: every `p(x) e^{-x²/2}` is in the domain of `H`, `H g = ω (-½ g'' + ½ x² g)` there, and these functions are a core (`H` is the closure) | textbook | | ⏳ |
+| `HilbertBasis.hasSum_eigen` | for a self-adjoint `H` with an eigenbasis, `∑ ⟪bᵢ, x⟫ bᵢ → x` and `∑ λᵢ ⟪bᵢ, x⟫ bᵢ → H x`: the span of the eigenbasis is a core | standard | | ⏳ |
 | `ISM.localBornKernel_neg` | a global sign of the evolution does not change the localized Born kernel | this project | | ⏳ |
 | `ISM.oscillator_localBornKernel_periodic` | the oscillator's localized Born process on `ℝ` satisfies `Γ(t + 2π/ω) = Γ(t)` | this project | | ⏳ |
 | `ISM.oscillator_localBornKernel_period` | `Γ(2π/ω) = Γ(0)`, and it is not the identity kernel on `ℝ` | this project | returns to the spread of the localized states | ⏳ |

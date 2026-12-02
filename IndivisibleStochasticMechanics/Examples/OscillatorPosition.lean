@@ -33,11 +33,13 @@ For indivisible stochastic mechanics on the continuum, with configurations `x �
 `H g = ω (-½ g'' + ½ x² g)` there (`ISM.exists_oscillator_position_oscDiff`), because the
 Hermite functions are eigenfunctions of `-½ d²/dx² + ½ x²` (`hermiteBasis_eigenfunction`).
 
+They also form a core: every `x` in the domain of `H` is a limit of functions `pₛ(x) e^{-x²/2}`
+whose images converge to `H x`, so `H` is the closure of the differential operator on them
+(same theorem, via `HilbertBasis.hasSum_eigen`).
+
 ## Not here
 
-That the functions `p(x) e^{-x²/2}` form a core for `H` (so that `H` is the closure of the
-differential operator there); the equivalence with the number representation
-(Stone–von Neumann).
+The equivalence with the number representation (Stone–von Neumann).
 
 ## References
 
@@ -107,8 +109,12 @@ and acts there as `ω (-½ d²/dx² + ½ x²)` (lengths in units of the oscillat
 theorem exists_oscillator_position_oscDiff (ω : ℝ) :
     ∃ H : Lp ℂ 2 (volume : Measure ℝ) →ₗ.[ℂ] Lp ℂ 2 (volume : Measure ℝ),
       IsSelfAdjoint H ∧ (hermiteBasis.diagGroup (oscEnergy ω)).generator = (-Complex.I) • H ∧
-      ∀ p : ℂ[X], ∃ hp : polyLp p ∈ H.domain,
-        ⇑(H ⟨polyLp p, hp⟩) =ᵐ[volume] fun x => (ω : ℂ) * oscDiff (gPoly p) x := by
+      (∀ p : ℂ[X], ∃ hp : polyLp p ∈ H.domain,
+        ⇑(H ⟨polyLp p, hp⟩) =ᵐ[volume] fun x => (ω : ℂ) * oscDiff (gPoly p) x) ∧
+      ∀ x : H.domain, ∃ p : Finset ℕ → ℂ[X],
+        Filter.Tendsto (fun s => polyLp (p s)) Filter.atTop (nhds (x : Lp ℂ 2 volume)) ∧
+        Filter.Tendsto (fun s => (ω : ℂ) • polyLp (hermiteOp (p s))) Filter.atTop
+          (nhds (H x)) := by
   obtain ⟨H, hsa, hgen, hev⟩ := exists_oscillator_position ω
   refine ⟨H, hsa, hgen, ?_⟩
   choose q hq hqn hqe hqc using exists_hermiteOp_eigen'
@@ -165,9 +171,26 @@ theorem exists_oscillator_position_oscDiff (ω : ℝ) :
           simp only [a]; field_simp [hqc N]; ring
       have := add_mem (ih _ hr) (S.smul_mem a (hqS N))
       rwa [sub_add_cancel] at this
-  intro p
-  obtain ⟨hp, hHp⟩ := hall (p.natDegree + 1) p (mem_degreeLT.mpr
+  have hS : ∀ p, p ∈ S := fun p => hall (p.natDegree + 1) p (mem_degreeLT.mpr
     (lt_of_le_of_lt degree_le_natDegree (by exact_mod_cast Nat.lt_succ_self _)))
+  refine ⟨fun p => ?_, fun x => ?_⟩
+  swap
+  · have hb : ∀ i, ∃ hi : hermiteBasis i ∈ H.domain,
+        H ⟨hermiteBasis i, hi⟩ = (oscEnergy ω i : ℂ) • hermiteBasis i := fun i => by
+      obtain ⟨hi, h⟩ := hev i; exact ⟨hi, by rw [h, oscEnergy]⟩
+    obtain ⟨h1, h2⟩ := hermiteBasis.hasSum_eigen (oscEnergy ω) hsa hb x
+    set c : ℕ → ℂ := fun i => inner ℂ (hermiteBasis i) (x : Lp ℂ 2 volume)
+    refine ⟨fun s => ∑ i ∈ s, c i • q i, ?_, ?_⟩
+    · refine (h1 : Filter.Tendsto _ _ _).congr fun s => ?_
+      simp [c, map_sum, map_smul, hqn]
+    · refine (h2 : Filter.Tendsto _ _ _).congr fun s => ?_
+      obtain ⟨hp, hHp⟩ := hS (∑ i ∈ s, c i • q i)
+      obtain ⟨hp', hHp'⟩ := hermiteBasis.exists_mem_domain_sum (oscEnergy ω) hb c s
+      have e : polyLp (∑ i ∈ s, c i • q i) = ∑ i ∈ s, c i • hermiteBasis i := by
+        simp [map_sum, map_smul, hqn]
+      rw [← hHp, ← hHp']
+      exact congrArg H (Subtype.ext e.symm)
+  obtain ⟨hp, hHp⟩ := hS p
   refine ⟨hp, ?_⟩
   rw [hHp]
   filter_upwards [Lp.coeFn_smul (ω : ℂ) (polyLp (hermiteOp p)), coeFn_polyLp (hermiteOp p)]

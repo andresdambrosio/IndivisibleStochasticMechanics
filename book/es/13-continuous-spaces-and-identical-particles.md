@@ -486,8 +486,12 @@ polinomio de Gram–Schmidt $q$, la diferencia $\tfrac12(-q'' + 2xq' + q) - (n+\
 grado $< n$ y es ortogonal a todo lo de grado $< n$, así que es cero. De ahí sale que toda
 $p(x)e^{-x^2/2}$ está en el dominio de $H$ y que ahí
 $Hg = \omega(-\tfrac12 g'' + \tfrac12 x^2 g)$ (`ISM.exists_oscillator_position_oscDiff`).
-Todavía no está formalizado el último paso: que estas funciones forman un núcleo (*core*), de
-modo que $H$ es exactamente la clausura del operador diferencial sobre ellas.
+Estas funciones también forman un núcleo (*core*), así que $H$ es exactamente la clausura del
+operador diferencial sobre ellas. Todo $x$ en el dominio de $H$ es límite de los truncamientos
+$\sum_{n \in s}\langle h_n, x\rangle h_n$, que son de la forma $p(x)e^{-x^2/2}$, y sus imágenes
+$\sum_{n\in s} \omega(n+\tfrac12)\langle h_n, x\rangle h_n$ convergen a $Hx$. Esto vale porque la
+autoadjunción da $\langle h_n, Hx\rangle = \omega(n+\tfrac12)\langle h_n, x\rangle$
+(`HilbertBasis.hasSum_eigen`).
 
 ## Lo que todavía falta
 
@@ -496,5 +500,4 @@ modo que $H$ es exactamente la clausura del operador diferencial sobre ellas.
   aparecen los aniones. Acá las dos elecciones de signo se ponen a mano.
 - **El límite nítido en el continuo**: si los núcleos de Born localizados tienen un límite
   cuando los estados $\varphi_y$ se concentran en $y$, para hamiltonianos físicos.
-- **Núcleos y el átomo de hidrógeno**: que las $p(x)e^{-x^2/2}$ son un núcleo para el
-  oscilador, y el átomo de hidrógeno, que necesita el teorema de Kato–Rellich.
+- **El átomo de hidrógeno**, que necesita el teorema de Kato–Rellich.
