@@ -396,8 +396,26 @@ autoadjunto, define entonces un proceso estocástico generalizado (`ISM.bornProc
 
 En un continuo como $\mathbb R$ esta fórmula no se traslada directamente: un unitario en
 $L^2(\mathbb R)$ no tiene por qué tener un núcleo $\Theta(x,y)$ con $|\Theta(x,y)|^2$ densidad de
-probabilidad en $x$. Para la transformada de Fourier, $|\Theta|^2$ es constante. Así que el
-continuo necesita otra formulación, que sigue abierta.
+probabilidad en $x$. Para la transformada de Fourier, $|\Theta|^2$ es constante. De hecho,
+$\Theta(\cdot, y)$ es formalmente $U\delta_y$, y $\delta_y$ no está en $L^2$, así que la
+normalización $\int|\Theta(x,y)|^2dx = 1$ no puede valer exactamente.
+
+> Código: `IndivisibleStochasticMechanics/Quantum/ContinuumBorn.lean`
+
+Lo que sí funciona es usar núcleos de Markov en vez de densidades, con estados localizados
+cerca de cada configuración. Para un unitario $V$ en $L^2(X,\mu)$ y una familia continua de
+vectores unitarios $\varphi_y$ concentrados cerca de $y$, el **núcleo de Born localizado**
+
+$$\Gamma(A \mid y) = \int_A |(V\varphi_y)(x)|^2\,d\mu(x)$$
+
+es un núcleo de Markov (`ISM.isMarkovKernel_localBornKernel`). En un espacio numerable con
+estados puntuales exactos $\varphi_y = \delta_y$ devuelve los pesos de Born de arriba
+(`ISM.localBornKernel_pointState_singleton`). En un espacio sin átomos, como $\mathbb R$ con la
+medida de Lebesgue, no pone masa en ningún punto, así que **nunca** es el núcleo identidad
+(`ISM.localBornKernel_ne_id`). En $t = 0$ el proceso arranca de la dispersión
+$|\varphi_y|^2\,d\mu$ y no de $y$ mismo. Esta formulación, y la obstrucción, son nuestras. La
+pregunta abierta es el límite exacto: si $\Gamma^\varepsilon(t)$ tiene límite cuando los estados
+localizados se achican a puntos, para hamiltonianos físicos.
 
 ## El oscilador armónico
 

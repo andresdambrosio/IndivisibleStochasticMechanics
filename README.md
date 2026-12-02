@@ -55,6 +55,7 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Examples/MeasuredQubit` | measuring the qubit at `π/4` turns a non-division time into a division event |
 | `Quantum/Decoherence` | **decoherence creates division events**: an environment that records the configuration removes interference, with no one reading it; an imperfect record gives an approximate division event, with defect at most `(N − 1) ε / 2`, and `M` accumulating records give `(N − 1) εᴹ / 2` |
 | `Examples/DecoheredQubit` | partial decoherence of the qubit: a division event appears iff the record is perfect, and the defect is exactly `\|cos θ\| / 2` |
+| `Quantum/ContinuumBorn` | the Born representation on continuous spaces via Markov kernels: localized Born kernels `|(V φ_y)(x)|² dμ(x)` are Markov, agree with the countable case, and can never be the identity on an atomless space |
 | `Quantum/BornKernel` | the Born representation on countably infinite configuration spaces: Born weights of a unitary are doubly stochastic, and a unitary evolution gives a kernel process |
 | `Quantum/IdenticalParticles` | two identical particles: unordered pairs as configurations; the two-boson, two-fermion, `N`-fermion (Slater) and `N`-boson (permanent) processes of a unitary are stochastic |
 | `Quantum/Composite` | composite systems: independent systems give product processes; **no signalling** for any local operation, including measurements |

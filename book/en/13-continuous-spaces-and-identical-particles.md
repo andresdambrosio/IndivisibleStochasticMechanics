@@ -381,8 +381,26 @@ defines a generalized stochastic process (`ISM.bornProcess`).
 
 On a continuum such as $\mathbb R$ this formula does not carry over directly: a unitary on
 $L^2(\mathbb R)$ need not have a kernel $\Theta(x,y)$ for which $|\Theta(x,y)|^2$ is a probability
-density in $x$. For the Fourier transform $|\Theta|^2$ is constant. So the continuum needs a
-different formulation, which is still open.
+density in $x$. For the Fourier transform $|\Theta|^2$ is constant. In fact $\Theta(\cdot, y)$ is
+formally $U\delta_y$, and $\delta_y$ is not in $L^2$, so the normalization
+$\int|\Theta(x,y)|^2dx = 1$ cannot hold exactly.
+
+> Code: `IndivisibleStochasticMechanics/Quantum/ContinuumBorn.lean`
+
+What does work is to use Markov kernels instead of densities, with states localized near
+each configuration. For a unitary $V$ on $L^2(X,\mu)$ and a continuous family of unit vectors
+$\varphi_y$ concentrated near $y$, the **localized Born kernel**
+
+$$\Gamma(A \mid y) = \int_A |(V\varphi_y)(x)|^2\,d\mu(x)$$
+
+is a Markov kernel (`ISM.isMarkovKernel_localBornKernel`). On a countable space with exact
+point states $\varphi_y = \delta_y$ it gives back the Born weights above
+(`ISM.localBornKernel_pointState_singleton`). On a space without atoms, such as $\mathbb R$ with
+Lebesgue measure, it puts no mass on any single point, so it is **never** the identity kernel
+(`ISM.localBornKernel_ne_id`). At $t = 0$ the process starts from the spread
+$|\varphi_y|^2\,d\mu$ rather than from $y$ itself. This formulation, and the obstruction, are
+ours. The open question is the sharp limit: whether $\Gamma^\varepsilon(t)$ has a limit as the
+localized states shrink to points, for physical Hamiltonians.
 
 ## The harmonic oscillator
 

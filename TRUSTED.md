@@ -215,6 +215,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `HilbertBasis.diagOp` | `e^{-i t Λ}` with `Λ bᵢ = λᵢ bᵢ`, for real time `t` | standard | | ⏳ |
 | `HilbertBasis.diagGroup` | `t ↦ e^{-i t Λ}` as a strongly continuous unitary semigroup | standard | | ⏳ |
 | `ISM.oscEnergy` | the oscillator energies `ω (n + ½)` | textbook | number representation | ⏳ |
+| `ISM.bornMeasure` | the Born distribution `|ψ(x)|² dμ(x)` of `ψ ∈ L²(X, μ)` | Born rule | | ⏳ |
+| `ISM.localBornKernel` | localized Born kernel: from `y`, distribution `|(V φ_y)(x)|² dμ(x)`, for a unitary `V` and continuous localized states `y ↦ φ_y` | this project | continuum version of Barandes' `Γ = |Θ|²`; `Γ(0)` is the spread of `φ_y` | ⏳ |
+| `ISM.pointState` | the normalized point states `δₓ` in `L²` of counting measure | standard | | ⏳ |
 
 ## Main theorems
 
@@ -399,6 +402,10 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.oscillator_bornKernel_period` | `Γ(2π/ω)` is the identity kernel in every basis | this project | | ⏳ |
 | `ISM.bornKernel_diagOp_self` | in the energy basis the Born process is trivial (`Γ(t) = id`) | Barandes (2023) | stationary states | ⏳ |
 | `StronglyContSemigroup.norm_resolvent_iterate_le` | **Hille–Yosida, necessary half for all powers**: `‖T t‖ ≤ M e^{ω t}` and `l > ω` give `‖R(l)ⁿ y‖ ≤ M ‖y‖ / (l − ω)ⁿ` | Hille (1948), Yosida (1948); Engel–Nagel (2000), ch. II, Thm. 3.8 | `R(l)ⁿ` is the iterate of the Laplace-transform resolvent | ⏳ |
+| `ISM.isMarkovKernel_localBornKernel` | for unitary `V` and unit `φ_y` the localized Born kernel is a Markov kernel | this project | | ⏳ |
+| `ISM.localBornKernel_pointState_singleton` | with exact point states on a countable space it gives the Born weights `|⟪δₓ, V δ_y⟫|²` | this project | consistency with `bornKernel` | ⏳ |
+| `ISM.localBornKernel_pointState_one` | ... and the identity kernel for `V = 1` | this project | | ⏳ |
+| `ISM.localBornKernel_ne_id` | if `μ` has no atoms the localized Born kernel is never the identity: no exact localization on a continuum | this project | | ⏳ |
 
 ## References
 

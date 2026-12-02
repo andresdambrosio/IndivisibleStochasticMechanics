@@ -220,7 +220,12 @@ each item is in parentheses.
       (`Stochastic/Kernel.lean`, book ch. 13)
 - [x] The Born representation `Γ = |⟪e i, U t (e j)⟫|²` on countably infinite configuration
       spaces: doubly stochastic, and a `KernelProcess` (`Quantum/BornKernel.lean`)
-- [ ] The Born representation on continuous spaces such as `ℝ` (for a general unitary on
+- [x] Localized Born kernels on continuous spaces (`Quantum/ContinuumBorn.lean`): for any unitary
+      on `L²(X, μ)` and localized states `φ_y`, `|(V φ_y)(x)|² dμ(x)` is a Markov kernel; it
+      agrees with the countable Born representation, and on an atomless space it is never the
+      identity (`ISM.localBornKernel_ne_id`), so `Γ(0)` must be smeared
+- [ ] The sharp Born representation on continuous spaces such as `ℝ`: the limit of localized
+      kernels as `φ_y` concentrates at `y` (for a general unitary on
       `L²(ℝ)`, `|Θ(x, y)|²` need not be a probability density, so this needs a new formulation)
 - [ ] Where does the Schrödinger equation come from? The stochastic counterpart of the
       Hamiltonian, i.e. what principle selects `Γ(t)`
