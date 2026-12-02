@@ -47,7 +47,13 @@
   medición ideal (cap. VI).
 - M. Reed y B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
   edición revisada (Academic Press, 1980). La descomposición polar (§VI.4), los operadores de
-  clase de traza (§VI.6) y las funciones de Hermite (cap. V).
+  clase de traza (§VI.6), las funciones de Hermite (cap. V) y el criterio básico de
+  autoadjunción (Teo. VIII.3).
+- M. Reed y B. Simon, *Methods of Modern Mathematical Physics II: Fourier Analysis,
+  Self-Adjointness* (Academic Press, 1975). El teorema de Kato–Rellich (Teo. X.12).
+- T. Kato, *Fundamental properties of Hamiltonian operators of Schrödinger type*, Trans.
+  Amer. Math. Soc. 70, 195–211 (1951),
+  [doi:10.1090/S0002-9947-1951-0041010-X](https://doi.org/10.1090/S0002-9947-1951-0041010-X).
 - I. I. Rabi, *Space Quantization in a Gyrating Magnetic Field*, Phys. Rev. 51, 652 (1937),
   [doi:10.1103/PhysRev.51.652](https://doi.org/10.1103/PhysRev.51.652). Las oscilaciones de
   Rabi.

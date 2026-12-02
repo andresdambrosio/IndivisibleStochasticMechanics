@@ -493,6 +493,27 @@ $\sum_{n\in s} \omega(n+\tfrac12)\langle h_n, x\rangle h_n$ convergen a $Hx$. Es
 autoadjunción da $\langle h_n, Hx\rangle = \omega(n+\tfrac12)\langle h_n, x\rangle$
 (`HilbertBasis.hasSum_eigen`).
 
+## Perturbaciones: el teorema de Kato–Rellich
+
+> Código: `IndivisibleStochasticMechanics/ForMathlib/Analysis/KatoRellich.lean`
+
+Los hamiltonianos realistas son sumas $H = A + B$ de una parte libre y un potencial, y la suma
+de dos operadores no acotados no tiene por qué ser autoadjunta. El teorema de Kato (T. Kato,
+*Trans. Amer. Math. Soc.* 70 (1951); Reed y Simon, vol. II, Teo. X.12) resuelve el caso
+estándar. Sea $A$ autoadjunto y $B$ simétrico con $\operatorname{dom} A \subseteq
+\operatorname{dom} B$, y supongamos $\|Bx\| \le a\|Ax\| + b\|x\|$ con $a < 1$. Entonces $A + B$
+es autoadjunto en $\operatorname{dom} A$ (`LinearPMap.isSelfAdjoint_add`).
+
+La prueba usa el criterio básico: un $T$ simétrico densamente definido es autoadjunto si
+$\mu \mp iT$ son sobreyectivos para algún $\mu > 0$ (`LinearPMap.isSelfAdjoint_of_surjective`;
+Reed y Simon, vol. I, Teo. VIII.3). Para $\mu$ grande, el operador $K = cB(\mu - cA)^{-1}$
+($c = \pm i$) tiene norma a lo sumo $a + b/\mu < 1$, porque $\|A(\mu - cA)^{-1}\| \le 1$ y
+$\|(\mu - cA)^{-1}\| \le 1/\mu$. Entonces $\mu - c(A + B) = (1 - K)(\mu - cA)$ es sobreyectivo,
+y $1 - K$ se invierte con la serie de Neumann. Esto es lo que necesita el átomo de hidrógeno,
+con $A = -\tfrac12\Delta$ y $B = -1/r$. Quedan abiertos dos ingredientes analíticos en
+$L^2(\mathbb R^3)$: la autoadjunción del laplaciano y la cota
+$\|\psi/r\| \le a\|\Delta\psi\| + b\|\psi\|$.
+
 ## Lo que todavía falta
 
 - **¿Por qué solo bosones y fermiones?** En tres dimensiones, el espacio de configuraciones
@@ -500,4 +521,5 @@ autoadjunción da $\langle h_n, Hx\rangle = \omega(n+\tfrac12)\langle h_n, x\ran
   aparecen los aniones. Acá las dos elecciones de signo se ponen a mano.
 - **El límite nítido en el continuo**: si los núcleos de Born localizados tienen un límite
   cuando los estados $\varphi_y$ se concentran en $y$, para hamiltonianos físicos.
-- **El átomo de hidrógeno**, que necesita el teorema de Kato–Rellich.
+- **El átomo de hidrógeno**: Kato–Rellich está hecho; faltan el laplaciano en
+  $L^2(\mathbb R^3)$ y la cota para $1/r$.

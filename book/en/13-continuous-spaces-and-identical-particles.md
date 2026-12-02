@@ -474,6 +474,26 @@ $\sum_{n\in s} \omega(n+\tfrac12)\langle h_n, x\rangle h_n$ converge to $Hx$. Th
 self-adjointness gives $\langle h_n, Hx\rangle = \omega(n+\tfrac12)\langle h_n, x\rangle$
 (`HilbertBasis.hasSum_eigen`).
 
+## Perturbations: the Kato–Rellich theorem
+
+> Code: `IndivisibleStochasticMechanics/ForMathlib/Analysis/KatoRellich.lean`
+
+Realistic Hamiltonians are sums $H = A + B$ of a free part and a potential, and the sum of two
+unbounded operators need not be self-adjoint. Kato's theorem (T. Kato, *Trans. Amer. Math.
+Soc.* 70 (1951); Reed and Simon, vol. II, Thm. X.12) settles the standard case. Let $A$ be
+self-adjoint and $B$ symmetric with $\operatorname{dom} A \subseteq \operatorname{dom} B$, and
+suppose $\|Bx\| \le a\|Ax\| + b\|x\|$ with $a < 1$. Then $A + B$ is self-adjoint on
+$\operatorname{dom} A$ (`LinearPMap.isSelfAdjoint_add`).
+
+The proof uses the basic criterion: a densely defined symmetric $T$ is self-adjoint once
+$\mu \mp iT$ are onto for some $\mu > 0$ (`LinearPMap.isSelfAdjoint_of_surjective`; Reed and
+Simon, vol. I, Thm. VIII.3). For large $\mu$, the operator $K = cB(\mu - cA)^{-1}$ ($c = \pm i$)
+has norm at most $a + b/\mu < 1$, because $\|A(\mu - cA)^{-1}\| \le 1$ and
+$\|(\mu - cA)^{-1}\| \le 1/\mu$. So $\mu - c(A + B) = (1 - K)(\mu - cA)$ is onto, and
+$1 - K$ is inverted by the Neumann series. This is what the hydrogen atom needs, with
+$A = -\tfrac12\Delta$ and $B = -1/r$. Two analytic inputs on $L^2(\mathbb R^3)$ remain open:
+the self-adjointness of the Laplacian, and the bound $\|\psi/r\| \le a\|\Delta\psi\| + b\|\psi\|$.
+
 ## What is still missing
 
 - **Why only bosons and fermions?** In three dimensions the configuration space of identical
@@ -481,4 +501,5 @@ self-adjointness gives $\langle h_n, Hx\rangle = \omega(n+\tfrac12)\langle h_n, 
   Here the two sign choices are put in by hand.
 - **The sharp continuum limit**: whether the localized Born kernels have a limit as the
   states $\varphi_y$ concentrate at $y$, for physical Hamiltonians.
-- **The hydrogen atom**, which needs the Kato–Rellich theorem.
+- **The hydrogen atom**: Kato–Rellich is done; the Laplacian on $L^2(\mathbb R^3)$ and the
+  bound on $1/r$ are missing.

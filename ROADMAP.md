@@ -243,7 +243,10 @@ each item is in parentheses.
       `ω (-½ d²/dx² + ½ x²)` on every `p(x) e^{-x²/2}` (`ISM.exists_oscillator_position_oscDiff`)
 - [x] The `p(x) e^{-x²/2}` form a core for the oscillator: `H` is the closure of the
       differential operator on them (`HilbertBasis.hasSum_eigen`)
-- [ ] Worked system: the hydrogen atom (Kato–Rellich)
+- [x] The Kato–Rellich theorem (`LinearPMap.isSelfAdjoint_add`,
+      `ForMathlib/Analysis/KatoRellich.lean`), with the basic criterion for self-adjointness
+- [ ] Worked system: the hydrogen atom: needs `-Δ` self-adjoint on `L²(ℝ³)` (Fourier
+      multiplier) and the Hardy-type bound `‖ψ/r‖ ≤ a ‖Δψ‖ + b ‖ψ‖`
 - [x] Identical particles, two of them: unordered pairs as configurations, and the
       two-boson and two-fermion processes are stochastic (`Quantum/IdenticalParticles.lean`,
       book ch. 13)

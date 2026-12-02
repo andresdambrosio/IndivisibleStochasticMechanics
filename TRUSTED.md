@@ -423,6 +423,8 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `inner_polyLp_hermiteOp` | `hermiteOp` is symmetric for the Gaussian inner product | standard | via the moment recursion `2 M(k+2) = (k+1) M(k)` | ⏳ |
 | `hermiteBasis_eigenfunction` | **the Hermite functions are eigenfunctions of the oscillator**: `hₙ = q(x) e^{-x²/2}` a.e. with `-½ g'' + ½ x² g = (n + ½) g` | textbook | | ⏳ |
 | `ISM.exists_oscillator_position_oscDiff` | **the position-space oscillator is the differential operator**: every `p(x) e^{-x²/2}` is in the domain of `H`, `H g = ω (-½ g'' + ½ x² g)` there, and these functions are a core (`H` is the closure) | textbook | | ⏳ |
+| `LinearPMap.isSelfAdjoint_of_surjective` | **basic criterion**: densely defined, symmetric, `μ ∓ i T` onto for some `μ > 0` ⇒ self-adjoint | Reed–Simon I, Thm. VIII.3 | | ⏳ |
+| `LinearPMap.isSelfAdjoint_add` | **Kato–Rellich**: `A` self-adjoint, `B` symmetric, `dom A ⊆ dom B`, `‖B x‖ ≤ a ‖A x‖ + b ‖x‖` with `a < 1` ⇒ `A + B` self-adjoint | Kato (1951); Reed–Simon II, Thm. X.12 | | ⏳ |
 | `HilbertBasis.hasSum_eigen` | for a self-adjoint `H` with an eigenbasis, `∑ ⟪bᵢ, x⟫ bᵢ → x` and `∑ λᵢ ⟪bᵢ, x⟫ bᵢ → H x`: the span of the eigenbasis is a core | standard | | ⏳ |
 | `ISM.localBornKernel_neg` | a global sign of the evolution does not change the localized Born kernel | this project | | ⏳ |
 | `ISM.oscillator_localBornKernel_periodic` | the oscillator's localized Born process on `ℝ` satisfies `Γ(t + 2π/ω) = Γ(t)` | this project | | ⏳ |
