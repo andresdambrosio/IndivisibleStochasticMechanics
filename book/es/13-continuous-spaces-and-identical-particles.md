@@ -473,9 +473,21 @@ numerable, después de un período el proceso vuelve a $\Gamma(0)$, que *no* es 
 localizados, nunca a posiciones exactas. Estos enunciados en el continuo son originales de
 este proyecto.
 
-Queda un paso abierto: probar que este $H$ *es* el operador diferencial
-$-\tfrac12 \tfrac{d^2}{dx^2} + \tfrac12 x^2$, es decir, que las funciones de Hermite son sus
-autofunciones. Acá $H$ está definido por su espectro.
+Hasta acá $H$ está definido por su espectro. También es el operador diferencial. Las funciones
+de Hermite son autofunciones de $-\tfrac12 \tfrac{d^2}{dx^2} + \tfrac12 x^2$: la $n$-ésima es
+$q(x)e^{-x^2/2}$ con $\deg q = n$ y $-\tfrac12 g'' + \tfrac12 x^2 g = (n+\tfrac12) g$
+(`hermiteBasis_eigenfunction`). Sobre $g = p(x)e^{-x^2/2}$ el operador actúa sobre el polinomio
+como $p \mapsto \tfrac12(-p'' + 2xp' + p)$ (`oscDiff_gPoly`). La prueba no necesita ninguna
+fórmula explícita de los polinomios de Hermite. Ese operador polinomial es simétrico para el
+producto interno gaussiano, consecuencia de la recursión de momentos $2M_{k+2} = (k+1)M_k$
+para $M_k = \int x^k e^{-x^2}dx$, que a su vez es una integración por partes
+(`inner_polyLp_hermiteOp`). Además es triangular en los grados. Entonces, para el $n$-ésimo
+polinomio de Gram–Schmidt $q$, la diferencia $\tfrac12(-q'' + 2xq' + q) - (n+\tfrac12)q$ tiene
+grado $< n$ y es ortogonal a todo lo de grado $< n$, así que es cero. De ahí sale que toda
+$p(x)e^{-x^2/2}$ está en el dominio de $H$ y que ahí
+$Hg = \omega(-\tfrac12 g'' + \tfrac12 x^2 g)$ (`ISM.exists_oscillator_position_oscDiff`).
+Todavía no está formalizado el último paso: que estas funciones forman un núcleo (*core*), de
+modo que $H$ es exactamente la clausura del operador diferencial sobre ellas.
 
 ## Lo que todavía falta
 
@@ -484,5 +496,5 @@ autofunciones. Acá $H$ está definido por su espectro.
   aparecen los aniones. Acá las dos elecciones de signo se ponen a mano.
 - **El límite nítido en el continuo**: si los núcleos de Born localizados tienen un límite
   cuando los estados $\varphi_y$ se concentran en $y$, para hamiltonianos físicos.
-- **Operadores diferenciales**: que el $H$ del oscilador es $-\tfrac12 \tfrac{d^2}{dx^2} +
-  \tfrac12 x^2$, y el átomo de hidrógeno, que necesita el teorema de Kato–Rellich.
+- **Núcleos y el átomo de hidrógeno**: que las $p(x)e^{-x^2/2}$ son un núcleo para el
+  oscilador, y el átomo de hidrógeno, que necesita el teorema de Kato–Rellich.

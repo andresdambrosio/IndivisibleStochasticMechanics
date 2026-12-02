@@ -455,9 +455,20 @@ case, after one period the process is back at $\Gamma(0)$, which is *not* the id
 (`ISM.oscillator_localBornKernel_period`): it returns to the initial spread of the localized
 states, never to exact positions. These continuum statements are original to this project.
 
-One step is still open: proving that this $H$ *is* the differential operator
-$-\tfrac12 \tfrac{d^2}{dx^2} + \tfrac12 x^2$, i.e. that the Hermite functions are its
-eigenfunctions. Here $H$ is defined by its spectrum.
+So far $H$ is defined by its spectrum. It is also the differential operator. The Hermite
+functions are eigenfunctions of $-\tfrac12 \tfrac{d^2}{dx^2} + \tfrac12 x^2$: the $n$-th is
+$q(x)e^{-x^2/2}$ with $\deg q = n$ and $-\tfrac12 g'' + \tfrac12 x^2 g = (n+\tfrac12) g$
+(`hermiteBasis_eigenfunction`). On $g = p(x)e^{-x^2/2}$ the operator acts on the polynomial as
+$p \mapsto \tfrac12(-p'' + 2xp' + p)$ (`oscDiff_gPoly`). The proof needs no explicit formula
+for the Hermite polynomials. That polynomial operator is symmetric for the Gaussian inner
+product, a consequence of the moment recursion $2M_{k+2} = (k+1)M_k$ for
+$M_k = \int x^k e^{-x^2}dx$, itself an integration by parts (`inner_polyLp_hermiteOp`). It is
+also triangular on degrees. So for the $n$-th Gram–Schmidt polynomial $q$, the difference
+$\tfrac12(-q'' + 2xq' + q) - (n+\tfrac12)q$ has degree $< n$ and is orthogonal to everything of
+degree $< n$, hence zero. It follows that every $p(x)e^{-x^2/2}$ is in the domain of $H$ and
+$Hg = \omega(-\tfrac12 g'' + \tfrac12 x^2 g)$ there (`ISM.exists_oscillator_position_oscDiff`).
+Not yet formalized is the remaining step: these functions form a core, so that $H$ is exactly
+the closure of the differential operator on them.
 
 ## What is still missing
 
@@ -466,5 +477,5 @@ eigenfunctions. Here $H$ is defined by its spectrum.
   Here the two sign choices are put in by hand.
 - **The sharp continuum limit**: whether the localized Born kernels have a limit as the
   states $\varphi_y$ concentrate at $y$, for physical Hamiltonians.
-- **Differential operators**: that the oscillator's $H$ is $-\tfrac12 \tfrac{d^2}{dx^2} +
-  \tfrac12 x^2$, and the hydrogen atom, which needs the Kato–Rellich theorem.
+- **Cores and the hydrogen atom**: that the $p(x)e^{-x^2/2}$ are a core for the oscillator,
+  and the hydrogen atom, which needs the Kato–Rellich theorem.

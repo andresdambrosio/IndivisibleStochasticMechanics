@@ -29,11 +29,15 @@ For indivisible stochastic mechanics on the continuum, with configurations `x �
   (`ISM.oscillator_localBornKernel_period`): the process returns to the initial spread of the
   localized states, never to exact positions.
 
+`H` is the differential operator: every `p(x) e^{-x²/2}` is in its domain and
+`H g = ω (-½ g'' + ½ x² g)` there (`ISM.exists_oscillator_position_oscDiff`), because the
+Hermite functions are eigenfunctions of `-½ d²/dx² + ½ x²` (`hermiteBasis_eigenfunction`).
+
 ## Not here
 
-That this `H` is the differential operator `-½ d²/dx² + ½ x²` (in these units) on its domain,
-i.e. that the Hermite functions are its eigenfunctions; the equivalence with the number
-representation (Stone–von Neumann).
+That the functions `p(x) e^{-x²/2}` form a core for `H` (so that `H` is the closure of the
+differential operator there); the equivalence with the number representation
+(Stone–von Neumann).
 
 ## References
 
@@ -54,7 +58,8 @@ theorem bornMeasure_neg {X : Type*} [MeasurableSpace X] {μ : Measure X} (ψ : L
 
 /-- Born probabilities do not see a global sign of the evolution. -/
 theorem localBornKernel_neg {X : Type*} [MeasurableSpace X] [TopologicalSpace X]
-    [OpensMeasurableSpace X] {μ : Measure X} (V : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ) (φ : X → Lp ℂ 2 μ) (hφ : Continuous φ) :
+    [OpensMeasurableSpace X] {μ : Measure X} (V : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ)
+    (φ : X → Lp ℂ 2 μ) (hφ : Continuous φ) :
     localBornKernel (-V) φ hφ = localBornKernel V φ hφ := by
   ext1 y
   rw [localBornKernel_apply, localBornKernel_apply, neg_apply,
@@ -94,5 +99,79 @@ theorem oscillator_localBornKernel_period {ω : ℝ} (hω : 0 < ω) :
   have h := oscillator_localBornKernel_periodic φ hφ hω 0
   rw [zero_add] at h
   exact ⟨h, localBornKernel_ne_id (fun x => Real.volume_singleton) _ φ hφ⟩
+
+open Polynomial in
+/-- **The oscillator in the position representation is the differential operator**: the
+self-adjoint `H` of `ISM.exists_oscillator_position` contains every `p(x) e^{-x²/2}` in its domain
+and acts there as `ω (-½ d²/dx² + ½ x²)` (lengths in units of the oscillator length). -/
+theorem exists_oscillator_position_oscDiff (ω : ℝ) :
+    ∃ H : Lp ℂ 2 (volume : Measure ℝ) →ₗ.[ℂ] Lp ℂ 2 (volume : Measure ℝ),
+      IsSelfAdjoint H ∧ (hermiteBasis.diagGroup (oscEnergy ω)).generator = (-Complex.I) • H ∧
+      ∀ p : ℂ[X], ∃ hp : polyLp p ∈ H.domain,
+        ⇑(H ⟨polyLp p, hp⟩) =ᵐ[volume] fun x => (ω : ℂ) * oscDiff (gPoly p) x := by
+  obtain ⟨H, hsa, hgen, hev⟩ := exists_oscillator_position ω
+  refine ⟨H, hsa, hgen, ?_⟩
+  choose q hq hqn hqe hqc using exists_hermiteOp_eigen'
+  let S : Submodule ℂ ℂ[X] :=
+    { carrier := {p | ∃ hp : polyLp p ∈ H.domain,
+        H ⟨polyLp p, hp⟩ = (ω : ℂ) • polyLp (hermiteOp p)}
+      add_mem' := by
+        rintro a b ⟨ha, ha'⟩ ⟨hb, hb'⟩
+        have hab : polyLp (a + b) ∈ H.domain := by rw [map_add]; exact add_mem ha hb
+        refine ⟨hab, ?_⟩
+        have e : (⟨polyLp (a + b), hab⟩ : H.domain) = ⟨polyLp a, ha⟩ + ⟨polyLp b, hb⟩ :=
+          Subtype.ext (map_add _ _ _)
+        rw [e, LinearPMap.map_add, ha', hb', map_add, map_add, smul_add]
+      zero_mem' := ⟨by rw [map_zero]; exact zero_mem _, by
+        have e : (⟨polyLp 0, by rw [map_zero]; exact zero_mem _⟩ : H.domain) = 0 :=
+          Subtype.ext (map_zero _)
+        rw [e, LinearPMap.map_zero, map_zero, map_zero, smul_zero]⟩
+      smul_mem' := by
+        rintro c a ⟨ha, ha'⟩
+        have hca : polyLp (c • a) ∈ H.domain := by
+          rw [map_smul]; exact Submodule.smul_mem _ c ha
+        refine ⟨hca, ?_⟩
+        have e : (⟨polyLp (c • a), hca⟩ : H.domain) = c • ⟨polyLp a, ha⟩ :=
+          Subtype.ext (map_smul _ _ _)
+        rw [e, LinearPMap.map_smul, ha', map_smul, map_smul, smul_comm] }
+  have hqS : ∀ n, q n ∈ S := fun n => by
+    obtain ⟨hn, hHn⟩ := hev n
+    refine ⟨hqn n ▸ hn, ?_⟩
+    have e : (⟨polyLp (q n), hqn n ▸ hn⟩ : H.domain) = ⟨hermiteBasis n, hn⟩ :=
+      Subtype.ext (hqn n)
+    rw [e, hHn, hqe n, map_smul, hqn n, smul_smul]
+    congr 1
+    push_cast; ring
+  have hall : ∀ N, ∀ p ∈ degreeLT ℂ N, p ∈ S := by
+    intro N
+    induction N with
+    | zero =>
+      intro p hp
+      have : p = 0 := by
+        rw [mem_degreeLT, degree_lt_iff_coeff_zero] at hp
+        ext k; simpa using hp k (Nat.zero_le k)
+      rw [this]; exact zero_mem S
+    | succ N ih =>
+      intro p hp
+      set a := p.coeff N / (q N).coeff N
+      have hr : p - a • q N ∈ degreeLT ℂ N := by
+        have hqN := hq N
+        rw [mem_degreeLT, degree_lt_iff_coeff_zero] at hp hqN ⊢
+        intro k hk
+        rw [coeff_sub, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
+        rcases hk.lt_or_eq with hk | hk
+        · rw [hp k (by exact_mod_cast hk), hqN k (by exact_mod_cast hk), mul_zero, sub_zero]
+        · rw [← show N = k by exact_mod_cast hk]
+          simp only [a]; field_simp [hqc N]; ring
+      have := add_mem (ih _ hr) (S.smul_mem a (hqS N))
+      rwa [sub_add_cancel] at this
+  intro p
+  obtain ⟨hp, hHp⟩ := hall (p.natDegree + 1) p (mem_degreeLT.mpr
+    (lt_of_le_of_lt degree_le_natDegree (by exact_mod_cast Nat.lt_succ_self _)))
+  refine ⟨hp, ?_⟩
+  rw [hHp]
+  filter_upwards [Lp.coeFn_smul (ω : ℂ) (polyLp (hermiteOp p)), coeFn_polyLp (hermiteOp p)]
+    with x h1 h2
+  rw [h1, Pi.smul_apply, h2, ← oscDiff_gPoly, smul_eq_mul]
 
 end ISM

@@ -24,6 +24,14 @@ expanding `e^{ixt}` in its power series (the interchange is justified by the int
 (`integral_gauss_mul_exp_eq_zero`); Fourier uniqueness, which we deduce from the uniqueness of
 characteristic functions of finite measures (`Measure.ext_of_charFun`) applied to the positive
 and negative parts, gives `F = 0` (`ae_eq_zero_of_moments`).
+
+The Hermite functions are eigenfunctions of the oscillator `-½ d²/dx² + ½ x²`
+(`hermiteBasis_eigenfunction`): the `n`-th is `q(x) e^{-x²/2}` with `deg q = n` and
+`½ (-q'' + 2 x q' + q) = (n + ½) q` (`exists_hermiteOp_eigen'`). The proof avoids explicit
+Hermite polynomials: the operator `hermiteOp` is symmetric for the Gaussian inner product
+(`inner_polyLp_hermiteOp`, from the moment recursion `2 M(k+2) = (k+1) M(k)`,
+`gaussianMoment_add_two`, an integration by parts), and it is triangular on degrees, so
+`hermiteOp q - (n + ½) q` has degree `< n` and is orthogonal to everything of degree `< n`.
 -/
 
 @[expose] public section
@@ -293,3 +301,320 @@ theorem span_hermiteBasis_Iic (n : ℕ) :
     Submodule.span ℂ (hermiteBasis '' Set.Iic n) =
       Submodule.span ℂ (gaussMomentLp '' Set.Iic n) := by
   rw [coe_hermiteBasis, span_gramSchmidtNormed, span_gramSchmidt_Iic]
+
+/-! ### The Hermite functions as eigenfunctions of the oscillator -/
+
+open Polynomial
+
+/-- The Gaussian moments `∫ xᵏ e^{-x²} dx`. -/
+noncomputable def gaussianMoment (k : ℕ) : ℝ := ∫ x : ℝ, x ^ k * Real.exp (-x ^ 2)
+
+theorem integrable_pow_mul_exp_neg_sq (k : ℕ) :
+    Integrable fun x : ℝ => x ^ k * Real.exp (-x ^ 2) := by
+  have h := (memLp_gaussMoment k).integrable_mul (memLp_gaussMoment 0)
+  refine h.re.congr (Filter.Eventually.of_forall fun x => ?_)
+  have e : Real.exp (-x ^ 2) = Real.exp (-x ^ 2 / 2) * Real.exp (-x ^ 2 / 2) := by
+    rw [← Real.exp_add]; ring_nf
+  show (gaussMoment k x * gaussMoment 0 x).re = _
+  simp only [gaussMoment, pow_zero, one_mul, e]
+  rw [show ((x : ℂ) ^ k * (Real.exp (-x ^ 2 / 2) : ℂ) * (Real.exp (-x ^ 2 / 2) : ℂ)) =
+    ((x ^ k * (Real.exp (-x ^ 2 / 2) * Real.exp (-x ^ 2 / 2)) : ℝ) : ℂ) by push_cast; ring,
+    ofReal_re]
+
+/-- Integration by parts for Gaussian moments: `2 M(k+2) = (k+1) M(k)`. -/
+theorem gaussianMoment_add_two (k : ℕ) :
+    gaussianMoment (k + 2) = (k + 1) / 2 * gaussianMoment k := by
+  have hd : ∀ x : ℝ, HasDerivAt (fun x : ℝ => x ^ (k + 1) * Real.exp (-x ^ 2))
+      ((k + 1) * (x ^ k * Real.exp (-x ^ 2)) - 2 * (x ^ (k + 2) * Real.exp (-x ^ 2))) x := by
+    intro x
+    have h1 := hasDerivAt_pow (k + 1) x
+    have h2 := ((hasDerivAt_pow 2 x).neg).exp
+    convert h1.mul h2 using 1
+    simp only [Pi.neg_apply]; push_cast; ring
+  have h0 := integral_eq_zero_of_hasDerivAt_of_integrable hd
+    (((integrable_pow_mul_exp_neg_sq k).const_mul _).sub
+      ((integrable_pow_mul_exp_neg_sq (k + 2)).const_mul _))
+    (integrable_pow_mul_exp_neg_sq (k + 1))
+  rw [integral_sub ((integrable_pow_mul_exp_neg_sq k).const_mul _)
+    ((integrable_pow_mul_exp_neg_sq (k + 2)).const_mul _), integral_const_mul,
+    integral_const_mul] at h0
+  simp only [gaussianMoment]
+  linarith
+
+theorem gaussianMoment_one : gaussianMoment 1 = 0 := by
+  have hd : ∀ x : ℝ, HasDerivAt (fun x : ℝ => Real.exp (-x ^ 2))
+      (-2 * (x ^ 1 * Real.exp (-x ^ 2))) x := by
+    intro x
+    convert ((hasDerivAt_pow 2 x).neg).exp using 1
+    simp only [Pi.neg_apply]; push_cast; ring
+  have h0 := integral_eq_zero_of_hasDerivAt_of_integrable hd
+    ((integrable_pow_mul_exp_neg_sq 1).const_mul _)
+    (by simpa using integrable_pow_mul_exp_neg_sq 0)
+  rw [integral_const_mul] at h0
+  simp only [gaussianMoment]
+  linarith
+
+theorem inner_gaussMomentLp_gaussMomentLp (m n : ℕ) :
+    inner ℂ (gaussMomentLp m) (gaussMomentLp n) = (gaussianMoment (m + n) : ℂ) := by
+  rw [inner_gaussMomentLp, gaussianMoment, ← integral_complex_ofReal]
+  refine integral_congr_ae ?_
+  filter_upwards [(memLp_gaussMoment n).coeFn_toLp] with x hx
+  rw [gaussMomentLp, hx, gaussMoment]
+  have e : Real.exp (-x ^ 2) = Real.exp (-x ^ 2 / 2) * Real.exp (-x ^ 2 / 2) := by
+    rw [← Real.exp_add]; ring_nf
+  rw [e]; push_cast; ring
+
+/-- `p(x) e^{-x²/2}` as a vector of `L²(ℝ)`, linear in the polynomial `p`. -/
+noncomputable def polyLp : ℂ[X] →ₗ[ℂ] Lp ℂ 2 (volume : Measure ℝ) :=
+  Polynomial.lsum fun n => LinearMap.toSpanSingleton ℂ _ (gaussMomentLp n)
+
+theorem polyLp_monomial (n : ℕ) (a : ℂ) : polyLp (monomial n a) = a • gaussMomentLp n := by
+  simp [polyLp]
+
+theorem polyLp_X_pow (n : ℕ) : polyLp (X ^ n) = gaussMomentLp n := by
+  rw [← monomial_one_right_eq_X_pow, polyLp_monomial, one_smul]
+
+theorem polyLp_eq_sum (p : ℂ[X]) :
+    polyLp p = ∑ i ∈ p.support, p.coeff i • gaussMomentLp i := by
+  simp [polyLp, Polynomial.sum]
+
+theorem polyLp_injective : Function.Injective polyLp := by
+  rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
+  intro p hp
+  rw [LinearMap.mem_ker, polyLp_eq_sum] at hp
+  ext i
+  by_cases hi : i ∈ p.support
+  · exact (linearIndependent_iff'.mp linearIndependent_gaussMomentLp) _ _ hp i hi
+  · simpa using hi
+
+/-- The Hermite operator `p ↦ ½ (-p'' + 2 X p' + p)`: conjugated by `e^{-x²/2}`, it is the
+oscillator `-½ d²/dx² + ½ x²`. -/
+noncomputable def hermiteOp : ℂ[X] →ₗ[ℂ] ℂ[X] :=
+  (1 / 2 : ℂ) • (-(derivative ∘ₗ derivative) +
+    (2 : ℂ) • (LinearMap.mulLeft ℂ X ∘ₗ derivative) +
+    LinearMap.id)
+
+theorem hermiteOp_apply (p : ℂ[X]) : hermiteOp p =
+    (1 / 2 : ℂ) • (-(derivative (derivative p)) + (2 : ℂ) • (X * derivative p) + p) := rfl
+
+theorem coeff_hermiteOp (p : ℂ[X]) (k : ℕ) : (hermiteOp p).coeff k =
+    (k + 1 / 2) * p.coeff k - (k + 2) * (k + 1) / 2 * p.coeff (k + 2) := by
+  rw [hermiteOp_apply]
+  rcases k with _ | k
+  · simp [coeff_derivative]; ring
+  · simp only [AddMonoidAlgebra.coeff_smul_apply, coeff_add, coeff_neg, coeff_X_mul,
+      coeff_derivative, smul_eq_mul]
+    push_cast; ring
+
+/-- `hermiteOp` on monomials. -/
+theorem hermiteOp_X_pow (m : ℕ) : hermiteOp (X ^ m) =
+    (((m : ℝ) + 1 / 2 : ℝ) : ℂ) • X ^ m -
+      (((m : ℝ) * (m - 1) / 2 : ℝ) : ℂ) • X ^ (m - 2) := by
+  ext k
+  rw [coeff_hermiteOp]
+  simp only [coeff_sub, AddMonoidAlgebra.coeff_smul_apply, coeff_X_pow, smul_eq_mul]
+  match m with
+  | 0 => split_ifs with h <;> simp_all
+  | 1 => split_ifs with h <;> simp_all
+  | j + 2 =>
+    rw [show j + 2 - 2 = j from by omega]
+    split_ifs <;> first | omega | (subst_vars; push_cast; ring)
+
+theorem gaussianMoment_symm (m n : ℕ) :
+    ((m : ℝ) + 1 / 2) * gaussianMoment (m + n) -
+        (m : ℝ) * (m - 1) / 2 * gaussianMoment (m - 2 + n) =
+      ((n : ℝ) + 1 / 2) * gaussianMoment (m + n) -
+        (n : ℝ) * (n - 1) / 2 * gaussianMoment (m + (n - 2)) := by
+  match m, n with
+  | 0, 0 => simp
+  | 0, 1 => simp [gaussianMoment_one]
+  | 1, 0 => simp [gaussianMoment_one]
+  | 1, 1 => simp
+  | 0, l + 2 =>
+    rw [show 0 + (l + 2) = l + 2 from by omega, show 0 + (l + 2 - 2) = l from by omega,
+      gaussianMoment_add_two]
+    push_cast; ring
+  | 1, l + 2 =>
+    rw [show 1 + (l + 2) = (l + 1) + 2 from by omega, show 1 + (l + 2 - 2) = l + 1 from by omega,
+      gaussianMoment_add_two]
+    push_cast; ring
+  | k + 2, 0 =>
+    rw [show k + 2 + 0 = k + 2 from by omega, show k + 2 - 2 + 0 = k from by omega,
+      gaussianMoment_add_two]
+    push_cast; ring
+  | k + 2, 1 =>
+    rw [show k + 2 + 1 = (k + 1) + 2 from by omega, show k + 2 - 2 + 1 = k + 1 from by omega,
+      gaussianMoment_add_two]
+    push_cast; ring
+  | k + 2, l + 2 =>
+    rw [show k + 2 + (l + 2) = (k + l + 2) + 2 from by omega,
+      show k + 2 - 2 + (l + 2) = k + l + 2 from by omega,
+      show k + 2 + (l + 2 - 2) = k + l + 2 from by omega, gaussianMoment_add_two]
+    push_cast; ring
+
+theorem inner_hermiteOp_X_pow (m n : ℕ) :
+    inner ℂ (polyLp (hermiteOp (X ^ m))) (polyLp (X ^ n)) =
+      inner ℂ (polyLp (X ^ m)) (polyLp (hermiteOp (X ^ n))) := by
+  rw [hermiteOp_X_pow, hermiteOp_X_pow, map_sub, map_sub, map_smul, map_smul, map_smul, map_smul,
+    polyLp_X_pow, polyLp_X_pow, polyLp_X_pow, polyLp_X_pow, inner_sub_left, inner_sub_right,
+    inner_smul_left, inner_smul_left, inner_smul_right, inner_smul_right,
+    inner_gaussMomentLp_gaussMomentLp, inner_gaussMomentLp_gaussMomentLp,
+    inner_gaussMomentLp_gaussMomentLp, conj_ofReal, conj_ofReal]
+  exact_mod_cast gaussianMoment_symm m n
+
+theorem inner_polyLp_hermiteOp_X_pow (m : ℕ) (q : ℂ[X]) :
+    inner ℂ (polyLp (hermiteOp (X ^ m))) (polyLp q) =
+      inner ℂ (polyLp (X ^ m)) (polyLp (hermiteOp q)) := by
+  induction q using Polynomial.induction_on' with
+  | add q₁ q₂ h₁ h₂ =>
+    rw [map_add, map_add, map_add, inner_add_right, inner_add_right, h₁, h₂]
+  | monomial n b =>
+    rw [← smul_X_eq_monomial, map_smul, map_smul, map_smul, inner_smul_right, inner_smul_right,
+      inner_hermiteOp_X_pow]
+
+/-- **The Hermite operator is symmetric** for the Gaussian inner product. -/
+theorem inner_polyLp_hermiteOp (p q : ℂ[X]) :
+    inner ℂ (polyLp (hermiteOp p)) (polyLp q) = inner ℂ (polyLp p) (polyLp (hermiteOp q)) := by
+  induction p using Polynomial.induction_on' with
+  | add p₁ p₂ h₁ h₂ =>
+    rw [map_add, map_add, map_add, inner_add_left, inner_add_left, h₁, h₂]
+  | monomial m a =>
+    rw [← smul_X_eq_monomial, map_smul, map_smul, map_smul, inner_smul_left, inner_smul_left,
+      inner_polyLp_hermiteOp_X_pow]
+
+theorem map_polyLp_degreeLT (n : ℕ) :
+    Submodule.map polyLp (degreeLT ℂ n) = Submodule.span ℂ (gaussMomentLp '' Set.Iio n) := by
+  classical
+  rw [degreeLT_eq_span_X_pow, Submodule.map_span]
+  congr 1
+  ext v
+  simp [polyLp_X_pow]
+
+theorem span_hermiteBasis_Iio (n : ℕ) :
+    Submodule.span ℂ (hermiteBasis '' Set.Iio n) =
+      Submodule.span ℂ (gaussMomentLp '' Set.Iio n) := by
+  rw [coe_hermiteBasis, span_gramSchmidtNormed, span_gramSchmidt_Iio]
+
+theorem inner_polyLp_hermiteBasis {n : ℕ} {r : ℂ[X]} (hr : r ∈ degreeLT ℂ n) :
+    inner ℂ (polyLp r) (hermiteBasis n) = 0 := by
+  have h : polyLp r ∈ Submodule.span ℂ (hermiteBasis '' Set.Iio n) := by
+    rw [span_hermiteBasis_Iio, ← map_polyLp_degreeLT]; exact Submodule.mem_map_of_mem hr
+  have hle : Submodule.span ℂ (hermiteBasis '' Set.Iio n) ≤ (ℂ ∙ hermiteBasis n)ᗮ := by
+    refine Submodule.span_le.mpr ?_
+    rintro _ ⟨k, hk, rfl⟩
+    rw [SetLike.mem_coe, Submodule.mem_orthogonal_singleton_iff_inner_right]
+    exact hermiteBasis.orthonormal.2 (ne_of_gt hk)
+  rw [inner_eq_zero_symm]
+  exact (Submodule.mem_orthogonal_singleton_iff_inner_right).mp (hle h)
+
+theorem hermiteOp_mem_degreeLT {n : ℕ} {r : ℂ[X]} (hr : r ∈ degreeLT ℂ n) :
+    hermiteOp r ∈ degreeLT ℂ n := by
+  rw [mem_degreeLT, degree_lt_iff_coeff_zero] at hr ⊢
+  intro k hk
+  rw [coeff_hermiteOp, hr k hk, hr (k + 2) (by omega)]
+  ring
+
+theorem exists_polyLp_eq_hermiteBasis (n : ℕ) :
+    ∃ q ∈ degreeLT ℂ (n + 1), polyLp q = hermiteBasis n := by
+  have h : hermiteBasis n ∈ Submodule.span ℂ (hermiteBasis '' Set.Iio (n + 1)) :=
+    Submodule.subset_span ⟨n, Nat.lt_succ_self n, rfl⟩
+  rw [span_hermiteBasis_Iio, ← map_polyLp_degreeLT] at h
+  exact h
+
+/-- **The Hermite functions are eigenfunctions of the Hermite operator**: the `n`-th Hermite
+function is `q(x) e^{-x²/2}` with `deg q ≤ n` and `hermiteOp q = (n + ½) q`. -/
+theorem exists_hermiteOp_eigen (n : ℕ) :
+    ∃ q ∈ degreeLT ℂ (n + 1), polyLp q = hermiteBasis n ∧
+      hermiteOp q = ((n : ℂ) + 1 / 2) • q := by
+  obtain ⟨q, hq, hqn⟩ := exists_polyLp_eq_hermiteBasis n
+  refine ⟨q, hq, hqn, ?_⟩
+  set c : ℂ := (n : ℂ) + 1 / 2
+  set r := hermiteOp q - c • q
+  have hr : r ∈ degreeLT ℂ n := by
+    rw [mem_degreeLT, degree_lt_iff_coeff_zero]
+    rw [mem_degreeLT, degree_lt_iff_coeff_zero] at hq
+    intro k hk
+    simp only [r, coeff_sub, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, coeff_hermiteOp,
+      hq (k + 2) (by omega), mul_zero, sub_zero]
+    rcases hk.lt_or_eq with hk | hk
+    · rw [hq k (by exact_mod_cast hk)]; ring
+    · have : k = n := by exact_mod_cast hk.symm
+      subst this; simp only [c]; ring
+  have h0 : inner ℂ (polyLp r) (polyLp r) = 0 := by
+    have e : polyLp r = polyLp (hermiteOp q) - c • hermiteBasis n := by
+      simp only [r, map_sub, map_smul, hqn]
+    calc inner ℂ (polyLp r) (polyLp r)
+        = inner ℂ (polyLp r) (polyLp (hermiteOp q) - c • hermiteBasis n) := by rw [← e]
+      _ = 0 := ?_
+    rw [inner_sub_right, inner_smul_right, inner_polyLp_hermiteBasis hr,
+      ← inner_polyLp_hermiteOp, hqn, inner_polyLp_hermiteBasis (hermiteOp_mem_degreeLT hr)]
+    simp
+  have : r = 0 := polyLp_injective (by rw [inner_self_eq_zero.mp h0, map_zero])
+  exact sub_eq_zero.mp this
+
+/-- The function `p(x) e^{-x²/2}`. -/
+noncomputable def gPoly (p : ℂ[X]) (x : ℝ) : ℂ :=
+  p.eval (x : ℂ) * (Real.exp (-x ^ 2 / 2) : ℂ)
+
+theorem hasDerivAt_gPoly (p : ℂ[X]) (x : ℝ) :
+    HasDerivAt (gPoly p) (gPoly (derivative p - X * p) x) x := by
+  have h1 : HasDerivAt (fun y : ℝ => p.eval (y : ℂ)) (p.derivative.eval (x : ℂ)) x :=
+    (p.hasDerivAt (x : ℂ)).comp_ofReal
+  have h2 : HasDerivAt (fun y : ℝ => ((Real.exp (-y ^ 2 / 2) : ℝ) : ℂ))
+      (((Real.exp (-x ^ 2 / 2) * (-x)) : ℝ) : ℂ) x := by
+    refine HasDerivAt.ofReal_comp ?_
+    convert ((hasDerivAt_pow 2 x).neg.div_const 2).exp using 1
+    rw [Pi.neg_apply]; push_cast; ring
+  convert h1.mul h2 using 1
+  · rfl
+  · simp only [gPoly, eval_sub, eval_mul, eval_X]
+    push_cast; ring
+
+theorem deriv_gPoly (p : ℂ[X]) : deriv (gPoly p) = gPoly (derivative p - X * p) :=
+  funext fun x => (hasDerivAt_gPoly p x).deriv
+
+/-- The oscillator `-½ g'' + ½ x² g` (in units of the oscillator length, energies in `ħω`). -/
+noncomputable def oscDiff (g : ℝ → ℂ) (x : ℝ) : ℂ :=
+  -(1 / 2) * deriv (deriv g) x + 1 / 2 * (x : ℂ) ^ 2 * g x
+
+/-- On `p(x) e^{-x²/2}` the oscillator acts as the Hermite operator on `p`. -/
+theorem oscDiff_gPoly (p : ℂ[X]) : oscDiff (gPoly p) = gPoly (hermiteOp p) := by
+  funext x
+  simp only [oscDiff, deriv_gPoly, gPoly, hermiteOp_apply, eval_smul, eval_add, eval_neg,
+    eval_sub, eval_mul, eval_X, derivative_sub, derivative_mul, derivative_X,
+    smul_eq_mul, one_mul]
+  ring
+
+theorem coeFn_polyLp (p : ℂ[X]) : polyLp p =ᵐ[volume] gPoly p := by
+  rw [polyLp_eq_sum]
+  filter_upwards [coeFn_sum_smul_gaussMomentLp p.support p.coeff] with x hx
+  rw [hx, gPoly, eval_eq_sum, Polynomial.sum, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp only [gaussMoment]; ring
+
+/-- **The Hermite functions are eigenfunctions of the oscillator**: each Hermite function is
+(almost everywhere) a smooth `g = q(x) e^{-x²/2}` with `-½ g'' + ½ x² g = (n + ½) g`. -/
+theorem hermiteBasis_eigenfunction (n : ℕ) :
+    ∃ q ∈ degreeLT ℂ (n + 1), ⇑(hermiteBasis n) =ᵐ[volume] gPoly q ∧
+      oscDiff (gPoly q) = ((n : ℂ) + 1 / 2) • gPoly q := by
+  obtain ⟨q, hq, hqn, hH⟩ := exists_hermiteOp_eigen n
+  refine ⟨q, hq, hqn ▸ coeFn_polyLp q, ?_⟩
+  rw [oscDiff_gPoly, hH]
+  funext x
+  simp [gPoly, eval_smul, mul_assoc]
+
+/-- The polynomial of the `n`-th Hermite function has degree exactly `n`. -/
+theorem exists_hermiteOp_eigen' (n : ℕ) :
+    ∃ q ∈ degreeLT ℂ (n + 1), polyLp q = hermiteBasis n ∧
+      hermiteOp q = ((n : ℂ) + 1 / 2) • q ∧ q.coeff n ≠ 0 := by
+  obtain ⟨q, hq, hqn, hH⟩ := exists_hermiteOp_eigen n
+  refine ⟨q, hq, hqn, hH, fun h0 => ?_⟩
+  have hlt : q ∈ degreeLT ℂ n := by
+    rw [mem_degreeLT, degree_lt_iff_coeff_zero] at hq ⊢
+    intro k hk
+    rcases hk.lt_or_eq with hk | hk
+    · exact hq k (by exact_mod_cast hk)
+    · rw [← show n = k by exact_mod_cast hk]; exact h0
+  have := inner_polyLp_hermiteBasis hlt
+  rw [hqn, inner_self_eq_zero] at this
+  exact hermiteBasis.orthonormal.ne_zero n this

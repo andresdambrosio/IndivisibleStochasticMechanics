@@ -220,6 +220,11 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.pointState` | the normalized point states `δₓ` in `L²` of counting measure | standard | | ⏳ |
 | `gaussMoment` | the functions `xⁿ e^{-x²/2}` on `ℝ` | standard | | ⏳ |
 | `gaussMomentLp` | `xⁿ e^{-x²/2}` as vectors of `L²(ℝ)` | standard | | ⏳ |
+| `gaussianMoment` | the Gaussian moments `∫ xᵏ e^{-x²} dx` | standard | | ⏳ |
+| `polyLp` | `p(x) e^{-x²/2}` as a vector of `L²(ℝ)`, linear in the polynomial `p` | standard | | ⏳ |
+| `hermiteOp` | the Hermite operator `p ↦ ½ (-p'' + 2 X p' + p)` on polynomials | textbook | the oscillator conjugated by `e^{-x²/2}` (`oscDiff_gPoly`) | ⏳ |
+| `gPoly` | the function `p(x) e^{-x²/2}` | standard | | ⏳ |
+| `oscDiff` | the oscillator differential expression `-½ g'' + ½ x² g` | textbook | units: oscillator length `1`, energies in `ħω` | ⏳ |
 | `hermiteBasis` | the Hermite functions: Gram–Schmidt of `xⁿ e^{-x²/2}`, a Hilbert basis of `L²(ℝ)` | textbook (e.g. Reed–Simon I) | equal to the usual Hermite functions up to the normalization convention; oscillator length `1` | ⏳ |
 
 ## Main theorems
@@ -413,7 +418,11 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ae_eq_zero_of_moments` | an `F ∈ L²(ℝ)` orthogonal to every `xⁿ e^{-x²/2}` vanishes a.e. | standard (Reed–Simon I) | the analytic core of the completeness of Hermite functions | ⏳ |
 | `linearIndependent_gaussMomentLp` | the `xⁿ e^{-x²/2}` are linearly independent in `L²(ℝ)` | standard | | ⏳ |
 | `span_hermiteBasis_Iic` | the first `n + 1` Hermite functions span the `p(x) e^{-x²/2}` with `deg p ≤ n` | standard | | ⏳ |
-| `ISM.exists_oscillator_position` | **harmonic oscillator on `L²(ℝ)`**: a self-adjoint `H` with `H hₙ = ω (n + ½) hₙ` for the Hermite functions | textbook | identification with `-½ d²/dx² + ½ x²` not proved | ⏳ |
+| `ISM.exists_oscillator_position` | **harmonic oscillator on `L²(ℝ)`**: a self-adjoint `H` with `H hₙ = ω (n + ½) hₙ` for the Hermite functions | textbook | identified with the differential operator in `exists_oscillator_position_oscDiff` | ⏳ |
+| `oscDiff_gPoly` | on `p(x) e^{-x²/2}` the oscillator acts as `hermiteOp` on `p` | standard | pointwise derivatives | ⏳ |
+| `inner_polyLp_hermiteOp` | `hermiteOp` is symmetric for the Gaussian inner product | standard | via the moment recursion `2 M(k+2) = (k+1) M(k)` | ⏳ |
+| `hermiteBasis_eigenfunction` | **the Hermite functions are eigenfunctions of the oscillator**: `hₙ = q(x) e^{-x²/2}` a.e. with `-½ g'' + ½ x² g = (n + ½) g` | textbook | | ⏳ |
+| `ISM.exists_oscillator_position_oscDiff` | **the position-space oscillator is the differential operator**: every `p(x) e^{-x²/2}` is in the domain of `H` and `H g = ω (-½ g'' + ½ x² g)` there | textbook | that this space is a core for `H` is not proved | ⏳ |
 | `ISM.localBornKernel_neg` | a global sign of the evolution does not change the localized Born kernel | this project | | ⏳ |
 | `ISM.oscillator_localBornKernel_periodic` | the oscillator's localized Born process on `ℝ` satisfies `Γ(t + 2π/ω) = Γ(t)` | this project | | ⏳ |
 | `ISM.oscillator_localBornKernel_period` | `Γ(2π/ω) = Γ(0)`, and it is not the identity kernel on `ℝ` | this project | returns to the spread of the localized states | ⏳ |
