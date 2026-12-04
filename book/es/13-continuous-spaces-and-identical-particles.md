@@ -514,6 +514,44 @@ con $A = -\tfrac12\Delta$ y $B = -1/r$. Quedan abiertos dos ingredientes analít
 $L^2(\mathbb R^3)$: la autoadjunción del laplaciano y la cota
 $\|\psi/r\| \le a\|\Delta\psi\| + b\|\psi\|$.
 
+## El hamiltoniano libre $-\tfrac12\Delta$
+
+> Código: `IndivisibleStochasticMechanics/ForMathlib/Analysis/MultiplicationOperator.lean`,
+> `IndivisibleStochasticMechanics/ForMathlib/Analysis/FreeHamiltonian.lean`
+
+El primer ingrediente analítico del hidrógeno ya está hecho. Seguimos el camino de los libros
+(Reed y Simon, vol. I, §VIII.3 y vol. II, §IX.7): en el espacio de Fourier, el laplaciano es
+un operador de multiplicación.
+
+**Operadores de multiplicación.** Para una $f$ real medible, multiplicar por $f$ en
+$\{\psi : f\psi \in L^2(\mu)\}$ es autoadjunto (`MeasureTheory.exists_isSelfAdjoint_mul`).
+Acá nunca calculamos un adjunto. Las fases $e^{-itf}$ forman un grupo unitario fuertemente
+continuo (`MeasureTheory.phaseGroup`), así que, por la mitad recíproca del teorema de Stone,
+$i$ por su generador es autoadjunto. Falta identificar el generador. Si $f\psi \in L^2$,
+convergencia dominada con la cota $|e^{-i\theta} - 1| \le |\theta|$ da $A\psi = -if\psi$.
+Al revés, en el dominio los cocientes incrementales convergen en $L^2$. Entonces una
+subsucesión converge en casi todo punto, y su límite puntual es $-if\psi$; por lo tanto
+$f\psi \in L^2$.
+
+**El laplaciano.** Mathlib da la transformada de Fourier–Plancherel como un unitario en
+$L^2(V)$, para $V$ un espacio real con producto interno de dimensión finita, como
+$\mathbb R^3$ (`MeasureTheory.Lp.fourierTransformₗᵢ`). También da la identidad
+$\Delta = -(2\pi)^2\,\mathcal F^{-1}\|\xi\|^2\mathcal F$ en funciones de Schwartz
+(`SchwartzMap.laplacian_eq_fourierMultiplierCLM`, de Moritz Doll y la comunidad de Mathlib).
+Con la convención $e^{-2\pi i\langle x,\xi\rangle}$, el símbolo de $-\tfrac12\Delta$ es
+$2\pi^2\|\xi\|^2$. La evolución libre es el grupo de fases de ese símbolo conjugado por
+$\mathcal F$ (`MeasureTheory.freeGroup`). Por el teorema de Stone, esto da un $H_0$
+autoadjunto (`MeasureTheory.exists_freeHamiltonian_laplacian`) con tres propiedades:
+
+- su dominio es exactamente $\{\psi : \|\xi\|^2\hat\psi \in L^2\}$, el espacio de Sobolev
+  $H^2$;
+- actúa como $\widehat{H_0\psi} = 2\pi^2\|\xi\|^2\hat\psi$;
+- coincide con $-\tfrac12\Delta$ en toda función de Schwartz.
+
+Lo que falta para el hidrógeno es la cota de Kato
+$\|\psi/r\| \le a\|H_0\psi\| + b\|\psi\|$ en $L^2(\mathbb R^3)$. Con ella, Kato–Rellich hace
+autoadjunto a $H_0 - 1/r$.
+
 ## Lo que todavía falta
 
 - **¿Por qué solo bosones y fermiones?** En tres dimensiones, el espacio de configuraciones
@@ -521,5 +559,5 @@ $\|\psi/r\| \le a\|\Delta\psi\| + b\|\psi\|$.
   aparecen los aniones. Acá las dos elecciones de signo se ponen a mano.
 - **El límite nítido en el continuo**: si los núcleos de Born localizados tienen un límite
   cuando los estados $\varphi_y$ se concentran en $y$, para hamiltonianos físicos.
-- **El átomo de hidrógeno**: Kato–Rellich está hecho; faltan el laplaciano en
-  $L^2(\mathbb R^3)$ y la cota para $1/r$.
+- **El átomo de hidrógeno**: Kato–Rellich y el hamiltoniano libre autoadjunto
+  $-\tfrac12\Delta$ están hechos; falta la cota para $1/r$.

@@ -34,6 +34,8 @@ The FLT project and others follow the same pattern.
 | Borel functional calculus and spectral projections | `Analysis/BorelCalculus.lean` | not yet proposed; ask on Zulip first |
 | Self-adjoint operators with pure point spectrum (diagonal unitary groups) | `Analysis/PointSpectrum.lean` | not yet proposed; ask on Zulip first |
 | The basic criterion for self-adjointness and the Kato–Rellich theorem | `Analysis/KatoRellich.lean` | not yet proposed; ask on Zulip first |
+| Self-adjoint multiplication operators on `L²(μ)` (via Stone) | `Analysis/MultiplicationOperator.lean` | not yet proposed; ask on Zulip first |
+| The free Hamiltonian `-½Δ` on `L²(V)` as a Fourier multiplier | `Analysis/FreeHamiltonian.lean` | not yet proposed; ask on Zulip first |
 | The Hermite basis of `L²(ℝ)` (density of `xⁿ e^{-x²/2}`, Fourier uniqueness) and the Hermite functions as oscillator eigenfunctions | `Analysis/HermiteBasis.lean` | not yet proposed; ask on Zulip first |
 
 ## What Mathlib is missing for infinite-dimensional quantum mechanics

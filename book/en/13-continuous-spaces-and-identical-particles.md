@@ -494,6 +494,42 @@ $1 - K$ is inverted by the Neumann series. This is what the hydrogen atom needs,
 $A = -\tfrac12\Delta$ and $B = -1/r$. Two analytic inputs on $L^2(\mathbb R^3)$ remain open:
 the self-adjointness of the Laplacian, and the bound $\|\psi/r\| \le a\|\Delta\psi\| + b\|\psi\|$.
 
+## The free Hamiltonian $-\tfrac12\Delta$
+
+> Code: `IndivisibleStochasticMechanics/ForMathlib/Analysis/MultiplicationOperator.lean`,
+> `IndivisibleStochasticMechanics/ForMathlib/Analysis/FreeHamiltonian.lean`
+
+The first analytic input for hydrogen is now done. It follows the textbook route (Reed and
+Simon, vol. I, §VIII.3 and vol. II, §IX.7): in Fourier space the Laplacian is a
+multiplication operator.
+
+**Multiplication operators.** For a real measurable $f$, multiplication by $f$ on
+$\{\psi : f\psi \in L^2(\mu)\}$ is self-adjoint (`MeasureTheory.exists_isSelfAdjoint_mul`).
+We never compute an adjoint here. The phases $e^{-itf}$ form a strongly continuous unitary
+group (`MeasureTheory.phaseGroup`), so by the converse half of Stone's theorem, $i$ times its
+generator is self-adjoint. It remains to identify the generator. If $f\psi \in L^2$, dominated
+convergence with the bound $|e^{-i\theta} - 1| \le |\theta|$ gives $A\psi = -if\psi$.
+Conversely, on the domain the difference quotients converge in $L^2$. A subsequence then
+converges almost everywhere, and its pointwise limit is $-if\psi$, so $f\psi \in L^2$.
+
+**The Laplacian.** Mathlib provides the Fourier–Plancherel transform as a unitary on
+$L^2(V)$, for $V$ a finite-dimensional real inner product space such as $\mathbb R^3$
+(`MeasureTheory.Lp.fourierTransformₗᵢ`). It also provides the identity
+$\Delta = -(2\pi)^2\,\mathcal F^{-1}\|\xi\|^2\mathcal F$ on Schwartz functions
+(`SchwartzMap.laplacian_eq_fourierMultiplierCLM`, by Moritz Doll and the Mathlib community).
+With the convention $e^{-2\pi i\langle x,\xi\rangle}$, $-\tfrac12\Delta$ has symbol
+$2\pi^2\|\xi\|^2$. The free evolution is the phase group of this symbol conjugated by
+$\mathcal F$ (`MeasureTheory.freeGroup`). By Stone's theorem, this yields a self-adjoint $H_0$
+(`MeasureTheory.exists_freeHamiltonian_laplacian`) with three properties:
+
+- its domain is exactly $\{\psi : \|\xi\|^2\hat\psi \in L^2\}$, the Sobolev space $H^2$;
+- it acts as $\widehat{H_0\psi} = 2\pi^2\|\xi\|^2\hat\psi$;
+- it equals $-\tfrac12\Delta$ on every Schwartz function.
+
+The remaining input for hydrogen is Kato's bound
+$\|\psi/r\| \le a\|H_0\psi\| + b\|\psi\|$ on $L^2(\mathbb R^3)$. Kato–Rellich then makes
+$H_0 - 1/r$ self-adjoint.
+
 ## What is still missing
 
 - **Why only bosons and fermions?** In three dimensions the configuration space of identical
@@ -501,5 +537,5 @@ the self-adjointness of the Laplacian, and the bound $\|\psi/r\| \le a\|\Delta\p
   Here the two sign choices are put in by hand.
 - **The sharp continuum limit**: whether the localized Born kernels have a limit as the
   states $\varphi_y$ concentrate at $y$, for physical Hamiltonians.
-- **The hydrogen atom**: Kato–Rellich is done; the Laplacian on $L^2(\mathbb R^3)$ and the
-  bound on $1/r$ are missing.
+- **The hydrogen atom**: Kato–Rellich and the self-adjoint free Hamiltonian
+  $-\tfrac12\Delta$ are done; the bound on $1/r$ is missing.

@@ -245,8 +245,13 @@ each item is in parentheses.
       differential operator on them (`HilbertBasis.hasSum_eigen`)
 - [x] The Kato–Rellich theorem (`LinearPMap.isSelfAdjoint_add`,
       `ForMathlib/Analysis/KatoRellich.lean`), with the basic criterion for self-adjointness
-- [ ] Worked system: the hydrogen atom: needs `-Δ` self-adjoint on `L²(ℝ³)` (Fourier
-      multiplier) and the Hardy-type bound `‖ψ/r‖ ≤ a ‖Δψ‖ + b ‖ψ‖`
+- [x] Self-adjoint multiplication operators on `L²(μ)` (`MeasureTheory.exists_isSelfAdjoint_mul`,
+      `ForMathlib/Analysis/MultiplicationOperator.lean`)
+- [x] The free Hamiltonian `-½Δ` on `L²(V)`, `V` finite-dimensional (e.g. `ℝ³`): self-adjoint,
+      domain `H²`, equal to `-½Δ` on Schwartz functions
+      (`MeasureTheory.exists_freeHamiltonian_laplacian`, `ForMathlib/Analysis/FreeHamiltonian.lean`)
+- [ ] Worked system: the hydrogen atom: needs the Kato bound `‖ψ/r‖ ≤ a ‖H₀ψ‖ + b ‖ψ‖` on
+      `L²(ℝ³)`
 - [x] Identical particles, two of them: unordered pairs as configurations, and the
       two-boson and two-fermion processes are stochastic (`Quantum/IdenticalParticles.lean`,
       book ch. 13)

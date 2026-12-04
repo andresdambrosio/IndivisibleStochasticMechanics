@@ -47,9 +47,10 @@
 - M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
   revised edition (Academic Press, 1980). The polar decomposition (§VI.4), trace-class
   operators (§VI.6), and the Hermite functions (ch. V); the basic criterion for
-  self-adjointness (Thm. VIII.3).
+  self-adjointness (Thm. VIII.3); multiplication operators (§VIII.3).
 - M. Reed and B. Simon, *Methods of Modern Mathematical Physics II: Fourier Analysis,
-  Self-Adjointness* (Academic Press, 1975). The Kato–Rellich theorem (Thm. X.12).
+  Self-Adjointness* (Academic Press, 1975). The Kato–Rellich theorem (Thm. X.12); the free
+  Hamiltonian as a Fourier multiplier (§IX.7).
 - T. Kato, *Fundamental properties of Hamiltonian operators of Schrödinger type*, Trans.
   Amer. Math. Soc. 70, 195–211 (1951),
   [doi:10.1090/S0002-9947-1951-0041010-X](https://doi.org/10.1090/S0002-9947-1951-0041010-X).

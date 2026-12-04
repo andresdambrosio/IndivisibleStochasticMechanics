@@ -425,6 +425,15 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.exists_oscillator_position_oscDiff` | **the position-space oscillator is the differential operator**: every `p(x) e^{-x²/2}` is in the domain of `H`, `H g = ω (-½ g'' + ½ x² g)` there, and these functions are a core (`H` is the closure) | textbook | | ⏳ |
 | `LinearPMap.isSelfAdjoint_of_surjective` | **basic criterion**: densely defined, symmetric, `μ ∓ i T` onto for some `μ > 0` ⇒ self-adjoint | Reed–Simon I, Thm. VIII.3 | | ⏳ |
 | `LinearPMap.isSelfAdjoint_add` | **Kato–Rellich**: `A` self-adjoint, `B` symmetric, `dom A ⊆ dom B`, `‖B x‖ ≤ a ‖A x‖ + b ‖x‖` with `a < 1` ⇒ `A + B` self-adjoint | Kato (1951); Reed–Simon II, Thm. X.12 | | ⏳ |
+| `MeasureTheory.Lp.mulBdd` | multiplication by a bounded measurable function, as a bounded operator on `L²(μ)` | standard | | ⏳ |
+| `MeasureTheory.phaseMul` | the unitary phase `ψ ↦ e^{-i t f} ψ` on `L²(μ)` for real measurable `f` | standard | | ⏳ |
+| `MeasureTheory.phaseGroup` | the strongly continuous unitary group `t ↦ e^{-i t f}` | Reed–Simon I, §VIII.3 | | ⏳ |
+| `MeasureTheory.exists_isSelfAdjoint_mul` | multiplication by a real measurable `f` on `{ψ \| f ψ ∈ L²}` is self-adjoint | Reed–Simon I, Prop. 1 of §VIII.3 | | ⏳ |
+| `StronglyContSemigroup.conj` | the semigroup `W⁻¹ T(t) W` conjugated by an isomorphism `W` | standard | | ⏳ |
+| `MeasureTheory.kineticSymbol` | the symbol `2π² ‖ξ‖²` of `-½Δ` for the Fourier convention `e^{-2πi⟪x,ξ⟫}` (units `ħ = m = 1`) | Mathlib `SchwartzMap.laplacian_eq_fourierMultiplierCLM` | | ⏳ |
+| `MeasureTheory.fourierL2` | the Fourier–Plancherel transform on `L²(V)` as a continuous linear equivalence | Mathlib `Lp.fourierTransformₗᵢ` | | ⏳ |
+| `MeasureTheory.freeGroup` | the free evolution `e^{-it(-½Δ)}`: the phase group of the kinetic symbol conjugated by the Fourier transform | Reed–Simon II, §IX.7 | | ⏳ |
+| `MeasureTheory.exists_freeHamiltonian_laplacian` | **the free Hamiltonian**: a self-adjoint operator on `L²(V)` with domain `{ψ \| ‖ξ‖² ψ̂ ∈ L²}` that equals `-½Δ` on Schwartz functions | Reed–Simon II, §IX.7 | | ⏳ |
 | `HilbertBasis.hasSum_eigen` | for a self-adjoint `H` with an eigenbasis, `∑ ⟪bᵢ, x⟫ bᵢ → x` and `∑ λᵢ ⟪bᵢ, x⟫ bᵢ → H x`: the span of the eigenbasis is a core | standard | | ⏳ |
 | `ISM.localBornKernel_neg` | a global sign of the evolution does not change the localized Born kernel | this project | | ⏳ |
 | `ISM.oscillator_localBornKernel_periodic` | the oscillator's localized Born process on `ℝ` satisfies `Γ(t + 2π/ω) = Γ(t)` | this project | | ⏳ |
