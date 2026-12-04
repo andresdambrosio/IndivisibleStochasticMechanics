@@ -577,6 +577,14 @@ de $H_0$ para todo $W = W_1 + W_2$ real con $W_1 \in L^2$ y $W_2$ acotado
 4. **Conclusión.** Multiplicar por $W$ es autoadjunto, y por lo tanto simétrico, así que se
    aplica Kato–Rellich.
 
+Las funciones de Schwartz son un core para $H_0$
+(`MeasureTheory.exists_schwartz_tendsto_freeHamiltonian`). Para aproximar $\psi$, se aproxima
+$(1 + \|\xi\|^2)\hat\psi \in L^2$ con funciones de Schwartz $v_n$. Entonces $\varphi_n$ es la
+transformada inversa de $(1 + \|\xi\|^2)^{-1}v_n$. Ese factor tiene crecimiento temperado, así
+que lleva funciones de Schwartz en funciones de Schwartz. La misma cota las hace un core también
+para $H_0 + W$. Todo estado del dominio es entonces límite de estados suaves y de decaimiento
+rápido cuyas energías convergen.
+
 Para el hidrógeno, $1/r$ se parte en su parte dentro de la bola unidad, que está en
 $L^2(\mathbb R^3)$ porque $\int_{r<1} r^{-2}\,d^3x < \infty$, y su parte de afuera, acotada por
 $1$ (`ISM.exists_hydrogen`).

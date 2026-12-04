@@ -255,6 +255,8 @@ each item is in parentheses.
       `ForMathlib/Analysis/SchrodingerOperator.lean`)
 - [x] Worked system: the hydrogen atom `-½Δ - κ/r` is self-adjoint on `L²(ℝ³)`, and its
       localized Born process is Markov (`ISM.exists_hydrogen`, `Examples/Hydrogen.lean`)
+- [x] Schwartz functions are a core for `-½Δ` and for `-½Δ + W`
+      (`MeasureTheory.exists_schwartz_tendsto_freeHamiltonian`)
 - [ ] The hydrogen spectrum (bound states `-κ²/2n²`, continuum `[0, ∞)`)
 - [x] Identical particles, two of them: unordered pairs as configurations, and the
       two-boson and two-fermion processes are stochastic (`Quantum/IdenticalParticles.lean`,

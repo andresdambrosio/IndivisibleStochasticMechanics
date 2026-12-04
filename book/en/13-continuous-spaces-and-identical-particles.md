@@ -555,6 +555,13 @@ on the domain of $H_0$ for every real $W = W_1 + W_2$ with $W_1 \in L^2$ and $W_
 4. **Conclusion.** Multiplication by $W$ is self-adjoint, hence symmetric, so Kato–Rellich
    applies.
 
+The Schwartz functions are a core for $H_0$
+(`MeasureTheory.exists_schwartz_tendsto_freeHamiltonian`). To approximate $\psi$, approximate
+$(1 + \|\xi\|^2)\hat\psi \in L^2$ by Schwartz functions $v_n$. Then $\varphi_n$ is the inverse
+transform of $(1 + \|\xi\|^2)^{-1}v_n$. This factor has temperate growth, so it keeps Schwartz
+functions Schwartz. The same bound makes them a core for $H_0 + W$ too. Every state in the
+domain is then a limit of smooth, rapidly decaying states whose energies converge.
+
 For hydrogen, $1/r$ splits into its part inside the unit ball, which is in $L^2(\mathbb R^3)$
 because $\int_{r<1} r^{-2}\,d^3x < \infty$, and its part outside, which is bounded by $1$
 (`ISM.exists_hydrogen`).

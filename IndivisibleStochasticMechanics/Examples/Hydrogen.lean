@@ -12,7 +12,8 @@ public import IndivisibleStochasticMechanics.Quantum.ContinuumBorn
 
 In atomic units (`ħ = m = e = 1`), the hydrogen-like Hamiltonian on `L²(ℝ³)` is
 `H = -½ Δ - κ/r`, with `κ = Z` the nuclear charge. Kato's theorem (T. Kato, *Trans. Amer. Math.
-Soc.* 70 (1951)) makes it self-adjoint on the domain of `-½ Δ` (`ISM.exists_hydrogen`). The proof
+Soc.* 70 (1951)) makes it self-adjoint on the domain of `-½ Δ`, with the Schwartz functions as a
+core (`ISM.exists_hydrogen`). The proof
 splits `1/r` into its part inside the unit ball, which is in `L²(ℝ³)` because
 `∫_{r<1} r⁻² d³x < ∞` (`ISM.memLp_coulomb_ball`), and its part outside, which is bounded by `1`.
 
@@ -67,8 +68,13 @@ theorem exists_hydrogen (κ : ℝ) :
         H₀ ⟨φ.toLp 2 (volume : Measure ℝ³), h⟩ =
           (-(1 / 2 : ℂ) • Δ φ).toLp 2 (volume : Measure ℝ³)) ∧
       IsSelfAdjoint H ∧ (∀ ψ, ψ ∈ H.domain ↔ ψ ∈ H₀.domain) ∧
-      ∀ ψ (h : ψ ∈ H.domain) (h0 : ψ ∈ H₀.domain),
-        H ⟨ψ, h⟩ =ᵐ[volume] fun x => H₀ ⟨ψ, h0⟩ x - ((κ / ‖x‖ : ℝ) : ℂ) * ψ x := by
+      (∀ ψ (h : ψ ∈ H.domain) (h0 : ψ ∈ H₀.domain),
+        H ⟨ψ, h⟩ =ᵐ[volume] fun x => H₀ ⟨ψ, h0⟩ x - ((κ / ‖x‖ : ℝ) : ℂ) * ψ x) ∧
+      ∀ ψ (h : ψ ∈ H.domain), ∃ φ : ℕ → 𝓢(ℝ³, ℂ),
+        ∃ hφ : ∀ n, (φ n).toLp 2 (volume : Measure ℝ³) ∈ H.domain,
+        Tendsto (fun n => (φ n).toLp 2 (volume : Measure ℝ³)) atTop (𝓝 ψ) ∧
+        Tendsto (fun n => H ⟨(φ n).toLp 2 (volume : Measure ℝ³), hφ n⟩) atTop
+          (𝓝 (H ⟨ψ, h⟩)) := by
   set B := Metric.ball (0 : ℝ³) 1
   have hB : MeasurableSet B := Metric.isOpen_ball.measurableSet
   have h2 : ∀ x : ℝ³, |Bᶜ.indicator (fun x => -κ / ‖x‖) x| ≤ |κ| := by
@@ -78,12 +84,12 @@ theorem exists_hydrogen (κ : ℝ) :
       have h1 : 1 ≤ ‖x‖ := by simpa [B] using hx
       exact div_le_self (abs_nonneg _) h1
     · rw [Set.indicator_of_notMem hx, abs_zero]; exact abs_nonneg _
-  obtain ⟨H₀, H, h0, hd0, hs0, hH, hdH, hact⟩ :=
+  obtain ⟨H₀, H, h0, hd0, hs0, hH, hdH, hact, hcore⟩ :=
     exists_isSelfAdjoint_freeHamiltonian_add (V := ℝ³) (by simp)
       (memLp_coulomb_ball κ) (W₂ := Bᶜ.indicator fun x => -κ / ‖x‖)
       ((measurable_const.div measurable_norm).indicator hB.compl).aestronglyMeasurable
       (C := |κ|) (Eventually.of_forall h2)
-  refine ⟨H₀, H, h0, hd0, hs0, hH, hdH, fun ψ h h' => ?_⟩
+  refine ⟨H₀, H, h0, hd0, hs0, hH, hdH, fun ψ h h' => ?_, hcore⟩
   filter_upwards [hact ψ h h'] with x hx
   rw [hx, Set.indicator_self_add_compl_apply]
   push_cast; ring
@@ -103,7 +109,7 @@ theorem isMarkovKernel_hydrogen_localBornKernel (κ : ℝ)
         H ⟨ψ, h⟩ =ᵐ[volume] fun x => H₀ ⟨ψ, h0⟩ x - ((κ / ‖x‖ : ℝ) : ℂ) * ψ x) ∧
       ∃ U : StronglyContSemigroup ℂ (Lp ℂ 2 (volume : Measure ℝ³)),
         U.generator = (-Complex.I) • H ∧ ∀ t, IsMarkovKernel (localBornKernel (U t) φ hφ) := by
-  obtain ⟨H₀, H, h0, -, hs0, hH, hdH, hact⟩ := exists_hydrogen κ
+  obtain ⟨H₀, H, h0, -, hs0, hH, hdH, hact, -⟩ := exists_hydrogen κ
   obtain ⟨U, hUg, hUu⟩ := StronglyContSemigroup.exists_unitary_of_isSelfAdjoint hH
   exact ⟨H₀, H, h0, hs0, hH, hdH, hact, U, hUg,
     fun t => isMarkovKernel_localBornKernel (hUu t) hφ h1⟩
