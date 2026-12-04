@@ -491,15 +491,16 @@ Simon, vol. I, Thm. VIII.3). For large $\mu$, the operator $K = cB(\mu - cA)^{-1
 has norm at most $a + b/\mu < 1$, because $\|A(\mu - cA)^{-1}\| \le 1$ and
 $\|(\mu - cA)^{-1}\| \le 1/\mu$. So $\mu - c(A + B) = (1 - K)(\mu - cA)$ is onto, and
 $1 - K$ is inverted by the Neumann series. This is what the hydrogen atom needs, with
-$A = -\tfrac12\Delta$ and $B = -1/r$. Two analytic inputs on $L^2(\mathbb R^3)$ remain open:
+$A = -\tfrac12\Delta$ and $B = -1/r$. It also needs two analytic inputs on $L^2(\mathbb R^3)$:
 the self-adjointness of the Laplacian, and the bound $\|\psi/r\| \le a\|\Delta\psi\| + b\|\psi\|$.
+The next two sections supply them.
 
 ## The free Hamiltonian $-\tfrac12\Delta$
 
 > Code: `IndivisibleStochasticMechanics/ForMathlib/Analysis/MultiplicationOperator.lean`,
 > `IndivisibleStochasticMechanics/ForMathlib/Analysis/FreeHamiltonian.lean`
 
-The first analytic input for hydrogen is now done. It follows the textbook route (Reed and
+The first analytic input for hydrogen follows the textbook route (Reed and
 Simon, vol. I, §VIII.3 and vol. II, §IX.7): in Fourier space the Laplacian is a
 multiplication operator.
 
@@ -526,9 +527,44 @@ $\mathcal F$ (`MeasureTheory.freeGroup`). By Stone's theorem, this yields a self
 - it acts as $\widehat{H_0\psi} = 2\pi^2\|\xi\|^2\hat\psi$;
 - it equals $-\tfrac12\Delta$ on every Schwartz function.
 
-The remaining input for hydrogen is Kato's bound
-$\|\psi/r\| \le a\|H_0\psi\| + b\|\psi\|$ on $L^2(\mathbb R^3)$. Kato–Rellich then makes
-$H_0 - 1/r$ self-adjoint.
+## The hydrogen atom
+
+> Code: `IndivisibleStochasticMechanics/ForMathlib/Analysis/SchrodingerOperator.lean`,
+> `IndivisibleStochasticMechanics/Examples/Hydrogen.lean`
+
+In atomic units the hydrogen-like Hamiltonian is $H = -\tfrac12\Delta - \kappa/r$ on
+$L^2(\mathbb R^3)$, with $\kappa = Z$ the nuclear charge. Kato proved it self-adjoint (T. Kato,
+*Trans. Amer. Math. Soc.* 70 (1951)). We follow the proof in Reed and Simon (vol. II,
+Thm. X.15). That theorem is more general: in dimension at most three, $H_0 + W$ is self-adjoint
+on the domain of $H_0$ for every real $W = W_1 + W_2$ with $W_1 \in L^2$ and $W_2$ bounded
+(`MeasureTheory.exists_isSelfAdjoint_freeHamiltonian_add`). The proof has four steps.
+
+1. **Functions in the domain of $H_0$ are bounded.** If $\hat\psi$ and $\|\xi\|^2\hat\psi$ are
+   in $L^2$, then $\hat\psi \in L^1$, by Cauchy–Schwarz against $(\gamma + 2\pi^2\|\xi\|^2)^{-1}$.
+   This weight is in $L^2$ exactly because the dimension is at most three
+   (`MeasureTheory.integrable_of_memLp_kinetic`). An $L^1$ Fourier transform gives a bounded
+   function: $|\psi(x)| \le \|\hat\psi\|_1$. For this we prove that on $L^1 \cap L^2$ Mathlib's
+   $L^2$ inverse transform is the Fourier integral, by comparing both as tempered distributions
+   (`MeasureTheory.Lp.fourierInv_ae_eq_integral`). Together:
+   $\|\psi\|_\infty \le c_\gamma(\gamma\|\psi\| + \|H_0\psi\|)$, with
+   $c_\gamma = \|(\gamma + 2\pi^2\|\xi\|^2)^{-1}\|_2$.
+2. **The constant can be made small.** $c_\gamma \to 0$ as $\gamma \to \infty$, by dominated
+   convergence (`MeasureTheory.tendsto_norm_inv_gamma_add`).
+3. **The bound.** $\|W\psi\| \le \|W_1\|_2\|\psi\|_\infty + C\|\psi\|
+   \le a\|H_0\psi\| + b\|\psi\|$ with $a = c_\gamma\|W_1\|_2 < \tfrac12$.
+4. **Conclusion.** Multiplication by $W$ is self-adjoint, hence symmetric, so Kato–Rellich
+   applies.
+
+For hydrogen, $1/r$ splits into its part inside the unit ball, which is in $L^2(\mathbb R^3)$
+because $\int_{r<1} r^{-2}\,d^3x < \infty$, and its part outside, which is bounded by $1$
+(`ISM.exists_hydrogen`).
+
+**What this gives ISM.** By Stone's theorem, $H$ generates a unitary evolution $U(t)$. So for
+any normalized states $\varphi_y$ localized near each $y \in \mathbb R^3$, the localized Born
+process of hydrogen is a Markov kernel on $\mathbb R^3$ at every time
+(`ISM.isMarkovKernel_hydrogen_localBornKernel`; this connection is ours, built on the Born-rule
+dictionary of Barandes). We do not compute the spectrum: neither the bound states
+$-\kappa^2/2n^2$ nor the continuum.
 
 ## What is still missing
 
@@ -537,5 +573,5 @@ $H_0 - 1/r$ self-adjoint.
   Here the two sign choices are put in by hand.
 - **The sharp continuum limit**: whether the localized Born kernels have a limit as the
   states $\varphi_y$ concentrate at $y$, for physical Hamiltonians.
-- **The hydrogen atom**: Kato–Rellich and the self-adjoint free Hamiltonian
-  $-\tfrac12\Delta$ are done; the bound on $1/r$ is missing.
+- **The hydrogen spectrum**: hydrogen is self-adjoint and has a Markov localized Born
+  process, but its bound states $-\kappa^2/2n^2$ are not derived.

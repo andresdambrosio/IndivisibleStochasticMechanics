@@ -250,8 +250,12 @@ each item is in parentheses.
 - [x] The free Hamiltonian `-½Δ` on `L²(V)`, `V` finite-dimensional (e.g. `ℝ³`): self-adjoint,
       domain `H²`, equal to `-½Δ` on Schwartz functions
       (`MeasureTheory.exists_freeHamiltonian_laplacian`, `ForMathlib/Analysis/FreeHamiltonian.lean`)
-- [ ] Worked system: the hydrogen atom: needs the Kato bound `‖ψ/r‖ ≤ a ‖H₀ψ‖ + b ‖ψ‖` on
-      `L²(ℝ³)`
+- [x] Kato's theorem: `-½Δ + W` self-adjoint for `W ∈ L² + L^∞` in dimension `≤ 3`
+      (`MeasureTheory.exists_isSelfAdjoint_freeHamiltonian_add`,
+      `ForMathlib/Analysis/SchrodingerOperator.lean`)
+- [x] Worked system: the hydrogen atom `-½Δ - κ/r` is self-adjoint on `L²(ℝ³)`, and its
+      localized Born process is Markov (`ISM.exists_hydrogen`, `Examples/Hydrogen.lean`)
+- [ ] The hydrogen spectrum (bound states `-κ²/2n²`, continuum `[0, ∞)`)
 - [x] Identical particles, two of them: unordered pairs as configurations, and the
       two-boson and two-fermion processes are stochastic (`Quantum/IdenticalParticles.lean`,
       book ch. 13)

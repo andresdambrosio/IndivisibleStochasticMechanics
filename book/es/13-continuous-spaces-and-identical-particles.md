@@ -510,16 +510,16 @@ Reed y Simon, vol. I, Teo. VIII.3). Para $\mu$ grande, el operador $K = cB(\mu -
 ($c = \pm i$) tiene norma a lo sumo $a + b/\mu < 1$, porque $\|A(\mu - cA)^{-1}\| \le 1$ y
 $\|(\mu - cA)^{-1}\| \le 1/\mu$. Entonces $\mu - c(A + B) = (1 - K)(\mu - cA)$ es sobreyectivo,
 y $1 - K$ se invierte con la serie de Neumann. Esto es lo que necesita el átomo de hidrógeno,
-con $A = -\tfrac12\Delta$ y $B = -1/r$. Quedan abiertos dos ingredientes analíticos en
+con $A = -\tfrac12\Delta$ y $B = -1/r$. Necesita además dos ingredientes analíticos en
 $L^2(\mathbb R^3)$: la autoadjunción del laplaciano y la cota
-$\|\psi/r\| \le a\|\Delta\psi\| + b\|\psi\|$.
+$\|\psi/r\| \le a\|\Delta\psi\| + b\|\psi\|$. Las dos secciones que siguen los dan.
 
 ## El hamiltoniano libre $-\tfrac12\Delta$
 
 > Código: `IndivisibleStochasticMechanics/ForMathlib/Analysis/MultiplicationOperator.lean`,
 > `IndivisibleStochasticMechanics/ForMathlib/Analysis/FreeHamiltonian.lean`
 
-El primer ingrediente analítico del hidrógeno ya está hecho. Seguimos el camino de los libros
+Para el primer ingrediente analítico del hidrógeno seguimos el camino de los libros
 (Reed y Simon, vol. I, §VIII.3 y vol. II, §IX.7): en el espacio de Fourier, el laplaciano es
 un operador de multiplicación.
 
@@ -548,9 +548,45 @@ autoadjunto (`MeasureTheory.exists_freeHamiltonian_laplacian`) con tres propieda
 - actúa como $\widehat{H_0\psi} = 2\pi^2\|\xi\|^2\hat\psi$;
 - coincide con $-\tfrac12\Delta$ en toda función de Schwartz.
 
-Lo que falta para el hidrógeno es la cota de Kato
-$\|\psi/r\| \le a\|H_0\psi\| + b\|\psi\|$ en $L^2(\mathbb R^3)$. Con ella, Kato–Rellich hace
-autoadjunto a $H_0 - 1/r$.
+## El átomo de hidrógeno
+
+> Código: `IndivisibleStochasticMechanics/ForMathlib/Analysis/SchrodingerOperator.lean`,
+> `IndivisibleStochasticMechanics/Examples/Hydrogen.lean`
+
+En unidades atómicas, el hamiltoniano hidrogenoide es $H = -\tfrac12\Delta - \kappa/r$ en
+$L^2(\mathbb R^3)$, con $\kappa = Z$ la carga nuclear. Kato probó que es autoadjunto (T. Kato,
+*Trans. Amer. Math. Soc.* 70 (1951)). Seguimos la prueba de Reed y Simon (vol. II, Teo. X.15).
+Ese teorema es más general: en dimensión a lo sumo tres, $H_0 + W$ es autoadjunto en el dominio
+de $H_0$ para todo $W = W_1 + W_2$ real con $W_1 \in L^2$ y $W_2$ acotado
+(`MeasureTheory.exists_isSelfAdjoint_freeHamiltonian_add`). La prueba tiene cuatro pasos.
+
+1. **Las funciones del dominio de $H_0$ son acotadas.** Si $\hat\psi$ y $\|\xi\|^2\hat\psi$
+   están en $L^2$, entonces $\hat\psi \in L^1$, por Cauchy–Schwarz contra
+   $(\gamma + 2\pi^2\|\xi\|^2)^{-1}$. Ese peso está en $L^2$ justamente porque la dimensión es a
+   lo sumo tres (`MeasureTheory.integrable_of_memLp_kinetic`). Una transformada de Fourier en
+   $L^1$ da una función acotada: $|\psi(x)| \le \|\hat\psi\|_1$. Para esto probamos que en
+   $L^1 \cap L^2$ la transformada inversa en $L^2$ de Mathlib es la integral de Fourier,
+   comparando las dos como distribuciones temperadas
+   (`MeasureTheory.Lp.fourierInv_ae_eq_integral`). Juntando:
+   $\|\psi\|_\infty \le c_\gamma(\gamma\|\psi\| + \|H_0\psi\|)$, con
+   $c_\gamma = \|(\gamma + 2\pi^2\|\xi\|^2)^{-1}\|_2$.
+2. **La constante se puede achicar.** $c_\gamma \to 0$ cuando $\gamma \to \infty$, por
+   convergencia dominada (`MeasureTheory.tendsto_norm_inv_gamma_add`).
+3. **La cota.** $\|W\psi\| \le \|W_1\|_2\|\psi\|_\infty + C\|\psi\|
+   \le a\|H_0\psi\| + b\|\psi\|$ con $a = c_\gamma\|W_1\|_2 < \tfrac12$.
+4. **Conclusión.** Multiplicar por $W$ es autoadjunto, y por lo tanto simétrico, así que se
+   aplica Kato–Rellich.
+
+Para el hidrógeno, $1/r$ se parte en su parte dentro de la bola unidad, que está en
+$L^2(\mathbb R^3)$ porque $\int_{r<1} r^{-2}\,d^3x < \infty$, y su parte de afuera, acotada por
+$1$ (`ISM.exists_hydrogen`).
+
+**Qué le da esto a ISM.** Por el teorema de Stone, $H$ genera una evolución unitaria $U(t)$.
+Entonces, para cualesquiera estados normalizados $\varphi_y$ localizados cerca de cada
+$y \in \mathbb R^3$, el proceso de Born localizado del hidrógeno es un núcleo de Markov en
+$\mathbb R^3$ en todo tiempo (`ISM.isMarkovKernel_hydrogen_localBornKernel`; esta conexión es
+nuestra, construida sobre el diccionario de la regla de Born de Barandes). No calculamos el
+espectro: ni los estados ligados $-\kappa^2/2n^2$ ni el continuo.
 
 ## Lo que todavía falta
 
@@ -559,5 +595,5 @@ autoadjunto a $H_0 - 1/r$.
   aparecen los aniones. Acá las dos elecciones de signo se ponen a mano.
 - **El límite nítido en el continuo**: si los núcleos de Born localizados tienen un límite
   cuando los estados $\varphi_y$ se concentran en $y$, para hamiltonianos físicos.
-- **El átomo de hidrógeno**: Kato–Rellich y el hamiltoniano libre autoadjunto
-  $-\tfrac12\Delta$ están hechos; falta la cota para $1/r$.
+- **El espectro del hidrógeno**: el hidrógeno es autoadjunto y tiene un proceso de Born
+  localizado de Markov, pero sus estados ligados $-\kappa^2/2n^2$ no están deducidos.

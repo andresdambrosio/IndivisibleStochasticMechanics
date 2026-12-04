@@ -434,6 +434,10 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `MeasureTheory.fourierL2` | the Fourier–Plancherel transform on `L²(V)` as a continuous linear equivalence | Mathlib `Lp.fourierTransformₗᵢ` | | ⏳ |
 | `MeasureTheory.freeGroup` | the free evolution `e^{-it(-½Δ)}`: the phase group of the kinetic symbol conjugated by the Fourier transform | Reed–Simon II, §IX.7 | | ⏳ |
 | `MeasureTheory.exists_freeHamiltonian_laplacian` | **the free Hamiltonian**: a self-adjoint operator on `L²(V)` with domain `{ψ \| ‖ξ‖² ψ̂ ∈ L²}` that equals `-½Δ` on Schwartz functions | Reed–Simon II, §IX.7 | | ⏳ |
+| `MeasureTheory.Lp.fourierInv_ae_eq_integral` | on `L¹ ∩ L²` the `L²` inverse Fourier transform is the Fourier integral | standard | | ⏳ |
+| `MeasureTheory.exists_isSelfAdjoint_freeHamiltonian_add` | **Kato's theorem**: in dimension `≤ 3`, `-½Δ + W` is self-adjoint on the domain of `-½Δ` for real `W ∈ L² + L^∞` | Kato (1951); Reed–Simon II, Thm. X.15 | | ⏳ |
+| `ISM.exists_hydrogen` | **the hydrogen atom** `-½Δ - κ/r` on `L²(ℝ³)` (atomic units, `κ = Z`) is self-adjoint on the domain of `-½Δ` | Kato (1951); Reed–Simon II, Thm. X.15 | | ⏳ |
+| `ISM.isMarkovKernel_hydrogen_localBornKernel` | the localized Born process of hydrogen is a Markov kernel on `ℝ³` at every time | original to this project (built on Barandes' Born-rule dictionary) | | ⏳ |
 | `HilbertBasis.hasSum_eigen` | for a self-adjoint `H` with an eigenbasis, `∑ ⟪bᵢ, x⟫ bᵢ → x` and `∑ λᵢ ⟪bᵢ, x⟫ bᵢ → H x`: the span of the eigenbasis is a core | standard | | ⏳ |
 | `ISM.localBornKernel_neg` | a global sign of the evolution does not change the localized Born kernel | this project | | ⏳ |
 | `ISM.oscillator_localBornKernel_periodic` | the oscillator's localized Born process on `ℝ` satisfies `Γ(t + 2π/ω) = Γ(t)` | this project | | ⏳ |
