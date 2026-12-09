@@ -257,7 +257,10 @@ each item is in parentheses.
       localized Born process is Markov (`ISM.exists_hydrogen`, `Examples/Hydrogen.lean`)
 - [x] Schwartz functions are a core for `-½Δ` and for `-½Δ + W`
       (`MeasureTheory.exists_schwartz_tendsto_freeHamiltonian`)
-- [ ] The hydrogen spectrum (bound states `-κ²/2n²`, continuum `[0, ∞)`)
+- [x] The hydrogen ground state: `e^{-κr}` is an eigenfunction with energy `-κ²/2`
+      (`ISM.Hydrogen.exists_hydrogen_ground_state`, `Examples/HydrogenGroundState.lean`)
+- [ ] The rest of the hydrogen spectrum (excited states `-κ²/2n²`, continuum `[0, ∞)`,
+      lower bound `H ≥ -κ²/2`)
 - [x] Identical particles, two of them: unordered pairs as configurations, and the
       two-boson and two-fermion processes are stochastic (`Quantum/IdenticalParticles.lean`,
       book ch. 13)

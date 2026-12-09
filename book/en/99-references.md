@@ -52,6 +52,8 @@
   Self-Adjointness* (Academic Press, 1975). The Kato–Rellich theorem (Thm. X.12); the free
   Hamiltonian as a Fourier multiplier (§IX.7); Kato's theorem for `L² + L^∞` potentials and
   the hydrogen atom (Thm. X.15).
+- D. J. Griffiths and D. F. Schroeter, *Introduction to Quantum Mechanics*, 3rd edition
+  (Cambridge University Press, 2018). The hydrogen atom (§4.2).
 - T. Kato, *Fundamental properties of Hamiltonian operators of Schrödinger type*, Trans.
   Amer. Math. Soc. 70, 195–211 (1951),
   [doi:10.1090/S0002-9947-1951-0041010-X](https://doi.org/10.1090/S0002-9947-1951-0041010-X).

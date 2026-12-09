@@ -53,6 +53,8 @@
   Self-Adjointness* (Academic Press, 1975). El teorema de Kato–Rellich (Teo. X.12); el
   hamiltoniano libre como multiplicador de Fourier (§IX.7); el teorema de Kato para potenciales
   en `L² + L^∞` y el átomo de hidrógeno (Teo. X.15).
+- D. J. Griffiths y D. F. Schroeter, *Introduction to Quantum Mechanics*, 3.ª edición
+  (Cambridge University Press, 2018). El átomo de hidrógeno (§4.2).
 - T. Kato, *Fundamental properties of Hamiltonian operators of Schrödinger type*, Trans.
   Amer. Math. Soc. 70, 195–211 (1951),
   [doi:10.1090/S0002-9947-1951-0041010-X](https://doi.org/10.1090/S0002-9947-1951-0041010-X).

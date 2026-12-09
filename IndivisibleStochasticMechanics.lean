@@ -42,6 +42,7 @@ public import IndivisibleStochasticMechanics.ForMathlib.Analysis.SchrodingerOper
 public import IndivisibleStochasticMechanics.Examples.Oscillator
 public import IndivisibleStochasticMechanics.Examples.OscillatorPosition
 public import IndivisibleStochasticMechanics.Examples.Hydrogen
+public import IndivisibleStochasticMechanics.Examples.HydrogenGroundState
 public import IndivisibleStochasticMechanics.Quantum.ContinuumBorn
 public import IndivisibleStochasticMechanics.Quantum.Composite
 public import IndivisibleStochasticMechanics.Quantum.Bell

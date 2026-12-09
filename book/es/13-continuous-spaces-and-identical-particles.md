@@ -593,8 +593,39 @@ $1$ (`ISM.exists_hydrogen`).
 Entonces, para cualesquiera estados normalizados $\varphi_y$ localizados cerca de cada
 $y \in \mathbb R^3$, el proceso de Born localizado del hidrógeno es un núcleo de Markov en
 $\mathbb R^3$ en todo tiempo (`ISM.isMarkovKernel_hydrogen_localBornKernel`; esta conexión es
-nuestra, construida sobre el diccionario de la regla de Born de Barandes). No calculamos el
-espectro: ni los estados ligados $-\kappa^2/2n^2$ ni el continuo.
+nuestra, construida sobre el diccionario de la regla de Born de Barandes).
+
+### El estado fundamental
+
+> Código: `IndivisibleStochasticMechanics/Examples/HydrogenGroundState.lean`
+
+Para $\kappa > 0$, $e^{-\kappa r}$ está en el dominio de $H$ y
+$He^{-\kappa r} = -\tfrac{\kappa^2}{2}e^{-\kappa r}$
+(`ISM.Hydrogen.exists_hydrogen_ground_state`). Es la conocida energía del estado fundamental
+$-Z^2/2$ hartree de los átomos hidrogenoides. En los libros de física (por ejemplo Griffiths y Schroeter, §4.2) se obtiene aplicando el
+laplaciano radial a $e^{-\kappa r}$. La dificultad en Lean es que $e^{-\kappa r}$ no es suave en
+el origen, donde $1/r$ es singular. La prueba tiene cuatro pasos.
+
+1. **Suavizar.** Se reemplaza $e^{-\kappa r}$ por
+   $g_\varepsilon = e^{-\kappa\sqrt{r^2+\varepsilon^2}}$. Esta función es suave. Integrando por
+   partes dos veces contra una función de Schwartz $\chi$, en cada vector de una base
+   ortonormal, se obtiene $\int g_\varepsilon\,\Delta\chi = \int(\Delta g_\varepsilon)\,\chi$
+   (`ISM.Hydrogen.integral_gsε_mul_laplacian`).
+2. **Hacer $\varepsilon \to 0$.** La cota $|\Delta g_\varepsilon| \le \kappa^2 + (d+1)\kappa/r$
+   vale uniformemente en $\varepsilon$, y $\chi/r$ es integrable en dimensión $d \ge 2$.
+   Entonces la convergencia dominada da
+   $\int e^{-\kappa r}\Delta\chi = \int e^{-\kappa r}(\kappa^2 - (d-1)\kappa/r)\,\chi$
+   (`ISM.Hydrogen.integral_gs_mul_laplacian`). En $\mathbb R^3$, el término $2\kappa/r$ cancela
+   exactamente el término de Coulomb.
+3. **La ecuación de autovalores en forma débil.** Por lo tanto
+   $\langle e^{-\kappa r}, H\varphi\rangle = -\tfrac{\kappa^2}{2}\langle e^{-\kappa r},
+   \varphi\rangle$ para toda $\varphi$ de Schwartz. Como las funciones de Schwartz son un core,
+   vale para toda $\varphi$ del dominio.
+4. **Autoadjunción.** Eso hace de $e^{-\kappa r}$ un vector del dominio de $H^\dagger = H$, con
+   $He^{-\kappa r} = -\tfrac{\kappa^2}{2}e^{-\kappa r}$.
+
+No calculamos los estados excitados $-\kappa^2/2n^2$ ni el espectro continuo. Tampoco
+probamos que $-\kappa^2/2$ sea la energía más baja.
 
 ## Lo que todavía falta
 
@@ -603,5 +634,6 @@ espectro: ni los estados ligados $-\kappa^2/2n^2$ ni el continuo.
   aparecen los aniones. Acá las dos elecciones de signo se ponen a mano.
 - **El límite nítido en el continuo**: si los núcleos de Born localizados tienen un límite
   cuando los estados $\varphi_y$ se concentran en $y$, para hamiltonianos físicos.
-- **El espectro del hidrógeno**: el hidrógeno es autoadjunto y tiene un proceso de Born
-  localizado de Markov, pero sus estados ligados $-\kappa^2/2n^2$ no están deducidos.
+- **El resto del espectro del hidrógeno**: el estado fundamental $-\kappa^2/2$ está hecho;
+  faltan los estados excitados $-\kappa^2/2n^2$, el continuo $[0,\infty)$ y la cota inferior
+  $H \ge -\kappa^2/2$.

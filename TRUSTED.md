@@ -439,6 +439,16 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `MeasureTheory.exists_isSelfAdjoint_freeHamiltonian_add` | **Kato's theorem**: in dimension `≤ 3`, `-½Δ + W` is self-adjoint on the domain of `-½Δ` for real `W ∈ L² + L^∞`, with Schwartz functions as a core | Kato (1951); Reed–Simon II, Thm. X.15 | | ⏳ |
 | `ISM.exists_hydrogen` | **the hydrogen atom** `-½Δ - κ/r` on `L²(ℝ³)` (atomic units, `κ = Z`) is self-adjoint on the domain of `-½Δ` | Kato (1951); Reed–Simon II, Thm. X.15 | | ⏳ |
 | `ISM.isMarkovKernel_hydrogen_localBornKernel` | the localized Born process of hydrogen is a Markov kernel on `ℝ³` at every time | original to this project (built on Barandes' Born-rule dictionary) | | ⏳ |
+| `ISM.Hydrogen.sr` | the smoothed radius `√(‖x‖² + ε²)` | proof device | | ⏳ |
+| `ISM.Hydrogen.gsε` | the smoothed ground state `e^{-κ√(‖x‖² + ε²)}` | proof device | | ⏳ |
+| `ISM.Hydrogen.gsG` | the radial factor `-κ gε / s` of `∇gε = gsG · x` | proof device | | ⏳ |
+| `ISM.Hydrogen.dgs` | the line derivative `∂ᵥ gε` | proof device | | ⏳ |
+| `ISM.Hydrogen.ddgs` | the second line derivative `∂ᵥ ∂ᵥ gε` | proof device | | ⏳ |
+| `ISM.Hydrogen.lapGs` | the Laplacian of `gε` | proof device | | ⏳ |
+| `ISM.Hydrogen.gs` | the hydrogen ground state `e^{-κ‖x‖}` (unnormalized; `κ = Z`, atomic units) | standard | | ⏳ |
+| `ISM.Hydrogen.lapG` | the pointwise Laplacian `e^{-κr}(κ² - (d - 1)κ/r)` away from the origin | standard | | ⏳ |
+| `ISM.Hydrogen.integral_gs_mul_laplacian` | Green's identity `∫ e^{-κr} Δχ = ∫ e^{-κr}(κ² - (d - 1)κ/r) χ` for Schwartz `χ`, `d ≥ 2` | standard | | ⏳ |
+| `ISM.Hydrogen.exists_hydrogen_ground_state` | **the hydrogen ground state**: `e^{-κr}` is in the domain of `-½Δ - κ/r` with eigenvalue `-κ²/2` | standard (Griffiths–Schroeter, *Introduction to Quantum Mechanics*, 3rd ed., §4.2) | | ⏳ |
 | `HilbertBasis.hasSum_eigen` | for a self-adjoint `H` with an eigenbasis, `∑ ⟪bᵢ, x⟫ bᵢ → x` and `∑ λᵢ ⟪bᵢ, x⟫ bᵢ → H x`: the span of the eigenbasis is a core | standard | | ⏳ |
 | `ISM.localBornKernel_neg` | a global sign of the evolution does not change the localized Born kernel | this project | | ⏳ |
 | `ISM.oscillator_localBornKernel_periodic` | the oscillator's localized Born process on `ℝ` satisfies `Γ(t + 2π/ω) = Γ(t)` | this project | | ⏳ |

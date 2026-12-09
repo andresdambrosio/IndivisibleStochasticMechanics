@@ -570,8 +570,39 @@ because $\int_{r<1} r^{-2}\,d^3x < \infty$, and its part outside, which is bound
 any normalized states $\varphi_y$ localized near each $y \in \mathbb R^3$, the localized Born
 process of hydrogen is a Markov kernel on $\mathbb R^3$ at every time
 (`ISM.isMarkovKernel_hydrogen_localBornKernel`; this connection is ours, built on the Born-rule
-dictionary of Barandes). We do not compute the spectrum: neither the bound states
-$-\kappa^2/2n^2$ nor the continuum.
+dictionary of Barandes).
+
+### The ground state
+
+> Code: `IndivisibleStochasticMechanics/Examples/HydrogenGroundState.lean`
+
+For $\kappa > 0$, $e^{-\kappa r}$ is in the domain of $H$, and
+$He^{-\kappa r} = -\tfrac{\kappa^2}{2}e^{-\kappa r}$
+(`ISM.Hydrogen.exists_hydrogen_ground_state`). This is the familiar ground-state energy
+$-Z^2/2$ hartree of hydrogen-like atoms. In physics books (e.g. Griffiths and Schroeter, §4.2) it is obtained by applying the
+radial Laplacian to $e^{-\kappa r}$. The difficulty in Lean is that $e^{-\kappa r}$ is not
+smooth at the origin, where $1/r$ is singular. The proof has four steps.
+
+1. **Smooth it.** Replace $e^{-\kappa r}$ by $g_\varepsilon = e^{-\kappa\sqrt{r^2+\varepsilon^2}}$.
+   This function is smooth. Integrating by parts twice against a Schwartz function $\chi$ along
+   each vector of an orthonormal basis gives
+   $\int g_\varepsilon\,\Delta\chi = \int(\Delta g_\varepsilon)\,\chi$
+   (`ISM.Hydrogen.integral_gsε_mul_laplacian`).
+2. **Let $\varepsilon \to 0$.** The bound $|\Delta g_\varepsilon| \le \kappa^2 + (d+1)\kappa/r$
+   holds uniformly in $\varepsilon$, and $\chi/r$ is integrable in dimension $d \ge 2$. So
+   dominated convergence gives
+   $\int e^{-\kappa r}\Delta\chi = \int e^{-\kappa r}(\kappa^2 - (d-1)\kappa/r)\,\chi$
+   (`ISM.Hydrogen.integral_gs_mul_laplacian`). In $\mathbb R^3$ the term $2\kappa/r$ cancels
+   the Coulomb term exactly.
+3. **The eigenvalue equation in weak form.** Hence
+   $\langle e^{-\kappa r}, H\varphi\rangle = -\tfrac{\kappa^2}{2}\langle e^{-\kappa r},
+   \varphi\rangle$ for every Schwartz $\varphi$. Because Schwartz functions are a core, it holds
+   for every $\varphi$ in the domain.
+4. **Self-adjointness.** That makes $e^{-\kappa r}$ a vector in the domain of $H^\dagger = H$,
+   with $He^{-\kappa r} = -\tfrac{\kappa^2}{2}e^{-\kappa r}$.
+
+The excited states $-\kappa^2/2n^2$ and the continuous spectrum are not computed. Nor do we
+prove that $-\kappa^2/2$ is the lowest energy.
 
 ## What is still missing
 
@@ -580,5 +611,6 @@ $-\kappa^2/2n^2$ nor the continuum.
   Here the two sign choices are put in by hand.
 - **The sharp continuum limit**: whether the localized Born kernels have a limit as the
   states $\varphi_y$ concentrate at $y$, for physical Hamiltonians.
-- **The hydrogen spectrum**: hydrogen is self-adjoint and has a Markov localized Born
-  process, but its bound states $-\kappa^2/2n^2$ are not derived.
+- **The rest of the hydrogen spectrum**: the ground state $-\kappa^2/2$ is done; the excited
+  states $-\kappa^2/2n^2$, the continuum $[0,\infty)$ and the lower bound $H \ge -\kappa^2/2$
+  are not.
