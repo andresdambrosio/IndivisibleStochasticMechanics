@@ -30,7 +30,8 @@ anyway: Pauli exclusion.
   unitary family.
 * `ISM.boseMatrixN_mem_colStochastic`, `ISM.boseProcessN`: `N` bosons, with transition
   probabilities `|perm U[q, p]|² / (#Stab q · #Stab p)` (permanents; the stabilizer sizes are
-  the products of occupation factorials, a fact we do not formalize), via an orbit-counting argument.
+  the products of occupation factorials, a fact we do not formalize), via an orbit-counting
+  argument.
 * `ISM.slaterMatrix_mem_colStochastic`, `ISM.slaterProcess`: `N` fermions, with transition
   probabilities `|det U[S, T]|²` (Slater determinants). The proof sums over ordered tuples
   and uses unitarity, without the Cauchy–Binet formula, which Mathlib lacks.

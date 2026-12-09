@@ -25,6 +25,7 @@ The FLT project and others follow the same pattern.
 | `Matrix.kronecker_mem_colStochastic` | `Matrix/Stochastic.lean` | not yet proposed |
 | `Matrix.sum_norm_sq_mulVec_of_mem_unitaryGroup` | `Matrix/Unitary.lean` | not yet proposed; Mathlib may have it for `EuclideanSpace` via `LinearIsometry` |
 | `Matrix.sum_norm_sq_col_eq_conjTranspose_mul_self` | `Matrix/Unitary.lean` | not yet proposed; check whether Mathlib already has it in another form |
+| `Matrix.PosSemidef.exists_eq_conjTranspose_mul_self` | `Matrix/PosSemidef.lean` | not yet proposed; Mathlib proves it inside `Matrix.instStarOrderedRing` without stating it |
 | `StronglyContSemigroup` and its basic theory | `Analysis/StronglyContSemigroup.lean` | not yet proposed; ask on Zulip first |
 | Hille–Yosida (general growth bound `M e^{ωt}`) | `Analysis/HilleYosida.lean` | not yet proposed; ask on Zulip first |
 | Density operators, trace class, trace functional, polar decomposition | `Analysis/DensityOperator.lean` | not yet proposed; ask on Zulip first |

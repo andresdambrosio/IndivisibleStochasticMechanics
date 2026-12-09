@@ -143,7 +143,8 @@ transition probabilities do not change. -/
 theorem aliceMarginal_bobLocal {N : Matrix (B × E) (B × E) ℂ}
     (hN : N ∈ unitaryGroup (B × E) ℂ) (Θ : Matrix (A × B) (A × B) ℂ) (j : A × B) (e₀ : E)
     (i : A) :
-    aliceMarginal (bobLocal (A := A) N * (Θ ⊗ₖ (1 : Matrix E E ℂ))) j e₀ i = ∑ b, ‖Θ (i, b) j‖ ^ 2 := by
+    aliceMarginal (bobLocal (A := A) N * (Θ ⊗ₖ (1 : Matrix E E ℂ))) j e₀ i =
+      ∑ b, ‖Θ (i, b) j‖ ^ 2 := by
   simp only [aliceMarginal, bobLocal_mul_apply]
   rw [sum_norm_sq_mulVec_of_mem_unitaryGroup hN, Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun b _ => ?_
