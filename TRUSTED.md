@@ -99,6 +99,8 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.observable` | the observable `V diag(c) V†` with eigenbasis the columns of `V` and eigenvalues `c` | standard; "emergeable", arXiv:2302.10778 §4.1 | | ⏳ |
 | `ISM.Qubit.σz` | the Pauli matrix `σ_z` | standard | | ⏳ |
 | `ISM.Qubit.σy` | the Pauli matrix `σ_y` | standard | | ⏳ |
+| `ISM.Qubit.reversedU` | the qubit evolution with field `-σₓ` until `π/4` and `σₓ` afterwards: `U(-t)`, then `U(t - π/2)` | — (this project) | the field is switched abruptly at `π/4`; `U` is continuous there but not differentiable | ⏳ |
+| `ISM.Qubit.reversedProcess` | the process of `reversedU` | — (this project) | | ⏳ |
 | `ISM.offSqrt` | auxiliary: `√Γᵢⱼ` off the diagonal, `0` on it | — | auxiliary | ⏳ |
 | `ISM.rotDilationFun` | auxiliary: the entries of `rotDilation` | — | auxiliary | ⏳ |
 | `ISM.rotDilation` | an explicit real orthogonal dilation of `Γ` on `n × Option n`: rotations in mutually orthogonal planes | — (this project) | **Original construction**, a formula: continuous in `Γ`, equal to `1` at `Γ = 1` | ⏳ |
@@ -308,6 +310,8 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.sum_mul_mulVec_eq_trace` | expectation values are traces, `⟨A(t)⟩ = tr(A ρ(t))` | arXiv:2302.10778, eq. 18 | | ⏳ |
 | `ISM.IsIdealMeasurement.pointer_expect` | the expected pointer reading of an ideal measurement in basis `V` is `⟨ψ, V diag(c) V† ψ⟩` | standard; arXiv:2302.10778 §4.1 | | ⏳ |
 | `ISM.Qubit.not_commute_σy_σz` | with `U(π/4)† σ_z U(π/4) = σ_y`: the same configuration variable at two times gives noncommuting operators | standard | | ⏳ |
+| `ISM.Qubit.reversedProcess_spec` | two qubit runs with the same `Γ(t)` for `t ≤ π/4` and the same evolution `W(t)` after `π/4` have different `Γ(π/2)` (swap vs. identity) | arXiv:2302.10778 (indivisibility); example ours | `Γ` up to `t₁` plus the full later dynamics does not fix `Γ` afterwards | ⏳ |
+| `ISM.Qubit.not_exists_law` | **no autonomous law for `Γ`:** no `F` with `\|BA\|² = F(B, \|A\|²)` for all `2 × 2` unitaries `A`, `B` | — (this project) | elementary; we know no reference stating it in this form. Stated for `Fin 2`; larger spaces are not covered | ⏳ |
 | `Matrix.PosSemidef.exists_eq_conjTranspose_mul_self` | a positive semidefinite matrix is `Xᴴ X` | standard | in `ForMathlib/` | ⏳ |
 | `ISM.measKraus_isKrausFamily` | the Kraus operators of any measurement interaction form a Kraus family | standard | | ⏳ |
 | `ISM.pointer_prob_eq` | **Born rule for any measurement:** pointer reads `b` with probability `⟨ψ, K_bᴴ K_b ψ⟩` | standard; arXiv:2302.10778 | | ⏳ |

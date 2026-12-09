@@ -334,9 +334,13 @@ What is already known, and what any answer has to respect:
 
 Tasks:
 
-- [ ] **No autonomous law for Γ:** there are unitaries with `|A|² = |A′|²` but
-      `|BA|² ≠ |BA′|²`, so `Γ(t₁)` alone never determines `Γ(t)`. Some memory beyond `Γ`
-      is necessary.
+- [x] **No autonomous law for Γ** (`Examples/FieldReversal`, book ch. 12): two runs of the
+      qubit, with field `σₓ` and with `-σₓ` before `π/4`, have the same `Γ(t)` on `[0, π/4]`
+      and the same evolution `W(t)` after, but `Γ(π/2)` is the swap for one and the identity
+      for the other (`Qubit.reversedProcess_spec`). So no `F` gives `|BA|² = F(B, |A|²)`
+      (`Qubit.not_exists_law`): some memory beyond `Γ` is necessary. Elementary; the
+      statement is ours. Stated for `Fin 2`; extending it to every `n ≥ 2` is routine and
+      not done.
 - [ ] **Gauge freedom:** exactly which data of `Θ` are fixed by the whole family `Γ(t)`
       (phases, changes of basis).
 - [x] **Trading ℂ for a hidden bit** (*known*; `Quantum/RealDilation`, book ch. 12): every

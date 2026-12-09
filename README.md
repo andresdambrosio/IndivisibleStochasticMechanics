@@ -43,6 +43,7 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Quantum/Interference` | interference as the cross terms of `\|Θ\|²`: `Γ(t) = \|U(t)U(t')†\|² Γ(t') + I(t, t')` |
 | `Examples/Triangle` | a real Hamiltonian (the triangle `K₃`) whose process passes through a non-orthostochastic matrix, so it **needs the hidden bit** in dimension 3 |
 | `Examples/Qubit` | a qubit under `H = σₓ` whose process is provably indivisible; its division events are exactly the multiples of `π/2` |
+| `Examples/FieldReversal` | **no autonomous law for `Γ`:** reversing the qubit's field before `π/4` leaves `Γ` unchanged up to `π/4` and the later dynamics identical, yet swaps the outcome at `π/2` |
 | `Quantum/RealDilation` | **trading ℂ for a hidden bit**: every Hamiltonian process is the marginal of a real orthogonal group on `n × Bool` (Stueckelberg; Barandes); gauge-imaginary Hamiltonians, like the qubit's `σₓ`, need no bit |
 | `Quantum/Dilation` | **stochastic-quantum correspondence (finite dimensions)**: every stochastic process is the marginal of a unitary evolution on a larger system; an environment of size `n` suffices, and none suffices iff `Γ` is unistochastic |
 | `Quantum/StochasticQuantumTheorem` | **Barandes' theorem in his words**: every process is a subsystem of a unistochastic process, via an explicit real dilation that is continuous in `t` with `U(0) = 1` |

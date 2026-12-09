@@ -1,8 +1,9 @@
 # 12. Complex numbers and a hidden bit
 
 > Code: `IndivisibleStochasticMechanics/Quantum/RealDilation.lean`,
-> `IndivisibleStochasticMechanics/Examples/Qubit.lean` and
-> `IndivisibleStochasticMechanics/Examples/Triangle.lean`
+> `IndivisibleStochasticMechanics/Examples/Qubit.lean`,
+> `IndivisibleStochasticMechanics/Examples/Triangle.lean` and
+> `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`
 
 ## The physical idea
 
@@ -155,6 +156,46 @@ which has dimension 6. Whether dimension 4 or 5 would be enough is open. Each in
 of this section is known; as far as we know, putting them together as a proof that
 indivisible processes sometimes need extra real structure is ours.
 
+## What $\Gamma$ forgets: no autonomous law
+
+Before asking how much real structure we need, it is worth proving that we need *some*
+structure beyond $\Gamma$. Barandes' indivisibility says that $\Gamma(t_1)$ cannot be used
+to restart the process at $t_1$ ([Barandes, 2023a](https://arxiv.org/abs/2302.10778)). The
+qubit gives a sharper version: even $\Gamma$ on the whole interval $[0, t_1]$, together
+with the *complete* dynamics after $t_1$, does not fix $\Gamma$ afterwards.
+
+Run the qubit of chapter 6 twice. In the first run the field is $\sigma_x$ all along, so
+$U(t) = e^{-it\sigma_x}$. In the second the field is $-\sigma_x$ until $\pi/4$ and
+$\sigma_x$ afterwards:
+
+$$
+U'(t) = \begin{cases} e^{+it\sigma_x}, & t \le \pi/4,\\
+e^{-i(t-\pi/4)\sigma_x}\, e^{+i\pi\sigma_x/4}, & t \ge \pi/4. \end{cases}
+$$
+
+- **Up to $\pi/4$ the runs look identical.** $e^{+it\sigma_x} = \sigma_z\, e^{-it\sigma_x}\,
+  \sigma_z$, and multiplying by the diagonal $\sigma_z$ on either side only changes signs of
+  entries, so $|U'(t)|^2 = |U(t)|^2$. At $\pi/4$ both are the uniform matrix.
+- **After $\pi/4$ they evolve with the same unitary** $W(t) = e^{-i(t-\pi/4)\sigma_x}$:
+  $U(t) = W(t)\,U(\pi/4)$ and $U'(t) = W(t)\,U'(\pi/4)$.
+- **At $\pi/2$ they disagree completely.** $U(\pi/2) = -i\sigma_x$, so the first run has
+  swapped the two configurations with certainty; $U'(\pi/2) = \mathbb{1}$, so the second
+  has returned to its initial configuration with certainty.
+
+The Markov guess $|W(\pi/2)|^2\,\Gamma(\pi/4)$ is the uniform matrix, which matches
+neither. Where does the difference live? In $U'(\pi/4) = \sigma_z\,U(\pi/4)\,\sigma_z$, the
+$\sigma_z$ on the right rephases the initial configurations, and nothing later can see it.
+The $\sigma_z$ on the left is a relative sign *between the configurations at* $\pi/4$, and
+$W$ turns it into interference. So $\Gamma(t_1)$ is missing exactly the phases of
+$\Theta(t_1)$ along its rows.
+
+Stated without any particular process: there is no function $F$ with
+$|BA|^2 = F(B, |A|^2)$ for all $2\times 2$ unitaries $A$, $B$. Take $A = U(\pi/4)$,
+$A' = U(-\pi/4)$ and $B = U(\pi/4)$: then $|A|^2 = |A'|^2$, but $|BA|^2$ is the swap and
+$|BA'|^2$ is the identity. The example is elementary; as far as we know, this statement
+and its use as an argument for memory beyond $\Gamma$ are ours. How *little* memory would
+suffice is open (see the roadmap, Stage V).
+
 ## In Lean
 
 ```lean
@@ -187,6 +228,16 @@ theorem not_isOrthostochastic_uniform_three :
 theorem Triangle.not_exists_orthogonal_realization :
     ¬ ∃ O : ℝ → Matrix (Fin 3) (Fin 3) ℝ, (∀ t, O t ∈ orthogonalGroup (Fin 3) ℝ) ∧
       ∀ t i j, process.Γ t i j = O t i j ^ 2
+theorem Qubit.reversedProcess_spec :
+    (∀ t ≤ Real.pi / 4, reversedProcess.Γ t = process.Γ t) ∧
+    (∀ t ≥ Real.pi / 4, U t = U (t - Real.pi / 4) * U (Real.pi / 4) ∧
+      reversedU t = U (t - Real.pi / 4) * reversedU (Real.pi / 4)) ∧
+    reversedProcess.Γ (Real.pi / 2) ≠ process.Γ (Real.pi / 2)
+
+theorem Qubit.not_exists_law :
+    ¬ ∃ F : Matrix (Fin 2) (Fin 2) ℂ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ,
+      ∀ A ∈ unitaryGroup (Fin 2) ℂ, ∀ B ∈ unitaryGroup (Fin 2) ℂ,
+        (of fun i j => ‖(B * A) i j‖ ^ 2) = F B (of fun i j => ‖A i j‖ ^ 2)
 ```
 
 The key step is Mathlib's `NormedSpace.map_exp`: any continuous ring homomorphism commutes
@@ -205,3 +256,6 @@ norm locally (`open scoped Norms.Operator`) for that single step.
    to the identity at $t = 2\pi/3$.
 5. (To think about) Does a square of four configurations ($H_{ij} = 1$ for neighbours on
    the cycle $0\to1\to2\to3\to0$) need the hidden bit? Hint: is the square bipartite?
+6. (Paper) Check that $e^{+it\sigma_x} = \sigma_z\, e^{-it\sigma_x}\,\sigma_z$, and that
+   $|DMD'|^2 = |M|^2$ entrywise for any diagonal unitaries $D$, $D'$. Then check that
+   $|W D M|^2$ and $|W M|^2$ can differ, but $|W M D'|^2 = |W M|^2$ always.

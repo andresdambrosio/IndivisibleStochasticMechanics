@@ -1,8 +1,9 @@
 # 12. Los números complejos y un bit oculto
 
 > Código: `IndivisibleStochasticMechanics/Quantum/RealDilation.lean`,
-> `IndivisibleStochasticMechanics/Examples/Qubit.lean` y
-> `IndivisibleStochasticMechanics/Examples/Triangle.lean`
+> `IndivisibleStochasticMechanics/Examples/Qubit.lean`,
+> `IndivisibleStochasticMechanics/Examples/Triangle.lean` y
+> `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`
 
 ## La idea física
 
@@ -160,6 +161,49 @@ pregunta abierta. Cada ingrediente de esta sección es conocido; hasta donde sab
 juntarlos como prueba de que los procesos indivisibles a veces necesitan estructura real
 extra es nuestro.
 
+## Lo que $\Gamma$ olvida: no hay ley autónoma
+
+Antes de preguntar cuánta estructura real hace falta, conviene probar que hace falta
+*alguna* estructura además de $\Gamma$. La indivisibilidad de Barandes dice que $\Gamma(t_1)$
+no sirve para reiniciar el proceso en $t_1$
+([Barandes, 2023a](https://arxiv.org/abs/2302.10778)). El qubit da una versión más fuerte:
+ni siquiera $\Gamma$ en todo el intervalo $[0, t_1]$, junto con la dinámica *completa*
+después de $t_1$, fija $\Gamma$ de ahí en adelante.
+
+Corré dos veces el qubit del capítulo 6. En la primera, el campo es $\sigma_x$ todo el
+tiempo, así que $U(t) = e^{-it\sigma_x}$. En la segunda, el campo es $-\sigma_x$ hasta
+$\pi/4$ y $\sigma_x$ después:
+
+$$
+U'(t) = \begin{cases} e^{+it\sigma_x}, & t \le \pi/4,\\
+e^{-i(t-\pi/4)\sigma_x}\, e^{+i\pi\sigma_x/4}, & t \ge \pi/4. \end{cases}
+$$
+
+- **Hasta $\pi/4$ las dos corridas se ven iguales.** $e^{+it\sigma_x} = \sigma_z\,
+  e^{-it\sigma_x}\,\sigma_z$, y multiplicar por la diagonal $\sigma_z$ de cualquier lado solo
+  cambia signos de entradas, así que $|U'(t)|^2 = |U(t)|^2$. En $\pi/4$ las dos son la
+  matriz uniforme.
+- **Después de $\pi/4$ evolucionan con la misma unitaria** $W(t) = e^{-i(t-\pi/4)\sigma_x}$:
+  $U(t) = W(t)\,U(\pi/4)$ y $U'(t) = W(t)\,U'(\pi/4)$.
+- **En $\pi/2$ no coinciden en nada.** $U(\pi/2) = -i\sigma_x$, así que la primera corrida
+  intercambió las dos configuraciones con certeza; $U'(\pi/2) = \mathbb{1}$, así que la
+  segunda volvió a su configuración inicial con certeza.
+
+La conjetura markoviana $|W(\pi/2)|^2\,\Gamma(\pi/4)$ es la matriz uniforme, que no coincide
+con ninguna de las dos. ¿Dónde está la diferencia? En $U'(\pi/4) = \sigma_z\,U(\pi/4)\,
+\sigma_z$, la $\sigma_z$ de la derecha cambia la fase de las configuraciones iniciales, y
+nada posterior la puede ver. La $\sigma_z$ de la izquierda es un signo relativo *entre las
+configuraciones en* $\pi/4$, y $W$ lo convierte en interferencia. O sea que a $\Gamma(t_1)$
+le faltan justamente las fases de $\Theta(t_1)$ a lo largo de sus filas.
+
+Dicho sin referirse a ningún proceso en particular: no hay ninguna función $F$ con
+$|BA|^2 = F(B, |A|^2)$ para todas las unitarias $A$, $B$ de $2\times 2$. Tomá
+$A = U(\pi/4)$, $A' = U(-\pi/4)$ y $B = U(\pi/4)$: entonces $|A|^2 = |A'|^2$, pero $|BA|^2$
+es el intercambio y $|BA'|^2$ es la identidad. El ejemplo es elemental; hasta donde sabemos,
+este enunciado y su uso como argumento de que hace falta memoria además de $\Gamma$ son
+nuestros. Cuánta memoria alcanza, como *mínimo*, es una pregunta abierta (ver el roadmap,
+Stage V).
+
 ## En Lean
 
 ```lean
@@ -192,6 +236,16 @@ theorem not_isOrthostochastic_uniform_three :
 theorem Triangle.not_exists_orthogonal_realization :
     ¬ ∃ O : ℝ → Matrix (Fin 3) (Fin 3) ℝ, (∀ t, O t ∈ orthogonalGroup (Fin 3) ℝ) ∧
       ∀ t i j, process.Γ t i j = O t i j ^ 2
+theorem Qubit.reversedProcess_spec :
+    (∀ t ≤ Real.pi / 4, reversedProcess.Γ t = process.Γ t) ∧
+    (∀ t ≥ Real.pi / 4, U t = U (t - Real.pi / 4) * U (Real.pi / 4) ∧
+      reversedU t = U (t - Real.pi / 4) * reversedU (Real.pi / 4)) ∧
+    reversedProcess.Γ (Real.pi / 2) ≠ process.Γ (Real.pi / 2)
+
+theorem Qubit.not_exists_law :
+    ¬ ∃ F : Matrix (Fin 2) (Fin 2) ℂ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ,
+      ∀ A ∈ unitaryGroup (Fin 2) ℂ, ∀ B ∈ unitaryGroup (Fin 2) ℂ,
+        (of fun i j => ‖(B * A) i j‖ ^ 2) = F B (of fun i j => ‖A i j‖ ^ 2)
 ```
 
 El paso clave es `NormedSpace.map_exp` de Mathlib: todo homomorfismo de anillos continuo
@@ -211,3 +265,7 @@ paso.
    a la identidad en $t = 2\pi/3$.
 5. (Para pensar) ¿Un cuadrado de cuatro configuraciones ($H_{ij} = 1$ entre vecinos del
    ciclo $0\to1\to2\to3\to0$) necesita el bit oculto? Pista: ¿el cuadrado es bipartito?
+6. (Papel) Comprobá que $e^{+it\sigma_x} = \sigma_z\, e^{-it\sigma_x}\,\sigma_z$, y que
+   $|DMD'|^2 = |M|^2$ entrada por entrada para cualquier par de unitarias diagonales $D$, $D'$.
+   Después comprobá que $|W D M|^2$ y $|W M|^2$ pueden diferir, pero $|W M D'|^2 = |W M|^2$
+   siempre.

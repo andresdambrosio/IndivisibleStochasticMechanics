@@ -213,6 +213,11 @@ proyecto, de Andrés D'Ambrosio, son estos:
   dimensión 3: se mezcla uniformemente en $t = 2\pi/9$ [Ahmadi et al., 2003], y la matriz
   uniforme no es ortoestocástica [Bengtsson et al., 2005]. Los dos hechos son conocidos;
   combinarlos de esta forma es nuestro.
+- **No hay ley autónoma para $\Gamma$** (capítulo 12): dos corridas del qubit con la misma
+  $\Gamma$ hasta $\pi/4$ y la misma dinámica posterior, pero resultados opuestos en $\pi/2$,
+  y el enunciado de que ninguna función $F$ da $|BA|^2 = F(B, |A|^2)$. Es elemental; hasta
+  donde sabemos, este enunciado y su uso como argumento de que hace falta memoria además de
+  $\Gamma$ son nuestros.
 - **Indivisibilidad genérica y una correspondencia más fuerte** (capítulos 6 y 8): el
   teorema de que un instante es evento de división de un proceso hamiltoniano si y solo si
   $\Gamma$ es ahí una permutación, de modo que todo proceso hamiltoniano no trivial es
