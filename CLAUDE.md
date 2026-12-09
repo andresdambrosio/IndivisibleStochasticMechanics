@@ -18,6 +18,7 @@ form, that ISM is equivalent to all of quantum mechanics. Read `ROADMAP.md` firs
 | `IndivisibleStochasticMechanics/Quantum/` | unitary processes, dilations (the correspondence), density matrices, channels, measurement, collapse, decoherence, composite systems |
 | `IndivisibleStochasticMechanics/Examples/` | the indivisible qubit (measured, partially decohered) and a Bell pair |
 | `IndivisibleStochasticMechanics/ForMathlib/` | general results to upstream to Mathlib (Mathlib namespaces, no project imports) |
+| `ManualReview/` | Lean files a human runs to review a `TRUSTED.md` entry (outside the library; CI compiles them) |
 | `TRUSTED.md` | the trusted layer: every definition and main statement, with source and review status |
 | `ROADMAP.md` | the full plan, with what is done |
 | `book/en/`, `book/es/` | the course book in English (default, site root) and Spanish (voseo, under `es/`), same file names; mdBook + KaTeX, published to GitHub Pages |
@@ -28,7 +29,8 @@ form, that ISM is equivalent to all of quantum mechanics. Read `ROADMAP.md` firs
 
 1. `export PATH="$HOME/.elan/bin:$PATH"`, which is needed in non-login shells.
 2. Prototype hard proofs in a scratch file with `lake env lean <file>` before editing the library.
-3. `lake build --wfail` must pass: no warnings, no `sorry`.
+3. `lake build --wfail` must pass: no warnings, no `sorry`. If you change a definition with a
+   file in `ManualReview/`, also check `lake env lean -DwarningAsError=true ManualReview/<file>`.
 4. Any new `def`/`structure` goes into `TRUSTED.md` as ⏳, with source and interpretive notes.
    Add main theorems whose *statements* carry physics. **Never mark an entry ✅**: only a
    human reviewer does that.

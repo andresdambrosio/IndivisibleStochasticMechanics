@@ -294,6 +294,8 @@ each item is in parentheses.
 - [x] `CONTRIBUTING.md`: AI-first model (free proofs, trusted definitions)
 - [x] Trusted layer `TRUSTED.md`, with CI enforcing that every definition is listed
 - [ ] Human review of every ⏳ entry in `TRUSTED.md`, including references
+- [x] Manual-review files in `ManualReview/` (one per `TRUSTED.md` entry under review),
+      compiled by CI with warnings as errors
 - [x] `ForMathlib/` directory for general results to upstream to Mathlib
 - [ ] First upstream PR to Mathlib (`Matrix.exists_mem_unitaryGroup_of_orthonormal`)
 - [x] CI check that `main` has no warnings and no `sorry` (`lake build --wfail`)

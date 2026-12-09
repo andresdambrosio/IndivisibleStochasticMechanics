@@ -14,6 +14,14 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           build-args: "--wfail"
+      # Manual-review files are outside the library, so `lake build` skips them. Compile each
+      # one against the built library, warnings as errors, so a Mathlib bump cannot rot them.
+      - name: Check manual-review files
+        run: |
+          for f in ManualReview/*.lean; do
+            echo "Checking $f"
+            lake env lean -DwarningAsError=true "$f"
+          done
 
   trusted-layer:
     runs-on: ubuntu-latest
