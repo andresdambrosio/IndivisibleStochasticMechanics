@@ -403,8 +403,13 @@ Tasks:
         configuration agree (`forall_normSq_mul_eq_iff_bornDensity`). So the memory is
         exactly `n − 1` relative phases per initial configuration. Standard mathematics
         (pure-state tomography); the reading is ours.
-  - [ ] *One fixed future dynamics* (open): for a given Hamiltonian, which part of those
-        phases is actually needed?
+  - [x] *The qubit with field `σₓ`* (`Examples/QubitMemory`): same future for all `t` iff
+        same `Γ` and same `⟨σ_y⟩` in each `ρⱼ`. The sign of `⟨σₓ⟩`, a conserved quantity,
+        is never needed, so the memory is strictly smaller than for an arbitrary future
+        (`Qubit.exists_same_future_not_phase`).
+  - [ ] *One fixed future dynamics in general* (open): for a given Hamiltonian, which part
+        of those phases is needed? Candidate: the projection of each `ρⱼ` onto the span of
+        the Heisenberg-evolved configuration projectors `U(t)† Pᵢ U(t)`.
 - [ ] **Without the Hilbert space:** state and prove the main results of the book
       (interference, collapse, decoherence, Bell) using only real stochastic data plus that
       memory.

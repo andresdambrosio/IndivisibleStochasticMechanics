@@ -13,6 +13,7 @@ public import IndivisibleStochasticMechanics.Quantum.RealDilation
 public import IndivisibleStochasticMechanics.Examples.Qubit
 public import IndivisibleStochasticMechanics.Examples.Triangle
 public import IndivisibleStochasticMechanics.Examples.FieldReversal
+public import IndivisibleStochasticMechanics.Examples.QubitMemory
 public import IndivisibleStochasticMechanics.ForMathlib.Matrix.Unitary
 public import IndivisibleStochasticMechanics.Quantum.Dilation
 public import IndivisibleStochasticMechanics.Quantum.StochasticQuantumTheorem

@@ -3,8 +3,9 @@
 > Code: `IndivisibleStochasticMechanics/Quantum/RealDilation.lean`,
 > `IndivisibleStochasticMechanics/Examples/Qubit.lean`,
 > `IndivisibleStochasticMechanics/Examples/Triangle.lean`,
-> `IndivisibleStochasticMechanics/Examples/FieldReversal.lean` and
-> `IndivisibleStochasticMechanics/Quantum/Memory.lean`
+> `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
+> `IndivisibleStochasticMechanics/Quantum/Memory.lean` and
+> `IndivisibleStochasticMechanics/Examples/QubitMemory.lean`
 
 ## The physical idea
 
@@ -225,6 +226,27 @@ in all bases, which is what quantum state tomography relies on. Reading it as th
 memory of an indivisible process is ours. It answers the question only when the future is
 arbitrary. For one *fixed* Hamiltonian less may be enough, and how much less is open.
 
+### With a fixed future, less is needed
+
+Fix the future instead: the field $\sigma_x$, $U(t) = e^{-it\sigma_x}$. Write a column of
+$\Theta(t_1)$ as $(a_0, a_1)$. Expanding,
+
+$$
+|(U(t)a)_0|^2 = \cos^2 t\,|a_0|^2 + \sin^2 t\,|a_1|^2 + 2\cos t\sin t\,\mathrm{Im}(\bar a_0 a_1),
+$$
+
+and the same with the opposite sign of the last term for $|(U(t)a)_1|^2$. So the whole
+future depends on the column only through $|a_0|^2$, $|a_1|^2$ (which $\Gamma(t_1)$ gives)
+and $\mathrm{Im}(\bar a_0 a_1) = \tfrac12\langle\sigma_y\rangle_{\rho_j}$. In the Bloch
+picture: $\Gamma$ sees $\langle\sigma_z\rangle$, the field turns $\sigma_y$ into $\sigma_z$ and
+back, and $\langle\sigma_x\rangle$ commutes with the field, so it is conserved and never
+shows up in any $\Gamma(t)$. The memory is $\langle\sigma_y\rangle$ of each $\rho_j$; the sign
+of $\langle\sigma_x\rangle$ is not needed. For example, the real rotation by $\pi/4$ and the
+same matrix with its second row negated give the same $\Gamma(t)$ for every $t$ under
+$\sigma_x$, yet they are not related by column phases, so some other evolution tells them
+apart. The computation is elementary; reading it as the memory for a fixed dynamics is
+ours. For a general Hamiltonian the question is open.
+
 ## In Lean
 
 ```lean
@@ -279,6 +301,10 @@ theorem forall_normSq_mul_eq_iff (hA : A ∈ unitaryGroup n ℂ) :
 theorem forall_normSq_mul_eq_iff_bornDensity (hA : A ∈ unitaryGroup n ℂ) :
     (∀ B ∈ unitaryGroup n ℂ, ∀ i j, ‖(B * A) i j‖ ^ 2 = ‖(B * A') i j‖ ^ 2) ↔
       ∀ j, bornDensity A (Pi.single j 1) = bornDensity A' (Pi.single j 1)
+theorem Qubit.forall_normSq_U_mul_eq_iff (A A' : Matrix (Fin 2) (Fin 2) ℂ) :
+    (∀ t i j, ‖(U t * A) i j‖ ^ 2 = ‖(U t * A') i j‖ ^ 2) ↔
+      (∀ i j, ‖A i j‖ ^ 2 = ‖A' i j‖ ^ 2) ∧
+        ∀ j, (star (A 0 j) * A 1 j).im = (star (A' 0 j) * A' 1 j).im
 ```
 
 The key step is Mathlib's `NormedSpace.map_exp`: any continuous ring homomorphism commutes

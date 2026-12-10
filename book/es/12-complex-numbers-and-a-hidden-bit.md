@@ -3,8 +3,9 @@
 > Código: `IndivisibleStochasticMechanics/Quantum/RealDilation.lean`,
 > `IndivisibleStochasticMechanics/Examples/Qubit.lean`,
 > `IndivisibleStochasticMechanics/Examples/Triangle.lean`,
-> `IndivisibleStochasticMechanics/Examples/FieldReversal.lean` y
-> `IndivisibleStochasticMechanics/Quantum/Memory.lean`
+> `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
+> `IndivisibleStochasticMechanics/Quantum/Memory.lean` y
+> `IndivisibleStochasticMechanics/Examples/QubitMemory.lean`
 
 ## La idea física
 
@@ -234,6 +235,27 @@ estados cuánticos. Leerlo como la memoria mínima de un proceso indivisible es 
 Responde la pregunta solo cuando el futuro es arbitrario. Para un hamiltoniano *fijo*
 puede alcanzar con menos, y cuánto menos es una pregunta abierta.
 
+### Con un futuro fijo, hace falta menos
+
+Fijemos en cambio el futuro: el campo $\sigma_x$, $U(t) = e^{-it\sigma_x}$. Escribí una
+columna de $\Theta(t_1)$ como $(a_0, a_1)$. Desarrollando,
+
+$$
+|(U(t)a)_0|^2 = \cos^2 t\,|a_0|^2 + \sin^2 t\,|a_1|^2 + 2\cos t\sin t\,\mathrm{Im}(\bar a_0 a_1),
+$$
+
+y lo mismo con el signo opuesto en el último término para $|(U(t)a)_1|^2$. O sea que todo
+el futuro depende de la columna solo a través de $|a_0|^2$, $|a_1|^2$ (que da
+$\Gamma(t_1)$) y de $\mathrm{Im}(\bar a_0 a_1) = \tfrac12\langle\sigma_y\rangle_{\rho_j}$. En
+la imagen de Bloch: $\Gamma$ ve $\langle\sigma_z\rangle$, el campo convierte $\sigma_y$ en
+$\sigma_z$ y vuelta, y $\langle\sigma_x\rangle$ conmuta con el campo, así que se conserva y no
+aparece nunca en ningún $\Gamma(t)$. La memoria es $\langle\sigma_y\rangle$ de cada $\rho_j$;
+el signo de $\langle\sigma_x\rangle$ no hace falta. Por ejemplo, la rotación real por $\pi/4$
+y la misma matriz con la segunda fila cambiada de signo dan el mismo $\Gamma(t)$ para todo
+$t$ bajo $\sigma_x$, pero no están relacionadas por fases de columna, así que alguna otra
+evolución las distingue. La cuenta es elemental; leerla como la memoria para una dinámica
+fija es nuestro. Para un hamiltoniano general la pregunta está abierta.
+
 ## En Lean
 
 ```lean
@@ -288,6 +310,10 @@ theorem forall_normSq_mul_eq_iff (hA : A ∈ unitaryGroup n ℂ) :
 theorem forall_normSq_mul_eq_iff_bornDensity (hA : A ∈ unitaryGroup n ℂ) :
     (∀ B ∈ unitaryGroup n ℂ, ∀ i j, ‖(B * A) i j‖ ^ 2 = ‖(B * A') i j‖ ^ 2) ↔
       ∀ j, bornDensity A (Pi.single j 1) = bornDensity A' (Pi.single j 1)
+theorem Qubit.forall_normSq_U_mul_eq_iff (A A' : Matrix (Fin 2) (Fin 2) ℂ) :
+    (∀ t i j, ‖(U t * A) i j‖ ^ 2 = ‖(U t * A') i j‖ ^ 2) ↔
+      (∀ i j, ‖A i j‖ ^ 2 = ‖A' i j‖ ^ 2) ∧
+        ∀ j, (star (A 0 j) * A 1 j).im = (star (A' 0 j) * A' 1 j).im
 ```
 
 El paso clave es `NormedSpace.map_exp` de Mathlib: todo homomorfismo de anillos continuo
