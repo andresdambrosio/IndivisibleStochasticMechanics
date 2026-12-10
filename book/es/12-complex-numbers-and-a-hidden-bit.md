@@ -2,8 +2,9 @@
 
 > Código: `IndivisibleStochasticMechanics/Quantum/RealDilation.lean`,
 > `IndivisibleStochasticMechanics/Examples/Qubit.lean`,
-> `IndivisibleStochasticMechanics/Examples/Triangle.lean` y
-> `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`
+> `IndivisibleStochasticMechanics/Examples/Triangle.lean`,
+> `IndivisibleStochasticMechanics/Examples/FieldReversal.lean` y
+> `IndivisibleStochasticMechanics/Quantum/Memory.lean`
 
 ## La idea física
 
@@ -194,7 +195,7 @@ con ninguna de las dos. ¿Dónde está la diferencia? En $U'(\pi/4) = \sigma_z\,
 \sigma_z$, la $\sigma_z$ de la derecha cambia la fase de las configuraciones iniciales, y
 nada posterior la puede ver. La $\sigma_z$ de la izquierda es un signo relativo *entre las
 configuraciones en* $\pi/4$, y $W$ lo convierte en interferencia. O sea que a $\Gamma(t_1)$
-le faltan justamente las fases de $\Theta(t_1)$ a lo largo de sus filas.
+le faltan las fases relativas *dentro* de cada columna de $\Theta(t_1)$.
 
 Dicho sin referirse a ningún proceso en particular: no hay ninguna función $F$ con
 $|BA|^2 = F(B, |A|^2)$ para todas las unitarias $A$, $B$ de $2\times 2$. Tomá
@@ -203,6 +204,35 @@ es el intercambio y $|BA'|^2$ es la identidad. El ejemplo es elemental; hasta do
 este enunciado y su uso como argumento de que hace falta memoria además de $\Gamma$ son
 nuestros. Cuánta memoria alcanza, como *mínimo*, es una pregunta abierta (ver el roadmap,
 Stage V).
+
+### Lo que tiene que recordar
+
+¿Cuánta memoria alcanza, entonces? Si la dinámica posterior puede ser *cualquier* unitaria
+$B$, la respuesta es exacta. Para unitarias $A$ y $A'$,
+
+$$
+|BA|^2 = |BA'|^2 \ \text{ para toda unitaria } B
+\iff A' = A\,D \ \text{ con } D \text{ diagonal}, \ |D_{jj}| = 1.
+$$
+
+A la demostración le alcanza con una sola $B$: $B = A^\dagger$. Entonces $|A^\dagger A|^2 = |\mathbb{1}|^2$,
+así que $M = A^\dagger A'$ cumple $|M|^2 = \mathbb{1}$ entrada por entrada. Una matriz así es
+diagonal con entradas de módulo uno, y $A' = A M$.
+
+En términos de estados: la columna $j$ de $\Theta(t_1)$ es el estado en $t_1$ de un sistema
+que empezó en la configuración $j$, y su proyector es la matriz densidad de Barandes
+$\rho_j = \Theta\, e_j e_j^\dagger\, \Theta^\dagger$ para esa configuración inicial precisa.
+El teorema dice que la memoria necesaria, y suficiente, es exactamente la familia
+$\rho_1(t_1), \dots, \rho_n(t_1)$. Contando números reales, cada $\rho_j$ es un estado puro
+($2(n-1)$ números) y $\Gamma(t_1)$ ya da su diagonal ($n-1$ números). O sea que la memoria
+además de $\Gamma$ son exactamente **$n-1$ fases relativas por configuración inicial**: una
+fase por entrada de $\Theta$, menos una por columna, que nunca se ve.
+
+La matemática es estándar: un estado puro queda fijado, salvo una fase, por sus
+probabilidades de Born en todas las bases, que es en lo que se apoya la tomografía de
+estados cuánticos. Leerlo como la memoria mínima de un proceso indivisible es nuestro.
+Responde la pregunta solo cuando el futuro es arbitrario. Para un hamiltoniano *fijo*
+puede alcanzar con menos, y cuánto menos es una pregunta abierta.
 
 ## En Lean
 
@@ -246,6 +276,18 @@ theorem Qubit.not_exists_law :
     ¬ ∃ F : Matrix (Fin 2) (Fin 2) ℂ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ,
       ∀ A ∈ unitaryGroup (Fin 2) ℂ, ∀ B ∈ unitaryGroup (Fin 2) ℂ,
         (of fun i j => ‖(B * A) i j‖ ^ 2) = F B (of fun i j => ‖A i j‖ ^ 2)
+theorem not_exists_law [Nontrivial n] :
+    ¬ ∃ F : Matrix n n ℂ → Matrix n n ℝ → Matrix n n ℝ,
+      ∀ A ∈ unitaryGroup n ℂ, ∀ B ∈ unitaryGroup n ℂ,
+        (of fun i j => ‖(B * A) i j‖ ^ 2) = F B (of fun i j => ‖A i j‖ ^ 2)
+
+theorem forall_normSq_mul_eq_iff (hA : A ∈ unitaryGroup n ℂ) :
+    (∀ B ∈ unitaryGroup n ℂ, ∀ i j, ‖(B * A) i j‖ ^ 2 = ‖(B * A') i j‖ ^ 2) ↔
+      ∃ d : n → ℂ, (∀ j, ‖d j‖ = 1) ∧ A' = A * diagonal d
+
+theorem forall_normSq_mul_eq_iff_bornDensity (hA : A ∈ unitaryGroup n ℂ) :
+    (∀ B ∈ unitaryGroup n ℂ, ∀ i j, ‖(B * A) i j‖ ^ 2 = ‖(B * A') i j‖ ^ 2) ↔
+      ∀ j, bornDensity A (Pi.single j 1) = bornDensity A' (Pi.single j 1)
 ```
 
 El paso clave es `NormedSpace.map_exp` de Mathlib: todo homomorfismo de anillos continuo
@@ -269,3 +311,5 @@ paso.
    $|DMD'|^2 = |M|^2$ entrada por entrada para cualquier par de unitarias diagonales $D$, $D'$.
    Después comprobá que $|W D M|^2$ y $|W M|^2$ pueden diferir, pero $|W M D'|^2 = |W M|^2$
    siempre.
+7. (Papel) Mostrá que una unitaria $M$ con $|M_{ij}|^2 = \delta_{ij}$ es diagonal. Después
+   contá: ¿cuántos números reales deja sin determinar $\Gamma(t_1)$ para $n = 3$?

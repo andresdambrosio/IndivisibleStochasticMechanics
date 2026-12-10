@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import IndivisibleStochasticMechanics.Examples.Qubit
+public import IndivisibleStochasticMechanics.Quantum.Memory
 
 /-!
 # No autonomous law for `Γ`: the qubit with a reversed field
@@ -36,6 +37,11 @@ and ours; we know no reference that states them in this form.
 * `ISM.Qubit.process_Γ_pi_div_two`, `ISM.Qubit.reversedProcess_Γ_pi_div_two`: at `π/2` one
   is the swap, the other the identity.
 * `ISM.Qubit.not_exists_law`: there is no law `|B A|² = F(B, |A|²)`.
+* `ISM.not_exists_law`: the same on any configuration space with at least two elements,
+  by embedding the qubit in two of the configurations.
+
+`Quantum/Memory` finds exactly what must be remembered: the states `ρⱼ(t₁)` conditioned on
+each initial configuration.
 
 ## References
 
@@ -150,5 +156,56 @@ theorem not_exists_law :
   simp [U] at this
 
 end Qubit
+
+section General
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- Auxiliary: a `2 × 2` matrix acting on two of the configurations (through `e`), identity
+on the others. -/
+noncomputable def blockEmbed {r : ℕ} (e : n ≃ Fin 2 ⊕ Fin r) (Q : Matrix (Fin 2) (Fin 2) ℂ) :
+    Matrix n n ℂ :=
+  (fromBlocks Q 0 0 1).submatrix e e
+
+omit [DecidableEq n] in
+theorem blockEmbed_mul {r : ℕ} (e : n ≃ Fin 2 ⊕ Fin r) (Q Q' : Matrix (Fin 2) (Fin 2) ℂ) :
+    blockEmbed e Q * blockEmbed e Q' = blockEmbed e (Q * Q') := by
+  rw [blockEmbed, blockEmbed, blockEmbed, submatrix_mul_equiv, fromBlocks_multiply]
+  simp
+
+theorem blockEmbed_mem_unitaryGroup {r : ℕ} (e : n ≃ Fin 2 ⊕ Fin r)
+    {Q : Matrix (Fin 2) (Fin 2) ℂ} (hQ : Q ∈ unitaryGroup (Fin 2) ℂ) :
+    blockEmbed e Q ∈ unitaryGroup n ℂ := by
+  rw [mem_unitaryGroup_iff']
+  have : star (blockEmbed e Q) = blockEmbed e (star Q) := by
+    simp [blockEmbed, star_eq_conjTranspose, conjTranspose_submatrix, fromBlocks_conjTranspose]
+  rw [this, blockEmbed_mul, mem_unitaryGroup_iff'.1 hQ]
+  simp [blockEmbed]
+
+/-- **No autonomous law for `Γ`, on any configuration space with at least two elements.** -/
+theorem not_exists_law [Nontrivial n] :
+    ¬ ∃ F : Matrix n n ℂ → Matrix n n ℝ → Matrix n n ℝ,
+      ∀ A ∈ unitaryGroup n ℂ, ∀ B ∈ unitaryGroup n ℂ,
+        (Matrix.of fun i j => ‖(B * A) i j‖ ^ 2) = F B (Matrix.of fun i j => ‖A i j‖ ^ 2) := by
+  rintro ⟨F, hF⟩
+  obtain ⟨r, hr⟩ := Nat.exists_eq_add_of_le (Fintype.one_lt_card (α := n))
+  let e : n ≃ Fin 2 ⊕ Fin r :=
+    (Fintype.equivFinOfCardEq (by omega : Fintype.card n = 2 + r)).trans finSumFinEquiv.symm
+  let E := blockEmbed e
+  have hu : ∀ t, E (Qubit.U t) ∈ unitaryGroup n ℂ :=
+    fun t => blockEmbed_mem_unitaryGroup e (Qubit.U_mem_unitaryGroup t)
+  have h1 := hF _ (hu (Real.pi / 4)) _ (hu (Real.pi / 4))
+  have h2 := hF _ (hu (-(Real.pi / 4))) _ (hu (Real.pi / 4))
+  have eq : (Matrix.of fun i j => ‖E (Qubit.U (-(Real.pi / 4))) i j‖ ^ 2) =
+      Matrix.of fun i j => ‖E (Qubit.U (Real.pi / 4)) i j‖ ^ 2 := by
+    ext i j
+    simp only [E, blockEmbed, of_apply, submatrix_apply]
+    rcases e i with a | a <;> rcases e j with b | b <;> simp [Qubit.normSq_U_neg]
+  rw [eq, ← h1, blockEmbed_mul, blockEmbed_mul, ← Qubit.U_add, ← Qubit.U_add,
+    add_neg_cancel, Qubit.U_zero, show Real.pi / 4 + Real.pi / 4 = Real.pi / 2 by ring] at h2
+  have := congrFun (congrFun h2 (e.symm (Sum.inl 0))) (e.symm (Sum.inl 0))
+  simp [blockEmbed, Qubit.U] at this
+
+end General
 
 end ISM

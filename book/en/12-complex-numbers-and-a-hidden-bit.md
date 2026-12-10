@@ -2,8 +2,9 @@
 
 > Code: `IndivisibleStochasticMechanics/Quantum/RealDilation.lean`,
 > `IndivisibleStochasticMechanics/Examples/Qubit.lean`,
-> `IndivisibleStochasticMechanics/Examples/Triangle.lean` and
-> `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`
+> `IndivisibleStochasticMechanics/Examples/Triangle.lean`,
+> `IndivisibleStochasticMechanics/Examples/FieldReversal.lean` and
+> `IndivisibleStochasticMechanics/Quantum/Memory.lean`
 
 ## The physical idea
 
@@ -186,8 +187,8 @@ The Markov guess $|W(\pi/2)|^2\,\Gamma(\pi/4)$ is the uniform matrix, which matc
 neither. Where does the difference live? In $U'(\pi/4) = \sigma_z\,U(\pi/4)\,\sigma_z$, the
 $\sigma_z$ on the right rephases the initial configurations, and nothing later can see it.
 The $\sigma_z$ on the left is a relative sign *between the configurations at* $\pi/4$, and
-$W$ turns it into interference. So $\Gamma(t_1)$ is missing exactly the phases of
-$\Theta(t_1)$ along its rows.
+$W$ turns it into interference. So $\Gamma(t_1)$ is missing the relative phases
+*within* each column of $\Theta(t_1)$.
 
 Stated without any particular process: there is no function $F$ with
 $|BA|^2 = F(B, |A|^2)$ for all $2\times 2$ unitaries $A$, $B$. Take $A = U(\pi/4)$,
@@ -195,6 +196,34 @@ $A' = U(-\pi/4)$ and $B = U(\pi/4)$: then $|A|^2 = |A'|^2$, but $|BA|^2$ is the 
 $|BA'|^2$ is the identity. The example is elementary; as far as we know, this statement
 and its use as an argument for memory beyond $\Gamma$ are ours. How *little* memory would
 suffice is open (see the roadmap, Stage V).
+
+### What it must remember
+
+So how much memory is enough? If the future dynamics may be *any* unitary $B$, the answer
+is exact. For unitaries $A$ and $A'$,
+
+$$
+|BA|^2 = |BA'|^2 \ \text{ for every unitary } B
+\iff A' = A\,D \ \text{ with } D \text{ diagonal}, \ |D_{jj}| = 1.
+$$
+
+The proof uses a single test: $B = A^\dagger$. Then $|A^\dagger A|^2 = |\mathbb{1}|^2$, so
+$M = A^\dagger A'$ has $|M|^2 = \mathbb{1}$ entrywise. A matrix like that is diagonal with
+entries of modulus one, and $A' = A M$.
+
+In terms of states: the $j$-th column of $\Theta(t_1)$ is the state at $t_1$ of a system
+that started in configuration $j$, and its projector is Barandes' density matrix
+$\rho_j = \Theta\, e_j e_j^\dagger\, \Theta^\dagger$ for that sharp initial configuration.
+The theorem says that the memory needed, and enough, is exactly the family
+$\rho_1(t_1), \dots, \rho_n(t_1)$. Counting real numbers, each $\rho_j$ is a pure state
+($2(n-1)$ numbers) and $\Gamma(t_1)$ already gives its diagonal ($n-1$ numbers). So the
+memory beyond $\Gamma$ is exactly **$n-1$ relative phases per initial configuration**: one
+phase per entry of $\Theta$, minus one per column, which is never seen.
+
+The mathematics is standard: a pure state is fixed up to a phase by its Born probabilities
+in all bases, which is what quantum state tomography relies on. Reading it as the minimal
+memory of an indivisible process is ours. It answers the question only when the future is
+arbitrary. For one *fixed* Hamiltonian less may be enough, and how much less is open.
 
 ## In Lean
 
@@ -238,6 +267,18 @@ theorem Qubit.not_exists_law :
     ¬ ∃ F : Matrix (Fin 2) (Fin 2) ℂ → Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ,
       ∀ A ∈ unitaryGroup (Fin 2) ℂ, ∀ B ∈ unitaryGroup (Fin 2) ℂ,
         (of fun i j => ‖(B * A) i j‖ ^ 2) = F B (of fun i j => ‖A i j‖ ^ 2)
+theorem not_exists_law [Nontrivial n] :
+    ¬ ∃ F : Matrix n n ℂ → Matrix n n ℝ → Matrix n n ℝ,
+      ∀ A ∈ unitaryGroup n ℂ, ∀ B ∈ unitaryGroup n ℂ,
+        (of fun i j => ‖(B * A) i j‖ ^ 2) = F B (of fun i j => ‖A i j‖ ^ 2)
+
+theorem forall_normSq_mul_eq_iff (hA : A ∈ unitaryGroup n ℂ) :
+    (∀ B ∈ unitaryGroup n ℂ, ∀ i j, ‖(B * A) i j‖ ^ 2 = ‖(B * A') i j‖ ^ 2) ↔
+      ∃ d : n → ℂ, (∀ j, ‖d j‖ = 1) ∧ A' = A * diagonal d
+
+theorem forall_normSq_mul_eq_iff_bornDensity (hA : A ∈ unitaryGroup n ℂ) :
+    (∀ B ∈ unitaryGroup n ℂ, ∀ i j, ‖(B * A) i j‖ ^ 2 = ‖(B * A') i j‖ ^ 2) ↔
+      ∀ j, bornDensity A (Pi.single j 1) = bornDensity A' (Pi.single j 1)
 ```
 
 The key step is Mathlib's `NormedSpace.map_exp`: any continuous ring homomorphism commutes
@@ -259,3 +300,5 @@ norm locally (`open scoped Norms.Operator`) for that single step.
 6. (Paper) Check that $e^{+it\sigma_x} = \sigma_z\, e^{-it\sigma_x}\,\sigma_z$, and that
    $|DMD'|^2 = |M|^2$ entrywise for any diagonal unitaries $D$, $D'$. Then check that
    $|W D M|^2$ and $|W M|^2$ can differ, but $|W M D'|^2 = |W M|^2$ always.
+7. (Paper) Show that a unitary $M$ with $|M_{ij}|^2 = \delta_{ij}$ is diagonal. Then count:
+   how many real numbers does $\Gamma(t_1)$ leave undetermined for $n = 3$?

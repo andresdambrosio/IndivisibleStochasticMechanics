@@ -214,6 +214,9 @@ contributions, by Andrés D'Ambrosio, are these:
   $\Gamma$ up to $\pi/4$ and the same later dynamics, but opposite outcomes at $\pi/2$, and
   the statement that no function $F$ gives $|BA|^2 = F(B, |A|^2)$. Elementary; as far as
   we know, this statement and its use as an argument for memory beyond $\Gamma$ are ours.
+  And what that memory is, when the future dynamics is arbitrary: the states $\rho_j$
+  conditioned on each initial configuration, that is, $n-1$ relative phases per
+  configuration. The mathematics is standard (pure-state tomography); the reading is ours.
 - **Generic indivisibility and a stronger correspondence** (chapters 6 and 8): the
   theorem that a time is a division event of a Hamiltonian process iff $\Gamma$ is a
   permutation there, so that every nontrivial Hamiltonian process is indivisible (it uses

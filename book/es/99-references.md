@@ -217,7 +217,10 @@ proyecto, de Andrés D'Ambrosio, son estos:
   $\Gamma$ hasta $\pi/4$ y la misma dinámica posterior, pero resultados opuestos en $\pi/2$,
   y el enunciado de que ninguna función $F$ da $|BA|^2 = F(B, |A|^2)$. Es elemental; hasta
   donde sabemos, este enunciado y su uso como argumento de que hace falta memoria además de
-  $\Gamma$ son nuestros.
+  $\Gamma$ son nuestros. Y cuál es esa memoria cuando la dinámica posterior es arbitraria:
+  los estados $\rho_j$ condicionados a cada configuración inicial, o sea, $n-1$ fases
+  relativas por configuración. La matemática es estándar (tomografía de estados puros); la
+  lectura es nuestra.
 - **Indivisibilidad genérica y una correspondencia más fuerte** (capítulos 6 y 8): el
   teorema de que un instante es evento de división de un proceso hamiltoniano si y solo si
   $\Gamma$ es ahí una permutación, de modo que todo proceso hamiltoniano no trivial es

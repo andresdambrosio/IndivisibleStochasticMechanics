@@ -338,9 +338,8 @@ Tasks:
       qubit, with field `σₓ` and with `-σₓ` before `π/4`, have the same `Γ(t)` on `[0, π/4]`
       and the same evolution `W(t)` after, but `Γ(π/2)` is the swap for one and the identity
       for the other (`Qubit.reversedProcess_spec`). So no `F` gives `|BA|² = F(B, |A|²)`
-      (`Qubit.not_exists_law`): some memory beyond `Γ` is necessary. Elementary; the
-      statement is ours. Stated for `Fin 2`; extending it to every `n ≥ 2` is routine and
-      not done.
+      (`Qubit.not_exists_law`, and `ISM.not_exists_law` on every space with `≥ 2`
+      configurations): some memory beyond `Γ` is necessary. Elementary; the statement is ours.
 - [ ] **Gauge freedom:** exactly which data of `Θ` are fixed by the whole family `Γ(t)`
       (phases, changes of basis).
 - [x] **Trading ℂ for a hidden bit** (*known*; `Quantum/RealDilation`, book ch. 12): every
@@ -398,6 +397,14 @@ Tasks:
       that a revival of distinguishability rules out Markovian realizers, but proves no
       bound ([arXiv:2611.32578](https://arxiv.org/abs/2611.32578),
       [arXiv:2602.22095](https://arxiv.org/abs/2602.22095)).
+  - [x] *Arbitrary future dynamics* (`Quantum/Memory`, book ch. 12): `|BA|² = |BA′|²` for
+        every unitary `B` iff `A′ = A D` with `D` diagonal of phases
+        (`forall_normSq_mul_eq_iff`), iff the states `ρⱼ` conditioned on each initial
+        configuration agree (`forall_normSq_mul_eq_iff_bornDensity`). So the memory is
+        exactly `n − 1` relative phases per initial configuration. Standard mathematics
+        (pure-state tomography); the reading is ours.
+  - [ ] *One fixed future dynamics* (open): for a given Hamiltonian, which part of those
+        phases is actually needed?
 - [ ] **Without the Hilbert space:** state and prove the main results of the book
       (interference, collapse, decoherence, Bell) using only real stochastic data plus that
       memory.
