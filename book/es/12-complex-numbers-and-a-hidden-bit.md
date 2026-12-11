@@ -254,7 +254,40 @@ el signo de $\langle\sigma_x\rangle$ no hace falta. Por ejemplo, la rotación re
 y la misma matriz con la segunda fila cambiada de signo dan el mismo $\Gamma(t)$ para todo
 $t$ bajo $\sigma_x$, pero no están relacionadas por fases de columna, así que alguna otra
 evolución las distingue. La cuenta es elemental; leerla como la memoria para una dinámica
-fija es nuestro. Para un hamiltoniano general la pregunta está abierta.
+fija es nuestro.
+
+### La regla general: lo que el futuro puede ver
+
+Lo mismo vale para cualquier futuro fijo. Sea $S$ el conjunto de evoluciones que pueden
+actuar después de $t_1$ (para un hamiltoniano, $S = \{U(t)\}$). Cada probabilidad de
+transición posterior es un valor esperado en el estado condicionado,
+
+$$
+|(U\Theta)_{ij}|^2 = \mathrm{tr}\big(U^\dagger P_i U\,\rho_j\big),
+\qquad P_i = e_i e_i^\dagger,
+$$
+
+o sea, el valor esperado del proyector de configuración $P_i$ evolucionado en la imagen de
+Heisenberg. Por linealidad, dos representaciones tienen el mismo futuro bajo $S$ si y solo si
+cada par $\rho_j$, $\rho'_j$ coincide en todo observable del span $\mathcal O_S$ de los
+$U^\dagger P_i U$. Esa es toda la memoria: la "sombra" de cada $\rho_j$ sobre $\mathcal O_S$.
+Lo que queda afuera, el futuro no lo ve nunca.
+
+Hay una fuente de direcciones invisibles fácil de reconocer: un observable $X$ que conmuta
+con toda $U \in S$ y tiene diagonal nula. Entonces
+
+$$
+\mathrm{tr}\big(U^\dagger P_i U\,X\big) = \mathrm{tr}\big(P_i\,UXU^\dagger\big) =
+\mathrm{tr}(P_i X) = X_{ii} = 0,
+$$
+
+así que $X$ es ortogonal a todo $\mathcal O_S$. Para el qubit, $X = \sigma_x$: conmuta con el
+campo y tiene diagonal nula, que es la razón general por la que $\langle\sigma_x\rangle$ no
+hacía falta. La caracterización es la linealidad de la regla de Born en la imagen de
+Heisenberg; enunciarla como la memoria mínima de un proceso indivisible, y el criterio de
+direcciones invisibles, son nuestros. Qué tan grande es $\mathcal O_S$ para hamiltonianos
+concretos (el triángulo, por ejemplo), y por lo tanto cuántos números reales más allá de
+$\Gamma$ necesita una dinámica dada, queda abierto.
 
 ## En Lean
 
@@ -314,6 +347,17 @@ theorem Qubit.forall_normSq_U_mul_eq_iff (A A' : Matrix (Fin 2) (Fin 2) ℂ) :
     (∀ t i j, ‖(U t * A) i j‖ ^ 2 = ‖(U t * A') i j‖ ^ 2) ↔
       (∀ i j, ‖A i j‖ ^ 2 = ‖A' i j‖ ^ 2) ∧
         ∀ j, (star (A 0 j) * A 1 j).im = (star (A' 0 j) * A' 1 j).im
+
+theorem forall_normSq_mul_eq_iff_futureObservables (S : Set (Matrix n n ℂ))
+    (A A' : Matrix n n ℂ) :
+    (∀ U ∈ S, ∀ i j, ‖(U * A) i j‖ ^ 2 = ‖(U * A') i j‖ ^ 2) ↔
+      ∀ j, ∀ X ∈ futureObservables S,
+        (X * bornDensity A (Pi.single j 1)).trace =
+          (X * bornDensity A' (Pi.single j 1)).trace
+
+theorem trace_mul_eq_zero_of_commute (hS : S ⊆ unitaryGroup n ℂ)
+    (hX : ∀ U ∈ S, Commute U X) (hd : ∀ i, X i i = 0) :
+    ∀ Y ∈ futureObservables S, (Y * X).trace = 0
 ```
 
 El paso clave es `NormedSpace.map_exp` de Mathlib: todo homomorfismo de anillos continuo
@@ -339,3 +383,5 @@ paso.
    siempre.
 7. (Papel) Mostrá que una unitaria $M$ con $|M_{ij}|^2 = \delta_{ij}$ es diagonal. Después
    contá: ¿cuántos números reales deja sin determinar $\Gamma(t_1)$ para $n = 3$?
+8. (Papel) Para el qubit bajo $\sigma_x$, calculá $U(t)^\dagger \sigma_z U(t)$ y comprobá que
+   $\mathcal O_S$ está generado por $1$, $\sigma_z$ y $\sigma_y$. ¿Qué observable falta?

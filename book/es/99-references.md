@@ -222,7 +222,11 @@ proyecto, de Andrés D'Ambrosio, son estos:
   relativas por configuración. La matemática es estándar (tomografía de estados puros); la
   lectura es nuestra.
   Para el qubit con el campo $\sigma_x$ fijo, la memoria es solo $\langle\sigma_y\rangle$ de
-  cada $\rho_j$, estrictamente menos (una cuenta elemental; la lectura es nuestra).
+  cada $\rho_j$, estrictamente menos (una cuenta elemental; la lectura es nuestra). Para
+  cualquier futuro fijo, la memoria son los valores esperados de los proyectores de
+  configuración evolucionados en la imagen de Heisenberg, y los observables conservados con
+  diagonal nula son invisibles (linealidad de la regla de Born; el enunciado como memoria
+  mínima y el criterio de invisibilidad son nuestros).
 - **Indivisibilidad genérica y una correspondencia más fuerte** (capítulos 6 y 8): el
   teorema de que un instante es evento de división de un proceso hamiltoniano si y solo si
   $\Gamma$ es ahí una permutación, de modo que todo proceso hamiltoniano no trivial es

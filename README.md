@@ -44,7 +44,7 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Examples/Triangle` | a real Hamiltonian (the triangle `K₃`) whose process passes through a non-orthostochastic matrix, so it **needs the hidden bit** in dimension 3 |
 | `Examples/Qubit` | a qubit under `H = σₓ` whose process is provably indivisible; its division events are exactly the multiples of `π/2` |
 | `Examples/FieldReversal` | **no autonomous law for `Γ`:** reversing the qubit's field before `π/4` leaves `Γ` unchanged up to `π/4` and the later dynamics identical, yet swaps the outcome at `π/2` |
-| `Quantum/Memory` | what a process must remember beyond `Γ`: the same `\|BA\|²` for every later `B` iff the same states `ρⱼ` conditioned on each initial configuration |
+| `Quantum/Memory` | what a process must remember beyond `Γ`: the same `\|BA\|²` for every later `B` iff the same states `ρⱼ` conditioned on each initial configuration; for a fixed future, only their expectations of the evolved projectors `U† Pᵢ U` |
 | `Examples/QubitMemory` | the memory for a fixed future: with field `σₓ` the qubit only needs `⟨σ_y⟩` of each `ρⱼ`, strictly less than for an arbitrary future |
 | `Quantum/RealDilation` | **trading ℂ for a hidden bit**: every Hamiltonian process is the marginal of a real orthogonal group on `n × Bool` (Stueckelberg; Barandes); gauge-imaginary Hamiltonians, like the qubit's `σₓ`, need no bit |
 | `Quantum/Dilation` | **stochastic-quantum correspondence (finite dimensions)**: every stochastic process is the marginal of a unitary evolution on a larger system; an environment of size `n` suffices, and none suffices iff `Γ` is unistochastic |

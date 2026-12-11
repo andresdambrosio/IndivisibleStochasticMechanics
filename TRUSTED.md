@@ -102,6 +102,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.Qubit.reversedU` | the qubit evolution with field `-σₓ` until `π/4` and `σₓ` afterwards: `U(-t)`, then `U(t - π/2)` | — (this project) | the field is switched abruptly at `π/4`; `U` is continuous there but not differentiable | ⏳ |
 | `ISM.Qubit.reversedProcess` | the process of `reversedU` | — (this project) | | ⏳ |
 | `ISM.blockEmbed` | auxiliary: a `2 × 2` matrix acting on two configurations (through an equivalence `n ≃ Fin 2 ⊕ Fin r`), identity on the rest | — | auxiliary construction | ⏳ |
+| `ISM.futureObservables` | the observables a fixed set `S` of later evolutions can reveal: the span of the Heisenberg-evolved configuration projectors `U† Pᵢ U`, `U ∈ S` | — (this project); standard Heisenberg picture | complex span of all matrices, not restricted to Hermitian ones; for unitary `S` the Hermitian part carries the physics | ⏳ |
 | `ISM.offSqrt` | auxiliary: `√Γᵢⱼ` off the diagonal, `0` on it | — | auxiliary | ⏳ |
 | `ISM.rotDilationFun` | auxiliary: the entries of `rotDilation` | — | auxiliary | ⏳ |
 | `ISM.rotDilation` | an explicit real orthogonal dilation of `Γ` on `n × Option n`: rotations in mutually orthogonal planes | — (this project) | **Original construction**, a formula: continuous in `Γ`, equal to `1` at `Γ = 1` | ⏳ |
@@ -318,6 +319,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.forall_normSq_mul_eq_iff_bornDensity` | the same, in terms of states: the minimal memory is the density matrices `ρⱼ = Θ eⱼ eⱼᴴ Θᴴ` conditioned on each initial configuration | standard (tomography of pure states); arXiv:2302.10778 for `bornDensity` | `n − 1` real phases per initial configuration beyond `Γ` | ⏳ |
 | `ISM.Qubit.forall_normSq_U_mul_eq_iff` | **memory for a fixed future (field `σₓ`):** same `\|U(t)A\|²` for all `t` iff same `\|A\|²` and same `Im(ā₀ a₁)` (`= ⟨σ_y⟩_ρⱼ / 2`) in each column | — (this project) | `t` ranges over all of `ℝ`; `A`, `A'` need not be unitary | ⏳ |
 | `ISM.Qubit.exists_same_future_not_phase` | for the field `σₓ`, strictly less memory is needed than for an arbitrary future | — (this project) | the two unitaries differ in the sign of `⟨σₓ⟩`, which is conserved | ⏳ |
+| `ISM.forall_normSq_mul_eq_iff_futureObservables` | for a fixed set `S` of later evolutions, `A` and `A'` give the same `|U A|²` for all `U ∈ S` iff each `ρⱼ`, `ρ'ⱼ` agree on every observable in `futureObservables S` | — (this project); linearity of the Born rule | the minimal memory for a fixed future | ⏳ |
+| `ISM.trace_mul_eq_zero_of_commute` | an observable that commutes with every evolution in `S` and has zero diagonal is orthogonal to all of `futureObservables S` | — (this project) | conserved off-diagonal directions are invisible to the future | ⏳ |
+| `ISM.Qubit.trace_mul_σx_eq_zero` | under the field `σₓ`, `σₓ` itself is invisible to the future | — (this project) | why the sign of `⟨σₓ⟩` is not needed | ⏳ |
 | `Matrix.PosSemidef.exists_eq_conjTranspose_mul_self` | a positive semidefinite matrix is `Xᴴ X` | standard | in `ForMathlib/` | ⏳ |
 | `ISM.measKraus_isKrausFamily` | the Kraus operators of any measurement interaction form a Kraus family | standard | | ⏳ |
 | `ISM.pointer_prob_eq` | **Born rule for any measurement:** pointer reads `b` with probability `⟨ψ, K_bᴴ K_b ψ⟩` | standard; arXiv:2302.10778 | | ⏳ |

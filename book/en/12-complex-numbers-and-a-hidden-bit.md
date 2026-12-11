@@ -245,7 +245,40 @@ of $\langle\sigma_x\rangle$ is not needed. For example, the real rotation by $\p
 same matrix with its second row negated give the same $\Gamma(t)$ for every $t$ under
 $\sigma_x$, yet they are not related by column phases, so some other evolution tells them
 apart. The computation is elementary; reading it as the memory for a fixed dynamics is
-ours. For a general Hamiltonian the question is open.
+ours.
+
+### The general rule: what the future can see
+
+The same holds for any fixed future. Let $S$ be the set of evolutions that may act after
+$t_1$ (for a Hamiltonian, $S = \{U(t)\}$). Each later transition probability is an
+expectation in the conditioned state,
+
+$$
+|(U\Theta)_{ij}|^2 = \mathrm{tr}\big(U^\dagger P_i U\,\rho_j\big),
+\qquad P_i = e_i e_i^\dagger,
+$$
+
+that is, the expectation of the configuration projector $P_i$ evolved in the Heisenberg
+picture. By linearity, two representations have the same future under $S$ if and only if
+each pair $\rho_j$, $\rho'_j$ agrees on every observable in the span $\mathcal O_S$ of the
+$U^\dagger P_i U$. That is the whole memory: the "shadow" of each $\rho_j$ on $\mathcal O_S$.
+Whatever lies outside it, the future never sees.
+
+One source of invisible directions is easy to spot: an observable $X$ that commutes with
+every $U \in S$ and has zero diagonal. Then
+
+$$
+\mathrm{tr}\big(U^\dagger P_i U\,X\big) = \mathrm{tr}\big(P_i\,UXU^\dagger\big) =
+\mathrm{tr}(P_i X) = X_{ii} = 0,
+$$
+
+so $X$ is orthogonal to all of $\mathcal O_S$. For the qubit, $X = \sigma_x$: it commutes with
+the field and has zero diagonal, which is the general reason why $\langle\sigma_x\rangle$ was
+not needed above. The characterization is linearity of the Born rule in the Heisenberg
+picture; stating it as the minimal memory of an indivisible process, and the criterion for
+invisible directions, are ours. How large $\mathcal O_S$ is for concrete Hamiltonians (the
+triangle, say), and so how many real numbers beyond $\Gamma$ a given dynamics needs, is
+open.
 
 ## In Lean
 
@@ -305,6 +338,17 @@ theorem Qubit.forall_normSq_U_mul_eq_iff (A A' : Matrix (Fin 2) (Fin 2) ℂ) :
     (∀ t i j, ‖(U t * A) i j‖ ^ 2 = ‖(U t * A') i j‖ ^ 2) ↔
       (∀ i j, ‖A i j‖ ^ 2 = ‖A' i j‖ ^ 2) ∧
         ∀ j, (star (A 0 j) * A 1 j).im = (star (A' 0 j) * A' 1 j).im
+
+theorem forall_normSq_mul_eq_iff_futureObservables (S : Set (Matrix n n ℂ))
+    (A A' : Matrix n n ℂ) :
+    (∀ U ∈ S, ∀ i j, ‖(U * A) i j‖ ^ 2 = ‖(U * A') i j‖ ^ 2) ↔
+      ∀ j, ∀ X ∈ futureObservables S,
+        (X * bornDensity A (Pi.single j 1)).trace =
+          (X * bornDensity A' (Pi.single j 1)).trace
+
+theorem trace_mul_eq_zero_of_commute (hS : S ⊆ unitaryGroup n ℂ)
+    (hX : ∀ U ∈ S, Commute U X) (hd : ∀ i, X i i = 0) :
+    ∀ Y ∈ futureObservables S, (Y * X).trace = 0
 ```
 
 The key step is Mathlib's `NormedSpace.map_exp`: any continuous ring homomorphism commutes
@@ -328,3 +372,5 @@ norm locally (`open scoped Norms.Operator`) for that single step.
    $|W D M|^2$ and $|W M|^2$ can differ, but $|W M D'|^2 = |W M|^2$ always.
 7. (Paper) Show that a unitary $M$ with $|M_{ij}|^2 = \delta_{ij}$ is diagonal. Then count:
    how many real numbers does $\Gamma(t_1)$ leave undetermined for $n = 3$?
+8. (Paper) For the qubit under $\sigma_x$, compute $U(t)^\dagger \sigma_z U(t)$ and check that
+   $\mathcal O_S$ is spanned by $1$, $\sigma_z$ and $\sigma_y$. Which observable is missing?

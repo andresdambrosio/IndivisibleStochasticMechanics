@@ -33,6 +33,8 @@ fixed dynamics is ours.
 * `ISM.Qubit.trace_bornDensity_mul_σy`: `tr(ρⱼ σ_y) = 2 Im(ā₀ a₁)`.
 * `ISM.Qubit.exists_same_future_not_phase`: the memory for `σₓ` is strictly smaller than for
   an arbitrary future.
+* `ISM.Qubit.trace_mul_σx_eq_zero`: `σₓ` is orthogonal to `ISM.futureObservables` of the
+  field, the general reason (`ISM.trace_mul_eq_zero_of_commute`) why `⟨σₓ⟩` is not needed.
 -/
 
 @[expose] public section
@@ -132,6 +134,17 @@ theorem exists_same_future_not_phase :
       exact this
     rw [this] at h2
     exact hc0 (by linear_combination -h2 / 2)
+
+/-- The field `σₓ` commutes with its own evolution. -/
+theorem commute_U_σx (t : ℝ) : Commute (U t) σx := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [U, σx, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- `σₓ` is invisible to the future under the field `σₓ`: it is orthogonal to every observable
+`U(t)† Pᵢ U(t)` that this future reveals. An instance of `ISM.trace_mul_eq_zero_of_commute`. -/
+theorem trace_mul_σx_eq_zero :
+    ∀ Y ∈ futureObservables (Set.range U), (Y * σx).trace = 0 :=
+  trace_mul_eq_zero_of_commute (by rintro _ ⟨t, rfl⟩; exact U_mem_unitaryGroup t)
+    (by rintro _ ⟨t, rfl⟩; exact commute_U_σx t) (by intro i; fin_cases i <;> simp [σx])
 
 end Qubit
 
