@@ -221,7 +221,10 @@ contributions, by Andrés D'Ambrosio, are these:
   each $\rho_j$, strictly less (an elementary computation; the reading is ours). For any
   fixed future, the memory is the expectations of the Heisenberg-evolved configuration
   projectors, and conserved off-diagonal observables are invisible (linearity of the Born
-  rule; the statement as minimal memory and the invisibility criterion are ours).
+  rule; the statement as minimal memory and the invisibility criterion are ours). For the
+  triangle, the invisible part is exactly the energy and the circulation, so the future
+  needs 4 of the 6 off-diagonal numbers of each $\rho_j$ (an elementary computation; the
+  reading is ours).
 - **Generic indivisibility and a stronger correspondence** (chapters 6 and 8): the
   theorem that a time is a division event of a Hamiltonian process iff $\Gamma$ is a
   permutation there, so that every nontrivial Hamiltonian process is indivisible (it uses

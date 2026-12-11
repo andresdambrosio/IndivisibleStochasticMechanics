@@ -226,7 +226,9 @@ proyecto, de Andrés D'Ambrosio, son estos:
   cualquier futuro fijo, la memoria son los valores esperados de los proyectores de
   configuración evolucionados en la imagen de Heisenberg, y los observables conservados con
   diagonal nula son invisibles (linealidad de la regla de Born; el enunciado como memoria
-  mínima y el criterio de invisibilidad son nuestros).
+  mínima y el criterio de invisibilidad son nuestros). Para el triángulo, la parte invisible
+  es exactamente la energía y la circulación, así que el futuro necesita 4 de los 6 números
+  fuera de la diagonal de cada $\rho_j$ (una cuenta elemental; la lectura es nuestra).
 - **Indivisibilidad genérica y una correspondencia más fuerte** (capítulos 6 y 8): el
   teorema de que un instante es evento de división de un proceso hamiltoniano si y solo si
   $\Gamma$ es ahí una permutación, de modo que todo proceso hamiltoniano no trivial es

@@ -4,8 +4,9 @@
 > `IndivisibleStochasticMechanics/Examples/Qubit.lean`,
 > `IndivisibleStochasticMechanics/Examples/Triangle.lean`,
 > `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
-> `IndivisibleStochasticMechanics/Quantum/Memory.lean` y
-> `IndivisibleStochasticMechanics/Examples/QubitMemory.lean`
+> `IndivisibleStochasticMechanics/Quantum/Memory.lean`,
+> `IndivisibleStochasticMechanics/Examples/QubitMemory.lean` y
+> `IndivisibleStochasticMechanics/Examples/TriangleMemory.lean`
 
 ## La idea física
 
@@ -285,9 +286,46 @@ así que $X$ es ortogonal a todo $\mathcal O_S$. Para el qubit, $X = \sigma_x$: 
 campo y tiene diagonal nula, que es la razón general por la que $\langle\sigma_x\rangle$ no
 hacía falta. La caracterización es la linealidad de la regla de Born en la imagen de
 Heisenberg; enunciarla como la memoria mínima de un proceso indivisible, y el criterio de
-direcciones invisibles, son nuestros. Qué tan grande es $\mathcal O_S$ para hamiltonianos
-concretos (el triángulo, por ejemplo), y por lo tanto cuántos números reales más allá de
-$\Gamma$ necesita una dinámica dada, queda abierto.
+direcciones invisibles, son nuestros.
+
+### La memoria del triángulo
+
+¿Qué tan grande es $\mathcal O_S$ para el triángulo? Llamemos $J$ a la matriz de unos, así
+que $H = J - 1$. Como $J^2 = 3J$, la evolución es
+
+$$
+U(t) = e^{it}\,1 + \beta(t)\,J, \qquad \beta(t) = \tfrac13\big(e^{-2it} - e^{it}\big).
+$$
+
+Entonces $(U X U^\dagger)_{ii}$ depende solo de cuatro números armados con $X$: la entrada
+diagonal $X_{ii}$, la suma de la fila $r_i = \sum_k X_{ik}$, la suma de la columna
+$c_i = \sum_k X_{ki}$ y el total $s = \sum_{kl} X_{kl}$. Con $z = e^{3it}$,
+
+$$
+(U X U^\dagger)_{ii} = X_{ii} + \tfrac{z-1}{3}\,r_i + \tfrac{\bar z-1}{3}\,c_i
++ \tfrac{2-z-\bar z}{9}\,s .
+$$
+
+$X$ es invisible cuando esto se anula para todo $t$ e $i$. Los instantes $t = 0$, $\pi/3$ y
+$\pi/6$ ($z = 1, -1, i$) dan $X_{ii} = 0$ y $r_i = c_i = s/3$: diagonal nula y todas las
+sumas de filas y columnas iguales. En tres configuraciones eso son exactamente las
+combinaciones $pC + qC^{\mathsf T}$ del corrimiento cíclico $C$ ($C_{ij} = 1$ cuando
+$j = i + 1 \bmod 3$) y su inverso.
+
+**Teorema (la memoria del triángulo).** Dos representaciones de Born tienen el mismo futuro
+bajo la dinámica del triángulo si y solo si, para cada configuración inicial $j$, sus
+estados condicionados difieren en $pC + qC^{\mathsf T}$.
+
+En términos hermíticos, el futuro no ve nunca dos observables: la energía
+$H = C + C^{\mathsf T}$ y la **circulación** $i(C - C^{\mathsf T})$, que distingue los dos
+sentidos de giro alrededor del triángulo. Los dos conmutan con $H$ y tienen diagonal nula,
+como predice el criterio de arriba; la cuenta muestra que no hay nada más. Contando: cada
+$\rho_j$ tiene $6$ números reales fuera de la diagonal (tres coherencias complejas); el
+futuro necesita $4$ y nunca ve $2$. Para el qubit la cuenta era $1$ y $1$, y la dirección
+invisible era otra vez la energía, $\sigma_x$. La cuenta es elemental; leerla como la memoria
+mínima de un proceso indivisible es nuestro. Si "conservado y con diagonal nula" es siempre
+toda la parte invisible queda abierto: en la base de energía las condiciones se separan por
+frecuencia de Bohr, y los saltos iguales pueden dejar pasar más.
 
 ## En Lean
 
@@ -358,6 +396,16 @@ theorem forall_normSq_mul_eq_iff_futureObservables (S : Set (Matrix n n ℂ))
 theorem trace_mul_eq_zero_of_commute (hS : S ⊆ unitaryGroup n ℂ)
     (hX : ∀ U ∈ S, Commute U X) (hd : ∀ i, X i i = 0) :
     ∀ Y ∈ futureObservables S, (Y * X).trace = 0
+
+theorem Triangle.trace_mul_eq_zero_iff (X : Matrix (Fin 3) (Fin 3) ℂ) :
+    (∀ Y ∈ futureObservables (Set.range (hamiltonianEvolution H)), (Y * X).trace = 0) ↔
+      ∃ p q : ℂ, X = p • shift + q • shiftᵀ
+
+theorem Triangle.forall_normSq_mul_eq_iff (A A' : Matrix (Fin 3) (Fin 3) ℂ) :
+    (∀ t i j, ‖(hamiltonianEvolution H t * A) i j‖ ^ 2 =
+        ‖(hamiltonianEvolution H t * A') i j‖ ^ 2) ↔
+      ∀ j, ∃ p q : ℂ, bornDensity A' (Pi.single j 1) - bornDensity A (Pi.single j 1) =
+        p • shift + q • shiftᵀ
 ```
 
 El paso clave es `NormedSpace.map_exp` de Mathlib: todo homomorfismo de anillos continuo
@@ -385,3 +433,7 @@ paso.
    contá: ¿cuántos números reales deja sin determinar $\Gamma(t_1)$ para $n = 3$?
 8. (Papel) Para el qubit bajo $\sigma_x$, calculá $U(t)^\dagger \sigma_z U(t)$ y comprobá que
    $\mathcal O_S$ está generado por $1$, $\sigma_z$ y $\sigma_y$. ¿Qué observable falta?
+9. (Papel) Comprobá que $C$ conmuta con $J$, que $C^2 = C^{\mathsf T}$ y que
+   $i(C - C^{\mathsf T})$ es hermítica. En el estado $\psi = (1, \omega, \omega^2)/\sqrt3$ con
+   $\omega = e^{2\pi i/3}$, calculá $\Gamma$ en todo instante y la circulación: ¿qué tienen
+   en común el futuro de $\psi$ y el de $\bar\psi$?

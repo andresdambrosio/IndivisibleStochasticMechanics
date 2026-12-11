@@ -4,8 +4,9 @@
 > `IndivisibleStochasticMechanics/Examples/Qubit.lean`,
 > `IndivisibleStochasticMechanics/Examples/Triangle.lean`,
 > `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
-> `IndivisibleStochasticMechanics/Quantum/Memory.lean` and
-> `IndivisibleStochasticMechanics/Examples/QubitMemory.lean`
+> `IndivisibleStochasticMechanics/Quantum/Memory.lean`,
+> `IndivisibleStochasticMechanics/Examples/QubitMemory.lean` and
+> `IndivisibleStochasticMechanics/Examples/TriangleMemory.lean`
 
 ## The physical idea
 
@@ -276,9 +277,46 @@ so $X$ is orthogonal to all of $\mathcal O_S$. For the qubit, $X = \sigma_x$: it
 the field and has zero diagonal, which is the general reason why $\langle\sigma_x\rangle$ was
 not needed above. The characterization is linearity of the Born rule in the Heisenberg
 picture; stating it as the minimal memory of an indivisible process, and the criterion for
-invisible directions, are ours. How large $\mathcal O_S$ is for concrete Hamiltonians (the
-triangle, say), and so how many real numbers beyond $\Gamma$ a given dynamics needs, is
-open.
+invisible directions, are ours.
+
+### The memory of the triangle
+
+How large is $\mathcal O_S$ for the triangle? Write $J$ for the all-ones matrix, so
+$H = J - 1$. Since $J^2 = 3J$, the evolution is
+
+$$
+U(t) = e^{it}\,1 + \beta(t)\,J, \qquad \beta(t) = \tfrac13\big(e^{-2it} - e^{it}\big).
+$$
+
+Then $(U X U^\dagger)_{ii}$ involves only four numbers built from $X$: the diagonal entry
+$X_{ii}$, the row sum $r_i = \sum_k X_{ik}$, the column sum $c_i = \sum_k X_{ki}$ and the
+total $s = \sum_{kl} X_{kl}$. With $z = e^{3it}$,
+
+$$
+(U X U^\dagger)_{ii} = X_{ii} + \tfrac{z-1}{3}\,r_i + \tfrac{\bar z-1}{3}\,c_i
++ \tfrac{2-z-\bar z}{9}\,s .
+$$
+
+$X$ is invisible when this vanishes for every $t$ and $i$. The times $t = 0$, $\pi/3$ and
+$\pi/6$ ($z = 1, -1, i$) give $X_{ii} = 0$ and $r_i = c_i = s/3$: zero diagonal, and all
+row and column sums equal. On three configurations those are exactly the combinations
+$pC + qC^{\mathsf T}$ of the cyclic shift $C$ ($C_{ij} = 1$ when $j = i + 1 \bmod 3$) and
+its inverse.
+
+**Theorem (the memory of the triangle).** Two Born representations have the same future
+under the triangle's dynamics if and only if, for each initial configuration $j$, their
+conditioned states differ by $pC + qC^{\mathsf T}$.
+
+In Hermitian terms the future never sees two observables: the energy
+$H = C + C^{\mathsf T}$ and the **circulation** $i(C - C^{\mathsf T})$, which tells the two
+ways around the triangle apart. Both commute with $H$ and have zero diagonal, as the
+criterion above predicts; the computation shows there is nothing else. Counting: each
+$\rho_j$ has $6$ real off-diagonal numbers (three complex coherences); the future needs $4$
+of them and never sees $2$. For the qubit the count was $1$ and $1$, and the invisible
+direction was again the energy, $\sigma_x$. The computation is elementary; the reading as
+the minimal memory of an indivisible process is ours. Whether "conserved with zero diagonal"
+is always the whole invisible part is open: in the energy basis the conditions split by
+Bohr frequency, and equal gaps may let more through.
 
 ## In Lean
 
@@ -349,6 +387,16 @@ theorem forall_normSq_mul_eq_iff_futureObservables (S : Set (Matrix n n ℂ))
 theorem trace_mul_eq_zero_of_commute (hS : S ⊆ unitaryGroup n ℂ)
     (hX : ∀ U ∈ S, Commute U X) (hd : ∀ i, X i i = 0) :
     ∀ Y ∈ futureObservables S, (Y * X).trace = 0
+
+theorem Triangle.trace_mul_eq_zero_iff (X : Matrix (Fin 3) (Fin 3) ℂ) :
+    (∀ Y ∈ futureObservables (Set.range (hamiltonianEvolution H)), (Y * X).trace = 0) ↔
+      ∃ p q : ℂ, X = p • shift + q • shiftᵀ
+
+theorem Triangle.forall_normSq_mul_eq_iff (A A' : Matrix (Fin 3) (Fin 3) ℂ) :
+    (∀ t i j, ‖(hamiltonianEvolution H t * A) i j‖ ^ 2 =
+        ‖(hamiltonianEvolution H t * A') i j‖ ^ 2) ↔
+      ∀ j, ∃ p q : ℂ, bornDensity A' (Pi.single j 1) - bornDensity A (Pi.single j 1) =
+        p • shift + q • shiftᵀ
 ```
 
 The key step is Mathlib's `NormedSpace.map_exp`: any continuous ring homomorphism commutes
@@ -374,3 +422,7 @@ norm locally (`open scoped Norms.Operator`) for that single step.
    how many real numbers does $\Gamma(t_1)$ leave undetermined for $n = 3$?
 8. (Paper) For the qubit under $\sigma_x$, compute $U(t)^\dagger \sigma_z U(t)$ and check that
    $\mathcal O_S$ is spanned by $1$, $\sigma_z$ and $\sigma_y$. Which observable is missing?
+9. (Paper) Check that $C$ commutes with $J$, that $C^2 = C^{\mathsf T}$, and that
+   $i(C - C^{\mathsf T})$ is Hermitian. In the state $\psi = (1, \omega, \omega^2)/\sqrt3$ with
+   $\omega = e^{2\pi i/3}$, compute $\Gamma$ at every time and the circulation: what does
+   the future of $\psi$ and of $\bar\psi$ have in common?

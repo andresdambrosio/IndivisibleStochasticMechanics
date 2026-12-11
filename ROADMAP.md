@@ -411,8 +411,13 @@ Tasks:
         memory is the expectations in each `ρⱼ` of the span of the Heisenberg-evolved
         configuration projectors `U† Pᵢ U` (`ISM.futureObservables`); conserved
         off-diagonal directions are invisible (`ISM.trace_mul_eq_zero_of_commute`).
-  - [ ] *Counting it* (open): the dimension of `futureObservables` for concrete Hamiltonians
-        (the triangle), i.e. how many real numbers beyond `Γ` a given dynamics needs.
+  - [x] *The triangle*: the future never sees exactly the span of the cyclic shift and its
+        inverse (the energy and the circulation); 4 of the 6 off-diagonal real numbers of
+        each `ρⱼ` are needed (`ISM.Triangle.forall_normSq_mul_eq_iff`).
+  - [ ] *In general* (open): the invisible part always contains the conserved observables
+        with zero diagonal. In the energy basis, `(U X U†)ᵢᵢ` splits by Bohr frequency, so
+        when each nonzero frequency gives independent conditions it should be exactly
+        those; equal gaps (as in evenly spaced spectra) may add more. Decide and formalize.
 - [ ] **Without the Hilbert space:** state and prove the main results of the book
       (interference, collapse, decoherence, Bell) using only real stochastic data plus that
       memory.

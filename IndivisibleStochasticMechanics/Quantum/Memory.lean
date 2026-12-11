@@ -145,18 +145,20 @@ of the Heisenberg-evolved configuration projectors `U† Pᵢ U` (`U ∈ S`, `P�
 noncomputable def futureObservables (S : Set (Matrix n n ℂ)) : Submodule ℂ (Matrix n n ℂ) :=
   Submodule.span ℂ {X | ∃ U ∈ S, ∃ i, X = Uᴴ * single i i 1 * U}
 
+/-- The expectation of an evolved projector: `tr(U† Pᵢ U X) = (U X U†)ᵢᵢ`. -/
+theorem trace_conjTranspose_single_mul (U X : Matrix n n ℂ) (i : n) :
+    (Uᴴ * single i i 1 * U * X).trace = (U * X * Uᴴ) i i := by
+  rw [trace_mul_comm, Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.mul_assoc _ Uᴴ,
+    trace_mul_comm, Matrix.mul_assoc, trace_single_mul, one_smul]
+
 /-- A later transition probability as an expectation: `|(U A)ᵢⱼ|² = tr(U† Pᵢ U ρⱼ)`. -/
 theorem normSq_mul_apply_eq_trace (U A : Matrix n n ℂ) (i j : n) :
     ((‖(U * A) i j‖ ^ 2 : ℝ) : ℂ) =
       (Uᴴ * single i i 1 * U * bornDensity A (Pi.single j 1)).trace := by
   have e : U * bornDensity A (Pi.single j 1) * Uᴴ = bornDensity (U * A) (Pi.single j 1) := by
     simp only [bornDensity, conjTranspose_mul, Matrix.mul_assoc]
-  have c : (Uᴴ * single i i 1 * U * bornDensity A (Pi.single j 1)).trace =
-      (single i i (1 : ℂ) * (U * bornDensity A (Pi.single j 1) * Uᴴ)).trace := by
-    rw [trace_mul_comm, Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.mul_assoc _ Uᴴ,
-      trace_mul_comm, Matrix.mul_assoc]
-  rw [c, e, trace_single_mul, bornDensity_single, Complex.star_def,
-    Complex.mul_conj, Complex.normSq_eq_norm_sq, one_smul]
+  rw [trace_conjTranspose_single_mul, e, bornDensity_single, Complex.star_def,
+    Complex.mul_conj, Complex.normSq_eq_norm_sq]
 
 /-- **The memory for a fixed future.** `A` and `A'` give the same `|U A|²` for every `U ∈ S`
 if and only if each pair of conditioned states `ρⱼ`, `ρ'ⱼ` has the same expectation for every
@@ -193,12 +195,8 @@ theorem trace_mul_eq_zero_of_commute {S : Set (Matrix n n ℂ)} (hS : S ⊆ unit
   | mem Y hY =>
     obtain ⟨U, hU, i, rfl⟩ := hY
     have h1 : U * Uᴴ = 1 := mem_unitaryGroup_iff.1 (hS hU)
-    have c : (Uᴴ * single i i 1 * U * X).trace =
-        (single i i (1 : ℂ) * (U * X * Uᴴ)).trace := by
-      rw [trace_mul_comm, Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.mul_assoc _ Uᴴ,
-        trace_mul_comm, Matrix.mul_assoc]
-    rw [c, (hX U hU).eq, Matrix.mul_assoc, h1, Matrix.mul_one, trace_single_mul, hd,
-      smul_zero]
+    rw [trace_conjTranspose_single_mul, (hX U hU).eq, Matrix.mul_assoc, h1, Matrix.mul_one,
+      hd]
   | zero => simp
   | add X Y _ _ hX hY => simp [Matrix.add_mul, trace_add, hX, hY]
   | smul c X _ hX => simp [trace_smul, hX]
