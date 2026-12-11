@@ -414,10 +414,12 @@ Tasks:
   - [x] *The triangle*: the future never sees exactly the span of the cyclic shift and its
         inverse (the energy and the circulation); 4 of the 6 off-diagonal real numbers of
         each `ρⱼ` are needed (`ISM.Triangle.forall_normSq_mul_eq_iff`).
-  - [ ] *In general* (open): the invisible part always contains the conserved observables
-        with zero diagonal. In the energy basis, `(U X U†)ᵢᵢ` splits by Bohr frequency, so
-        when each nonzero frequency gives independent conditions it should be exactly
-        those; equal gaps (as in evenly spaced spectra) may add more. Decide and formalize.
+  - [x] *Any Hamiltonian*: `X` is invisible iff every Bohr component of `X` has zero
+        diagonal (`ISM.forall_trace_mul_eq_zero_iff_bohrComponent`). This is more than
+        "conserved with zero diagonal": for a diagonal `H` every coherence is invisible
+        (`ISM.exists_invisible_not_commute`).
+  - [ ] *When do they coincide?* (open): nondegenerate Bohr frequencies whose eigenvector
+        pairs overlap on some configuration should suffice. State and prove it.
 - [ ] **Without the Hilbert space:** state and prove the main results of the book
       (interference, collapse, decoherence, Bell) using only real stochastic data plus that
       memory.

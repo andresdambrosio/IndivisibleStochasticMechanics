@@ -104,6 +104,8 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.blockEmbed` | auxiliary: a `2 × 2` matrix acting on two configurations (through an equivalence `n ≃ Fin 2 ⊕ Fin r`), identity on the rest | — | auxiliary construction | ⏳ |
 | `ISM.futureObservables` | the observables a fixed set `S` of later evolutions can reveal: the span of the Heisenberg-evolved configuration projectors `U† Pᵢ U`, `U ∈ S` | — (this project); standard Heisenberg picture | complex span of all matrices, not restricted to Hermitian ones; for unitary `S` the Hermitian part carries the physics | ⏳ |
 | `ISM.Triangle.shift` | the cyclic shift on the triangle's three configurations, `Cᵢⱼ = 1` iff `j = i + 1` mod 3 | — | `H = C + Cᵀ` (`ISM.Triangle.H_eq`) | ⏳ |
+| `ISM.bohrComponent` | the Bohr component of `X` at frequency `ω`: its matrix elements between eigenvectors of `H` whose eigenvalues differ by `ω` | standard (Heisenberg picture in the energy basis) | built from Mathlib's `eigenvectorUnitary`; for `ω = 0` it is the conserved part of `X` | ⏳ |
+| `ISM.bohrChar` | auxiliary: the character `t ↦ e^{-iωt}` of `(ℝ, +)` | — | auxiliary, for Dedekind's lemma | ⏳ |
 | `ISM.offSqrt` | auxiliary: `√Γᵢⱼ` off the diagonal, `0` on it | — | auxiliary | ⏳ |
 | `ISM.rotDilationFun` | auxiliary: the entries of `rotDilation` | — | auxiliary | ⏳ |
 | `ISM.rotDilation` | an explicit real orthogonal dilation of `Γ` on `n × Option n`: rotations in mutually orthogonal planes | — (this project) | **Original construction**, a formula: continuous in `Γ`, equal to `1` at `Γ = 1` | ⏳ |
@@ -325,6 +327,8 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.Qubit.trace_mul_σx_eq_zero` | under the field `σₓ`, `σₓ` itself is invisible to the future | — (this project) | why the sign of `⟨σₓ⟩` is not needed | ⏳ |
 | `ISM.Triangle.trace_mul_eq_zero_iff` | for the triangle, the directions invisible to the whole future are exactly the span of the cyclic shift and its inverse (Hermitian: the energy and the circulation) | — (this project) | `futureObservables` has complex dimension 7 of 9 | ⏳ |
 | `ISM.Triangle.forall_normSq_mul_eq_iff` | two Born representations have the same future under the triangle iff each pair of conditioned states differs by `p C + q Cᵀ` | — (this project) | memory beyond `Γ`: 4 of the 6 off-diagonal real numbers of each `ρⱼ` | ⏳ |
+| `ISM.forall_trace_mul_eq_zero_iff_bohrComponent` | `X` is invisible to the whole future of `H` iff every Bohr component of `X` has zero diagonal | — (this project); standard Bohr-frequency decomposition | exactly what a Hamiltonian future can see | ⏳ |
+| `ISM.exists_invisible_not_commute` | for `H = diag(0, 1)`, a coherence is invisible to the future although it is not conserved | — (this project) | invisible ≠ conserved with zero diagonal in general | ⏳ |
 | `Matrix.PosSemidef.exists_eq_conjTranspose_mul_self` | a positive semidefinite matrix is `Xᴴ X` | standard | in `ForMathlib/` | ⏳ |
 | `ISM.measKraus_isKrausFamily` | the Kraus operators of any measurement interaction form a Kraus family | standard | | ⏳ |
 | `ISM.pointer_prob_eq` | **Born rule for any measurement:** pointer reads `b` with probability `⟨ψ, K_bᴴ K_b ψ⟩` | standard; arXiv:2302.10778 | | ⏳ |

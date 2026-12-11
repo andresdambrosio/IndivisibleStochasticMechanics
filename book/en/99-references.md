@@ -224,7 +224,9 @@ contributions, by Andrés D'Ambrosio, are these:
   rule; the statement as minimal memory and the invisibility criterion are ours). For the
   triangle, the invisible part is exactly the energy and the circulation, so the future
   needs 4 of the 6 off-diagonal numbers of each $\rho_j$ (an elementary computation; the
-  reading is ours).
+  reading is ours). For any Hamiltonian, the invisible part is exactly the observables whose
+  Bohr components all have zero diagonal, which can be more than the conserved ones (the
+  Bohr decomposition is standard; this use of it is ours).
 - **Generic indivisibility and a stronger correspondence** (chapters 6 and 8): the
   theorem that a time is a division event of a Hamiltonian process iff $\Gamma$ is a
   permutation there, so that every nontrivial Hamiltonian process is indivisible (it uses

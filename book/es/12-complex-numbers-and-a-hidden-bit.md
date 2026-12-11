@@ -5,6 +5,7 @@
 > `IndivisibleStochasticMechanics/Examples/Triangle.lean`,
 > `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
 > `IndivisibleStochasticMechanics/Quantum/Memory.lean`,
+> `IndivisibleStochasticMechanics/Quantum/BohrMemory.lean`,
 > `IndivisibleStochasticMechanics/Examples/QubitMemory.lean` y
 > `IndivisibleStochasticMechanics/Examples/TriangleMemory.lean`
 
@@ -323,9 +324,36 @@ como predice el criterio de arriba; la cuenta muestra que no hay nada más. Cont
 $\rho_j$ tiene $6$ números reales fuera de la diagonal (tres coherencias complejas); el
 futuro necesita $4$ y nunca ve $2$. Para el qubit la cuenta era $1$ y $1$, y la dirección
 invisible era otra vez la energía, $\sigma_x$. La cuenta es elemental; leerla como la memoria
-mínima de un proceso indivisible es nuestro. Si "conservado y con diagonal nula" es siempre
-toda la parte invisible queda abierto: en la base de energía las condiciones se separan por
-frecuencia de Bohr, y los saltos iguales pueden dejar pasar más.
+mínima de un proceso indivisible es nuestro.
+
+### Cualquier hamiltoniano: frecuencias de Bohr
+
+¿"Conservado y con diagonal nula" es siempre toda la parte invisible? No, y la razón se ve
+mejor en la base de energía. Escribamos $H = V\Lambda V^\dagger$ con autovalores
+$\lambda_a$. Entonces
+
+$$
+U(t)\,X\,U(t)^\dagger = \sum_\omega e^{-i\omega t}\,X_\omega ,
+$$
+
+donde la **componente de Bohr** $X_\omega$ se queda con los elementos de matriz de $X$ entre
+autovectores cuyas energías difieren en $\omega = \lambda_a - \lambda_b$ (en la autobase,
+$(V^\dagger X_\omega V)_{ab} = (V^\dagger X V)_{ab}$ si $\lambda_a - \lambda_b = \omega$, y $0$
+si no). Las funciones $e^{-i\omega t}$ con $\omega$ distintos son linealmente independientes
+(el lema de Dedekind sobre caracteres), así que:
+
+**Teorema (lo que ve el futuro de $H$).** $X$ es invisible para todo el futuro de $H$ si y
+solo si cada componente de Bohr $X_\omega$ tiene diagonal nula.
+
+La componente $\omega = 0$ es la parte conservada de $X$, que devuelve el criterio de arriba.
+Pero las otras frecuencias también pueden aportar. Si $H$ es diagonal en las
+configuraciones, $U(t)$ es diagonal, $\Gamma(t) = 1$ para siempre y *toda* coherencia es
+invisible, se conserve o no: para $H = \mathrm{diag}(0, 1)$, $\sigma_x$ es invisible pero no
+conmuta con $H$. La descomposición es la forma de calcular la imagen de Heisenberg en la base
+de energía; usarla para caracterizar la memoria de un proceso indivisible es nuestro. Cuándo
+coinciden las dos nociones (el triángulo es un caso) queda abierto; frecuencias de Bohr no
+degeneradas con autovectores que se superponen en alguna configuración parecen la condición
+natural.
 
 ## En Lean
 
@@ -406,6 +434,10 @@ theorem Triangle.forall_normSq_mul_eq_iff (A A' : Matrix (Fin 3) (Fin 3) ℂ) :
         ‖(hamiltonianEvolution H t * A') i j‖ ^ 2) ↔
       ∀ j, ∃ p q : ℂ, bornDensity A' (Pi.single j 1) - bornDensity A (Pi.single j 1) =
         p • shift + q • shiftᵀ
+
+theorem forall_trace_mul_eq_zero_iff_bohrComponent (hH : H.IsHermitian) (X : Matrix n n ℂ) :
+    (∀ Y ∈ futureObservables (Set.range (hamiltonianEvolution H)), (Y * X).trace = 0) ↔
+      ∀ ω i, bohrComponent hH ω X i i = 0
 ```
 
 El paso clave es `NormedSpace.map_exp` de Mathlib: todo homomorfismo de anillos continuo

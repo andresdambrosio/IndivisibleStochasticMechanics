@@ -45,6 +45,7 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Examples/Qubit` | a qubit under `H = σₓ` whose process is provably indivisible; its division events are exactly the multiples of `π/2` |
 | `Examples/FieldReversal` | **no autonomous law for `Γ`:** reversing the qubit's field before `π/4` leaves `Γ` unchanged up to `π/4` and the later dynamics identical, yet swaps the outcome at `π/2` |
 | `Quantum/Memory` | what a process must remember beyond `Γ`: the same `\|BA\|²` for every later `B` iff the same states `ρⱼ` conditioned on each initial configuration; for a fixed future, only their expectations of the evolved projectors `U† Pᵢ U` |
+| `Quantum/BohrMemory` | what the future of a Hamiltonian can see: `X` is invisible iff every Bohr-frequency component of `X` has zero diagonal; invisible is more than conserved |
 | `Examples/QubitMemory` | the memory for a fixed future: with field `σₓ` the qubit only needs `⟨σ_y⟩` of each `ρⱼ`, strictly less than for an arbitrary future |
 | `Examples/TriangleMemory` | the memory of the triangle: its future never sees exactly the energy and the circulation, so it needs 4 of the 6 off-diagonal numbers of each `ρⱼ` |
 | `Quantum/RealDilation` | **trading ℂ for a hidden bit**: every Hamiltonian process is the marginal of a real orthogonal group on `n × Bool` (Stueckelberg; Barandes); gauge-imaginary Hamiltonians, like the qubit's `σₓ`, need no bit |

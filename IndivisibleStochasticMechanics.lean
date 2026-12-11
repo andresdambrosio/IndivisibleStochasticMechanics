@@ -20,6 +20,7 @@ public import IndivisibleStochasticMechanics.Quantum.Dilation
 public import IndivisibleStochasticMechanics.Quantum.StochasticQuantumTheorem
 public import IndivisibleStochasticMechanics.Quantum.DensityMatrix
 public import IndivisibleStochasticMechanics.Quantum.Memory
+public import IndivisibleStochasticMechanics.Quantum.BohrMemory
 public import IndivisibleStochasticMechanics.Quantum.Channel
 public import IndivisibleStochasticMechanics.Quantum.Measurement
 public import IndivisibleStochasticMechanics.Quantum.Observables

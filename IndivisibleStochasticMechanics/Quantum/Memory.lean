@@ -44,6 +44,7 @@ indivisible process (arXiv:2302.10778) is ours.
   same future iff same expectations of `ISM.futureObservables S` in each `ρⱼ`.
 * `ISM.trace_mul_eq_zero_of_commute`, `ISM.forall_normSq_mul_eq_of_sub_conserved`: conserved
   off-diagonal directions are invisible to the future.
+* `ISM.forall_trace_mul_eq_zero_iff`: invisibility tested on the generators `U† Pᵢ U`.
 
 ## References
 
@@ -183,6 +184,23 @@ theorem forall_normSq_mul_eq_iff_futureObservables (S : Set (Matrix n n ℂ))
     have := h j _ (Submodule.subset_span ⟨U, hU, i, rfl⟩)
     rw [← normSq_mul_apply_eq_trace, ← normSq_mul_apply_eq_trace] at this
     exact_mod_cast this
+
+/-- `X` is invisible to the future iff every evolved configuration probability of it vanishes:
+`(U X U†)ᵢᵢ = 0` for all `U ∈ S` and all `i`. -/
+theorem forall_trace_mul_eq_zero_iff (S : Set (Matrix n n ℂ)) (X : Matrix n n ℂ) :
+    (∀ Y ∈ futureObservables S, (Y * X).trace = 0) ↔ ∀ U ∈ S, ∀ i, (U * X * Uᴴ) i i = 0 := by
+  constructor
+  · intro h U hU i
+    rw [← trace_conjTranspose_single_mul]
+    exact h _ (Submodule.subset_span ⟨U, hU, i, rfl⟩)
+  · intro h Y hY
+    induction hY using Submodule.span_induction with
+    | mem Y hY =>
+      obtain ⟨U, hU, i, rfl⟩ := hY
+      rw [trace_conjTranspose_single_mul, h U hU i]
+    | zero => simp
+    | add X Y _ _ hX hY => simp [Matrix.add_mul, trace_add, hX, hY]
+    | smul c X _ hX => simp [trace_smul, hX]
 
 /-- **Conserved quantities are invisible.** If `X` commutes with every unitary in `S` and has
 zero diagonal (no component along the configuration projectors), then `X` is orthogonal,

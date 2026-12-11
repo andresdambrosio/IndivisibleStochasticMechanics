@@ -228,7 +228,10 @@ proyecto, de Andrés D'Ambrosio, son estos:
   diagonal nula son invisibles (linealidad de la regla de Born; el enunciado como memoria
   mínima y el criterio de invisibilidad son nuestros). Para el triángulo, la parte invisible
   es exactamente la energía y la circulación, así que el futuro necesita 4 de los 6 números
-  fuera de la diagonal de cada $\rho_j$ (una cuenta elemental; la lectura es nuestra).
+  fuera de la diagonal de cada $\rho_j$ (una cuenta elemental; la lectura es nuestra). Para
+  cualquier hamiltoniano, la parte invisible son exactamente los observables cuyas
+  componentes de Bohr tienen todas diagonal nula, lo que puede ser más que los conservados
+  (la descomposición de Bohr es estándar; este uso es nuestro).
 - **Indivisibilidad genérica y una correspondencia más fuerte** (capítulos 6 y 8): el
   teorema de que un instante es evento de división de un proceso hamiltoniano si y solo si
   $\Gamma$ es ahí una permutación, de modo que todo proceso hamiltoniano no trivial es
