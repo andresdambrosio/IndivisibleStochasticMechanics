@@ -1,0 +1,363 @@
+# 16. Processes on a continuum: the oscillator and the hydrogen atom
+
+> Code: `IndivisibleStochasticMechanics/Stochastic/Kernel.lean`,
+> `IndivisibleStochasticMechanics/Quantum/BornKernel.lean`,
+> `IndivisibleStochasticMechanics/Quantum/ContinuumBorn.lean`,
+> `IndivisibleStochasticMechanics/Examples/Oscillator.lean`,
+> `IndivisibleStochasticMechanics/Examples/OscillatorPosition.lean`,
+> `IndivisibleStochasticMechanics/Examples/Hydrogen.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenGroundState.lean`, and in
+> `ForMathlib/Analysis/`: `PointSpectrum`, `HermiteBasis`, `KatoRellich`,
+> `MultiplicationOperator`, `FreeHamiltonian` and `SchrodingerOperator`
+
+## The physical idea
+
+Real particles live in $\mathbb R^3$, not on a finite set of sites. This chapter extends the
+stochastic-quantum dictionary to configuration spaces that are infinite, and applies it to
+the two systems every quantum mechanics course solves: the harmonic oscillator and the
+hydrogen atom. It has three parts:
+
+1. **Stochastic processes on a continuum**: Barandes' definitions, with matrices replaced
+   by Markov kernels.
+2. **The Born rule on infinite spaces**: from a unitary evolution to transition
+   probabilities, first for countably many configurations and then on a continuum, where a
+   genuinely new obstacle appears.
+3. **The examples**: the oscillator and hydrogen, with their Hamiltonians built as
+   self-adjoint operators using the tools of chapter 15.
+
+## 1. Processes on a continuum
+
+When there are infinitely many configurations, a transition matrix $\Gamma_{ij}$ no longer
+makes sense: the probability of landing on one exact point is usually zero. We assign
+probabilities to *regions* instead.
+
+**Definition (Markov kernel).** A Markov kernel $\Gamma$ assigns to each starting
+configuration $x$ a probability measure $\Gamma(x)$; the number $\Gamma(x)(A)$ is the
+probability of ending in the region $A$ having started at $x$.
+
+It is the continuous version of a column of a stochastic matrix: nonnegative, and with total
+mass one. Matrix multiplication becomes **composition of kernels**, "go to $y$ with
+$\Gamma$, then to $A$ with $\Delta$, and add over $y$":
+
+$$(\Delta \circ \Gamma)(x)(A) = \int \Delta(y)(A)\; \Gamma(x)(dy).$$
+
+Mathlib has all of this (`ProbabilityTheory.Kernel`, with composition `∘ₖ`). Barandes'
+definitions ([Barandes, 2023a](https://arxiv.org/abs/2302.10778)) then carry over word for
+word:
+
+- a **kernel process** is a family of Markov kernels $\Gamma(t)$ for $t \ge 0$ with
+  $\Gamma(0) = \mathrm{id}$, the kernel that stays put;
+- $t'$ is a **division event** if $\Gamma(t) = \Delta(t) \circ \Gamma(t')$ for some Markov
+  kernels $\Delta(t)$, for all $t \ge t'$.
+
+Is this the right generalization? A test: on a finite space it should say nothing new.
+Every finite process gives a kernel process, whose kernel puts mass $\Gamma_{ij}$ on the
+point $i$ when starting from $j$.
+
+**Theorem.** *On a finite space, $t'$ is a division event of the kernel process exactly when
+it is one of the matrix process.*
+
+The proof is a dictionary. On a finite space, composing kernels is multiplying their
+matrices, $(\eta \circ \kappa)(j)(\{i\}) = \sum_k \eta(k)(\{i\})\,\kappa(j)(\{k\})$, and
+Markov kernels correspond to stochastic matrices. So everything proved for finite
+processes, the indivisibility of the qubit for instance, holds unchanged for their kernel
+versions.
+
+The simplest continuous example is uniform motion on the line: $x \mapsto x + vt$, a
+deterministic kernel. It is divisible, with $\Delta(t)$ the translation by $v(t - t')$.
+
+## 2. The Born rule on infinite spaces
+
+### Countably many configurations
+
+With a Hilbert basis $(e_i)$ indexed by the configurations, Barandes' correspondence
+([Barandes, 2023a](https://arxiv.org/abs/2302.10778)) reads the transition probabilities
+off a unitary evolution exactly as in chapter 5:
+
+$$\Gamma_{ij}(t) = |\langle e_i, U(t) e_j\rangle|^2.$$
+
+The configurations may now be countably infinite (energy levels, lattice sites). For a
+unitary $V$, Parseval gives $\sum_i |\langle e_i, V e_j\rangle|^2 = \|V e_j\|^2 = 1$ and
+$\sum_j |\langle e_i, V e_j\rangle|^2 = \|V^\dagger e_i\|^2 = 1$, so the infinite matrix is
+doubly stochastic. A unitary evolution with $U(0) = 1$, for example the one Stone's theorem
+gives from a self-adjoint Hamiltonian (chapter 15), then defines a generalized stochastic
+process.
+
+### A continuum: the obstacle
+
+On a continuum such as $\mathbb R$ the formula does not carry over directly. We would want
+a kernel $\Theta(x,y)$, "the amplitude to go from $y$ to $x$", with $|\Theta(x,y)|^2$ a
+probability density in $x$. But $\Theta(\cdot, y)$ is formally $U\delta_y$, and the
+position state $\delta_y$ is not in $L^2$ (chapter 15, section 1), so the normalization
+$\int|\Theta(x,y)|^2dx = 1$ cannot hold exactly. For the Fourier transform, for instance,
+$|\Theta|^2$ is constant, and its integral over $x$ is infinite.
+
+### Localized Born kernels
+
+What does work is to replace the exact point $y$ by a state localized near it. For a
+unitary $V$ on $L^2(X,\mu)$ and a continuous family of unit vectors $\varphi_y$ concentrated
+near $y$ (for example, narrow Gaussians centred at $y$), the **localized Born kernel** is
+
+$$\Gamma(A \mid y) = \int_A |(V\varphi_y)(x)|^2\,d\mu(x):$$
+
+"prepare the system near $y$, evolve, and ask for the probability of finding it in $A$".
+
+**Theorem.** *The localized Born kernel is a Markov kernel.* On a countable space with exact
+point states $\varphi_y = \delta_y$ it gives back the Born weights above. On a space without
+atoms, such as $\mathbb R$ with Lebesgue measure, it puts no mass on any single point, so it
+is **never** the identity kernel.
+
+So at $t = 0$ the process starts from the spread $|\varphi_y|^2\,d\mu$ rather than from $y$
+itself. This formulation, and the obstruction, are ours. The open question is the **sharp
+limit**: whether these kernels have a limit as the localized states shrink to points, for
+physical Hamiltonians.
+
+## 3. The harmonic oscillator
+
+### In the number basis
+
+In the number representation, the oscillator lives on a Hilbert space with a Hilbert basis
+$(e_n)_{n\ge 0}$ of number states, and $H e_n = \omega(n + \tfrac12) e_n$. $H$ is unbounded,
+so we have to say on which domain it is self-adjoint. We avoid computing its adjoint by
+using the converse of Stone's theorem (chapter 15, section 5). The diagonal unitaries
+$e^{-itH} e_n = e^{-it\omega(n+1/2)} e_n$ form a strongly continuous unitary group: strong
+continuity is dominated convergence for $\sum_n |e^{-it\lambda_n} - 1|^2|x_n|^2$. Stone's
+converse then provides the self-adjoint generator, and each $e_n$ is in its domain with the
+right eigenvalue. The same construction works for any real sequence $\lambda_n$, that is, for
+any Hamiltonian with pure point spectrum.
+
+For indivisible stochastic mechanics, two facts:
+
+- In the energy basis the Born process is trivial, $\Gamma(t) = \mathbb 1$: stationary
+  states never jump (compare exercise 4 of chapter 5).
+- After one period $T = 2\pi/\omega$ the evolution is $e^{-iTH} = -1$, since
+  $e^{-i\pi(2n+1)} = -1$. The global sign drops out of $|\langle e_i, U e_j\rangle|^2$, so
+  in **every** countable configuration basis the oscillator's process is periodic,
+  $\Gamma(t + T) = \Gamma(t)$, and $\Gamma(T)$ is the identity.
+
+These two observations are elementary consequences of the spectrum.
+
+### In position space
+
+In position space the configurations are the points $x \in \mathbb R$ and the Hilbert space
+is $L^2(\mathbb R)$. We measure lengths in units of the oscillator length
+$\sqrt{\hbar/m\omega}$. The construction above needs only a Hilbert basis, and the
+**Hermite functions** are one. We obtain them by Gram–Schmidt from $x^n e^{-x^2/2}$.
+
+Their completeness is classical (see e.g. Reed and Simon, vol. I, ch. V), and the formal
+proof follows the usual argument. Suppose $F \in L^2$ is orthogonal to every
+$x^n e^{-x^2/2}$. Expand $e^{ixt}$ in its power series; the bound
+$e^{-x^2/2 + |t||x|}|F(x)|$ is integrable, so the series can be integrated term by term,
+and the Fourier transform of $e^{-x^2/2}F$ vanishes. Fourier uniqueness then gives $F = 0$.
+We deduce Fourier uniqueness from Mathlib's uniqueness of characteristic functions of
+finite measures, applied to the positive and negative parts. So there is a self-adjoint $H$
+on $L^2(\mathbb R)$ with $H h_n = \omega(n+\tfrac12) h_n$.
+
+**The oscillator as a process on the line.** With localized Born kernels, the oscillator
+gets a genuine stochastic process on the continuum. For every continuous family of unit
+states $\varphi_y$,
+$$\Gamma(t)(A \mid y) = \int_A |(e^{-itH}\varphi_y)(x)|^2\,dx$$
+is a Markov kernel at every time. It is periodic with the classical period,
+$\Gamma(t + 2\pi/\omega) = \Gamma(t)$, because a global sign does not change Born
+probabilities. Unlike the countable case, after one period the process is back at
+$\Gamma(0)$, which is *not* the identity: it returns to the initial spread of the localized
+states, never to exact positions. These continuum statements are original to this project.
+
+### It is the differential operator
+
+So far $H$ is defined by its spectrum. It is also the familiar differential operator: the
+Hermite functions are eigenfunctions of $-\tfrac12 \tfrac{d^2}{dx^2} + \tfrac12 x^2$. The
+proof needs no explicit formula for the Hermite polynomials:
+
+1. On $g = p(x)e^{-x^2/2}$ the operator acts on the polynomial as
+   $p \mapsto \tfrac12(-p'' + 2xp' + p)$.
+2. That polynomial operator is symmetric for the Gaussian inner product
+   $\langle p, q\rangle = \int \bar p\,q\,e^{-x^2}dx$, a consequence of the moment
+   recursion $2M_{k+2} = (k+1)M_k$ for $M_k = \int x^k e^{-x^2}dx$, itself an integration
+   by parts.
+3. It does not raise degrees. So for the $n$-th Gram–Schmidt polynomial $q$, the
+   difference $\tfrac12(-q'' + 2xq' + q) - (n+\tfrac12)q$ has degree $< n$ and is orthogonal
+   to everything of degree $< n$, hence zero.
+
+It follows that every $p(x)e^{-x^2/2}$ is in the domain of $H$ and
+$Hg = \omega(-\tfrac12 g'' + \tfrac12 x^2 g)$ there. These functions also form a **core**
+(chapter 15, section 1): every $x$ in the domain is the limit of its truncations
+$\sum_{n \le N}\langle h_n, x\rangle h_n$, and their images converge to $Hx$. So $H$ is
+exactly the closure of the differential operator on them.
+
+## 4. The hydrogen atom
+
+In atomic units the hydrogen-like Hamiltonian is
+$$H = -\tfrac12\Delta - \frac{\kappa}{r} \qquad\text{on } L^2(\mathbb R^3),$$
+with $\kappa = Z$ the nuclear charge and $\Delta$ the Laplacian. Kato proved it
+self-adjoint ([Kato, 1951](https://doi.org/10.1090/S0002-9947-1951-0041010-X)). Unlike the
+oscillator, we do not know its full spectrum in advance, so we cannot build it from a basis.
+We need three ingredients:
+
+1. a theorem that says when a **sum** of a self-adjoint operator and a perturbation is still
+   self-adjoint (Kato–Rellich);
+2. the free Hamiltonian $-\tfrac12\Delta$ as a self-adjoint operator;
+3. a bound showing that $1/r$ is a small enough perturbation of it.
+
+### Kato–Rellich
+
+The sum of two unbounded operators need not be self-adjoint, even if each one is: the
+domains may barely overlap. Kato's theorem (Reed and Simon, vol. II, Thm. X.12) settles the
+standard case.
+
+**Theorem (Kato–Rellich).** Let $A$ be self-adjoint and $B$ symmetric with
+$\operatorname{dom} A \subseteq \operatorname{dom} B$, and suppose
+$$\|Bx\| \le a\|Ax\| + b\|x\| \qquad\text{with } a < 1 .$$
+Then $A + B$ is self-adjoint on $\operatorname{dom} A$.
+
+In words: a perturbation that is "smaller than $A$", up to a bounded error, does not spoil
+self-adjointness. The proof uses the basic criterion: a densely defined symmetric $T$ is
+self-adjoint once $\mu \mp iT$ are onto for some $\mu > 0$ (Reed and Simon, vol. I,
+Thm. VIII.3). For large $\mu$, the operator $K = cB(\mu - cA)^{-1}$ ($c = \pm i$) has norm
+at most $a + b/\mu < 1$, so $\mu - c(A + B) = (1 - K)(\mu - cA)$ is onto, and $1 - K$ is
+inverted by the Neumann series $\sum_k K^k$.
+
+### The free Hamiltonian $-\tfrac12\Delta$
+
+The textbook route (Reed and Simon, vol. I, §VIII.3 and vol. II, §IX.7) is that **in Fourier
+space the Laplacian is a multiplication operator**: $\widehat{\Delta\psi}(\xi) = -(2\pi)^2
+\|\xi\|^2\hat\psi(\xi)$, with the convention $\hat\psi(\xi) = \int e^{-2\pi i\langle
+x,\xi\rangle}\psi(x)\,dx$. So we need two facts.
+
+**Multiplication operators are self-adjoint.** For a real measurable $f$, multiplication by
+$f$ on $\{\psi : f\psi \in L^2\}$ is self-adjoint. Again we never compute an adjoint: the
+phases $e^{-itf}$ form a strongly continuous unitary group, so by the converse of Stone's
+theorem, $i$ times its generator is self-adjoint. It remains to identify the generator.
+If $f\psi \in L^2$, dominated convergence with $|e^{-i\theta} - 1| \le |\theta|$ gives
+$A\psi = -if\psi$. Conversely, on the domain the difference quotients converge in $L^2$;
+a subsequence then converges almost everywhere, and its pointwise limit is $-if\psi$, so
+$f\psi \in L^2$.
+
+**Fourier transform.** Mathlib provides the Fourier–Plancherel transform as a unitary on
+$L^2(\mathbb R^3)$, and the identity $\Delta = -(2\pi)^2\,\mathcal F^{-1}\|\xi\|^2\mathcal F$
+on **Schwartz functions**: smooth functions that, with all their derivatives, decay faster
+than any power of $1/|x|$. Gaussians are the typical example.
+
+Putting these together, $-\tfrac12\Delta$ has symbol $2\pi^2\|\xi\|^2$, the free evolution
+is the phase group of this symbol conjugated by $\mathcal F$, and Stone's theorem yields a
+self-adjoint $H_0$ such that:
+
+- its domain is exactly $\{\psi : \|\xi\|^2\hat\psi \in L^2\}$ (the Sobolev space $H^2$, the
+  functions with two derivatives in $L^2$);
+- it acts as $\widehat{H_0\psi} = 2\pi^2\|\xi\|^2\hat\psi$;
+- it equals $-\tfrac12\Delta$ on every Schwartz function.
+
+### Adding the Coulomb potential
+
+We follow Reed and Simon (vol. II, Thm. X.15), which is more general than hydrogen: **in
+dimension at most three, $H_0 + W$ is self-adjoint on the domain of $H_0$ for every real
+potential $W = W_1 + W_2$ with $W_1 \in L^2$ and $W_2$ bounded.** The proof has four steps.
+
+1. **Functions in the domain of $H_0$ are bounded.** If $\hat\psi$ and
+   $\|\xi\|^2\hat\psi$ are in $L^2$, then $\hat\psi \in L^1$, by Cauchy–Schwarz against
+   $(\gamma + 2\pi^2\|\xi\|^2)^{-1}$. This weight is in $L^2$ exactly because the dimension
+   is at most three. An integrable Fourier transform gives a bounded function,
+   $|\psi(x)| \le \|\hat\psi\|_1$. (For this we prove that on $L^1 \cap L^2$ Mathlib's $L^2$
+   inverse transform is the Fourier integral.) Together:
+   $\|\psi\|_\infty \le c_\gamma(\gamma\|\psi\| + \|H_0\psi\|)$, with
+   $c_\gamma = \|(\gamma + 2\pi^2\|\xi\|^2)^{-1}\|_2$.
+2. **The constant can be made small.** $c_\gamma \to 0$ as $\gamma \to \infty$, by
+   dominated convergence.
+3. **The bound.** $\|W\psi\| \le \|W_1\|_2\|\psi\|_\infty + \sup|W_2|\,\|\psi\|
+   \le a\|H_0\psi\| + b\|\psi\|$ with $a = c_\gamma\|W_1\|_2 < \tfrac12$ for large $\gamma$.
+4. **Conclusion.** Multiplication by $W$ is self-adjoint, hence symmetric, so Kato–Rellich
+   applies.
+
+For hydrogen, $1/r$ splits into its part inside the unit ball, which is in
+$L^2(\mathbb R^3)$ because $\int_{r<1} r^{-2}\,d^3x = 4\pi < \infty$, and its part outside,
+which is bounded by $1$.
+
+The Schwartz functions are a core for $H_0$, and the same bound makes them a core for
+$H_0 + W$ too: every state in the domain is a limit of smooth, rapidly decaying states whose
+energies converge. (To approximate $\psi$, approximate $(1 + \|\xi\|^2)\hat\psi \in L^2$ by
+Schwartz functions $v_n$, and take the inverse transform of $(1 + \|\xi\|^2)^{-1}v_n$.)
+
+**What this gives indivisible stochastic mechanics.** By Stone's theorem, $H$ generates a
+unitary evolution $U(t)$. So for any normalized states $\varphi_y$ localized near each
+$y \in \mathbb R^3$, the localized Born process of hydrogen is a Markov kernel on
+$\mathbb R^3$ at every time. This connection is ours, built on Barandes' Born-rule
+dictionary.
+
+### The ground state
+
+For $\kappa > 0$, $e^{-\kappa r}$ is in the domain of $H$, and
+$$He^{-\kappa r} = -\tfrac{\kappa^2}{2}\,e^{-\kappa r}.$$
+This is the familiar ground-state energy $-Z^2/2$ hartree of hydrogen-like atoms. Physics
+books (e.g. Griffiths and Schroeter, §4.2) obtain it by applying the radial Laplacian to
+$e^{-\kappa r}$. The difficulty in a rigorous proof is that $e^{-\kappa r}$ is not smooth at
+the origin, exactly where $1/r$ is singular. The proof has four steps.
+
+1. **Smooth it.** Replace $e^{-\kappa r}$ by $g_\varepsilon = e^{-\kappa\sqrt{r^2+\varepsilon^2}}$,
+   which is smooth. Integrating by parts twice against a Schwartz function $\chi$ gives
+   $\int g_\varepsilon\,\Delta\chi = \int(\Delta g_\varepsilon)\,\chi$.
+2. **Let $\varepsilon \to 0$.** The bound $|\Delta g_\varepsilon| \le \kappa^2 + (d+1)\kappa/r$
+   holds uniformly in $\varepsilon$, and $\chi/r$ is integrable in dimension $d \ge 2$. So
+   dominated convergence gives
+   $\int e^{-\kappa r}\Delta\chi = \int e^{-\kappa r}(\kappa^2 - (d-1)\kappa/r)\,\chi$. In
+   $\mathbb R^3$ the term $2\kappa/r$ cancels the Coulomb term exactly.
+3. **The eigenvalue equation in weak form.** Hence
+   $\langle e^{-\kappa r}, H\varphi\rangle = -\tfrac{\kappa^2}{2}\langle e^{-\kappa r},
+   \varphi\rangle$ for every Schwartz $\varphi$. Because Schwartz functions are a core, it
+   holds for every $\varphi$ in the domain.
+4. **Self-adjointness.** That makes $e^{-\kappa r}$ a vector in the domain of
+   $H^\dagger = H$, with $He^{-\kappa r} = -\tfrac{\kappa^2}{2}e^{-\kappa r}$.
+
+Step 4 is where self-adjointness, rather than mere symmetry, pays off: an equation that
+holds "against every test function" becomes an equation in the domain.
+
+## What is still missing
+
+- **The sharp continuum limit**: whether the localized Born kernels have a limit as the
+  states $\varphi_y$ concentrate at $y$, for physical Hamiltonians.
+- **The rest of the hydrogen spectrum**: the excited states $-\kappa^2/2n^2$, the continuum
+  $[0,\infty)$ and the lower bound $H \ge -\kappa^2/2$ are not proved.
+
+## In Lean
+
+| Result | Lean |
+|---|---|
+| kernel processes | `ISM.KernelProcess` |
+| finite processes as kernels | `ISM.GenStochasticProcess.isDivisionEvent_toKernel_iff` |
+| uniform motion is divisible | `ISM.KernelProcess.translation_isDivisible` |
+| Born weights on countable spaces | `ISM.tsum_bornWeight_col`, `ISM.tsum_bornWeight_row`, `ISM.bornProcess` |
+| localized Born kernels | `ISM.isMarkovKernel_localBornKernel`, `ISM.localBornKernel_pointState_singleton`, `ISM.localBornKernel_ne_id` |
+| pure point spectrum, oscillator | `HilbertBasis.exists_isSelfAdjoint_diag`, `ISM.exists_oscillator` |
+| oscillator: trivial in energy basis, periodic | `ISM.bornKernel_diagOp_self`, `ISM.oscillator_period`, `ISM.oscillator_bornKernel_periodic`, `ISM.oscillator_bornKernel_period` |
+| Hermite basis | `hermiteBasis`, `ae_eq_zero_of_moments`, `span_hermiteBasis_Iic`, `ISM.exists_oscillator_position` |
+| oscillator on the line | `ISM.isMarkovKernel_oscillator_localBornKernel`, `ISM.localBornKernel_neg`, `ISM.oscillator_localBornKernel_periodic`, `ISM.oscillator_localBornKernel_period` |
+| the differential operator | `hermiteBasis_eigenfunction`, `oscDiff_gPoly`, `inner_polyLp_hermiteOp`, `ISM.exists_oscillator_position_oscDiff`, `HilbertBasis.hasSum_eigen` |
+| Kato–Rellich | `LinearPMap.isSelfAdjoint_add`, `LinearPMap.isSelfAdjoint_of_surjective` |
+| multiplication operators | `MeasureTheory.exists_isSelfAdjoint_mul`, `MeasureTheory.phaseGroup` |
+| free Hamiltonian | `MeasureTheory.freeGroup`, `MeasureTheory.exists_freeHamiltonian_laplacian` |
+| Kato's theorem (X.15) | `MeasureTheory.exists_isSelfAdjoint_freeHamiltonian_add`, `integrable_of_memLp_kinetic`, `Lp.fourierInv_ae_eq_integral`, `tendsto_norm_inv_gamma_add` |
+| Schwartz core | `MeasureTheory.exists_schwartz_tendsto_freeHamiltonian` |
+| hydrogen | `ISM.exists_hydrogen`, `ISM.isMarkovKernel_hydrogen_localBornKernel` |
+| ground state | `ISM.Hydrogen.exists_hydrogen_ground_state`, `integral_gsε_mul_laplacian`, `integral_gs_mul_laplacian` |
+
+The statement of `ISM.exists_hydrogen` shows how the pieces fit: there are $H_0$ and $H$,
+`LinearPMap`s on $L^2(\mathbb R^3)$, with $H_0$ self-adjoint, its domain given by the
+Fourier condition, and $H_0 = -\tfrac12\Delta$ on Schwartz functions; and so on for $H$.
+
+## Exercises
+
+1. (Paper) Show that the composition of two deterministic kernels $x \mapsto f(x)$ and
+   $x \mapsto g(x)$ is the deterministic kernel of $g \circ f$.
+2. (Paper) For uniform motion, check $\Gamma(t) = \Delta(t)\circ\Gamma(t')$ with $\Delta(t)$
+   the translation by $v(t-t')$.
+3. (Paper) Prove that the countable Born matrix of a unitary is doubly stochastic, using
+   Parseval.
+4. (Paper) Take $\varphi_y$ a normalized Gaussian of width $\sigma$ centred at $y$, and
+   $V = 1$. Compute $\Gamma(A\mid y)$ for $A = (-\infty, y]$. Why is it not the identity
+   kernel, however small $\sigma$ is?
+5. (Paper) Check that $h_0 = \pi^{-1/4}e^{-x^2/2}$ satisfies
+   $-\tfrac12 h_0'' + \tfrac12 x^2 h_0 = \tfrac12 h_0$.
+6. (Paper) Prove the moment recursion $2M_{k+2} = (k+1)M_k$ by integrating by parts.
+7. (Paper) Compute $\Delta e^{-\kappa r}$ in $\mathbb R^3$ for $r > 0$ with the radial formula
+   $\Delta f = f'' + \tfrac{2}{r}f'$, and check $He^{-\kappa r} = -\tfrac{\kappa^2}{2}e^{-\kappa r}$.
+8. (Paper) Show that $\int_{r<1} r^{-2}\,d^3x$ is finite but $\int_{r<1} r^{-4}\,d^3x$ is not.
+   What does this say about a potential $1/r^2$?

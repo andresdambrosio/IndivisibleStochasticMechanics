@@ -48,12 +48,15 @@ planes.
 10. ✅ [Colapso y decoherencia como eventos de división](10-collapse-and-decoherence.md)
 11. ✅ [Sistemas compuestos y entrelazamiento](11-composite-systems.md)
 12. ✅ [Los números complejos y un bit oculto](12-complex-numbers-and-a-hidden-bit.md)
+13. ✅ [Lo que recuerda un proceso indivisible](13-what-a-process-remembers.md)
 
 **Parte IV: Más allá** 🚧
 
-13. 🚧 [Espacios de configuraciones continuos y partículas idénticas](13-continuous-spaces-and-identical-particles.md) (primeros pasos)
-14. 🚧 Hacia la relatividad y los campos
-15. 🚧 Problemas abiertos
+14. ✅ [Partículas idénticas](14-identical-particles.md)
+15. ✅ [La mecánica cuántica en dimensión infinita](15-infinite-dimensions.md)
+16. 🚧 [Procesos sobre un continuo: el oscilador y el átomo de hidrógeno](16-processes-on-a-continuum.md) (el límite puntual y el resto del espectro del hidrógeno están abiertos)
+17. 🚧 Hacia la relatividad y los campos
+18. 🚧 Problemas abiertos
 
 [Bibliografía](99-references.md)
 

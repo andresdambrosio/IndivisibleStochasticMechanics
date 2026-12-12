@@ -33,6 +33,11 @@ A estudiantes de física o matemática que hayan visto álgebra lineal y un prim
 mecánica cuántica. No hace falta saber Lean: el capítulo 2 explica lo necesario y cada
 capítulo comenta el código línea por línea.
 
+Las partes I a III no necesitan nada más. La parte IV pasa a dimensión infinita y usa algo
+de análisis funcional y de teoría de la medida; el capítulo 15 empieza con un repaso que
+recuerda cada noción que usa (bases de Hilbert, operadores no acotados, dominios,
+autoadjunción), para que el libro se pueda leer sin otro texto al lado.
+
 ## Cómo leerlo
 
 Cada capítulo tiene la misma estructura:

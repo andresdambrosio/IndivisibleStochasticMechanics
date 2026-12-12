@@ -151,14 +151,14 @@
   lazo.
 
 - **[Stone, 1932]** M. H. Stone, *On one-parameter unitary groups in Hilbert space*, Ann.
-  Math. 33, 643 (1932). Grupos unitarios y generadores autoadjuntos (capítulo 13).
+  Math. 33, 643 (1932). Grupos unitarios y generadores autoadjuntos (capítulo 15).
 - **[Engel y Nagel, 2000]** K.-J. Engel y R. Nagel, *One-Parameter Semigroups for Linear
-  Evolution Equations* (Springer, 2000). Semigrupos C₀ y sus generadores (capítulo 13).
+  Evolution Equations* (Springer, 2000). Semigrupos C₀ y sus generadores (capítulo 15).
 - **[Hille, 1948]** E. Hille, *Functional Analysis and Semi-Groups*, AMS Colloquium
-  Publications 31 (1948). El teorema de generación (capítulo 13).
+  Publications 31 (1948). El teorema de generación (capítulo 15).
 - **[Yosida, 1948]** K. Yosida, *On the differentiability and the representation of
   one-parameter semi-group of linear operators*, J. Math. Soc. Japan 1, 15 (1948). El
-  teorema de generación y las aproximaciones de Yosida (capítulo 13).
+  teorema de generación y las aproximaciones de Yosida (capítulo 15).
 
 ## Partículas idénticas
 
@@ -166,7 +166,7 @@
   particles*, Nuovo Cimento B 37, 1 (1977),
   [doi:10.1007/BF02727953](https://doi.org/10.1007/BF02727953). Las partículas idénticas
   como un espacio de configuraciones de tuplas no ordenadas; en tres dimensiones, solo
-  bosones y fermiones (capítulo 13).
+  bosones y fermiones (capítulo 14).
 
 ## Lean y Mathlib
 
@@ -182,7 +182,7 @@
 Las ideas físicas de este libro son de los autores citados arriba. Los aportes propios del
 proyecto, de Andrés D'Ambrosio, son estos:
 
-- **La formalización en Lean 4** de todos los resultados de los capítulos 3 a 13, con
+- **La formalización en Lean 4** de todos los resultados de los capítulos 3 a 16, con
   demostraciones verificadas por computadora. Las decisiones de interpretación que tomamos
   al formalizar están en [`TRUSTED.md`](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/TRUSTED.md).
 - **Construcciones concretas:** la dilatación unitaria con entorno `Option n` (capítulo 8),
@@ -213,7 +213,7 @@ proyecto, de Andrés D'Ambrosio, son estos:
   dimensión 3: se mezcla uniformemente en $t = 2\pi/9$ [Ahmadi et al., 2003], y la matriz
   uniforme no es ortoestocástica [Bengtsson et al., 2005]. Los dos hechos son conocidos;
   combinarlos de esta forma es nuestro.
-- **No hay ley autónoma para $\Gamma$** (capítulo 12): dos corridas del qubit con la misma
+- **No hay ley autónoma para $\Gamma$** (capítulo 13): dos corridas del qubit con la misma
   $\Gamma$ hasta $\pi/4$ y la misma dinámica posterior, pero resultados opuestos en $\pi/2$,
   y el enunciado de que ninguna función $F$ da $|BA|^2 = F(B, |A|^2)$. Es elemental; hasta
   donde sabemos, este enunciado y su uso como argumento de que hace falta memoria además de
@@ -249,7 +249,7 @@ proyecto, de Andrés D'Ambrosio, son estos:
   defecto de división por la matriz de interferencia, que es la $\mathrm{qCor}$ de
   [Barandes, Hasan y Kagan, 2025]. La teoría general de la medición (Kraus, Naimark,
   Lüders, Wigner) es estándar; solo la formalizamos.
-- **Espacios continuos y partículas idénticas, primeros pasos** (capítulo 13): los procesos
+- **Espacios continuos y partículas idénticas** (capítulos 14 a 16): los procesos
   con núcleos y la demostración de que sus eventos de división coinciden con los matriciales
   en espacios finitos; la estocasticidad de los procesos de dos bosones y de dos fermiones, y de los procesos de
   Slater de $N$ fermiones y de permanentes de $N$ bosones;
@@ -260,4 +260,10 @@ proyecto, de Andrés D'Ambrosio, son estos:
   por los operadores positivos de traza finita es nuestra.
   El formalismo de núcleos es de Mathlib, la visión de las partículas idénticas desde el
   espacio de configuraciones es de Leinaas y Myrheim, y las amplitudes son de manual.
+  La formalización del teorema espectral para operadores autoadjuntos no acotados (el camino
+  de von Neumann por la transformada de Cayley), de la clase traza y su dualidad, del
+  oscilador armónico y de la autoadjunción y el estado fundamental del hidrógeno (Kato; Reed
+  y Simon) es nuestra; los teoremas son clásicos. Los núcleos de Born localizados en un
+  continuo, la observación de que nunca son el núcleo identidad, y el proceso periódico del
+  oscilador en la recta son, hasta donde sabemos, originales del proyecto.
 - **La exposición:** el curso en sí, su organización, sus ejercicios y sus discusiones.

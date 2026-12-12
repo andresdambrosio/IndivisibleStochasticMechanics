@@ -1,0 +1,342 @@
+# 13. What an indivisible process remembers
+
+> Code: `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
+> `IndivisibleStochasticMechanics/Quantum/Memory.lean`,
+> `IndivisibleStochasticMechanics/Examples/QubitMemory.lean`,
+> `IndivisibleStochasticMechanics/Examples/TriangleMemory.lean` and
+> `IndivisibleStochasticMechanics/Quantum/BohrMemory.lean`
+
+## The physical idea
+
+A Markov chain needs no memory: the configuration now, together with the law from now on,
+fixes the statistics of the future. Chapter 4 said that an indivisible process does not
+work like that. Barandes' indivisibility says that $\Gamma(t_1)$ cannot be used to restart
+the process at $t_1$ ([Barandes, 2023a](https://arxiv.org/abs/2302.10778)). This chapter
+asks the quantitative question behind that statement:
+
+> At an intermediate time $t_1$, **what extra information**, beyond the transition
+> probabilities $\Gamma$, does the future need?
+
+The answer comes in four steps, each sharper than the last:
+
+1. **Some memory is needed.** Even all of $\Gamma$ up to $t_1$, together with the complete
+   dynamics after $t_1$, does not fix $\Gamma$ afterwards.
+2. **If the future can be any evolution**, the memory needed is exactly the quantum states
+   conditioned on each initial configuration.
+3. **If the future is a fixed Hamiltonian**, less is needed: only what the future can
+   "see", which we characterize.
+4. **Examples and the general rule**: the qubit, the triangle of chapter 12, and any
+   Hamiltonian through its Bohr frequencies.
+
+## Tools we will use
+
+Three standard facts of quantum mechanics, recalled here.
+
+**Conditioned states.** In chapter 7 the density matrix was built from the Born
+representation and an initial distribution, $\rho = \Theta\,\mathrm{diag}(p)\,\Theta^\dagger$.
+If the system started *for sure* in configuration $j$, $p$ is the basis vector $e_j$, and
+$$\rho_j = \Theta\, e_j e_j^\dagger\, \Theta^\dagger = |\Theta e_j\rangle\langle\Theta e_j| .$$
+It is the pure state whose vector is the $j$-th column of $\Theta$. Its diagonal is column
+$j$ of $\Gamma$.
+
+**Expectation values.** For an observable $X$ (a Hermitian matrix) and a state $\rho$, the
+expectation value is $\langle X\rangle_\rho = \mathrm{tr}(X\rho)$. The configuration
+projectors $P_i = e_i e_i^\dagger$ give back probabilities: $\mathrm{tr}(P_i\rho) = \rho_{ii}$.
+
+**Heisenberg picture.** Evolving the state, $\rho \mapsto U\rho U^\dagger$, or evolving the
+observable, $X \mapsto U^\dagger X U$, gives the same expectations, by the cyclicity of the
+trace: $\mathrm{tr}(X\,U\rho U^\dagger) = \mathrm{tr}(U^\dagger X U\,\rho)$.
+
+For a qubit we also use the **Bloch picture**: every state is
+$\rho = \tfrac12(\mathbb 1 + x\sigma_x + y\sigma_y + z\sigma_z)$, and the three numbers
+$x = \langle\sigma_x\rangle$, $y = \langle\sigma_y\rangle$, $z = \langle\sigma_z\rangle$
+describe it completely. With configurations the eigenstates of $\sigma_z$, the
+probabilities of the configurations are $(1 \pm z)/2$.
+
+## Some memory is needed: no autonomous law
+
+The qubit gives a sharper version of indivisibility. Run the qubit of chapter 6 twice. In
+the first run the field is $\sigma_x$ all along, so $U(t) = e^{-it\sigma_x}$. In the second
+the field is $-\sigma_x$ until $\pi/4$ and $\sigma_x$ afterwards:
+
+$$
+U'(t) = \begin{cases} e^{+it\sigma_x}, & t \le \pi/4,\\
+e^{-i(t-\pi/4)\sigma_x}\, e^{+i\pi\sigma_x/4}, & t \ge \pi/4. \end{cases}
+$$
+
+- **Up to $\pi/4$ the runs look identical.** $e^{+it\sigma_x} = \sigma_z\, e^{-it\sigma_x}\,
+  \sigma_z$, and multiplying by the diagonal $\sigma_z$ on either side only changes signs of
+  entries, so $|U'(t)|^2 = |U(t)|^2$. At $\pi/4$ both are the uniform matrix.
+- **After $\pi/4$ they evolve with the same unitary** $W(t) = e^{-i(t-\pi/4)\sigma_x}$:
+  $U(t) = W(t)\,U(\pi/4)$ and $U'(t) = W(t)\,U'(\pi/4)$.
+- **At $\pi/2$ they disagree completely.** $U(\pi/2) = -i\sigma_x$, so the first run has
+  swapped the two configurations with certainty; $U'(\pi/2) = \mathbb{1}$, so the second
+  has returned to its initial configuration with certainty.
+
+The Markov guess $|W(\pi/2)|^2\,\Gamma(\pi/4)$ is the uniform matrix, which matches
+neither. Where does the difference live? In $U'(\pi/4) = \sigma_z\,U(\pi/4)\,\sigma_z$, the
+$\sigma_z$ on the right rephases the initial configurations, and nothing later can see it.
+The $\sigma_z$ on the left is a relative sign *between the configurations at* $\pi/4$, and
+$W$ turns it into interference (chapter 6). So $\Gamma(t_1)$ is missing the relative phases
+*within* each column of $\Theta(t_1)$.
+
+Stated without any particular process: there is no function $F$ with
+$|BA|^2 = F(B, |A|^2)$ for all $2\times 2$ unitaries $A$, $B$. Here $A$ plays the role of
+the evolution up to $t_1$, $B$ the evolution after it, and $|\cdot|^2$ is taken entry by
+entry. Take $A = U(\pi/4)$, $A' = U(-\pi/4)$ and $B = U(\pi/4)$: then $|A|^2 = |A'|^2$, but
+$|BA|^2$ is the swap and $|BA'|^2$ is the identity. The same holds on any configuration
+space with at least two elements. The example is elementary; as far as we know, this
+statement and its use as an argument for memory beyond $\Gamma$ are ours.
+
+## If the future can be anything
+
+So how much memory is enough? If the future dynamics may be *any* unitary $B$, the answer
+is exact. For unitaries $A$ and $A'$,
+
+$$
+|BA|^2 = |BA'|^2 \ \text{ for every unitary } B
+\iff A' = A\,D \ \text{ with } D \text{ diagonal}, \ |D_{jj}| = 1.
+$$
+
+*Proof.* "⇐": $|BAD|^2 = |BA|^2$, because $D$ only multiplies each column by a phase.
+"⇒": use a single test, $B = A^\dagger$. Then $|A^\dagger A|^2 = |\mathbb{1}|^2$, so
+$M = A^\dagger A'$ is a unitary with $|M|^2 = \mathbb{1}$ entrywise. A unitary like that is
+diagonal with entries of modulus one (exercise 2), and $A' = AM$. $\blacksquare$
+
+In terms of states: multiplying column $j$ of $\Theta(t_1)$ by a phase does not change the
+conditioned state $\rho_j(t_1)$, and conversely two vectors with the same projector differ
+only by a phase. So the theorem says that **the memory needed, and enough, is exactly the
+family $\rho_1(t_1), \dots, \rho_n(t_1)$**.
+
+Counting real numbers: each $\rho_j$ is a pure state, which takes $2(n-1)$ real numbers
+($n$ complex amplitudes, minus normalization, minus the global phase), and $\Gamma(t_1)$
+already gives its diagonal ($n-1$ numbers). So the memory beyond $\Gamma$ is exactly
+**$n-1$ relative phases per initial configuration**: one phase per entry of $\Theta$, minus
+one per column, which is never seen.
+
+The mathematics is standard: a pure state is fixed up to a phase by its Born probabilities
+in all bases, which is what quantum state tomography relies on. Reading it as the minimal
+memory of an indivisible process is ours. It answers the question only when the future is
+arbitrary. For one *fixed* Hamiltonian less may be enough, as we see next.
+
+## With a fixed future, less is needed
+
+Fix the future instead: the field $\sigma_x$, $U(t) = e^{-it\sigma_x}$. Write a column of
+$\Theta(t_1)$ as $(a_0, a_1)$. Expanding,
+
+$$
+|(U(t)a)_0|^2 = \cos^2 t\,|a_0|^2 + \sin^2 t\,|a_1|^2 + 2\cos t\sin t\,\mathrm{Im}(\bar a_0 a_1),
+$$
+
+and the same with the opposite sign of the last term for $|(U(t)a)_1|^2$. So the whole
+future depends on the column only through $|a_0|^2$, $|a_1|^2$ (which $\Gamma(t_1)$ gives)
+and $\mathrm{Im}(\bar a_0 a_1) = \tfrac12\langle\sigma_y\rangle_{\rho_j}$.
+
+In the Bloch picture: $\Gamma$ sees $\langle\sigma_z\rangle$, the field rotates the Bloch
+vector around the $x$ axis, turning $\sigma_y$ into $\sigma_z$ and back, and
+$\langle\sigma_x\rangle$ commutes with the field, so it is conserved and never shows up in
+any $\Gamma(t)$. The memory is $\langle\sigma_y\rangle$ of each $\rho_j$; the sign of
+$\langle\sigma_x\rangle$ is not needed. For example, the real rotation by $\pi/4$ and the
+same matrix with its second row negated give the same $\Gamma(t)$ for every $t$ under
+$\sigma_x$, yet they are not related by column phases, so some other evolution tells them
+apart. The computation is elementary; reading it as the memory for a fixed dynamics is
+ours.
+
+## The general rule: what the future can see
+
+The same holds for any fixed future. Let $S$ be the set of evolutions that may act after
+$t_1$ (for a Hamiltonian, $S = \{U(t)\}$). Each later transition probability is an
+expectation in the conditioned state,
+
+$$
+|(U\Theta)_{ij}|^2 = \mathrm{tr}\big(U^\dagger P_i U\,\rho_j\big),
+$$
+
+that is, the expectation of the configuration projector $P_i$ evolved in the Heisenberg
+picture. Call $\mathcal O_S$ the span of all the $U^\dagger P_i U$, for $U \in S$ and every
+$i$: the **observables the future can see**. By linearity, two representations have the
+same future under $S$ if and only if each pair $\rho_j$, $\rho'_j$ gives the same
+expectation to every observable in $\mathcal O_S$. That is the whole memory: the "shadow"
+of each $\rho_j$ on $\mathcal O_S$. Whatever lies outside it, the future never sees.
+
+One source of invisible directions is easy to spot: an observable $X$ that commutes with
+every $U \in S$ and has zero diagonal. Then
+
+$$
+\mathrm{tr}\big(U^\dagger P_i U\,X\big) = \mathrm{tr}\big(P_i\,UXU^\dagger\big) =
+\mathrm{tr}(P_i X) = X_{ii} = 0,
+$$
+
+so $X$ is orthogonal to all of $\mathcal O_S$ in the trace inner product
+$\langle Y, X\rangle = \mathrm{tr}(Y^\dagger X)$. Adding $X$ to $\rho_j$ changes nothing the
+future can measure. For the qubit, $X = \sigma_x$: it commutes with the field and has zero
+diagonal, which is the general reason why $\langle\sigma_x\rangle$ was not needed above.
+The characterization is linearity of the Born rule in the Heisenberg picture; stating it as
+the minimal memory of an indivisible process, and the criterion for invisible directions,
+are ours.
+
+## The memory of the triangle
+
+How large is $\mathcal O_S$ for the triangle of chapter 12? Write $E$ for the all-ones
+$3\times 3$ matrix, so $H = E - \mathbb 1$. Since $E^2 = 3E$, every power of $H$ is a
+combination of $\mathbb 1$ and $E$, and so is the evolution:
+
+$$
+U(t) = e^{it}\,\mathbb 1 + \beta(t)\,E, \qquad \beta(t) = \tfrac13\big(e^{-2it} - e^{it}\big).
+$$
+
+Then $(U X U^\dagger)_{ii}$ involves only four numbers built from $X$: the diagonal entry
+$X_{ii}$, the row sum $r_i = \sum_k X_{ik}$, the column sum $c_i = \sum_k X_{ki}$ and the
+total $s = \sum_{kl} X_{kl}$. With $z = e^{3it}$,
+
+$$
+(U X U^\dagger)_{ii} = X_{ii} + \tfrac{z-1}{3}\,r_i + \tfrac{\bar z-1}{3}\,c_i
++ \tfrac{2-z-\bar z}{9}\,s .
+$$
+
+$X$ is invisible when this vanishes for every $t$ and $i$. The times $t = 0$, $\pi/3$ and
+$\pi/6$ ($z = 1, -1, i$) give $X_{ii} = 0$ and $r_i = c_i = s/3$: zero diagonal, and all
+row and column sums equal. On three configurations those are exactly the combinations
+$pC + qC^{\mathsf T}$ of the **cyclic shift** $C$ ($C_{ij} = 1$ when $j = i + 1 \bmod 3$,
+and $0$ otherwise) and its inverse $C^{\mathsf T}$.
+
+**Theorem (the memory of the triangle).** Two Born representations have the same future
+under the triangle's dynamics if and only if, for each initial configuration $j$, their
+conditioned states differ by $pC + qC^{\mathsf T}$ for some complex $p$, $q$.
+
+In Hermitian terms the future never sees two observables: the energy
+$H = C + C^{\mathsf T}$ and the **circulation** $i(C - C^{\mathsf T})$, which tells the two
+ways around the triangle apart. Both commute with $H$ and have zero diagonal, as the
+criterion above predicts; the computation shows there is nothing else. Counting: each
+$\rho_j$ has $6$ real off-diagonal numbers (three complex coherences); the future needs $4$
+of them and never sees $2$. For the qubit the count was $1$ and $1$, and the invisible
+direction was again the energy, $\sigma_x$. The computation is elementary; the reading as
+the minimal memory of an indivisible process is ours.
+
+## Any Hamiltonian: Bohr frequencies
+
+Is "conserved with zero diagonal" always the whole invisible part? No, and the reason is
+clearest in the energy basis. Write $H = V\Lambda V^\dagger$ with eigenvalues $\lambda_a$
+and eigenvectors the columns of $V$. In the energy basis
+$U(t) = V\,\mathrm{diag}(e^{-it\lambda_a})\,V^\dagger$, so the entry $(a,b)$ of an
+observable picks up the phase $e^{-it(\lambda_a - \lambda_b)}$ in the Heisenberg picture.
+Grouping the pairs $(a, b)$ by the difference $\omega = \lambda_a - \lambda_b$,
+
+$$
+U(t)\,X\,U(t)^\dagger = \sum_\omega e^{-i\omega t}\,X_\omega .
+$$
+
+The differences $\omega$ are the **Bohr frequencies** of $H$: the frequencies of the light
+an atom emits or absorbs when it jumps between energy levels. The **Bohr component**
+$X_\omega$ keeps the matrix elements of $X$ between eigenvectors whose energies differ by
+exactly $\omega$ (in the eigenbasis, $(V^\dagger X_\omega V)_{ab} = (V^\dagger X V)_{ab}$
+when $\lambda_a - \lambda_b = \omega$, and $0$ otherwise).
+
+The functions $e^{-i\omega t}$ for distinct $\omega$ are linearly independent: a finite
+combination $\sum_\omega c_\omega e^{-i\omega t}$ that vanishes for every $t$ has all
+$c_\omega = 0$ (this is Dedekind's lemma on characters). So the diagonal of
+$U(t) X U(t)^\dagger$ vanishes for every $t$ if and only if each $X_\omega$ has zero
+diagonal:
+
+**Theorem (what the future of $H$ sees).** $X$ is invisible to the whole future of $H$ if
+and only if every Bohr component $X_\omega$ has zero diagonal.
+
+The $\omega = 0$ component is the conserved part of $X$, which gives back the criterion of
+the previous sections. But the other frequencies can contribute. If $H$ is diagonal in the
+configurations, $U(t)$ is diagonal, $\Gamma(t) = \mathbb 1$ forever, and *every* coherence
+is invisible, conserved or not: for $H = \mathrm{diag}(0, 1)$, $\sigma_x$ is invisible but
+does not commute with $H$. The decomposition is how the Heisenberg picture is computed in
+the energy basis; using it to characterize the memory of an indivisible process is ours.
+When the two notions coincide (the triangle is one case) is open; nondegenerate Bohr
+frequencies whose eigenvectors overlap on some configuration look like the natural
+condition.
+
+## In Lean
+
+The two runs of the qubit, and the statement that no law $F$ exists, first for $2\times 2$
+matrices and then on any configuration space with at least two elements (`Nontrivial n`):
+
+```lean
+theorem Qubit.reversedProcess_spec :
+    (∀ t ≤ Real.pi / 4, reversedProcess.Γ t = process.Γ t) ∧
+    (∀ t ≥ Real.pi / 4, U t = U (t - Real.pi / 4) * U (Real.pi / 4) ∧
+      reversedU t = U (t - Real.pi / 4) * reversedU (Real.pi / 4)) ∧
+    reversedProcess.Γ (Real.pi / 2) ≠ process.Γ (Real.pi / 2)
+
+theorem not_exists_law [Nontrivial n] :
+    ¬ ∃ F : Matrix n n ℂ → Matrix n n ℝ → Matrix n n ℝ,
+      ∀ A ∈ unitaryGroup n ℂ, ∀ B ∈ unitaryGroup n ℂ,
+        (of fun i j => ‖(B * A) i j‖ ^ 2) = F B (of fun i j => ‖A i j‖ ^ 2)
+```
+
+The memory for an arbitrary future, first as column phases and then as conditioned states.
+`bornDensity A (Pi.single j 1)` is the $\rho_j$ of chapter 7, with $p = e_j$:
+
+```lean
+theorem forall_normSq_mul_eq_iff (hA : A ∈ unitaryGroup n ℂ) :
+    (∀ B ∈ unitaryGroup n ℂ, ∀ i j, ‖(B * A) i j‖ ^ 2 = ‖(B * A') i j‖ ^ 2) ↔
+      ∃ d : n → ℂ, (∀ j, ‖d j‖ = 1) ∧ A' = A * diagonal d
+
+theorem forall_normSq_mul_eq_iff_bornDensity (hA : A ∈ unitaryGroup n ℂ) :
+    (∀ B ∈ unitaryGroup n ℂ, ∀ i j, ‖(B * A) i j‖ ^ 2 = ‖(B * A') i j‖ ^ 2) ↔
+      ∀ j, bornDensity A (Pi.single j 1) = bornDensity A' (Pi.single j 1)
+```
+
+The qubit under a fixed field: same $\Gamma$ now, and the same imaginary part of
+$\bar a_0 a_1$ in each column.
+
+```lean
+theorem Qubit.forall_normSq_U_mul_eq_iff (A A' : Matrix (Fin 2) (Fin 2) ℂ) :
+    (∀ t i j, ‖(U t * A) i j‖ ^ 2 = ‖(U t * A') i j‖ ^ 2) ↔
+      (∀ i j, ‖A i j‖ ^ 2 = ‖A' i j‖ ^ 2) ∧
+        ∀ j, (star (A 0 j) * A 1 j).im = (star (A' 0 j) * A' 1 j).im
+```
+
+The general rule: `futureObservables S` is $\mathcal O_S$, and the trace pairing is the
+expectation value. Then the invisibility criterion:
+
+```lean
+theorem forall_normSq_mul_eq_iff_futureObservables (S : Set (Matrix n n ℂ))
+    (A A' : Matrix n n ℂ) :
+    (∀ U ∈ S, ∀ i j, ‖(U * A) i j‖ ^ 2 = ‖(U * A') i j‖ ^ 2) ↔
+      ∀ j, ∀ X ∈ futureObservables S,
+        (X * bornDensity A (Pi.single j 1)).trace =
+          (X * bornDensity A' (Pi.single j 1)).trace
+
+theorem trace_mul_eq_zero_of_commute (hS : S ⊆ unitaryGroup n ℂ)
+    (hX : ∀ U ∈ S, Commute U X) (hd : ∀ i, X i i = 0) :
+    ∀ Y ∈ futureObservables S, (Y * X).trace = 0
+```
+
+The triangle (`shift` is $C$) and the Bohr criterion for any Hermitian $H$:
+
+```lean
+theorem Triangle.forall_normSq_mul_eq_iff (A A' : Matrix (Fin 3) (Fin 3) ℂ) :
+    (∀ t i j, ‖(hamiltonianEvolution H t * A) i j‖ ^ 2 =
+        ‖(hamiltonianEvolution H t * A') i j‖ ^ 2) ↔
+      ∀ j, ∃ p q : ℂ, bornDensity A' (Pi.single j 1) - bornDensity A (Pi.single j 1) =
+        p • shift + q • shiftᵀ
+
+theorem forall_trace_mul_eq_zero_iff_bohrComponent (hH : H.IsHermitian) (X : Matrix n n ℂ) :
+    (∀ Y ∈ futureObservables (Set.range (hamiltonianEvolution H)), (Y * X).trace = 0) ↔
+      ∀ ω i, bohrComponent hH ω X i i = 0
+```
+
+## Exercises
+
+1. (Paper) Check that $e^{+it\sigma_x} = \sigma_z\, e^{-it\sigma_x}\,\sigma_z$, and that
+   $|DMD'|^2 = |M|^2$ entrywise for any diagonal unitaries $D$, $D'$. Then check that
+   $|W D M|^2$ and $|W M|^2$ can differ, but $|W M D'|^2 = |W M|^2$ always.
+2. (Paper) Show that a unitary $M$ with $|M_{ij}|^2 = \delta_{ij}$ is diagonal. Then count:
+   how many real numbers does $\Gamma(t_1)$ leave undetermined for $n = 3$?
+3. (Paper) Derive the expansion of $|(U(t)a)_0|^2$ for the qubit, and write
+   $\mathrm{Im}(\bar a_0 a_1)$ in terms of $\langle\sigma_y\rangle$.
+4. (Paper) For the qubit under $\sigma_x$, compute $U(t)^\dagger \sigma_z U(t)$ and check that
+   $\mathcal O_S$ is spanned by $\mathbb 1$, $\sigma_z$ and $\sigma_y$. Which observable is
+   missing?
+5. (Paper) Check that $C$ commutes with $E$, that $C^2 = C^{\mathsf T}$, and that
+   $i(C - C^{\mathsf T})$ is Hermitian. In the state $\psi = (1, \zeta, \zeta^2)/\sqrt3$ with
+   $\zeta = e^{2\pi i/3}$, compute $\Gamma$ at every time and the circulation: what does
+   the future of $\psi$ and of $\bar\psi$ have in common?
+6. (Paper) Find the Bohr frequencies and components of $\sigma_x$ for $H = \mathrm{diag}(0,1)$,
+   and check the theorem: both components have zero diagonal.

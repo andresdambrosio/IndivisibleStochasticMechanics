@@ -23,10 +23,13 @@
 - [Colapso y decoherencia como eventos de división](10-collapse-and-decoherence.md)
 - [Sistemas compuestos y entrelazamiento](11-composite-systems.md)
 - [Los números complejos y un bit oculto](12-complex-numbers-and-a-hidden-bit.md)
+- [Lo que recuerda un proceso indivisible](13-what-a-process-remembers.md)
 
 # Parte IV: Más allá
 
-- [Espacios de configuraciones continuos y partículas idénticas](13-continuous-spaces-and-identical-particles.md)
+- [Partículas idénticas](14-identical-particles.md)
+- [La mecánica cuántica en dimensión infinita](15-infinite-dimensions.md)
+- [Procesos sobre un continuo: el oscilador y el átomo de hidrógeno](16-processes-on-a-continuum.md)
 - [Hacia la relatividad y los campos]()
 - [Problemas abiertos]()
 

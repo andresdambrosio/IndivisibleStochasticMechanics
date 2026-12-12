@@ -23,10 +23,13 @@
 - [Collapse and decoherence as division events](10-collapse-and-decoherence.md)
 - [Composite systems and entanglement](11-composite-systems.md)
 - [Complex numbers and a hidden bit](12-complex-numbers-and-a-hidden-bit.md)
+- [What an indivisible process remembers](13-what-a-process-remembers.md)
 
 # Part IV: Beyond
 
-- [Continuous configuration spaces and identical particles](13-continuous-spaces-and-identical-particles.md)
+- [Identical particles](14-identical-particles.md)
+- [Quantum mechanics in infinite dimensions](15-infinite-dimensions.md)
+- [Processes on a continuum: the oscillator and the hydrogen atom](16-processes-on-a-continuum.md)
 - [Towards relativity and fields]()
 - [Open problems]()
 

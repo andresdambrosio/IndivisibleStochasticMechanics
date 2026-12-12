@@ -47,12 +47,15 @@ Chapters marked ✅ match code that is already verified. Chapters marked 🚧 ar
 10. ✅ [Collapse and decoherence as division events](10-collapse-and-decoherence.md)
 11. ✅ [Composite systems and entanglement](11-composite-systems.md)
 12. ✅ [Complex numbers and a hidden bit](12-complex-numbers-and-a-hidden-bit.md)
+13. ✅ [What an indivisible process remembers](13-what-a-process-remembers.md)
 
 **Part IV: Beyond** 🚧
 
-13. 🚧 [Continuous configuration spaces and identical particles](13-continuous-spaces-and-identical-particles.md) (first steps)
-14. 🚧 Towards relativity and fields
-15. 🚧 Open problems
+14. ✅ [Identical particles](14-identical-particles.md)
+15. ✅ [Quantum mechanics in infinite dimensions](15-infinite-dimensions.md)
+16. 🚧 [Processes on a continuum: the oscillator and the hydrogen atom](16-processes-on-a-continuum.md) (the sharp limit and the rest of the hydrogen spectrum are open)
+17. 🚧 Towards relativity and fields
+18. 🚧 Open problems
 
 [References](99-references.md)
 

@@ -35,6 +35,11 @@ Physics or mathematics students who have seen linear algebra and a first course 
 quantum mechanics. You do not need to know Lean: chapter 2 explains what is needed, and
 each chapter walks through the code line by line.
 
+Parts I to III need nothing more. Part IV goes to infinite dimensions and uses some
+functional analysis and measure theory; chapter 15 starts with a primer that recalls every
+notion it uses (Hilbert bases, unbounded operators, domains, self-adjointness), so that the
+book can be read without another text at hand.
+
 ## How to read it
 
 Every chapter has the same structure:

@@ -149,14 +149,14 @@
   Chiral quantum walks: edge phases, gauge freedom and loop invariants.
 
 - **[Stone, 1932]** M. H. Stone, *On one-parameter unitary groups in Hilbert space*, Ann.
-  Math. 33, 643 (1932). Unitary groups and self-adjoint generators (chapter 13).
+  Math. 33, 643 (1932). Unitary groups and self-adjoint generators (chapter 15).
 - **[Engel and Nagel, 2000]** K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear
-  Evolution Equations* (Springer, 2000). C₀ semigroups and their generators (chapter 13).
+  Evolution Equations* (Springer, 2000). C₀ semigroups and their generators (chapter 15).
 - **[Hille, 1948]** E. Hille, *Functional Analysis and Semi-Groups*, AMS Colloquium
-  Publications 31 (1948). The generation theorem (chapter 13).
+  Publications 31 (1948). The generation theorem (chapter 15).
 - **[Yosida, 1948]** K. Yosida, *On the differentiability and the representation of
   one-parameter semi-group of linear operators*, J. Math. Soc. Japan 1, 15 (1948). The
-  generation theorem and the Yosida approximations (chapter 13).
+  generation theorem and the Yosida approximations (chapter 15).
 
 ## Identical particles
 
@@ -164,7 +164,7 @@
   particles*, Nuovo Cimento B 37, 1 (1977),
   [doi:10.1007/BF02727953](https://doi.org/10.1007/BF02727953). Identical particles as a
   configuration space of unordered tuples; only bosons and fermions in three dimensions
-  (chapter 13).
+  (chapter 14).
 
 ## Lean and Mathlib
 
@@ -180,7 +180,7 @@
 The physical ideas in this book belong to the authors cited above. The project's own
 contributions, by Andrés D'Ambrosio, are these:
 
-- **The Lean 4 formalization** of all the results of chapters 3 to 13, with
+- **The Lean 4 formalization** of all the results of chapters 3 to 16, with
   computer-checked proofs. The interpretive choices we made when formalizing are in
   [`TRUSTED.md`](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/TRUSTED.md).
 - **Concrete constructions:** the unitary dilation with environment `Option n`
@@ -210,7 +210,7 @@ contributions, by Andrés D'Ambrosio, are these:
   Conversely, the real triangle *needs* the bit in dimension 3: it mixes uniformly at
   $t = 2\pi/9$ [Ahmadi et al., 2003], and the uniform matrix is not orthostochastic
   [Bengtsson et al., 2005]. Both facts are known; combining them in this way is ours.
-- **No autonomous law for $\Gamma$** (chapter 12): two runs of the qubit with the same
+- **No autonomous law for $\Gamma$** (chapter 13): two runs of the qubit with the same
   $\Gamma$ up to $\pi/4$ and the same later dynamics, but opposite outcomes at $\pi/2$, and
   the statement that no function $F$ gives $|BA|^2 = F(B, |A|^2)$. Elementary; as far as
   we know, this statement and its use as an argument for memory beyond $\Gamma$ are ours.
@@ -243,7 +243,7 @@ contributions, by Andrés D'Ambrosio, are these:
   by the interference matrix, which is the $\mathrm{qCor}$ of [Barandes, Hasan and Kagan,
   2025]. The general measurement theory itself (Kraus, Naimark, Lüders, Wigner) is
   standard; we only formalize it.
-- **Continuous spaces and identical particles, first steps** (chapter 13): kernel
+- **Continuous spaces and identical particles** (chapters 14 to 16): kernel
   processes and the proof that their division events agree with the matrix ones on finite
   spaces; the stochasticity of the two-boson and two-fermion processes, and of the $N$-fermion
   Slater and $N$-boson permanent processes; the basics of C₀
@@ -253,5 +253,11 @@ contributions, by Andrés D'Ambrosio, are these:
   definition of trace class as the span of positive operators with finite trace is ours. The kernel
   formalism is Mathlib's, the configuration-space view of identical particles is Leinaas and
   Myrheim's, and the amplitudes are textbook.
+  The formalization of the spectral theorem for unbounded self-adjoint operators (von
+  Neumann's route through the Cayley transform), of the trace class and its duality, of
+  the harmonic oscillator and of the self-adjointness and ground state of hydrogen (Kato;
+  Reed and Simon) is ours; the theorems are classic. The localized Born kernels on a
+  continuum, the observation that they are never the identity kernel, and the oscillator's
+  periodic process on the line are, as far as we know, original to this project.
 - **The exposition:** the course itself, its organization, its exercises and its
   discussions.
