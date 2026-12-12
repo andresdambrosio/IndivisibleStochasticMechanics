@@ -160,6 +160,20 @@
   one-parameter semi-group of linear operators*, J. Math. Soc. Japan 1, 15 (1948). El
   teorema de generación y las aproximaciones de Yosida (capítulo 15).
 
+## Observabilidad y tomografía estroboscópica
+
+- **[Jamiołkowski, 1983]** A. Jamiołkowski, *The minimal number of operators for
+  observability of N-level quantum systems*, Int. J. Theor. Phys. 22, 369 (1983). Cuándo la
+  serie temporal de observables fijos bajo una dinámica fija determina el estado
+  (capítulo 13).
+- **[Czerwiński, 2016]** A. Czerwiński, *Applications of the Stroboscopic Tomography to
+  Selected 2-Level Decoherence Models*, Int. J. Theor. Phys. 55, 658 (2016),
+  [arXiv:1506.03441](https://arxiv.org/abs/1506.03441). Un resumen breve de la tomografía
+  estroboscópica (capítulo 13).
+- **[Rall y Wolf, 2025]** H. Rall y M. M. Wolf, *Quantum tomography from the evolution of a
+  single expectation*, [arXiv:2501.10118](https://arxiv.org/abs/2501.10118). Una medición
+  binaria bajo evolución unitaria no alcanza más allá del qubit (capítulo 13).
+
 ## Partículas idénticas
 
 - **[Leinaas y Myrheim, 1977]** J. M. Leinaas y J. Myrheim, *On the theory of identical
@@ -231,7 +245,13 @@ proyecto, de Andrés D'Ambrosio, son estos:
   fuera de la diagonal de cada $\rho_j$ (una cuenta elemental; la lectura es nuestra). Para
   cualquier hamiltoniano, la parte invisible son exactamente los observables cuyas
   componentes de Bohr tienen todas diagonal nula, lo que puede ser más que los conservados
-  (la descomposición de Bohr es estándar; este uso es nuestro).
+  (la descomposición de Bohr es estándar; este uso es nuestro). Para un hamiltoniano
+  genérico (frecuencias de Bohr no degeneradas, autovectores que se superponen, $|V|^2$
+  invertible) nada es invisible, así que un futuro fijo necesita toda la memoria, y un qubit
+  en un campo inclinado es genérico; con solo las dos primeras condiciones, invisible quiere
+  decir conservado y con diagonal nula. La pregunta pertenece a la observabilidad
+  (Jamiołkowski 1983; Rall y Wolf 2025); las condiciones explícitas, la prueba y la lectura
+  son, hasta donde sabemos, nuestras.
 - **Indivisibilidad genérica y una correspondencia más fuerte** (capítulos 6 y 8): el
   teorema de que un instante es evento de división de un proceso hamiltoniano si y solo si
   $\Gamma$ es ahí una permutación, de modo que todo proceso hamiltoniano no trivial es

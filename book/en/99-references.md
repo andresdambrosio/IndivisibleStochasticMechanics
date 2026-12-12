@@ -158,6 +158,19 @@
   one-parameter semi-group of linear operators*, J. Math. Soc. Japan 1, 15 (1948). The
   generation theorem and the Yosida approximations (chapter 15).
 
+## Observability and stroboscopic tomography
+
+- **[Jamiołkowski, 1983]** A. Jamiołkowski, *The minimal number of operators for
+  observability of N-level quantum systems*, Int. J. Theor. Phys. 22, 369 (1983). When the
+  time series of fixed observables under a fixed dynamics determines the state (chapter 13).
+- **[Czerwiński, 2016]** A. Czerwiński, *Applications of the Stroboscopic Tomography to
+  Selected 2-Level Decoherence Models*, Int. J. Theor. Phys. 55, 658 (2016),
+  [arXiv:1506.03441](https://arxiv.org/abs/1506.03441). A short account of stroboscopic
+  tomography (chapter 13).
+- **[Rall and Wolf, 2025]** H. Rall and M. M. Wolf, *Quantum tomography from the evolution of
+  a single expectation*, [arXiv:2501.10118](https://arxiv.org/abs/2501.10118). One binary
+  measurement under unitary evolution does not suffice beyond the qubit (chapter 13).
+
 ## Identical particles
 
 - **[Leinaas and Myrheim, 1977]** J. M. Leinaas and J. Myrheim, *On the theory of identical
@@ -226,7 +239,12 @@ contributions, by Andrés D'Ambrosio, are these:
   needs 4 of the 6 off-diagonal numbers of each $\rho_j$ (an elementary computation; the
   reading is ours). For any Hamiltonian, the invisible part is exactly the observables whose
   Bohr components all have zero diagonal, which can be more than the conserved ones (the
-  Bohr decomposition is standard; this use of it is ours).
+  Bohr decomposition is standard; this use of it is ours). For a generic Hamiltonian
+  (nondegenerate Bohr frequencies, overlapping eigenvectors, invertible $|V|^2$) nothing is
+  invisible, so a fixed future needs the full memory, and a qubit in a tilted field is
+  generic; with the first two conditions alone, invisible means conserved with zero
+  diagonal. The question belongs to observability (Jamiołkowski 1983; Rall and Wolf 2025);
+  the explicit conditions, the proof and the reading are, as far as we know, ours.
 - **Generic indivisibility and a stronger correspondence** (chapters 6 and 8): the
   theorem that a time is a division event of a Hamiltonian process iff $\Gamma$ is a
   permutation there, so that every nontrivial Hamiltonian process is indivisible (it uses

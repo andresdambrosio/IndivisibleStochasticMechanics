@@ -418,8 +418,16 @@ Tasks:
         diagonal (`ISM.forall_trace_mul_eq_zero_iff_bohrComponent`). This is more than
         "conserved with zero diagonal": for a diagonal `H` every coherence is invisible
         (`ISM.exists_invisible_not_commute`).
-  - [ ] *When do they coincide?* (open): nondegenerate Bohr frequencies whose eigenvector
-        pairs overlap on some configuration should suffice. State and prove it.
+  - [x] *When do they coincide?* With nondegenerate Bohr frequencies and eigenvectors that
+        overlap pairwise on some configuration, invisible ⇔ conserved with zero diagonal
+        (`ISM.forall_trace_mul_eq_zero_iff_commute_of_generic`). If moreover the matrix `|V|²`
+        of squared moduli of the eigenvectors is invertible, nothing is invisible: a fixed
+        generic future needs the full memory, the same `n − 1` phases per configuration as an
+        arbitrary future (`ISM.forall_normSq_hamiltonianEvolution_mul_eq_iff_of_generic`,
+        `Quantum/GenericMemory`). A qubit in a tilted field (`H₀₁ ≠ 0`, `H₀₀ ≠ H₁₁`) is generic
+        (`Examples/TiltedQubitMemory`); `σₓ` fails only the last condition (`|V|²` is all `½`).
+  - [ ] *How generic is generic?* (open): show that the three conditions hold for `H` off a
+        proper real-algebraic subset (a measure-zero set) of Hermitian matrices.
 - [ ] **Without the Hilbert space:** state and prove the main results of the book
       (interference, collapse, decoherence, Bell) using only real stochastic data plus that
       memory.

@@ -3,8 +3,10 @@
 > Code: `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
 > `IndivisibleStochasticMechanics/Quantum/Memory.lean`,
 > `IndivisibleStochasticMechanics/Examples/QubitMemory.lean`,
-> `IndivisibleStochasticMechanics/Examples/TriangleMemory.lean` and
-> `IndivisibleStochasticMechanics/Quantum/BohrMemory.lean`
+> `IndivisibleStochasticMechanics/Examples/TriangleMemory.lean`,
+> `IndivisibleStochasticMechanics/Quantum/BohrMemory.lean`,
+> `IndivisibleStochasticMechanics/Quantum/GenericMemory.lean` and
+> `IndivisibleStochasticMechanics/Examples/TiltedQubitMemory.lean`
 
 ## The physical idea
 
@@ -17,7 +19,7 @@ asks the quantitative question behind that statement:
 > At an intermediate time $t_1$, **what extra information**, beyond the transition
 > probabilities $\Gamma$, does the future need?
 
-The answer comes in four steps, each sharper than the last:
+The answer comes in five steps, each sharper than the last:
 
 1. **Some memory is needed.** Even all of $\Gamma$ up to $t_1$, together with the complete
    dynamics after $t_1$, does not fix $\Gamma$ afterwards.
@@ -27,6 +29,8 @@ The answer comes in four steps, each sharper than the last:
    "see", which we characterize.
 4. **Examples and the general rule**: the qubit, the triangle of chapter 12, and any
    Hamiltonian through its Bohr frequencies.
+5. **A generic Hamiltonian needs everything.** The savings of step 3 are exceptions: for a
+   generic $H$ the future sees the full conditioned states.
 
 ## Tools we will use
 
@@ -247,9 +251,67 @@ configurations, $U(t)$ is diagonal, $\Gamma(t) = \mathbb 1$ forever, and *every*
 is invisible, conserved or not: for $H = \mathrm{diag}(0, 1)$, $\sigma_x$ is invisible but
 does not commute with $H$. The decomposition is how the Heisenberg picture is computed in
 the energy basis; using it to characterize the memory of an indivisible process is ours.
-When the two notions coincide (the triangle is one case) is open; nondegenerate Bohr
-frequencies whose eigenvectors overlap on some configuration look like the natural
-condition.
+When do the two notions coincide? That is the next section.
+
+## A generic Hamiltonian sees everything
+
+The examples so far all hide something: $\sigma_x$ hides $\langle\sigma_x\rangle$, the
+triangle hides its energy and its circulation, a diagonal $H$ hides every coherence. Are
+these typical, or accidents? To answer, write $M = V^\dagger X V$ for $X$ in the energy
+basis and read the Bohr theorem one frequency at a time. Its diagonal entry $i$ is
+
+$$
+(X_\omega)_{ii} = \sum_{\lambda_a - \lambda_b = \omega} V_{ia}\, M_{ab}\, \overline{V_{ib}} .
+$$
+
+Suppose three things about $H$:
+
+1. **Nondegenerate Bohr frequencies:** different pairs $a \neq b$ give different
+   differences $\lambda_a - \lambda_b$. (In particular the spectrum is nondegenerate.)
+2. **Overlapping eigenvectors:** for every $a \neq b$ there is a configuration $i$ on which
+   both eigenvectors are nonzero, $V_{ia} \neq 0 \neq V_{ib}$.
+3. **Invertible $|V|^2$:** the real matrix $\big(|V_{ia}|^2\big)_{ia}$ (the probabilities of
+   finding configuration $i$ in energy eigenstate $a$) has nonzero determinant.
+
+Take $\omega = \lambda_a - \lambda_b$ with $a \neq b$. By condition 1 the sum has a single
+term, so invisibility gives $V_{ia} M_{ab} \overline{V_{ib}} = 0$ for every $i$, and
+condition 2 gives $M_{ab} = 0$. Only the diagonal of $M$ is left, and it sits entirely in
+the $\omega = 0$ component: the condition there reads
+$\sum_a |V_{ia}|^2 M_{aa} = 0$ for every $i$, that is, $|V|^2$ applied to the vector
+$(M_{aa})_a$ gives zero. Condition 3 gives $M_{aa} = 0$. So $M = 0$ and $X = 0$:
+
+**Theorem (a generic future needs the full memory).** Under conditions 1–3, nothing is
+invisible to the future of $H$. Two Born representations have the same future under $H$ if
+and only if they have the same future under every unitary, that is, if and only if they
+differ by column phases: the process must remember the full $\rho_j$, $n - 1$ relative
+phases per initial configuration, exactly as for an arbitrary future.
+
+With conditions 1 and 2 alone, the same argument shows that $M$ is diagonal: $X$ commutes
+with $H$. So, for these Hamiltonians, *invisible* means exactly *conserved with zero
+diagonal*, and the criterion of the earlier sections is the whole story.
+
+The examples fail in instructive ways. A diagonal $H$ fails condition 2 (its eigenvectors
+are the configurations themselves, which never overlap). The qubit with field $\sigma_x$
+satisfies 1 and 2, so its invisible part is exactly the conserved $\sigma_x$; it fails only
+condition 3, since its eigenvectors $(1, \pm 1)/\sqrt2$ make $|V|^2$ the matrix with all
+entries $\tfrac12$. The triangle has a degenerate spectrum ($2, -1, -1$) and fails
+condition 1. But tilt the qubit's field: for
+$H = h_0\mathbb 1 + h_x \sigma_x + h_y\sigma_y + h_z\sigma_z$ with a transverse part
+($h_x - i h_y \neq 0$) and a longitudinal part ($h_z \neq 0$), all three conditions hold.
+The eigenvector equation shows that neither entry of an eigenvector vanishes (otherwise the
+transverse part would be zero) and that the two entries never have the same modulus
+(otherwise $h_z$ would be zero). So a qubit in a tilted field needs the full memory, and the
+transverse field of the earlier sections is the exception.
+
+Whether the time series of fixed measurements under a fixed dynamics determines the state
+is the old question of *observability*, or *stroboscopic tomography*, which goes back to
+Jamiołkowski (1983) (see [Czerwiński, 2016](https://arxiv.org/abs/1506.03441) for a short
+account). [Rall and Wolf (2025)](https://arxiv.org/abs/2501.10118) show that one binary
+measurement under unitary evolution is not enough beyond the qubit. There is no
+contradiction: here the future reveals all $n$ configuration projectors, not one. The three
+conditions, the proof through Bohr components and the reading as the memory of an
+indivisible process are, as far as we know, ours. Showing that conditions 1–3 hold for all
+$H$ outside a set of measure zero is left open.
 
 ## In Lean
 
@@ -322,6 +384,33 @@ theorem forall_trace_mul_eq_zero_iff_bohrComponent (hH : H.IsHermitian) (X : Mat
       ∀ ω i, bohrComponent hH ω X i i = 0
 ```
 
+A generic Hamiltonian (conditions 1–3, stated on Mathlib's eigenvector matrix
+`hH.eigenvectorUnitary`) needs the full memory, and the tilted qubit is generic:
+
+```lean
+theorem forall_normSq_hamiltonianEvolution_mul_eq_iff_of_generic (hH : H.IsHermitian)
+    (hgap : ∀ a b c d, a ≠ b →
+      hH.eigenvalues a - hH.eigenvalues b = hH.eigenvalues c - hH.eigenvalues d →
+        a = c ∧ b = d)
+    (hover : ∀ a b, a ≠ b → ∃ i, (hH.eigenvectorUnitary : Matrix n n ℂ) i a ≠ 0 ∧
+      (hH.eigenvectorUnitary : Matrix n n ℂ) i b ≠ 0)
+    (hdet : (Matrix.of fun i a => ‖(hH.eigenvectorUnitary : Matrix n n ℂ) i a‖ ^ 2 :
+      Matrix n n ℝ).det ≠ 0)
+    (hA : A ∈ unitaryGroup n ℂ) :
+    (∀ t i j, ‖(hamiltonianEvolution H t * A) i j‖ ^ 2 =
+        ‖(hamiltonianEvolution H t * A') i j‖ ^ 2) ↔
+      ∀ B ∈ unitaryGroup n ℂ, ∀ i j, ‖(B * A) i j‖ ^ 2 = ‖(B * A') i j‖ ^ 2
+
+theorem TiltedQubit.forall_normSq_hamiltonianEvolution_mul_eq_iff (hH : H.IsHermitian)
+    (h01 : H 0 1 ≠ 0) (hd : H 0 0 ≠ H 1 1) (hA : A ∈ unitaryGroup (Fin 2) ℂ) :
+    (∀ t i j, ‖(hamiltonianEvolution H t * A) i j‖ ^ 2 =
+        ‖(hamiltonianEvolution H t * A') i j‖ ^ 2) ↔
+      ∃ d : Fin 2 → ℂ, (∀ j, ‖d j‖ = 1) ∧ A' = A * diagonal d
+```
+
+With conditions 1 and 2 only, `forall_trace_mul_eq_zero_iff_commute_of_generic` says that
+`X` is invisible iff `Commute H X ∧ ∀ i, X i i = 0`.
+
 ## Exercises
 
 1. (Paper) Check that $e^{+it\sigma_x} = \sigma_z\, e^{-it\sigma_x}\,\sigma_z$, and that
@@ -340,3 +429,10 @@ theorem forall_trace_mul_eq_zero_iff_bohrComponent (hH : H.IsHermitian) (X : Mat
    the future of $\psi$ and of $\bar\psi$ have in common?
 6. (Paper) Find the Bohr frequencies and components of $\sigma_x$ for $H = \mathrm{diag}(0,1)$,
    and check the theorem: both components have zero diagonal.
+7. (Paper) For $H = \sigma_z + \sigma_x$, find the eigenvalues and eigenvectors, and check
+   conditions 1–3: compute $|V|^2$ and its determinant. Then do the same for $H = \sigma_x$
+   and see which condition fails.
+8. (Paper) In the proof of the generic theorem, why is the $\omega = 0$ component the only
+   one that sees the diagonal of $M$? Show that for $n = 2$ condition 1 is the same as a
+   nondegenerate spectrum, but not for $n = 3$: find eigenvalues $\lambda_1, \lambda_2,
+   \lambda_3$ that are distinct but whose Bohr frequencies are degenerate.
