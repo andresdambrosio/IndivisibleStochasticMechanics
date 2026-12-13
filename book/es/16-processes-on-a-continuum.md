@@ -7,7 +7,8 @@
 > `IndivisibleStochasticMechanics/Examples/Oscillator.lean`,
 > `IndivisibleStochasticMechanics/Examples/OscillatorPosition.lean`,
 > `IndivisibleStochasticMechanics/Examples/Hydrogen.lean`,
-> `IndivisibleStochasticMechanics/Examples/HydrogenGroundState.lean`, y en
+> `IndivisibleStochasticMechanics/Examples/HydrogenGroundState.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenSpectrum.lean`, y en
 > `ForMathlib/Analysis/`: `PointSpectrum`, `HermiteBasis`, `KatoRellich`,
 > `MultiplicationOperator`, `FreeHamiltonian`, `FourierIntegrable` y `SchrodingerOperator`
 
@@ -352,10 +353,52 @@ tiene cuatro pasos.
 En el paso 4 es donde la autoadjunción, y no la mera simetría, rinde: una ecuación que vale
 "contra toda función de prueba" se vuelve una ecuación en el dominio.
 
+### Los niveles de Bohr
+
+Para todo $n \ge 1$, la función $\psi_n = e^{-\kappa r/n}(x + iy)^{n-1}$ está en el dominio
+de $H$, y
+$$H\psi_n = -\frac{\kappa^2}{2n^2}\,\psi_n.$$
+Son las energías de Bohr $-Z^2/2n^2$ hartree. $\psi_n$ es la autofunción de libro con
+$l = m = n - 1$ (Griffiths y Schroeter, §4.2). No rehacemos el suavizado: dos observaciones
+lo reducen al estado fundamental.
+
+1. **$z = x + iy$ es armónica, y también sus potencias**, porque $\partial_x z = 1$,
+   $\partial_y z = i$ y $1 + i^2 = 0$. Así que para $\chi$ de Schwartz,
+   $\Delta(z^l\chi) = z^l\Delta\chi + 2l\,z^{l-1}(\partial_x + i\partial_y)\chi$.
+2. **Una integración por partes contra $e^{-\kappa r}$**,
+   $\int e^{-\kappa r}\,\partial_v\chi = \int \kappa e^{-\kappa r}\,\frac{x\cdot v}{r}\,\chi$,
+   demostrada con el mismo suavizado del paso 1 de arriba. Como $\partial_x + i\partial_y$
+   anula a $z$, convierte el término cruzado en $\kappa\int e^{-\kappa r}z^l\chi/r$.
+
+Aplicando la identidad del estado fundamental a la función de Schwartz $z^l\chi$ queda
+$$\int e^{-\kappa r}z^l\,\Delta\chi = \int e^{-\kappa r}\Big(\kappa^2 -
+\frac{2\kappa(l+1)}{r}\Big)z^l\chi.$$
+Con $\kappa/n$ en lugar de $\kappa$ y $l = n - 1$, el término $2\kappa/r$ vuelve a cancelar
+el de Coulomb, y queda $-\kappa^2/2n^2$. Los pasos 3 y 4 siguen sin cambios.
+
+### El fondo del espectro
+
+**Teorema.** *$H \ge -\kappa^2/2$: $\operatorname{Re}\langle\psi, H\psi\rangle \ge
+-\tfrac{\kappa^2}{2}\|\psi\|^2$ para todo $\psi$ del dominio.* Junto con el estado
+fundamental, esto hace de $-\kappa^2/2$ la energía más baja.
+
+La demostración completa un cuadrado. Para $\varphi$ de Schwartz,
+$$\langle\varphi, H\varphi\rangle + \frac{\kappa^2}{2}\|\varphi\|^2 =
+\frac12\int\sum_i\Big|\partial_i\varphi + \kappa\,\frac{x_i}{r}\,\varphi\Big|^2 \ge 0.$$
+Al desarrollar el cuadrado, el término cruzado es
+$\kappa\sum_i\int\frac{x_i}{r}\,\partial_i|\varphi|^2$, y vale $-2\kappa\int|\varphi|^2/r$
+porque $\Delta r = 2/r$. Esa identidad nos hace falta solo en forma débil,
+$\sum_i\int\frac{x_i}{r}\partial_i\chi = -2\int\chi/r$, y sale gratis de las identidades del
+estado fundamental: valen para todo $\kappa > 0$, y dividiendo por $\kappa$ y haciendo
+$\kappa \to 0$ se obtiene. El campo $-\kappa x/r$ es $\nabla\log e^{-\kappa r}$, así que esta
+es la sustitución por el estado fundamental, un truco estándar en física; la formalización
+es nuestra. La desigualdad pasa de las funciones de Schwartz a todo el dominio porque son un
+core.
+
 ## Lo que todavía falta
 
-- **El resto del espectro del hidrógeno**: los estados excitados $-\kappa^2/2n^2$, el
-  continuo $[0,\infty)$ y la cota inferior $H \ge -\kappa^2/2$ no están demostrados.
+- **El resto del espectro del hidrógeno**: que los niveles de Bohr sean *todos* los
+  autovalores, con degeneración $n^2$, y el espectro continuo $[0,\infty)$.
 
 ## En Lean
 
@@ -379,6 +422,8 @@ En el paso 4 es donde la autoadjunción, y no la mera simetría, rinde: una ecua
 | core de Schwartz | `MeasureTheory.exists_schwartz_tendsto_freeHamiltonian` |
 | hidrógeno | `ISM.exists_hydrogen`, `ISM.isMarkovKernel_hydrogen_localBornKernel` |
 | estado fundamental | `ISM.Hydrogen.exists_hydrogen_ground_state`, `integral_gsε_mul_laplacian`, `integral_gs_mul_laplacian` |
+| niveles de Bohr | `ISM.Hydrogen.exists_hydrogen_excited_states`, `ISM.Hydrogen.laplacian_zmul`, `ISM.Hydrogen.integral_gs_zmul_laplacian` |
+| cota inferior | `ISM.Hydrogen.exists_hydrogen_lower_bound`, `ISM.Hydrogen.energy_completed_square`, `ISM.Hydrogen.sum_integral_rad_mul_lineDeriv` |
 
 El enunciado de `ISM.exists_hydrogen` muestra cómo encajan las piezas: hay $H_0$ y $H$,
 `LinearPMap`s sobre $L^2(\mathbb R^3)$, con $H_0$ autoadjunto, su dominio dado por la

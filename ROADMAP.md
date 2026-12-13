@@ -266,8 +266,13 @@ each item is in parentheses.
       (`MeasureTheory.exists_schwartz_tendsto_freeHamiltonian`)
 - [x] The hydrogen ground state: `e^{-κr}` is an eigenfunction with energy `-κ²/2`
       (`ISM.Hydrogen.exists_hydrogen_ground_state`, `Examples/HydrogenGroundState.lean`)
-- [ ] The rest of the hydrogen spectrum (excited states `-κ²/2n²`, continuum `[0, ∞)`,
-      lower bound `H ≥ -κ²/2`)
+- [x] The Bohr levels: every `-κ²/2n²` is an eigenvalue, with eigenfunction
+      `e^{-κr/n} (x + iy)ⁿ⁻¹` (`ISM.Hydrogen.exists_hydrogen_excited_states`,
+      `Examples/HydrogenSpectrum.lean`)
+- [x] The bottom of the spectrum: `H ≥ -κ²/2`, by completing the square
+      (`ISM.Hydrogen.exists_hydrogen_lower_bound`)
+- [ ] The continuous spectrum `[0, ∞)` of hydrogen
+- [ ] Completeness of the Bohr levels: they are all the eigenvalues, with degeneracy `n²`
 - [x] Identical particles, two of them: unordered pairs as configurations, and the
       two-boson and two-fermion processes are stochastic (`Quantum/IdenticalParticles.lean`,
       book ch. 13)

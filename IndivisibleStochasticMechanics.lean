@@ -54,6 +54,7 @@ public import IndivisibleStochasticMechanics.Examples.Oscillator
 public import IndivisibleStochasticMechanics.Examples.OscillatorPosition
 public import IndivisibleStochasticMechanics.Examples.Hydrogen
 public import IndivisibleStochasticMechanics.Examples.HydrogenGroundState
+public import IndivisibleStochasticMechanics.Examples.HydrogenSpectrum
 public import IndivisibleStochasticMechanics.Quantum.ContinuumBorn
 public import IndivisibleStochasticMechanics.ForMathlib.Analysis.FourierIntegrable
 public import IndivisibleStochasticMechanics.Quantum.SharpLimit

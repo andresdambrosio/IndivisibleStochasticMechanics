@@ -29,8 +29,8 @@ For `κ > 0` (`κ = Z` in atomic units), `e^{-κr}` is an eigenfunction of the h
 
 ## Not here
 
-The excited states `-κ²/2n²` and the continuous spectrum `[0, ∞)` are not computed, and we do
-not prove that `-κ²/2` is the bottom of the spectrum.
+The excited states `-κ²/2n²` and the bound `H ≥ -κ²/2` are in
+`Examples/HydrogenSpectrum.lean`. The continuous spectrum `[0, ∞)` is not computed.
 -/
 
 @[expose] public section

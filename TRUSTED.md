@@ -495,6 +495,17 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.Hydrogen.gs` | the hydrogen ground state `e^{-κ‖x‖}` (unnormalized; `κ = Z`, atomic units) | standard | | ⏳ |
 | `ISM.Hydrogen.lapG` | the pointwise Laplacian `e^{-κr}(κ² - (d - 1)κ/r)` away from the origin | standard | | ⏳ |
 | `ISM.Hydrogen.integral_gs_mul_laplacian` | Green's identity `∫ e^{-κr} Δχ = ∫ e^{-κr}(κ² - (d - 1)κ/r) χ` for Schwartz `χ`, `d ≥ 2` | standard | | ⏳ |
+| `ISM.Hydrogen.zL` | `x₀ + c x₁` as a real-linear map `ℝ³ → ℂ` (for `c = ±i`, `x ± iy`) | proof device | | ⏳ |
+| `ISM.Hydrogen.zmul` | `(x₀ + c x₁)ᵏ χ` as a Schwartz function | proof device | | ⏳ |
+| `ISM.Hydrogen.dbar` | `∂₀ + c ∂₁` on Schwartz functions (Cauchy–Riemann for `c = i`) | proof device | | ⏳ |
+| `ISM.Hydrogen.gsD` | `κ e^{-κr} ⟪x, v⟫ / r`, minus the line derivative of `e^{-κr}` (`0` at the origin) | proof device | | ⏳ |
+| `ISM.Hydrogen.excited` | the hydrogen eigenfunction `e^{-κr/n} (x₀ + i x₁)ⁿ⁻¹` (`l = m = n - 1`, unnormalized) | standard (Griffiths–Schroeter, §4.2) | | ⏳ |
+| `ISM.Hydrogen.rad` | the components `xᵢ / r` of the radial unit vector (`0` at the origin) | proof device | | ⏳ |
+| `ISM.Hydrogen.cB` | the real-bilinear map `(a, b) ↦ conj a · b` on `ℂ` | proof device | | ⏳ |
+| `ISM.Hydrogen.cm` | `conj φ · ψ` as a Schwartz function | proof device | | ⏳ |
+| `ISM.Hydrogen.exists_hydrogen_excited_states` | **the Bohr levels**: for every `n ≥ 1`, `e^{-κr/n}(x₀ + i x₁)ⁿ⁻¹` is a nonzero vector in the domain of `-½Δ - κ/r` with eigenvalue `-κ²/(2n²)` | standard (Griffiths–Schroeter, §4.2) | proof reduces to the ground-state Green identity | ⏳ |
+| `ISM.Hydrogen.exists_hydrogen_lower_bound` | **hydrogen is bounded below**: `Re ⟪ψ, Hψ⟫ ≥ -κ²/2 ‖ψ‖²` on the domain, for every real `κ` | standard; proof by completing the square (ground-state substitution) | with the ground state, `-κ²/2` is the bottom of the spectrum | ⏳ |
+| `ISM.Hydrogen.energy_completed_square` | `⟪φ, Hφ⟫ + κ²/2 ‖φ‖² = ½ ∫ Σᵢ \|∂ᵢφ + κ (xᵢ/r) φ\|²` for Schwartz `φ` | standard | | ⏳ |
 | `ISM.Hydrogen.exists_hydrogen_ground_state` | **the hydrogen ground state**: `e^{-κr}` is in the domain of `-½Δ - κ/r` with eigenvalue `-κ²/2` | standard (Griffiths–Schroeter, *Introduction to Quantum Mechanics*, 3rd ed., §4.2) | | ⏳ |
 | `HilbertBasis.hasSum_eigen` | for a self-adjoint `H` with an eigenbasis, `∑ ⟪bᵢ, x⟫ bᵢ → x` and `∑ λᵢ ⟪bᵢ, x⟫ bᵢ → H x`: the span of the eigenbasis is a core | standard | | ⏳ |
 | `ISM.localBornKernel_neg` | a global sign of the evolution does not change the localized Born kernel | this project | | ⏳ |

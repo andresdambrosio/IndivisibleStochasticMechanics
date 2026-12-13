@@ -7,7 +7,8 @@
 > `IndivisibleStochasticMechanics/Examples/Oscillator.lean`,
 > `IndivisibleStochasticMechanics/Examples/OscillatorPosition.lean`,
 > `IndivisibleStochasticMechanics/Examples/Hydrogen.lean`,
-> `IndivisibleStochasticMechanics/Examples/HydrogenGroundState.lean`, and in
+> `IndivisibleStochasticMechanics/Examples/HydrogenGroundState.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenSpectrum.lean`, and in
 > `ForMathlib/Analysis/`: `PointSpectrum`, `HermiteBasis`, `KatoRellich`,
 > `MultiplicationOperator`, `FreeHamiltonian`, `FourierIntegrable` and `SchrodingerOperator`
 
@@ -337,10 +338,51 @@ the origin, exactly where $1/r$ is singular. The proof has four steps.
 Step 4 is where self-adjointness, rather than mere symmetry, pays off: an equation that
 holds "against every test function" becomes an equation in the domain.
 
+### The Bohr levels
+
+For every $n \ge 1$, the function $\psi_n = e^{-\kappa r/n}(x + iy)^{n-1}$ is in the domain
+of $H$, and
+$$H\psi_n = -\frac{\kappa^2}{2n^2}\,\psi_n.$$
+These are the Bohr energies $-Z^2/2n^2$ hartree. $\psi_n$ is the textbook eigenfunction with
+$l = m = n - 1$ (Griffiths and Schroeter, §4.2). We do not redo the smoothing. Two remarks
+reduce it to the ground state.
+
+1. **$z = x + iy$ is harmonic, and so are its powers**, because $\partial_x z = 1$,
+   $\partial_y z = i$ and $1 + i^2 = 0$. So for a Schwartz $\chi$,
+   $\Delta(z^l\chi) = z^l\Delta\chi + 2l\,z^{l-1}(\partial_x + i\partial_y)\chi$.
+2. **One integration by parts against $e^{-\kappa r}$**,
+   $\int e^{-\kappa r}\,\partial_v\chi = \int \kappa e^{-\kappa r}\,\frac{x\cdot v}{r}\,\chi$,
+   proved by the same smoothing as step 1 above. Since $\partial_x + i\partial_y$ kills $z$,
+   it turns the cross term into $\kappa\int e^{-\kappa r}z^l\chi/r$.
+
+Applying the ground-state identity to the Schwartz function $z^l\chi$ then gives
+$$\int e^{-\kappa r}z^l\,\Delta\chi = \int e^{-\kappa r}\Big(\kappa^2 -
+\frac{2\kappa(l+1)}{r}\Big)z^l\chi.$$
+With $\kappa/n$ in place of $\kappa$ and $l = n - 1$, the term $2\kappa/r$ cancels the
+Coulomb term again, and $-\kappa^2/2n^2$ is left. Steps 3 and 4 then go through unchanged.
+
+### The bottom of the spectrum
+
+**Theorem.** *$H \ge -\kappa^2/2$: $\operatorname{Re}\langle\psi, H\psi\rangle \ge
+-\tfrac{\kappa^2}{2}\|\psi\|^2$ for every $\psi$ in the domain.* With the ground state, this
+makes $-\kappa^2/2$ the lowest energy.
+
+The proof completes a square. For a Schwartz $\varphi$,
+$$\langle\varphi, H\varphi\rangle + \frac{\kappa^2}{2}\|\varphi\|^2 =
+\frac12\int\sum_i\Big|\partial_i\varphi + \kappa\,\frac{x_i}{r}\,\varphi\Big|^2 \ge 0.$$
+Expanding the square, the cross term is $\kappa\sum_i\int\frac{x_i}{r}\,\partial_i|\varphi|^2$,
+and it equals $-2\kappa\int|\varphi|^2/r$ because $\Delta r = 2/r$. We need that identity only
+weakly, $\sum_i\int\frac{x_i}{r}\partial_i\chi = -2\int\chi/r$, and we get it from the
+ground-state identities for free: they hold for every $\kappa > 0$, and dividing by $\kappa$
+and letting $\kappa \to 0$ gives it. The field $-\kappa x/r$ is
+$\nabla\log e^{-\kappa r}$, so this is the ground-state substitution, a standard trick in
+physics; the formalization is ours. The inequality passes from Schwartz functions to the
+whole domain because they are a core.
+
 ## What is still missing
 
-- **The rest of the hydrogen spectrum**: the excited states $-\kappa^2/2n^2$, the continuum
-  $[0,\infty)$ and the lower bound $H \ge -\kappa^2/2$ are not proved.
+- **The rest of the hydrogen spectrum**: that the Bohr levels are *all* the eigenvalues,
+  with degeneracy $n^2$, and the continuous spectrum $[0,\infty)$.
 
 ## In Lean
 
@@ -364,6 +406,8 @@ holds "against every test function" becomes an equation in the domain.
 | Schwartz core | `MeasureTheory.exists_schwartz_tendsto_freeHamiltonian` |
 | hydrogen | `ISM.exists_hydrogen`, `ISM.isMarkovKernel_hydrogen_localBornKernel` |
 | ground state | `ISM.Hydrogen.exists_hydrogen_ground_state`, `integral_gsε_mul_laplacian`, `integral_gs_mul_laplacian` |
+| Bohr levels | `ISM.Hydrogen.exists_hydrogen_excited_states`, `ISM.Hydrogen.laplacian_zmul`, `ISM.Hydrogen.integral_gs_zmul_laplacian` |
+| lower bound | `ISM.Hydrogen.exists_hydrogen_lower_bound`, `ISM.Hydrogen.energy_completed_square`, `ISM.Hydrogen.sum_integral_rad_mul_lineDeriv` |
 
 The statement of `ISM.exists_hydrogen` shows how the pieces fit: there are $H_0$ and $H$,
 `LinearPMap`s on $L^2(\mathbb R^3)$, with $H_0$ self-adjoint, its domain given by the
