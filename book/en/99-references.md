@@ -147,6 +147,15 @@
   B. P. Lanyon and J. Biamonte, *Quantum transport enhancement by time-reversal symmetry
   breaking*, Sci. Rep. 3, 2361 (2013), [arXiv:1208.4049](https://arxiv.org/abs/1208.4049).
   Chiral quantum walks: edge phases, gauge freedom and loop invariants.
+- **[Le Bris et al., 2007]** C. Le Bris, M. Mirrahimi, H. Rabitz and G. Turinici,
+  *Hamiltonian identification for quantum systems: well-posedness and numerical
+  approaches*, ESAIM: COCV 13, 378 (2007),
+  [doi:10.1051/cocv:2007013](https://doi.org/10.1051/cocv:2007013). Recovering a Hamiltonian
+  from measured dynamics (chapter 12).
+- **[Burgarth and Yuasa, 2012]** D. Burgarth and K. Yuasa, *Quantum system
+  identification*, Phys. Rev. Lett. 108, 080502 (2012),
+  [arXiv:1104.0583](https://arxiv.org/abs/1104.0583). What input–output data fix about a
+  quantum system (chapter 12).
 
 - **[Stone, 1932]** M. H. Stone, *On one-parameter unitary groups in Hilbert space*, Ann.
   Math. 33, 643 (1932). Unitary groups and self-adjoint generators (chapter 15).
@@ -214,6 +223,13 @@ contributions, by Andrés D'Ambrosio, are these:
   vanishes exactly at division events, the bound $(N-1)\varepsilon/2$ for imperfect
   records and its exact value $|\cos\theta|/2$ for the qubit. Barandes, Hasan and Kagan
   ask for such a measure; as far as we know none had been given.
+- **What $\Gamma(t)$ fixes** (chapter 12): for a Hamiltonian with nondegenerate Bohr
+  frequencies and eigenvectors with no zero entry, on at least three configurations, and
+  levels known up to a shift (or a reflection), the transition probabilities at every time
+  fix $H$ up to a gauge, an energy shift and $H\mapsto -\bar H$. Gauge invariance is
+  standard [Zimborás et al., 2013] and Hamiltonian identification is a classic inverse
+  problem [Le Bris et al., 2007; Burgarth and Yuasa, 2012]; as far as we know the
+  statement, its conditions and its proof are ours.
 - **When the hidden bit is needed** (chapter 12): if $H$ is gauge-equivalent to a
   purely imaginary matrix, its process is realized by a real orthogonal group on the
   configurations themselves; the qubit with $H = \sigma_x$ is the shadow of a plane

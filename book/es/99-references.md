@@ -149,6 +149,15 @@
   breaking*, Sci. Rep. 3, 2361 (2013), [arXiv:1208.4049](https://arxiv.org/abs/1208.4049).
   Caminatas cuánticas quirales: fases en las aristas, libertad de gauge e invariantes de
   lazo.
+- **[Le Bris et al., 2007]** C. Le Bris, M. Mirrahimi, H. Rabitz y G. Turinici,
+  *Hamiltonian identification for quantum systems: well-posedness and numerical
+  approaches*, ESAIM: COCV 13, 378 (2007),
+  [doi:10.1051/cocv:2007013](https://doi.org/10.1051/cocv:2007013). Recuperar un
+  hamiltoniano a partir de la dinámica medida (capítulo 12).
+- **[Burgarth y Yuasa, 2012]** D. Burgarth y K. Yuasa, *Quantum system identification*,
+  Phys. Rev. Lett. 108, 080502 (2012),
+  [arXiv:1104.0583](https://arxiv.org/abs/1104.0583). Qué fijan los datos de entrada y salida de un sistema
+  cuántico (capítulo 12).
 
 - **[Stone, 1932]** M. H. Stone, *On one-parameter unitary groups in Hilbert space*, Ann.
   Math. 33, 643 (1932). Grupos unitarios y generadores autoadjuntos (capítulo 15).
@@ -217,6 +226,14 @@ proyecto, de Andrés D'Ambrosio, son estos:
   que se anula exactamente en los eventos de división, la cota $(N-1)\varepsilon/2$ para
   registros imperfectos y su valor exacto $|\cos\theta|/2$ para el qubit. Barandes, Hasan y
   Kagan piden una medida así; hasta donde sabemos, nadie la había dado.
+- **Lo que fija $\Gamma(t)$** (capítulo 12): para un hamiltoniano con frecuencias de Bohr
+  no degeneradas y autovectores sin entradas nulas, en al menos tres configuraciones, y con
+  niveles conocidos salvo un corrimiento (o una reflexión), las probabilidades de
+  transición en todo instante fijan $H$ salvo un gauge, un corrimiento de energía y
+  $H\mapsto -\bar H$. La invariancia de gauge es estándar [Zimborás et al., 2013] y la
+  identificación de hamiltonianos es un problema inverso clásico [Le Bris et al., 2007;
+  Burgarth y Yuasa, 2012]; hasta donde sabemos, el enunciado, sus condiciones y su prueba
+  son nuestros.
 - **Cuándo hace falta el bit oculto** (capítulo 12): si $H$ es equivalente por
   gauge a una matriz puramente imaginaria, su proceso se realiza con un grupo ortogonal real
   sobre las propias configuraciones; el qubit con $H = \sigma_x$ es la sombra de una

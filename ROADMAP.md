@@ -342,6 +342,16 @@ Tasks:
       configurations): some memory beyond `Γ` is necessary. Elementary; the statement is ours.
 - [ ] **Gauge freedom:** exactly which data of `Θ` are fixed by the whole family `Γ(t)`
       (phases, changes of basis).
+  - [x] *Generic Hamiltonians, given the levels* (`Quantum/Identifiability`, book ch. 12): if
+        `H` has nondegenerate Bohr frequencies and eigenvectors with no zero entry, on at least
+        three configurations, and `H'` has the levels of `H` up to a shift `c`, then `H'` has
+        the same `Γ(t)` at every time iff `H' = D H D† + c`
+        (`ISM.forall_normSq_hamiltonianEvolution_eq_iff`); with the levels reflected, iff
+        `H' = c - D H̄ D†`. The three symmetries are gauge, shift and `H ↦ -H̄`.
+  - [ ] *Without the levels* (open): the Bohr frequencies are read off `Γ(t)` and fix three
+        levels up to shift and reflection, but from six levels on two sets can share their
+        differences (the Golomb rulers `{0,1,4,10,12,17}`, `{0,1,8,11,13,17}`). Does `Γ(t)`
+        still fix a generic `H`? Numerical fits for three configurations say yes.
 - [x] **Trading ℂ for a hidden bit** (*known*; `Quantum/RealDilation`, book ch. 12): every
       complex unitary `U = A + iB` gives a real orthogonal matrix `[[A, -B], [B, A]]` on
       `n × Bool`, and `Γ` is the marginal of its Born matrix. This is the real representation of quantum theory
@@ -377,7 +387,9 @@ Tasks:
         qubit with `H = σₓ` is the shadow of a plane rotation (`Qubit.process_Γ_eq_sq_exp`).
         Edge-phase gauge freedom is standard in chiral quantum walks
         ([Zimborás et al., arXiv:1208.4049](https://arxiv.org/abs/1208.4049)).
-  - [ ] *Necessity* (open): if `Γ(t) = |exp(tS)|²` for all `t` with `S` real
+  - [ ] *Necessity* (partly done): for generic `H` whose levels are those of `iS` up to a
+        shift, `ISM.forall_normSq_hamiltonianEvolution_eq_iff` answers yes, up to a constant.
+        In general (open): if `Γ(t) = |exp(tS)|²` for all `t` with `S` real
         antisymmetric on `n`, must `H` be gauge-equivalent to `iS`, up to a diagonal part
         and complex conjugation? A real diagonal `H` already shows that the diagonal of `H`
         must be allowed. Expanding at `t = 0` matches `|Hᵢⱼ| = |Sᵢⱼ|` at second order, and

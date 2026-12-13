@@ -1,8 +1,9 @@
 # 12. Los números complejos y un bit oculto
 
 > Código: `IndivisibleStochasticMechanics/Quantum/RealDilation.lean`,
-> `IndivisibleStochasticMechanics/Examples/Qubit.lean` y
-> `IndivisibleStochasticMechanics/Examples/Triangle.lean`
+> `IndivisibleStochasticMechanics/Examples/Qubit.lean`,
+> `IndivisibleStochasticMechanics/Examples/Triangle.lean` y
+> `IndivisibleStochasticMechanics/Quantum/Identifiability.lean`
 
 ## La idea física
 
@@ -201,6 +202,74 @@ pregunta abierta. Cada ingrediente de esta sección es conocido; hasta donde sab
 juntarlos como prueba de que los procesos indivisibles a veces necesitan estructura real
 extra es nuestro.
 
+
+## Lo que $\Gamma(t)$ dice sobre $H$
+
+La libertad de gauge plantea la pregunta recíproca. El contenido físico de un proceso
+hamiltoniano es la familia $\Gamma(t)_{ij} = |U(t)_{ij}|^2$. ¿Cuánto de $H$ fija esa familia?
+Hay tres operaciones que nunca la cambian:
+
+* un **gauge** $H \mapsto DHD^\dagger$, con $D$ una matriz diagonal de fases;
+* un **corrimiento de energía** $H \mapsto H + c\,\mathbb 1$, que multiplica $U(t)$ por la
+  fase global $e^{-ict}$;
+* **invertir el tiempo y la energía**, $H \mapsto -\bar H$: como $e^{it\bar H}$ es la
+  conjugada compleja, entrada por entrada, de $e^{-itH}$, los módulos no cambian. (La
+  conjugación sola, $H\mapsto \bar H$, no es una simetría: recorre $\Gamma$ hacia atrás,
+  $\Gamma(t)\mapsto\Gamma(-t)$.)
+
+¿Son todas? Para ver qué recuerda $\Gamma(t)$, diagonalicemos $H = V\Lambda V^\dagger$, con
+autovalores $\lambda_a$ y autovectores ortonormales las columnas de $V$, de modo que
+$U(t) = V\,\mathrm{diag}(e^{-it\lambda_a})\,V^\dagger$, y desarrollemos:
+
+$$
+|U(t)_{ij}|^2 = \sum_{a,b} w^{ab}_i\,\overline{w^{ab}_j}\; e^{-it(\lambda_a - \lambda_b)},
+\qquad w^{ab}_i = V_{ia}\overline{V_{ib}} .
+$$
+
+Las diferencias $\lambda_a - \lambda_b$ son las **frecuencias de Bohr** de $H$. Las
+funciones $e^{-i\omega t}$ con $\omega$ distintos son linealmente independientes: una
+combinación finita que se anula en todo $t$ tiene todos los coeficientes nulos (lema de
+Dedekind sobre caracteres; el capítulo 13 lo vuelve a usar). Así que $\Gamma(t)$ fija el
+coeficiente total de cada frecuencia. Si las frecuencias de Bohr son **no degeneradas**
+(pares distintos $a\neq b$ dan diferencias distintas), la frecuencia $\lambda_a - \lambda_b$
+viene de un único par $(a, b)$, y $\Gamma$ fija la matriz $w^{ab}(w^{ab})^\dagger$, es decir,
+el vector $w^{ab}$ salvo una fase. Supongamos ahora que ninguna entrada de $V$ se anula y que
+hay al menos tres configuraciones. Comparar $|w^{ab}_i|^2 = |V_{ia}|^2|V_{ib}|^2$ para tres
+autovectores distintos da los módulos $|V_{ia}|$. Comparar las fases de $w^{ab}_i$ para
+distintos $i$ da después $V$ salvo una fase por fila y una fase por columna. Una fase por
+columna es una fase por autovector, que no cambia $H$. Una fase por fila es exactamente un
+gauge. Así que:
+
+**Teorema (lo que fija $\Gamma$).** Sea $H$ con frecuencias de Bohr no degeneradas y
+autovectores sin entradas nulas, en al menos tres configuraciones. Si $H'$ tiene los niveles
+de energía de $H$ corridos en $c$, entonces $H'$ tiene la misma $\Gamma(t)$ que $H$ en todo
+instante si y solo si $H' = DHD^\dagger + c\,\mathbb 1$. Si $H'$ tiene los niveles de $H$
+reflejados ($\lambda' = c - \lambda$), la condición es $H' = c\,\mathbb 1 - D\bar H D^\dagger$.
+
+La hipótesis sobre los niveles sirve para saber a qué par de autovectores pertenece cada
+frecuencia. Las frecuencias mismas se leen de $\Gamma(t)$, y con tres niveles fijan los
+niveles salvo un corrimiento y una reflexión. Pero a partir de seis niveles, dos conjuntos
+realmente distintos pueden tener las mismas diferencias: las reglas
+$\{0, 1, 4, 10, 12, 17\}$ y $\{0, 1, 8, 11, 13, 17\}$ tienen las mismas quince diferencias,
+todas distintas. (Es el *problema del turnpike*: reconstruir puntos a partir de sus
+distancias.) Si $\Gamma(t)$ sola fija siempre un $H$ genérico salvo las tres simetrías queda
+abierto. Numéricamente, con tres configuraciones, toda matriz hermítica que ajustamos a la
+$\Gamma(t)$ de un $H$ al azar cayó en la órbita esperada.
+
+Esto también responde en parte cuándo se puede quitar el bit oculto. Para $S$ real
+antisimétrica, $iS$ es hermítica y $\Gamma_{iS}(t) = |e^{tS}|^2$. Así que si un $H$ genérico
+da $\Gamma(t) = |e^{tS}|^2$ en todo instante, y sus niveles son los de $iS$ salvo un
+corrimiento (o una reflexión, que es lo mismo, porque el espectro de $iS$ es simétrico),
+entonces $H = D^\dagger (iS)D + c\,\mathbb 1$: $H$ es gauge-imaginario salvo una constante.
+
+Que las fases de gauge desaparecen de las probabilidades de transición es estándar en la
+teoría de caminatas cuánticas quirales
+([Zimborás et al., 2013](https://arxiv.org/abs/1208.4049)), y recuperar un hamiltoniano a
+partir de la dinámica medida es un problema inverso clásico
+([Le Bris et al., 2007](https://doi.org/10.1051/cocv:2007013); [Burgarth y Yuasa, 2012](https://arxiv.org/abs/1104.0583)). Hasta
+donde sabemos, el enunciado para las probabilidades de transición de un proceso indivisible,
+sus condiciones y su prueba son nuestros.
+
 El capítulo siguiente hace la pregunta complementaria: no cuánta estructura *real*
 necesita un proceso, sino cuánto tiene que *recordar* además de $\Gamma$.
 
@@ -261,6 +330,22 @@ theorem Triangle.not_exists_orthogonal_realization :
       ∀ t i j, process.Γ t i j = O t i j ^ 2
 ```
 
+Lo que fija $\Gamma(t)$, para cualquier descomposición $H = V\,\mathrm{diag}(\lambda)\,V^\dagger$ con
+$V$ unitaria (la de Mathlib es `eq_eigenvectorUnitary_mul_diagonal_mul_star`); el caso
+reflejado es `forall_normSq_hamiltonianEvolution_eq_iff_of_reflect`:
+
+```lean
+theorem forall_normSq_hamiltonianEvolution_eq_iff
+    (hV : V ∈ unitaryGroup n ℂ) (hH : H = V * diagonal (fun a => (l a : ℂ)) * star V)
+    (hV' : V' ∈ unitaryGroup n ℂ) (hH' : H' = V' * diagonal (fun a => (l' a : ℂ)) * star V')
+    (hgap : ∀ a b c d, a ≠ b → l a - l b = l c - l d → a = c ∧ b = d)
+    (hsupp : ∀ i a, V i a ≠ 0) (hab : a₀ ≠ b₀) (hac : a₀ ≠ c₀) (hbc : b₀ ≠ c₀)
+    (hs : ∀ a, l' (s a) = l a + c) :
+    (∀ t i j, ‖hamiltonianEvolution H t i j‖ ^ 2 = ‖hamiltonianEvolution H' t i j‖ ^ 2) ↔
+      ∃ d : n → ℂ, (∀ i, ‖d i‖ = 1) ∧
+        H' = diagonal d * H * star (diagonal d) + (c : ℂ) • 1
+```
+
 ## Ejercicios
 
 1. (Papel) Verificá que $\mathrm{realify}(UV) = \mathrm{realify}(U)\,\mathrm{realify}(V)$
@@ -276,3 +361,8 @@ theorem Triangle.not_exists_orthogonal_realization :
 6. (Papel) Mostrá que el producto alrededor del lazo $H_{01}H_{12}H_{20}$ es invariante de
    gauge, y que para un $H$ hermítico de $2\times 2$ la fase de $H_{01}$ siempre se puede
    llevar a $i$ con un gauge.
+7. (Papel) Para un $H$ hermítico de $2\times 2$, calculá $\Gamma_{00}(t)$ (fórmula de Rabi) y
+   verificá que fija $|H_{01}|$ y $|H_{00} - H_{11}|$. ¿Qué tres simetrías explican todo lo
+   demás?
+8. (Papel) Verificá que $\{0,1,4,10,12,17\}$ y $\{0,1,8,11,13,17\}$ tienen las mismas
+   diferencias, y que ninguno es un corrimiento ni un reflejo del otro.

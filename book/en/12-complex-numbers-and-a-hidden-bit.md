@@ -1,8 +1,9 @@
 # 12. Complex numbers and a hidden bit
 
 > Code: `IndivisibleStochasticMechanics/Quantum/RealDilation.lean`,
-> `IndivisibleStochasticMechanics/Examples/Qubit.lean` and
-> `IndivisibleStochasticMechanics/Examples/Triangle.lean`
+> `IndivisibleStochasticMechanics/Examples/Qubit.lean`,
+> `IndivisibleStochasticMechanics/Examples/Triangle.lean` and
+> `IndivisibleStochasticMechanics/Quantum/Identifiability.lean`
 
 ## The physical idea
 
@@ -199,6 +200,71 @@ which has dimension 6. Whether dimension 4 or 5 would be enough is open. Each in
 of this section is known; as far as we know, putting them together as a proof that
 indivisible processes sometimes need extra real structure is ours.
 
+
+## What $\Gamma(t)$ says about $H$
+
+The gauge freedom raises a converse question. The physical content of a Hamiltonian process
+is the family $\Gamma(t)_{ij} = |U(t)_{ij}|^2$. How much of $H$ does that family fix? Three
+operations never change it:
+
+* a **gauge** $H \mapsto DHD^\dagger$, with $D$ a diagonal matrix of phases;
+* an **energy shift** $H \mapsto H + c\,\mathbb 1$, which multiplies $U(t)$ by the global
+  phase $e^{-ict}$;
+* **reversing time and energy**, $H \mapsto -\bar H$: since $e^{it\bar H}$ is the entrywise
+  complex conjugate of $e^{-itH}$, the moduli do not change. (Plain conjugation
+  $H\mapsto \bar H$ is not a symmetry: it runs $\Gamma$ backwards, $\Gamma(t)\mapsto\Gamma(-t)$.)
+
+Are these all? To see what $\Gamma(t)$ remembers, diagonalize $H = V\Lambda V^\dagger$,
+with eigenvalues $\lambda_a$ and orthonormal eigenvectors the columns of $V$, so that
+$U(t) = V\,\mathrm{diag}(e^{-it\lambda_a})\,V^\dagger$, and expand:
+
+$$
+|U(t)_{ij}|^2 = \sum_{a,b} w^{ab}_i\,\overline{w^{ab}_j}\; e^{-it(\lambda_a - \lambda_b)},
+\qquad w^{ab}_i = V_{ia}\overline{V_{ib}} .
+$$
+
+The differences $\lambda_a - \lambda_b$ are the **Bohr frequencies** of $H$. The functions
+$e^{-i\omega t}$ for distinct $\omega$ are linearly independent: a finite combination that
+vanishes at every $t$ has all coefficients zero (Dedekind's lemma on characters; chapter 13
+uses it again). So $\Gamma(t)$ fixes the total coefficient of each frequency. If the Bohr
+frequencies are **nondegenerate** (different pairs $a\neq b$ give different differences), the frequency $\lambda_a - \lambda_b$ comes from the
+single pair $(a, b)$, and $\Gamma$ fixes the matrix $w^{ab}(w^{ab})^\dagger$, that is, the
+vector $w^{ab}$ up to one phase. Suppose now that no entry of $V$ vanishes and that there
+are at least three configurations. Comparing $|w^{ab}_i|^2 = |V_{ia}|^2|V_{ib}|^2$ for three
+different eigenvectors gives the moduli $|V_{ia}|$. Comparing the phases of $w^{ab}_i$ for
+different $i$ then gives $V$ up to a phase on each row and a phase on each column. A phase
+on each column is a phase on each eigenvector, which does not change $H$. A phase on each
+row is exactly a gauge. So:
+
+**Theorem (what $\Gamma$ fixes).** Let $H$ have nondegenerate Bohr frequencies and
+eigenvectors with no zero entry, on at least three configurations. If $H'$ has the energy
+levels of $H$ shifted by $c$, then $H'$ has the same $\Gamma(t)$ as $H$ at every time if and
+only if $H' = DHD^\dagger + c\,\mathbb 1$. If $H'$ has the levels of $H$ reflected
+($\lambda' = c - \lambda$), then the condition is $H' = c\,\mathbb 1 - D\bar H D^\dagger$.
+
+The hypothesis on the levels is there to tell which pair of eigenvectors each frequency
+belongs to. The frequencies themselves can be read off $\Gamma(t)$, and for three levels
+they fix the levels up to a shift and a reflection. From six levels on, though, two
+genuinely different sets can have the same differences: the rulers
+$\{0, 1, 4, 10, 12, 17\}$ and $\{0, 1, 8, 11, 13, 17\}$ have the same fifteen differences,
+all distinct. (This is the *turnpike problem* of reconstructing points from their
+distances.) Whether $\Gamma(t)$ alone always fixes a generic $H$ up to the three symmetries
+is open. Numerically, for three configurations, every Hermitian matrix we fitted to the
+$\Gamma(t)$ of a random $H$ fell in the expected orbit.
+
+This also answers part of the question of when the hidden bit can be removed. For $S$ real
+antisymmetric, $iS$ is Hermitian and $\Gamma_{iS}(t) = |e^{tS}|^2$. So if a generic $H$
+gives $\Gamma(t) = |e^{tS}|^2$ at every time, and its levels are those of $iS$ up to a shift
+(or a reflection, which is the same, since the spectrum of $iS$ is symmetric), then
+$H = D^\dagger (iS)D + c\,\mathbb 1$: $H$ is gauge-imaginary up to a constant.
+
+That gauge phases drop out of transition probabilities is standard in the theory of chiral
+quantum walks ([Zimborás et al., 2013](https://arxiv.org/abs/1208.4049)), and recovering a
+Hamiltonian from measured dynamics is a classic inverse problem
+([Le Bris et al., 2007](https://doi.org/10.1051/cocv:2007013); [Burgarth and Yuasa, 2012](https://arxiv.org/abs/1104.0583)). As
+far as we know, the statement for the transition probabilities of an indivisible process,
+its conditions and its proof are ours.
+
 The next chapter asks the complementary question: not how much *real* structure a process
 needs, but how much it must *remember* beyond $\Gamma$.
 
@@ -257,6 +323,22 @@ theorem Triangle.not_exists_orthogonal_realization :
       ∀ t i j, process.Γ t i j = O t i j ^ 2
 ```
 
+What $\Gamma(t)$ fixes, for any decomposition $H = V\,\mathrm{diag}(\lambda)\,V^\dagger$ with
+$V$ unitary (Mathlib's is `eq_eigenvectorUnitary_mul_diagonal_mul_star`); the mirrored case
+is `forall_normSq_hamiltonianEvolution_eq_iff_of_reflect`:
+
+```lean
+theorem forall_normSq_hamiltonianEvolution_eq_iff
+    (hV : V ∈ unitaryGroup n ℂ) (hH : H = V * diagonal (fun a => (l a : ℂ)) * star V)
+    (hV' : V' ∈ unitaryGroup n ℂ) (hH' : H' = V' * diagonal (fun a => (l' a : ℂ)) * star V')
+    (hgap : ∀ a b c d, a ≠ b → l a - l b = l c - l d → a = c ∧ b = d)
+    (hsupp : ∀ i a, V i a ≠ 0) (hab : a₀ ≠ b₀) (hac : a₀ ≠ c₀) (hbc : b₀ ≠ c₀)
+    (hs : ∀ a, l' (s a) = l a + c) :
+    (∀ t i j, ‖hamiltonianEvolution H t i j‖ ^ 2 = ‖hamiltonianEvolution H' t i j‖ ^ 2) ↔
+      ∃ d : n → ℂ, (∀ i, ‖d i‖ = 1) ∧
+        H' = diagonal d * H * star (diagonal d) + (c : ℂ) • 1
+```
+
 ## Exercises
 
 1. (Paper) Check that $\mathrm{realify}(UV) = \mathrm{realify}(U)\,\mathrm{realify}(V)$ for
@@ -271,3 +353,8 @@ theorem Triangle.not_exists_orthogonal_realization :
    the cycle $0\to1\to2\to3\to0$) need the hidden bit? Hint: is the square bipartite?
 6. (Paper) Show that the loop product $H_{01}H_{12}H_{20}$ is gauge invariant, and that for
    a $2\times 2$ Hermitian $H$ the phase of $H_{01}$ can always be gauged to $i$.
+7. (Paper) For a $2\times 2$ Hermitian $H$, compute $\Gamma_{00}(t)$ (Rabi's formula) and
+   check that it fixes $|H_{01}|$ and $|H_{00} - H_{11}|$. Which three symmetries account
+   for everything else?
+8. (Paper) Check that $\{0,1,4,10,12,17\}$ and $\{0,1,8,11,13,17\}$ have the same
+   differences, and that neither is a shift or a reflection of the other.
