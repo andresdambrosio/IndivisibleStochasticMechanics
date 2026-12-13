@@ -294,13 +294,23 @@ must retain between gates.
       `Examples/HydrogenSpectrum.lean`)
 - [x] The bottom of the spectrum: `H ≥ -κ²/2`, by completing the square
       (`ISM.Hydrogen.exists_hydrogen_lower_bound`)
-- [x] The continuous spectrum: every `E ≥ 0` is an approximate eigenvalue of hydrogen, so
-      `[0, ∞)` is in the spectrum (Weyl sequences; `ISM.Hydrogen.exists_hydrogen_continuum`,
-      `Examples/HydrogenContinuum.lean`)
-      The converse exclusion below the ground energy has a quantitative residual
-      bound (`Examples/HydrogenResidual`, ch. 16). The negative gaps remain open.
-- [ ] Completeness of the hydrogen spectrum: the Bohr levels are all the eigenvalues, with
-      degeneracy `n²`, and the spectrum is exactly `{-κ²/2n²} ∪ [0, ∞)`
+- [x] **Continuous spectrum** (ch. 16). For κ > 0 and E ≥ 0, `H − E` is injective
+      with dense proper range, including at zero. Combine Weyl vectors
+      (`Examples/HydrogenContinuum`) with the virial theorem by finite dilations
+      (`Examples/HydrogenVirial`, `Model.continuous_spectrum`). This is the operator
+      definition of continuous spectrum. Absolute continuity is a separate question.
+- [ ] **Completeness of the hydrogen spectrum** (ch. 16). Prove unconditionally
+      that the spectrum is exactly `{-κ²/(2n²) : n ≥ 1} ∪ [0, ∞)`, with spatial
+      multiplicity n² at each Bohr energy.
+      **Verified.** Below the ground energy there is a residual bound.
+      Below zero all spectral points are eigenvalues of finite multiplicity,
+      finitely many below each strictly negative cutoff (`Examples/HydrogenNegative`).
+      `Examples/HydrogenSturmians` proves the radial polynomial equation, the
+      angular count and the conditional reduction `Model.classification`.
+      **Outstanding.** Construct `Model.Sturmians a` for each a > 0. Formalize
+      the angular basis, the weak operator identity across the origin, weighted
+      normalization and totality of the dual tests via moment uniqueness.
+      The analytic proof is in both editions of chapter 16, section 5.
 - [x] Identical particles, two of them: unordered pairs as configurations, and the
       two-boson and two-fermion processes are stochastic (`Quantum/IdenticalParticles.lean`,
       book ch. 13)

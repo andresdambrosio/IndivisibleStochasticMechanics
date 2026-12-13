@@ -54,7 +54,7 @@ planes.
 
 14. ✅ [Partículas idénticas](14-identical-particles.md)
 15. ✅ [La mecánica cuántica en dimensión infinita](15-infinite-dimensions.md)
-16. 🚧 [Procesos sobre un continuo: el oscilador y el átomo de hidrógeno](16-processes-on-a-continuum.md) (el límite puntual y el resto del espectro del hidrógeno están abiertos)
+16. 🚧 [Procesos sobre un continuo, el oscilador y el espectro del hidrógeno](16-processes-on-a-continuum.md) (falta formalizar la construcción de las funciones sturmianas)
 17. 🚧 [Cómo buscar física nueva con un reloj cuántico](17-gravity.md)
 18. ✅ [Computación cuántica, del qubit a los algoritmos](18-quantum-computing.md)
 19. 🚧 Hacia la relatividad y los campos

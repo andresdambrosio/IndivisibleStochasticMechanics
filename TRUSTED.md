@@ -559,6 +559,27 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.exists_hydrogen` | **the hydrogen atom** `-½Δ - κ/r` on `L²(ℝ³)` (atomic units, `κ = Z`) is self-adjoint on the domain of `-½Δ` | Kato (1951); Reed–Simon II, Thm. X.15 | | ⏳ |
 | `ISM.isMarkovKernel_hydrogen_localBornKernel` | the localized Born process of hydrogen is a Markov kernel on `ℝ³` at every time | original to this project (built on Barandes' Born-rule dictionary) | | ⏳ |
 | `ISM.Hydrogen.sr` | the smoothed radius `√(‖x‖² + ε²)` | proof device | | ⏳ |
+| `ISM.Hydrogen.scale` | pullback f(sx) in L² | Teschl Thm. 10.3 | unnormalized for s positive, zero otherwise | ⏳ |
+| `ISM.Hydrogen.Model` | free and Coulomb operators with Fourier domain and Schwartz core | ch. 16 | existence from the Kato construction | ⏳ |
+| `ISM.Hydrogen.Model.W` | positive Coulomb multiplier for positive coupling | ch. 16 | free minus full Hamiltonian | ⏳ |
+| `ISM.Hydrogen.Model.shift` | H minus real energy on the original domain | ch. 16 | unbounded operator | ⏳ |
+| `ISM.Hydrogen.Shell` | angular labels at level n | Teschl §10.3 | orientation index shifted by ℓ | ⏳ |
+| `ISM.Hydrogen.Radial.coeff` | generalized Laguerre coefficients | McCoy–Caprio §II | constant term one | ⏳ |
+| `ISM.Hydrogen.Radial.series` | degree k radial polynomial over the rationals | ch. 16 | argument 2ar | ⏳ |
+| `ISM.Hydrogen.Model.Sturmians` | fixed-scale test family with dual, action and totality | ch. 16 | construction remains open in Lean | ⏳ |
+| `ISM.Hydrogen.Model.Sturmians.coefficients` | dual coordinates in a resonant shell | ch. 16 | restricted to eigenvectors | ⏳ |
+| `ISM.Hydrogen.model_nonempty` | the model hypotheses are realized | Kato, ch. 16 | no Sturmian hypothesis | ⏳ |
+| `ISM.Hydrogen.Model.virial` | twice eigenenergy times norm squared equals mean potential | Teschl Thm. 10.3 | finite dilations and core | ⏳ |
+| `ISM.Hydrogen.Model.eigenvalue_neg` | all eigenvalues strictly negative | Teschl Thm. 10.3 | attractive coupling | ⏳ |
+| `ISM.Hydrogen.Model.continuous_spectrum` | H−E injective with dense proper range for every E ≥ 0 | ch. 16 | includes zero, no claim of absolute continuity | ⏳ |
+| `ISM.Hydrogen.Model.bohr` | all Bohr levels have nontrivial kernel | ch. 16 | one explicit eigenvector per level | ⏳ |
+| `ISM.Hydrogen.Model.negative_spectrum` | negative spectral points are eigenvalues | ch. 16 | closed graph embedding and Coulomb decay | ⏳ |
+| `ISM.Hydrogen.Model.finite_multiplicity` | negative eigenspaces finite dimensional | ch. 16 | unconditional on test families | ⏳ |
+| `ISM.Hydrogen.Model.finite_below` | finitely many spectral points below each negative cutoff | ch. 16 | accumulation only possible at zero | ⏳ |
+| `ISM.Hydrogen.card_shell` | the angular label count is n² | ch. 16 | excludes spin | ⏳ |
+| `ISM.Hydrogen.Radial.equation` | generalized Laguerre differential equation | ch. 16 | polynomial identity | ⏳ |
+| `ISM.Hydrogen.Model.Sturmians.coefficients_bijective` | resonant coefficients parametrize the full eigenspace | ch. 16 | conditional on a test family | ⏳ |
+| `ISM.Hydrogen.Model.classification` | exact real spectrum and n² multiplicity | ch. 16 | conditional on existence of Sturmians at each positive scale | ⏳ |
 | `ISM.Hydrogen.gsε` | the smoothed ground state `e^{-κ√(‖x‖² + ε²)}` | proof device | | ⏳ |
 | `ISM.Hydrogen.gsG` | the radial factor `-κ gε / s` of `∇gε = gsG · x` | proof device | | ⏳ |
 | `ISM.Hydrogen.dgs` | the line derivative `∂ᵥ gε` | proof device | | ⏳ |

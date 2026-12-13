@@ -79,6 +79,9 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Examples/Grover` | reflection on a finite search space, rotation, query bound and recorded input |
 | `Examples/Period` | recursive Fourier sum, exact period peaks and the conditional gcd step |
 | `Examples/Simulation` | first-order product formula with a total-variation guarantee |
+| `Examples/HydrogenVirial` | finite dilations exclude nonnegative eigenvalues, including zero. Every nonnegative shift has dense proper range |
+| `Examples/HydrogenNegative` | every negative spectral point is an eigenvalue of finite multiplicity, with only finitely many below each negative cutoff |
+| `Examples/HydrogenSturmians` | radial Laguerre equation, angular count, and exact spectrum conditional on the fixed-scale test families |
 | `Examples/HydrogenResidual` | quantitative exclusion below the hydrogen ground energy |
 | `Quantum/CircuitReadout` | selected wires, reversible gates, zero-initialized ancillas and the interference correction to a partial readout |
 | `Quantum/Bell` | the CHSH inequality for local hidden-variable models; Tsirelson's bound `2√2`, also for transition probabilities and for local apparatuses' pointers |

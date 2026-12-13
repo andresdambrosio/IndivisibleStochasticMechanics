@@ -80,6 +80,11 @@
   Self-Adjointness* (Academic Press, 1975). The Kato–Rellich theorem (Thm. X.12); the free
   Hamiltonian as a Fourier multiplier (§IX.7); Kato's theorem for `L² + L^∞` potentials and
   the hydrogen atom (Thm. X.15).
+- G. Teschl, [*Mathematical Methods in Quantum Mechanics*](https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe.pdf#page=235),
+  chapter 10. Virial theorem (10.3), discreteness and spherical harmonics.
+- A. E. McCoy and M. A. Caprio, *Algebraic evaluation of matrix elements in the
+  Laguerre function basis*, [arXiv:1605.04994](https://arxiv.org/abs/1605.04994).
+  Coulomb Sturmians and their radial weight in chapter 16.
 - D. J. Griffiths and D. F. Schroeter, *Introduction to Quantum Mechanics*, 3rd edition
   (Cambridge University Press, 2018). The hydrogen atom (§4.2).
 - T. Kato, *Fundamental properties of Hamiltonian operators of Schrödinger type*, Trans.

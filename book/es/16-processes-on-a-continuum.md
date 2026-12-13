@@ -1,4 +1,4 @@
-# 16. Procesos sobre un continuo: el oscilador y el átomo de hidrógeno
+# 16. Procesos sobre un continuo, el oscilador y el espectro del hidrógeno
 
 > Código: `IndivisibleStochasticMechanics/Stochastic/Kernel.lean`,
 > `IndivisibleStochasticMechanics/Quantum/BornKernel.lean`,
@@ -9,7 +9,11 @@
 > `IndivisibleStochasticMechanics/Examples/Hydrogen.lean`,
 > `IndivisibleStochasticMechanics/Examples/HydrogenGroundState.lean`,
 > `IndivisibleStochasticMechanics/Examples/HydrogenSpectrum.lean`,
-> `IndivisibleStochasticMechanics/Examples/HydrogenContinuum.lean`, y en
+> `IndivisibleStochasticMechanics/Examples/HydrogenContinuum.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenResidual.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenVirial.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenNegative.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenSturmians.lean`, y en
 > `ForMathlib/Analysis/`: `PointSpectrum`, `HermiteBasis`, `KatoRellich`,
 > `MultiplicationOperator`, `FreeHamiltonian`, `FourierIntegrable` y `SchrodingerOperator`
 
@@ -430,11 +434,174 @@ El error no puede tender a cero. `ISM.Hydrogen.exists_hydrogen_residual_bound`
 formaliza esta estimación. Entre el estado fundamental y cero la cota deja
 de excluir energías. Ahí hace falta otro argumento.
 
-## Lo que todavía falta
+## 5. ¿Hay otras energías?
 
-- **El resto del espectro del hidrógeno**: que los niveles de Bohr sean *todos* los
-  autovalores, con degeneración $n^2$, y que el espectro no tenga nada más (ningún
-  autovalor en $[0,\infty)$, ningún otro espectro debajo de $0$).
+Trabajamos con $\kappa>0$, sin espín, en las unidades de este capítulo.
+Hasta acá exhibimos un estado por nivel y estados de error arbitrariamente
+chico para cualquier energía no negativa. Eso deja dos preguntas. ¿Podría
+haber otra línea **entre** dos niveles de Bohr? ¿Cuántos estados independientes
+dan la **misma** energía?
+
+El resultado para el hamiltoniano de Coulomb es
+
+$$\boxed{\sigma(H)=
+\left\{-\frac{\kappa^2}{2n^2}:n=1,2,\ldots\right\}\cup[0,\infty)}.$$
+
+Cada nivel negativo tiene multiplicidad espacial $n^2$. Cero pertenece al
+espectro continuo. Como $H$ es autoadjunto, su espectro es real. Para una
+energía real, la biyectividad de $H-E$ implica que su inversa es acotada
+por el teorema del gráfico cerrado. Esta sección da la demostración analítica. **Lean verifica
+la clasificación del continuo y el carácter discreto de la parte negativa.
+La identificación exacta de los niveles y sus multiplicidades todavía depende
+en Lean de la construcción de una familia de funciones de prueba.**
+
+### El umbral de ionización
+
+Tomá $H\psi=E\psi$ con $\psi$ normalizable y no nula. Escribí $H=T-W$,
+donde $T=-\Delta/2$ y $W=\kappa/r$ es positivo. Siguiendo el argumento de
+dilataciones del [teorema del virial de Teschl, teorema 10.3](https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe.pdf#page=235),
+compará $\psi$ con $D_s\psi(x)=\psi(sx)$, para $s>1$. La energía cinética
+escala con $s^2$ y el término de Coulomb con $s$. Pasá las derivadas a una
+función de prueba y usá la autoadjunción. Al evaluar contra $\psi$ queda
+
+$$E\langle D_s\psi,\psi\rangle =
+s^2E\langle D_s\psi,\psi\rangle+
+(s^2-s)\langle D_s W\psi,\psi\rangle.$$
+
+Dividí por $s-1$ antes de hacer $s\downarrow1$. La dilatación converge
+fuertemente a la identidad en $L^2$. Basta probarlo para funciones de Schwartz
+y usar $\|D_s\|=s^{-3/2}\le1$. Obtenemos
+
+$$2E\|\psi\|^2=-\int_{\mathbb R^3}\frac{\kappa}{r}|\psi(x)|^2\,d^3x<0.$$
+
+Esto excluye también $E=0$. Para $E\ge0$, $H-E$ es inyectivo y su imagen
+es densa porque el complemento ortogonal es el núcleo del adjunto. Si fuera
+sobreyectivo, la inversa sería simétrica en todo el espacio y por lo tanto
+acotada. Los vectores unitarios con residuo arbitrariamente pequeño que
+construimos antes lo impiden. Es exactamente el criterio de espectro continuo
+en términos del operador. La prueba no determina el tipo de medida espectral.
+
+### Por qué debajo de cero solo hay niveles aislados
+
+Imaginá estados normalizados $\psi_j$ con $(H-E)\psi_j\to0$ y $E<0$.
+Si $E$ no es autovalor, la imagen de $H-E$ es densa. Entonces
+$\langle (H-E)u,\psi_j\rangle\to0$ para todo $u$ del dominio. Por densidad,
+$\psi_j$ converge débilmente a cero. Mostremos por qué eso es imposible.
+
+1. Los pares $(\psi_j,H\psi_j)$ están acotados y convergen débilmente a
+   cero en el gráfico del operador. En efecto, $H\psi_j=E\psi_j+o(1)$.
+2. La condición de Fourier del dominio implica que cada estado tiene un
+   representante continuo y acotado. La aplicación desde el gráfico a esos
+   representantes es continua por el teorema del gráfico cerrado. Un límite
+   uniforme tiene que coincidir casi en todas partes con el límite en $L^2$.
+   Así, evaluar en un punto es un funcional continuo del gráfico. Los
+   representantes convergen puntualmente a cero con una cota uniforme.
+3. En cada bola, $\kappa/r$ es integrable. Por convergencia dominada, la
+   contribución de esa bola a $\langle W\rangle$ tiende a cero. Fuera de
+   la bola de radio $\kappa/\delta$, la contribución es a lo sumo $\delta$.
+   Como $\delta>0$ es arbitrario y $T\ge0$, la energía media no puede
+   converger a un número negativo.
+
+Por lo tanto, en ausencia de autovectores hay una cota
+$\|(H-E)u\|\ge c\|u\|$ con $c>0$. La imagen es cerrada porque $H$ es
+cerrado, y ya era densa. Así, $E$ queda fuera del espectro.
+
+El mismo argumento descarta una sucesión ortonormal de autovectores con
+energías que converjan a un número negativo, ya que toda sucesión ortonormal
+converge débilmente a cero. Eso prueba multiplicidad finita. Además, en
+$[-\kappa^2/2,b]$ con $b<0$ solo caben finitos niveles. Una sucesión de
+niveles distintos tendría una subsucesión convergente y sus autovectores
+normalizados serían ortogonales. Para comparar con el tratamiento clásico,
+ver [Teschl, capítulo 10](https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe.pdf#page=235).
+
+### Fijar la energía y variar el acoplamiento
+
+Queda la parte más delicada. Fijá **cualquier** $E=-a^2/2$ con $a>0$,
+antes de elegir $n$. Usamos las funciones sturmianas de Coulomb
+([McCoy y Caprio, sección II](https://arxiv.org/abs/1605.04994)) y los
+[armónicos esféricos de Teschl, secciones 10.3 y 10.4](https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe.pdf#page=241).
+Para $0\le\ell<n$ y $-\ell\le m\le\ell$ tomá
+
+$$b_{n\ell m}=C_{n\ell}\,r^\ell e^{-ar}
+p_{n-\ell-1}^{(2\ell+1)}(2ar)\,Y_{\ell m}(\omega),
+\qquad d_{n\ell m}=b_{n\ell m}/r.$$
+
+Acá $Y_{\ell m}$ son ortonormales en la esfera. Elegí $C_{n\ell}>0$
+para que $\int |b_{n\ell m}|^2/r=1$. Para un mismo $n$, los distintos
+pares $(\ell,m)$ ya son ortogonales por la parte angular.
+
+El polinomio de Laguerre $p_k^{(\alpha)}(t)=\sum_j c_jt^j$ se normaliza
+con $c_0=1$. Al igualar coeficientes obtenés
+
+$$c_{j+1}=\frac{(j-k)c_j}{(j+1)(j+1+\alpha)},\qquad
+t p''+(\alpha+1-t)p'+kp=0.$$
+
+La serie termina en grado exactamente $k$. Lean verifica tanto el grado
+como la ecuación. Para ver qué hace el laplaciano, escribí $R=r^\ell e^{-ar}p(2ar)$
+y usá $\Delta(RY)=(R''+2R'/r-\ell(\ell+1)R/r^2)Y$. Al poner $t=2ar$,
+el término radial de $(T+a^2/2)RY$ se reduce a
+
+$$a r^{\ell-1}e^{-ar}
+\left[(\ell+1)p-tp''-(2\ell+2-t)p'\right].$$
+
+El corchete vale $(\ell+1+k)p=np$. La identidad se extiende a través del
+origen. En una esfera de radio $\epsilon$, $b$ y su derivada radial están
+acotados y el área es $4\pi\epsilon^2$, así que los términos de borde de
+Green desaparecen. Tanto $b$ como $d$ están en $L^2$, incluso para $\ell=0$.
+La identidad débil, el core de Schwartz y la autoadjunción dan $b\in D(H)$ y
+
+$$\boxed{(H+a^2/2)b_{n\ell m}=(an-\kappa)d_{n\ell m}}.$$
+
+### Por qué estas funciones detectan cualquier estado
+
+Si $f\in L^2$ es ortogonal a todos los $d$, fijá $\ell,m$ y llamá $F(r)$
+a su coeficiente angular. Por Cauchy–Schwarz, $F\in L^2(r^2\,dr)$. Al
+variar $n$ recorremos polinomios de todos los grados con coeficiente
+principal no nulo. Por triangularidad, para cada entero $j\ge0$,
+
+$$\int_0^\infty F(r)\,r^{\ell+1+j} e^{-ar}\,dr=0.$$
+
+La función $G(z)=\int_0^\infty F(r)\,r^{\ell+1}e^{-ar}e^{zr}\,dr$
+es holomorfa para $\operatorname{Re}z<a$. Sobre cada compacto de ese
+semiplano queda un factor de decaimiento exponencial aun después de
+multiplicar por cualquier potencia de $r$, y Cauchy–Schwarz permite
+derivar bajo la integral. Todas las derivadas en cero se anulan. Por el
+teorema de identidad, $G$ se anula en el semiplano. En el eje imaginario
+es una transformada de Fourier de una función integrable, extendida por
+cero a la semirrecta negativa. La unicidad de Fourier da $F=0$ casi en
+todas partes. Por completitud de los armónicos esféricos, $f=0$.
+
+### El espectro y el conteo
+
+Ahora probá la identidad encuadrada contra una autofunción de energía
+$-a^2/2$. Por autoadjunción, $(an-\kappa)\langle d_{n\ell m},\psi\rangle=0$.
+Si ningún $n$ cumple $an=\kappa$, todos los coeficientes se anulan y por
+el argumento anterior $\psi=0$. Así quedan excluidos los niveles extra.
+
+Cuando $an=\kappa$, cada $b_{n\ell m}$ de ese nivel es una autofunción.
+Restale a $\psi$ la suma de esos $b$ con coeficientes
+$\langle d_{n\ell m},\psi\rangle$. El residuo sigue en el mismo autoespacio.
+Los coeficientes de ese nivel se anulan por normalización y ortogonalidad,
+y los de los demás niveles por la identidad anterior. Luego el residuo es
+cero. La base del autoespacio tiene exactamente
+
+$$\sum_{\ell=0}^{n-1}(2\ell+1)=n^2$$
+
+elementos. Para $n=2$ hay un estado $2s$ y tres $2p$. Con $a=\kappa/2$, el factor
+radial del primero es proporcional a $(1-ar)e^{-ar}$, con un nodo en
+$r=2/\kappa$. Los tres estados $2p$ comparten el factor $re^{-ar}$ y
+difieren en la parte angular. El estado
+$e^{-\kappa r/2}(x+iy)$ construido antes es solo uno de esos cuatro.
+
+### Alcance de Lean
+
+`Model.continuous_spectrum`, `negative_spectrum`, `finite_multiplicity`
+y `finite_below` valen para el mismo operador construido en `model_nonempty`.
+`Radial.equation` y `card_shell` verifican el cálculo polinómico y angular.
+`Model.classification` verifica la deducción final **suponiendo** que existen
+las familias `Model.Sturmians` para todo $a>0$. Falta formalizar su
+construcción, incluida la identidad en el dominio, la normalización y la
+completitud que acabamos de demostrar en papel.
 
 ## En Lean
 
@@ -486,3 +653,7 @@ $H$.
    $He^{-\kappa r} = -\tfrac{\kappa^2}{2}e^{-\kappa r}$.
 8. (Papel) Mostrá que $\int_{r<1} r^{-2}\,d^3x$ es finita pero $\int_{r<1} r^{-4}\,d^3x$ no.
    ¿Qué dice esto sobre un potencial $1/r^2$?
+9. Obtené $p_2^{(1)}$ con la recurrencia. ¿Cuántos nodos radiales fuera
+   del origen tiene el estado $3s$?
+10. Si un detector registra la energía $-\kappa^2/18$, ¿cuántos estados
+    espaciales independientes son compatibles con el resultado? ¿Cuántos tienen $\ell=1$?

@@ -1,4 +1,4 @@
-# 16. Processes on a continuum: the oscillator and the hydrogen atom
+# 16. Continuous configurations, the oscillator and the hydrogen spectrum
 
 > Code: `IndivisibleStochasticMechanics/Stochastic/Kernel.lean`,
 > `IndivisibleStochasticMechanics/Quantum/BornKernel.lean`,
@@ -9,7 +9,11 @@
 > `IndivisibleStochasticMechanics/Examples/Hydrogen.lean`,
 > `IndivisibleStochasticMechanics/Examples/HydrogenGroundState.lean`,
 > `IndivisibleStochasticMechanics/Examples/HydrogenSpectrum.lean`,
-> `IndivisibleStochasticMechanics/Examples/HydrogenContinuum.lean`, and in
+> `IndivisibleStochasticMechanics/Examples/HydrogenContinuum.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenResidual.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenVirial.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenNegative.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenSturmians.lean`, and in
 > `ForMathlib/Analysis/`: `PointSpectrum`, `HermiteBasis`, `KatoRellich`,
 > `MultiplicationOperator`, `FreeHamiltonian`, `FourierIntegrable` and `SchrodingerOperator`
 
@@ -414,11 +418,172 @@ The error cannot tend to zero. `ISM.Hydrogen.exists_hydrogen_residual_bound`
 formalizes this estimate. Between the ground energy and zero the bound stops
 excluding energies. That region requires another argument.
 
-## What is still missing
+## 5. Are there other energies?
 
-- **The rest of the hydrogen spectrum**: that the Bohr levels are *all* the eigenvalues,
-  with degeneracy $n^2$, and that the spectrum has nothing else (no eigenvalues in
-  $[0,\infty)$, no other spectrum below $0$).
+Assume $\kappa>0$ and ignore spin, in the units of this chapter. We have
+constructed one state per level and arbitrarily accurate approximate states
+at every nonnegative energy. Could another line lie **between** two Bohr
+levels? How many independent states give the **same** energy?
+
+The answer for the Coulomb Hamiltonian is
+
+$$\boxed{\sigma(H)=
+\left\{-\frac{\kappa^2}{2n^2}:n=1,2,\ldots\right\}\cup[0,\infty)}.$$
+
+Each negative level has spatial multiplicity $n^2$. Zero belongs to the
+continuous spectrum. Self-adjointness makes the spectrum real. For real
+energies a bijective $H-E$ has bounded inverse by the closed graph theorem.
+This section gives the analytic proof. **Lean verifies
+the continuous spectrum on the nonnegative half-line and discreteness below
+zero. The exact identification of all levels and multiplicities in Lean
+still depends on constructing a family of test functions.**
+
+### The ionization threshold
+
+Let $H\psi=E\psi$ for a nonzero normalizable state. Write $H=T-W$, with
+$T=-\Delta/2$ and positive $W=\kappa/r$. Following the dilation argument
+in [Teschl's virial theorem, Theorem 10.3](https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe.pdf#page=235),
+compare $\psi$ with $D_s\psi(x)=\psi(sx)$ for $s>1$. Kinetic energy scales
+with $s^2$ and the Coulomb term with $s$. Move the derivatives onto a test
+function and use self-adjointness. Pairing with $\psi$ gives
+
+$$E\langle D_s\psi,\psi\rangle =
+s^2E\langle D_s\psi,\psi\rangle+
+(s^2-s)\langle D_s W\psi,\psi\rangle.$$
+
+Divide by $s-1$ before taking $s\downarrow1$. Dilations converge strongly
+to the identity on $L^2$. It suffices to prove this on Schwartz functions
+and use $\|D_s\|=s^{-3/2}\le1$. We get
+
+$$2E\|\psi\|^2=-\int_{\mathbb R^3}\frac{\kappa}{r}|\psi(x)|^2\,d^3x<0.$$
+
+This excludes $E=0$ too. For $E\ge0$, $H-E$ is injective with dense range
+because the orthogonal complement of the range is the kernel of the adjoint.
+If it were onto, its inverse would be symmetric on the entire space, hence
+bounded. Our unit vectors with arbitrarily small residual rule that out.
+This is the operator criterion for continuous spectrum. The proof does not
+classify the spectral measure.
+
+### Why only isolated levels occur below zero
+
+Imagine normalized states $\psi_j$ with $(H-E)\psi_j\to0$ and $E<0$.
+If $E$ is not an eigenvalue, $H-E$ has dense range. Then
+$\langle (H-E)u,\psi_j\rangle\to0$ for every $u$ in the domain. By density,
+$\psi_j$ converges weakly to zero. Here is why this is impossible.
+
+1. The pairs $(\psi_j,H\psi_j)$ are bounded and converge weakly to zero in
+   the graph of the operator, since $H\psi_j=E\psi_j+o(1)$.
+2. The Fourier condition on the domain gives each state a bounded continuous
+   representative. The map from the graph to these representatives is
+   continuous by the closed graph theorem. A uniform limit must agree almost
+   everywhere with the $L^2$ limit. Thus point evaluation is a continuous
+   functional on the graph. The representatives converge pointwise to zero
+   with a uniform bound.
+3. On any ball, $\kappa/r$ is integrable. By dominated convergence the
+   contribution of that ball to $\langle W\rangle$ tends to zero. Outside
+   the ball of radius $\kappa/\delta$, the contribution is at most $\delta$.
+   Since $\delta>0$ is arbitrary and $T\ge0$, mean energy cannot converge
+   to a negative number.
+
+Thus in the absence of eigenvectors we have $\|(H-E)u\|\ge c\|u\|$ for some
+$c>0$. The range is closed because $H$ is closed, and it was already dense.
+This puts $E$ outside the spectrum.
+
+The same argument excludes an orthonormal sequence of eigenvectors whose
+energies converge to a negative number, since every orthonormal sequence
+converges weakly to zero. This proves finite multiplicity. Furthermore,
+$[-\kappa^2/2,b]$ with $b<0$ can contain only finitely many levels.
+A sequence of distinct levels would have a convergent subsequence with
+orthogonal normalized eigenvectors. For the classical treatment see
+[Teschl, chapter 10](https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe.pdf#page=235).
+
+### Fix the energy and vary the coupling
+
+Here is the delicate step. Fix **any** $E=-a^2/2$ with $a>0$ before choosing
+$n$. Use Coulomb Sturmians ([McCoy and Caprio, section II](https://arxiv.org/abs/1605.04994))
+and the [spherical harmonics of Teschl, sections 10.3 and 10.4](https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe.pdf#page=241).
+For $0\le\ell<n$ and $-\ell\le m\le\ell$ take
+
+$$b_{n\ell m}=C_{n\ell}\,r^\ell e^{-ar}
+p_{n-\ell-1}^{(2\ell+1)}(2ar)\,Y_{\ell m}(\omega),
+\qquad d_{n\ell m}=b_{n\ell m}/r.$$
+
+Here $Y_{\ell m}$ are orthonormal on the sphere. Choose $C_{n\ell}>0$
+so that $\int |b_{n\ell m}|^2/r=1$. Within a given $n$, distinct pairs
+$(\ell,m)$ are already orthogonal by their angular parts.
+
+Normalize the Laguerre polynomial $p_k^{(\alpha)}(t)=\sum_j c_jt^j$ by
+$c_0=1$. Equating coefficients gives
+
+$$c_{j+1}=\frac{(j-k)c_j}{(j+1)(j+1+\alpha)},\qquad
+t p''+(\alpha+1-t)p'+kp=0.$$
+
+The series terminates at degree exactly $k$. Lean verifies both the degree
+and the equation. To evaluate the Laplacian write $R=r^\ell e^{-ar}p(2ar)$
+and use $\Delta(RY)=(R''+2R'/r-\ell(\ell+1)R/r^2)Y$. With $t=2ar$,
+the radial part of $(T+a^2/2)RY$ reduces to
+
+$$a r^{\ell-1}e^{-ar}
+\left[(\ell+1)p-tp''-(2\ell+2-t)p'\right].$$
+
+The bracket equals $(\ell+1+k)p=np$. The identity extends across the
+origin. On a sphere of radius $\epsilon$, $b$ and its radial derivative
+are bounded and the area is $4\pi\epsilon^2$, so Green's boundary terms
+vanish. Both $b$ and $d$ lie in $L^2$, even for $\ell=0$. The weak
+identity, the Schwartz core and self-adjointness give $b\in D(H)$ and
+
+$$\boxed{(H+a^2/2)b_{n\ell m}=(an-\kappa)d_{n\ell m}}.$$
+
+### Why these tests detect every state
+
+If $f\in L^2$ is orthogonal to every $d$, fix $\ell,m$ and let $F(r)$
+be its angular coefficient. By Cauchy–Schwarz, $F\in L^2(r^2\,dr)$. Varying
+$n$ gives polynomials of every degree with nonzero leading coefficient.
+By triangularity, for every integer $j\ge0$,
+
+$$\int_0^\infty F(r)\,r^{\ell+1+j} e^{-ar}\,dr=0.$$
+
+The function $G(z)=\int_0^\infty F(r)\,r^{\ell+1}e^{-ar}e^{zr}\,dr$
+is holomorphic for $\operatorname{Re}z<a$. On each compact subset of that
+half-plane, exponential decay persists after multiplication by any power
+of $r$, and Cauchy–Schwarz allows differentiation under the integral.
+All derivatives at zero vanish. The identity theorem gives $G=0$ on the
+half-plane. On the imaginary axis this is the Fourier transform of an
+integrable function extended by zero to the negative half-line. Fourier
+uniqueness gives $F=0$ almost everywhere. Completeness of the spherical
+harmonics gives $f=0$.
+
+### Spectrum and counting
+
+Pair the boxed identity with an eigenfunction of energy $-a^2/2$.
+By self-adjointness, $(an-\kappa)\langle d_{n\ell m},\psi\rangle=0$.
+If no $n$ satisfies $an=\kappa$, all coefficients vanish, forcing $\psi=0$.
+This rules out extra levels.
+
+When $an=\kappa$, every $b_{n\ell m}$ of that level is an eigenfunction.
+Subtract from $\psi$ the sum of these $b$ with coefficients
+$\langle d_{n\ell m},\psi\rangle$. The remainder stays in the same eigenspace.
+All coefficients of that level vanish by normalization and orthogonality,
+and those of other levels vanish by the preceding identity. Thus the
+remainder is zero. The eigenspace basis has exactly
+
+$$\sum_{\ell=0}^{n-1}(2\ell+1)=n^2$$
+
+elements. For $n=2$ there is one $2s$ state and three $2p$ states. With $a=\kappa/2$, the
+first has radial factor proportional to $(1-ar)e^{-ar}$, with a node at
+$r=2/\kappa$. All three $2p$ states share the radial factor $re^{-ar}$
+and differ in their angular part. The state
+$e^{-\kappa r/2}(x+iy)$ constructed earlier is just one of those four.
+
+### Scope of the Lean proof
+
+`Model.continuous_spectrum`, `negative_spectrum`, `finite_multiplicity`
+and `finite_below` hold for the same operator constructed in `model_nonempty`.
+`Radial.equation` and `card_shell` verify the polynomial and angular calculations.
+`Model.classification` verifies the final deduction **assuming** that the
+families `Model.Sturmians` exist at every $a>0$. Their construction, including
+the domain identity, normalization and completeness established on paper
+above, remains to be formalized.
 
 ## In Lean
 
@@ -468,3 +633,7 @@ Fourier condition, and $H_0 = -\tfrac12\Delta$ on Schwartz functions; and so on 
    $\Delta f = f'' + \tfrac{2}{r}f'$, and check $He^{-\kappa r} = -\tfrac{\kappa^2}{2}e^{-\kappa r}$.
 8. (Paper) Show that $\int_{r<1} r^{-2}\,d^3x$ is finite but $\int_{r<1} r^{-4}\,d^3x$ is not.
    What does this say about a potential $1/r^2$?
+9. Obtain $p_2^{(1)}$ from the recurrence. How many radial nodes away
+   from the origin does the $3s$ state have?
+10. A detector records energy $-\kappa^2/18$. How many independent spatial
+    states are compatible with this outcome? How many have $\ell=1$?

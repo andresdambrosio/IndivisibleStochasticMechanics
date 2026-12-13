@@ -81,6 +81,11 @@
   Self-Adjointness* (Academic Press, 1975). El teorema de Kato–Rellich (Teo. X.12); el
   hamiltoniano libre como multiplicador de Fourier (§IX.7); el teorema de Kato para potenciales
   en `L² + L^∞` y el átomo de hidrógeno (Teo. X.15).
+- G. Teschl, [*Mathematical Methods in Quantum Mechanics*](https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe.pdf#page=235),
+  capítulo 10. Teorema del virial (10.3), discreción y armónicos esféricos.
+- A. E. McCoy y M. A. Caprio, *Algebraic evaluation of matrix elements in the
+  Laguerre function basis*, [arXiv:1605.04994](https://arxiv.org/abs/1605.04994).
+  Funciones sturmianas de Coulomb y su peso radial en el capítulo 16.
 - D. J. Griffiths y D. F. Schroeter, *Introduction to Quantum Mechanics*, 3.ª edición
   (Cambridge University Press, 2018). El átomo de hidrógeno (§4.2).
 - T. Kato, *Fundamental properties of Hamiltonian operators of Schrödinger type*, Trans.

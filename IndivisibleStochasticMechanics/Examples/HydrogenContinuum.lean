@@ -257,25 +257,17 @@ theorem pmul_dil_ne_zero {L : ℝ} (hL : 0 < L) (k : ℝ) {x : ℝ³}
     one_le_div hL] at h
   exact h
 
-open scoped InnerProductSpace LinearPMap in
-/-- **The continuous spectrum of hydrogen.** Every `E ≥ 0` is an approximate eigenvalue of
-`H = -½ Δ - κ/r`: there are unit vectors `ψ` in the domain with `‖Hψ - Eψ‖` as small as we
-like. So `[0, ∞)` lies in the spectrum. The states are plane waves `e^{i k x₀}`, `k = √(2E)`,
-under a bump spread to radius `L` and pushed out to distance `L` from the nucleus:
-`‖Hψ - Eψ‖ = O(1/L)`. -/
-theorem exists_hydrogen_continuum (κ : ℝ) :
-    ∃ H₀ H : Lp ℂ 2 (volume : Measure ℝ³) →ₗ.[ℂ] Lp ℂ 2 (volume : Measure ℝ³),
-      IsSelfAdjoint H₀ ∧
-      (∀ φ : 𝓢(ℝ³, ℂ), ∃ h : φ.toLp 2 (volume : Measure ℝ³) ∈ H₀.domain,
-        H₀ ⟨φ.toLp 2 (volume : Measure ℝ³), h⟩ =
-          (-(1 / 2 : ℂ) • Δ φ).toLp 2 (volume : Measure ℝ³)) ∧
-      IsSelfAdjoint H ∧ (∀ ψ, ψ ∈ H.domain ↔ ψ ∈ H₀.domain) ∧
-      (∀ ψ (h : ψ ∈ H.domain) (h0 : ψ ∈ H₀.domain),
-        H ⟨ψ, h⟩ =ᵐ[volume] fun x => H₀ ⟨ψ, h0⟩ x - ((κ / ‖x‖ : ℝ) : ℂ) * ψ x) ∧
-      ∀ E : ℝ, 0 ≤ E → ∀ ε > 0, ∃ ψ, ∃ h : ψ ∈ H.domain,
-        ‖ψ‖ = 1 ∧ ‖H ⟨ψ, h⟩ - (E : ℂ) • ψ‖ < ε := by
-  obtain ⟨H₀, H, h0, hd0, hs0, hH, hdH, hact, -⟩ := exists_hydrogen κ
-  refine ⟨H₀, H, h0, hs0, hH, hdH, hact, fun E hE ε hε => ?_⟩
+/-- Weyl vectors for any realization with the stated action on Schwartz tests. -/
+theorem approximate_energy (κ : ℝ)
+    (H₀ H : Lp ℂ 2 (volume : Measure ℝ³) →ₗ.[ℂ] Lp ℂ 2 (volume : Measure ℝ³))
+    (hs0 : ∀ φ : 𝓢(ℝ³, ℂ), ∃ h : φ.toLp 2 (volume : Measure ℝ³) ∈ H₀.domain,
+      H₀ ⟨φ.toLp 2 (volume : Measure ℝ³), h⟩ =
+        (-(1 / 2 : ℂ) • Δ φ).toLp 2 (volume : Measure ℝ³))
+    (hdH : ∀ ψ, ψ ∈ H.domain ↔ ψ ∈ H₀.domain)
+    (hact : ∀ ψ (h : ψ ∈ H.domain) (h0 : ψ ∈ H₀.domain),
+      H ⟨ψ, h⟩ =ᵐ[volume] fun x => H₀ ⟨ψ, h0⟩ x - ((κ / ‖x‖ : ℝ) : ℂ) * ψ x)
+    (E : ℝ) (hE : 0 ≤ E) (ε : ℝ) (hε : 0 < ε) :
+    ∃ ψ, ∃ h : ψ ∈ H.domain, ‖ψ‖ = 1 ∧ ‖H ⟨ψ, h⟩ - (E : ℂ) • ψ‖ < ε := by
   set k := Real.sqrt (2 * E)
   have hk : 0 ≤ k := Real.sqrt_nonneg _
   have hEk : E = k ^ 2 / 2 := by rw [Real.sq_sqrt (by positivity)]; ring
@@ -369,5 +361,25 @@ theorem exists_hydrogen_continuum (κ : ℝ) :
         gcongr; exact hest.trans (add_le_add_left hfree _)
     _ = C / L := by simp only [C]; field_simp
     _ < ε := hCL
+
+open scoped InnerProductSpace LinearPMap in
+/-- **The continuous spectrum of hydrogen.** Every `E ≥ 0` is an approximate eigenvalue of
+`H = -½ Δ - κ/r`: there are unit vectors `ψ` in the domain with `‖Hψ - Eψ‖` as small as we
+like. So `[0, ∞)` lies in the spectrum. The states are plane waves `e^{i k x₀}`, `k = √(2E)`,
+under a bump spread to radius `L` and pushed out to distance `L` from the nucleus:
+`‖Hψ - Eψ‖ = O(1/L)`. -/
+theorem exists_hydrogen_continuum (κ : ℝ) :
+    ∃ H₀ H : Lp ℂ 2 (volume : Measure ℝ³) →ₗ.[ℂ] Lp ℂ 2 (volume : Measure ℝ³),
+      IsSelfAdjoint H₀ ∧
+      (∀ φ : 𝓢(ℝ³, ℂ), ∃ h : φ.toLp 2 (volume : Measure ℝ³) ∈ H₀.domain,
+        H₀ ⟨φ.toLp 2 (volume : Measure ℝ³), h⟩ =
+          (-(1 / 2 : ℂ) • Δ φ).toLp 2 (volume : Measure ℝ³)) ∧
+      IsSelfAdjoint H ∧ (∀ ψ, ψ ∈ H.domain ↔ ψ ∈ H₀.domain) ∧
+      (∀ ψ (h : ψ ∈ H.domain) (h0 : ψ ∈ H₀.domain),
+        H ⟨ψ, h⟩ =ᵐ[volume] fun x => H₀ ⟨ψ, h0⟩ x - ((κ / ‖x‖ : ℝ) : ℂ) * ψ x) ∧
+      ∀ E : ℝ, 0 ≤ E → ∀ ε > 0, ∃ ψ, ∃ h : ψ ∈ H.domain,
+        ‖ψ‖ = 1 ∧ ‖H ⟨ψ, h⟩ - (E : ℂ) • ψ‖ < ε := by
+  obtain ⟨H₀, H, h0, -, hs0, hH, hdH, hact, -⟩ := exists_hydrogen κ
+  exact ⟨H₀, H, h0, hs0, hH, hdH, hact, approximate_energy κ H₀ H hs0 hdH hact⟩
 
 end ISM.Hydrogen
