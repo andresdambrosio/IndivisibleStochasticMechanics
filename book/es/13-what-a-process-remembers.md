@@ -1,4 +1,4 @@
-# 13. Lo que recuerda un proceso indivisible
+# 13. Memoria y predicción en un proceso indivisible
 
 > Código: `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
 > `IndivisibleStochasticMechanics/Quantum/Memory.lean`,
@@ -423,6 +423,21 @@ theorem TiltedQubit.forall_normSq_hamiltonianEvolution_mul_eq_iff (hH : H.IsHerm
 
 Con solo las condiciones 1 y 2, `forall_trace_mul_eq_zero_iff_commute_of_generic` dice que
 `X` es invisible si y solo si `Commute H X ∧ ∀ i, X i i = 0`.
+
+## ¿Alcanza con dos probabilidades?
+
+En dos ensayos con la misma preparación, medí la probabilidad $p$ de leer
+cero ahora y la probabilidad $q$ de leer cero después de un cuarto de vuelta
+de referencia. Si partís de cero, dos giros opuestos de un cuarto de vuelta
+dan el mismo $p=1/2$. El giro de referencia distingue las preparaciones.
+En una rama obtenés $q=0$ y en la otra $q=1$.
+
+La [propuesta de investigación](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/PROPUESTA.md)
+pregunta para qué controles podemos actualizar esas dos probabilidades
+sin reconstruir amplitudes. Seguimos la idea de [Littman, Sutton y Singh](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf)
+de describir un estado mediante predicciones de experimentos. Para estos
+giros recuperamos dos coordenadas de Bloch. Queda abierta en Lean la
+comparación con la memoria de una cadena de Markov finita.
 
 ## Ejercicios
 

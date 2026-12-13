@@ -149,6 +149,12 @@
 
 ## Comparing experiments, memory and interventions
 
+For the proposal on prediction in [chapter 13](13-what-a-process-remembers.md).
+
+- M. L. Littman, R. S. Sutton & S. Singh, [*Predictive Representations of State*](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf).
+- M. M. Wolf & D. Pérez-García, [*Assessing dimensions from evolution*](https://arxiv.org/abs/0901.2542).
+- M. Fanizza, J. Lumbreras & A. Winter, [*Quantum theory in finite dimension cannot explain every general process with finite memory*](https://arxiv.org/abs/2209.11225).
+
 For Stage III.3 start with Mariucci's Definition 2.5 and Buscemi and Datta's
 criterion. The papers on interventions ask what statistics we obtain when
 we can change the system between two readings.

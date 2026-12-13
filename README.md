@@ -28,7 +28,11 @@ source and a human-review status, and CI enforces that the list is complete. See
 
 ## Status
 
-Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
+The next [research milestone](ROADMAP.md#iii0-predicting-from-experiments)
+asks which experimental probabilities suffice to predict later records.
+See the [Spanish research note](PROPUESTA.md) and run
+`python3 scripts/check_predictive_memory.py` for exact finite checks.
+The [roadmap](ROADMAP.md) tracks the open proofs separately.
 
 | Module | Contents |
 |---|---|

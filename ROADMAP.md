@@ -15,15 +15,15 @@ There are two different goals, and we keep them apart:
 Legend: `[x]` done (in Lean, no `sorry`), `[ ]` to do, `[→]` moved to another stage. The book chapter that explains
 each item is in parentheses.
 
-**Research priorities after the December 2026 literature review.** First test
-what can be inferred from the data we already have. Work through the
-[two-Hadamard circuit](#ii4-quantum-computing), the
-[comparison of experiments](#iii3-what-can-a-later-observation-reveal) and the
-[two-interval clock](#iii2-gravity-and-new-predictions), in that order. Each
-tests a different claim about memory. The clock example uses a law for source histories.
-Before proposing a gravitational coupling, work through the
-[Bell and causality tests](#iii4-bell-causality-and-the-limits-of-physical-correlations).
-They specify which correlations a candidate mediator must explain.
+**Next research priority.** Start with [predicting from experiments](#iii0-predicting-from-experiments).
+Can a finite list of observable probabilities, together with a controlled update
+rule, generate the statistics of experiments we have not tabulated? Use the
+memory results of Stage V now. Keep the general reconstruction problem there.
+Test the rule on the qubit, then on the [Fourier circuit](#ii4-quantum-computing).
+Use III.3 to compare interventions and III.1 to account for computation.
+The two-interval clock and the Bell tests remain prerequisites for claims
+about a gravitational mediator. A [discrete model](#iii5-from-a-grid-to-detector-probabilities)
+can be tested independently of any claim that space is discrete.
 The bilingual
 [bibliography](book/en/99-references.md) ([español](book/es/99-references.md))
 includes the sources and distinguishes proposals from established results.
@@ -125,8 +125,8 @@ moved to later stages remain there. Human review is tracked in [TRUSTED.md](TRUS
 The [quantum computing track](#ii4-quantum-computing) branches off after II.1.
 It can proceed independently of the continuum work. Stage II asks whether ISM
 reproduces circuit outputs, [Stage III](#iii1-computational-complexity-and-simulation)
-asks what it costs to generate them, and Stage V asks what information a simulator
-must retain between gates.
+tests what a simulator needs to retain and what it costs to generate the outputs.
+Stage V asks which parts generalize beyond these circuits.
 
 ### II.1 Finite dimensions, everything else (book ch. 7, 9, 10, 11)
 - [x] Barandes' density matrix is a density matrix whose diagonal is the stochastic distribution
@@ -425,6 +425,68 @@ See [chapter 18](book/en/18-quantum-computing.md)
       group for `d = 2` (anyons), after Leinaas and Myrheim (1977). Needs fundamental groups
       that Mathlib does not have yet
 
+### III.0 Predicting from experiments
+
+See the [research note in Spanish](PROPUESTA.md). Run
+`python3 scripts/check_predictive_memory.py` for the finite checks below.
+The general results remain open in Lean.
+
+**Target.** Given a preparation and a sequence of laboratory controls, predict
+a final record. Allow a finite calibration and specify its cost. Supplying the
+answer for each sequence as an input would leave the problem unsolved.
+[Barandes](https://arxiv.org/abs/2602.01043) distinguishes the ontology from
+its Hilbert-space representation. Here we also ask which mathematical objects
+the calculation itself requires.
+
+- [ ] **Fix the allowed experiments.** Give preparations, controls, records
+      and a set of continuations closed under prepending allowed controls.
+      Identify two preparation histories when all such continuations have the
+      same record laws. Prove that appending a control respects this equivalence.
+      Treat reading and forgetting, conditioning on a positive-probability outcome,
+      resetting and doing nothing as distinct protocols (III.3). A table of
+      separate tests on fresh preparations supplies no joint law of those tests.
+- [ ] **Construct a finite description.** Select a finite set of tests whose
+      probabilities determine all allowed future records. Derive initialization,
+      update, allowed states and readout from the model or finite calibration.
+      Prove closure and normalization for every allowed sequence. Require the
+      prediction module to run without amplitudes, density matrices, unitary
+      dilations or a table of all answers. Use a separate comparison theorem
+      against `Quantum/Memory`. Compare [predictive state representations](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf)
+      and [gate set tomography](https://arxiv.org/abs/1310.4492).
+- [ ] **First example, a controlled qubit.** Read zero now with probability
+      p or after a fixed quarter turn with probability q. Test a disk of
+      allowed pairs, a rational rotation, its inverse and a discarded basis
+      measurement. Recover both outcomes of `Examples/FieldReversal`.
+      The same past Γ and same future controls can give opposite answers.
+      Prove sufficiency for this control set and failure for an enlarged one.
+      Identify the correspondence with Bloch coordinates explicitly. A real
+      update with signed coefficients still needs a separate positivity test
+      to qualify as a stochastic matrix on hidden configurations.
+- [ ] **What does positivity cost?** Repeat the rotation with cosine 3/5
+      and sine 4/5. For K exact final-readout probabilities starting at step
+      zero, test the lower bound K − 1 on the number of hidden states of
+      a single time-homogeneous Markov chain with fixed initial law and
+      fixed readout. Try Cayley–Hamilton and the peripheral spectrum.
+      Compare [Wolf and Pérez-García](https://arxiv.org/abs/0901.2542)
+      and [Fanizza, Lumbreras and Winter](https://arxiv.org/abs/2209.11225).
+      Treat finite precision separately. Count the bits in exact rationals,
+      the calibration cost and errors accumulated through K steps (III.1).
+- [ ] **Test a composite circuit.** For modulus 15, base 2 and 256 exponent
+      values, vary the input of the first Hadamard layer between 0 and 128.
+      Prove equal full configuration laws before the QFT and disjoint final
+      exponent supports. Bound the worst-case TV error of a common stochastic
+      postprocessing at that cut by at least 1/2 (III.3). These are two test
+      inputs to the circuit. Shor's algorithm itself starts at zero. The
+      fixed-input comparison in `Shor.recorded` alone cannot exclude every
+      stochastic postprocessing. Then test local composition with a Bell pair
+      under independently chosen settings (III.4).
+
+**Success criteria.** Report separately whether a prediction uses only
+operational data, whether its state reconstructs all quantum information
+accessible to the allowed tests, and what resources it saves. A new physical
+prediction requires a further law and a test that separates it from the
+reference theory. A proof that a proposed memory cannot suffice also counts.
+
 ### III.1 Computational complexity and simulation
 
 **What does a definite configuration buy us computationally?** For 300 qubits
@@ -691,6 +753,26 @@ chapter, *Bell, causality and the limits of stochastic reality* /
 CHSH bounds, a worked partial-record example, a table of assumptions, Lean
 references and exercises. Mark conjectures and open steps explicitly.
 
+### III.5 From a grid to detector probabilities
+
+- [ ] **First limit.** Start with a free particle on a ring. Specify a finite
+      preparation protocol, a fixed partition into detector bins, a time window
+      and an energy cutoff. Give an explicit grid rule and compare probabilities
+      on those same bins with the continuum. A grid Schrödinger solver can
+      serve as a reference. Test separately whether III.0 can generate the grid
+      predictions. Compare [Nakamura and Tadano](https://arxiv.org/abs/1903.10656)
+      for a related operator limit on a lattice.
+- [ ] **Error budget.** Bound the worst total variation error on the time
+      window. Separate preparation, spatial mesh, time step, cutoff and
+      arithmetic precision. Include a two-mode interference test. Extend to
+      low oscillator levels only after controlling the finite box. The
+      continuum spectrum in II.3 supplies a reference for later hydrogen tests.
+- [ ] **Physical interpretation.** Vary the discretization and refinement
+      rule. A residual at one mesh size may be a numerical artifact. A
+      fundamental spacing requires an independently specified physical law
+      and a resolution-dependent observable. If a discrete causal structure
+      is proposed, test propagation and compatibility with III.4 separately.
+
 ## Stage IV: Community and infrastructure
 
 - [x] CI: `lake build` on every push and pull request
@@ -711,7 +793,10 @@ references and exercises. Mark conjectures and open steps explicitly.
 - [ ] Label `good first issue` tasks for physicists learning Lean
 - [ ] Reach out to Jacob Barandes once the flagship theorem is verified
 
-## Stage V: Without the Hilbert space, and without complex numbers (last)
+## Stage V: Without the Hilbert space, and without complex numbers
+
+The finite prediction problem starts in III.0. This stage asks how far that
+construction extends to general dynamics and independent systems.
 
 In indivisible stochastic mechanics, everything physical is real: configurations, and the
 stochastic matrices `Γ(t)`. Complex numbers only appear in the Hilbert-space representation
@@ -863,7 +948,7 @@ Tasks:
         (`Examples/TiltedQubitMemory`); `σₓ` fails only the last condition (`|V|²` is all `½`).
   - [ ] *How generic is generic?* (open): show that the three conditions hold for `H` off a
         proper real-algebraic subset (a measure-zero set) of Hermitian matrices.
-- [ ] **Memory between gates** (II.4, III.1). Specialize `futureObservables` to
+- [ ] **Memory between gates** (II.4, III.0, III.1). Specialize `futureObservables` to
       the allowed circuit suffixes. Characterize when two prefixes give the same
       readout for every allowed continuation. Start with permutation gates,
       Clifford gates and the unrestricted future of `Quantum/Memory`. Seek a
