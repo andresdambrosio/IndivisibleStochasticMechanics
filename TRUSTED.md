@@ -68,6 +68,19 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.Circuit.onHead` | tensor a one-qubit gate with an operation on the remaining wires | Nielsen–Chuang, ch. 4 | wire zero is first | ⏳ |
 | `ISM.DoubleHadamard.gate` | the unitary Hadamard of ch. 11 | Nielsen–Chuang, ch. 1 | same matrix as BellPair.hadamard | ⏳ |
 | `ISM.DoubleHadamard.layer` | parallel Hadamards on n bits | tensor power | identity on the empty register | ⏳ |
+| `ISM.Plan` | finite instrument tree indexed by its transcript type | Nielsen–Chuang ch. 2, 8 | one recorded Kraus index per step | ⏳ |
+| `ISM.Plan.branch` | operator for one complete record | ch. 18 | rightmost acts first | ⏳ |
+| `ISM.Plan.evolve` | recursive update of the unnormalized state | ch. 18 | retains branch probability | ⏳ |
+| `ISM.DeutschJozsa.oracle` | Boolean phase query | Cleve et al. 1998 | one invocation | ⏳ |
+| `ISM.Grover.roundStep` | sign change then reflection about the mean | Grover 1996 | two classes weighted by marked fraction | ⏳ |
+| `ISM.Grover.ray` | angular coordinates for two classes | ch. 18 | amplitudes relative to uniform input | ⏳ |
+| `ISM.Grover.queries` | iteration count near first maximum | ch. 18 | floor of π/(4θ) | ⏳ |
+| `ISM.Grover.searchStep` | one full vector iteration | Grover 1996 | real amplitudes | ⏳ |
+| `ISM.Grover.expand` | assign class amplitudes to individual strings | ch. 18 | first component marked | ⏳ |
+| `ISM.Period.modPow` | binary modular power | Shor 1997 | classical arithmetic, high bit first | ⏳ |
+| `ISM.Period.weight` | Born probability of Fourier bin k | Shor 1997 | uniform progression of m distinct indices in range | ⏳ |
+| `ISM.Period.transform` | recursive unnormalised DFT | ch. 18 | even and odd subproblems | ⏳ |
+| `ISM.Simulation.step` | first order product formula | Lloyd 1996 | list in matrix order | ⏳ |
 | `ISM.Circuit.place` | gate on selected wires given a register split | Nielsen–Chuang ch. 4 | spectators evolve by identity | ⏳ |
 | `ISM.Circuit.onWire` | act on one labelled bit | ch. 18 | other wires keep their labels | ⏳ |
 | `ISM.Circuit.pairSplit` | select two ordered wires and the remaining bits | ch. 18 | distinct wire indices required | ⏳ |
@@ -302,6 +315,24 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.DoubleHadamard.not_division` | the first gate boundary is not a division event | ch. 18 | identical columns cannot yield identity | ⏳ |
 | `ISM.DoubleHadamard.measured` | ideal recording makes the middle cut divide and leaves uniform outputs | ch. 10 and 18 | computational basis, pointer marginalized | ⏳ |
 | `ISM.DoubleHadamard.layers_defect` | two parallel Hadamard layers have defect 1 − 2⁻ⁿ at the middle cut | ch. 18 | even though the layers cancel | ⏳ |
+| `ISM.Plan.joint` | record and output probability equals squared branch amplitude | ch. 18 | basis input | ⏳ |
+| `ISM.Plan.discard` | summing over records gives a stochastic matrix | ch. 18 | all leaves included | ⏳ |
+| `ISM.DeutschJozsa.constant` | constant oracle returns zero string with certainty | Cleve et al. 1998 | phase query | ⏳ |
+| `ISM.DeutschJozsa.balanced` | balanced oracle never returns zero string | Cleve et al. 1998 | zero sign sum | ⏳ |
+| `ISM.Grover.marked` | total marked probability after k queries | Grover 1996 | normalized via division by register size | ⏳ |
+| `ISM.Grover.cost` | single-target query upper bound | ch. 18 | first peak | ⏳ |
+| `ISM.Grover.near_peak` | success at least one minus marked fraction | ch. 18 | angle in (0, π/2] | ⏳ |
+| `ISM.Grover.recorded` | uniform mixture stays uniform | ch. 18 | unitary continuation without feedback | ⏳ |
+| `ISM.Period.modPow_eq` | modular power computes the specified residue | ch. 18 | one square and at most one extra multiplication per bit | ⏳ |
+| `ISM.Period.near_bin` | Fourier-bin probability lower bound | ch. 18 | accumulated drift at most π | ⏳ |
+| `ISM.Period.recover` | continued fraction contains target denominator | Legendre via Mathlib | nearest bin and reduced denominator squared below register size | ⏳ |
+| `ISM.Period.retries` | exponential failure bound | ch. 18 | assumes independent repetitions with a success guarantee | ⏳ |
+| `ISM.Period.peaks` | exactly spaced Fourier peaks | Shor 1997 | period divides register size | ⏳ |
+| `ISM.Period.aligned` | lower bound for one aligned frequency | ch. 18 | conditional on phase alignment | ⏳ |
+| `ISM.Period.factor` | proper divisor from a square root of unity | Shor 1997 | excludes ±1 | ⏳ |
+| `ISM.Simulation.readout` | column TV at most operator error | ch. 18 | unitary matrices | ⏳ |
+| `ISM.Simulation.precision` | finite sum product formula readout guarantee | ch. 18 | counts exact term exponentials | ⏳ |
+| `ISM.Hydrogen.exists_hydrogen_residual_bound` | lower bound on the residual for unit vectors | ch. 16 | excludes approximate energies below the ground state | ⏳ |
 | `ISM.Circuit.place_apply` | matrix entries vanish between distinct spectator labels | ch. 18 | any basis split | ⏳ |
 | `ISM.Circuit.permutation_mul` | unitaries of permutations compose in execution order | ch. 18 | first gate acts on the right | ⏳ |
 | `ISM.Circuit.readout_stochastic` | the partial output law is column stochastic | ch. 8, 18 | fixed initial auxiliary state | ⏳ |

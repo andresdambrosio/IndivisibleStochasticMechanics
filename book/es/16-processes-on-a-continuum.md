@@ -420,6 +420,16 @@ $\psi_L \propto e^{ikx}\beta(x/L)$. Dos estimaciones dan $\|H\psi_L - E\psi_L\| 
 Alejar el bump del núcleo a medida que se estira evita estimar $1/r^2$ cerca del origen. La
 construcción es estándar; la formalización es nuestra.
 
+¿Podrías hacer lo mismo para $E<-\kappa^2/2$? Para todo vector unitario
+del dominio, Cauchy–Schwarz y la cota inferior dan
+
+$$\|(H-E)\psi\|\ge\operatorname{Re}\langle\psi,(H-E)\psi\rangle
+\ge-\kappa^2/2-E>0.$$
+
+El error no puede tender a cero. `ISM.Hydrogen.exists_hydrogen_residual_bound`
+formaliza esta estimación. Entre el estado fundamental y cero la cota deja
+de excluir energías. Ahí hace falta otro argumento.
+
 ## Lo que todavía falta
 
 - **El resto del espectro del hidrógeno**: que los niveles de Bohr sean *todos* los

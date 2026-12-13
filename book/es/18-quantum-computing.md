@@ -1,8 +1,10 @@
-# 18. Computación cuántica: dos compuertas que se cancelan
+# 18. Computación cuántica, del qubit a los algoritmos
 
 > Código: `IndivisibleStochasticMechanics/Quantum/Circuit.lean`,
 > `Quantum/CircuitReadout.lean`, `Examples/DoubleHadamard.lean`,
-> `Examples/CircuitGates.lean` y `Examples/BellCircuit.lean`
+> `Examples/CircuitGates.lean`, `Examples/BellCircuit.lean`,
+> `Quantum/AdaptiveCircuit.lean`, `Examples/DeutschJozsa.lean`,
+> `Examples/Grover.lean`, `Examples/Period.lean` y `Examples/Simulation.lean`
 
 Te doy un bit, $0$ o $1$. Lo preparás en un qubit y aplicás dos veces la misma
 compuerta. Si leés el qubit al final, recuperás el bit con certeza. Si lo leés
@@ -184,6 +186,151 @@ y perdés $1/4$ en la segunda. El resultado sigue siendo $1/2$. Para detectar
 el efecto del registro, compará los dos bits. Sin registro siempre coinciden
 y con registro coinciden la mitad de las veces.
 
+## Cuando la operación siguiente depende de lo que leíste
+
+Prepará $|+\rangle$, medí en la base de configuraciones y aplicá $X$ solo si
+leíste $1$. Al final siempre obtenés $0$. Si conservás el registro, distinguís
+dos historias de probabilidad $1/2$ cada una. Si lo borrás, queda una única
+salida segura. ¿Qué pasaría si borraras el registro *antes* de decidir si aplicás $X$?
+
+Usamos la descripción por operadores de Kraus de
+[Nielsen y Chuang, caps. 2 y 8](https://doi.org/10.1017/CBO9780511976667).
+En cada nodo elegimos una familia con $\sum_a K_a^\dagger K_a=I$.
+El resultado $a$ selecciona el próximo nodo. Una compuerta unitaria es el
+caso con una sola rama. Para el registro completo $r$, multiplicá los
+operadores de esa rama en orden de aplicación, con el primero a la derecha.
+
+$$P(r,i\mid j)=|(K_r)_{ij}|^2,\qquad
+P(i\mid j)=\sum_r P(r,i\mid j).$$
+
+En `Quantum/AdaptiveCircuit`, `Plan.evolve_eq` demuestra por inducción que
+actualizar la matriz de densidad sin normalizar en cada nodo da
+$K_r\rho K_r^\dagger$. Así conservamos el peso de la rama incluso cuando es
+cero. `Plan.complete` prueba la normalización y `Plan.joint` da la primera
+igualdad. Si varios índices representan un mismo resultado visible, sumá sus
+probabilidades. La fórmula se refiere a registros producidos físicamente.
+
+## Deutsch–Jozsa en una consulta
+
+Te prometen que $f$ es constante o que vale $1$ en exactamente la mitad de
+las $N=2^n$ entradas, con $n\ge1$. Usá el oráculo de fase
+$O_f|x\rangle=(-1)^{f(x)}|x\rangle$. Prepará la cadena de ceros, aplicá una
+capa de Hadamard, consultá una vez y deshacé la capa. Siguiendo a
+[Cleve y colaboradores](https://arxiv.org/abs/quant-ph/9708016), la amplitud
+de volver a la cadena inicial es
+
+$$\frac1N\sum_x(-1)^{f(x)}.$$
+
+Si $f$ es constante, vale $1$ o $-1$. Si está balanceada, se anula.
+`Examples/DeutschJozsa` prueba que las probabilidades en $\Gamma_3$ son
+respectivamente $1$ y $0$. Contamos una invocación del oráculo de fase.
+Con consultas clásicas de valores, $N/2$ respuestas iguales todavía admiten
+ambas promesas. Una más decide el caso en el peor escenario determinista.
+Si aceptás error, con $q$ muestras independientes y uniformes la probabilidad
+de que una función balanceada parezca constante es $2^{1-q}$ para $q\ge1$.
+
+## Grover a mano
+
+Buscamos una entrada marcada entre $N$ cadenas, de las cuales $M$ están
+marcadas, con $0<M<N$. En el algoritmo de
+[Grover](https://arxiv.org/abs/quant-ph/9605043), una consulta invierte el
+signo de las amplitudes marcadas. Después reflejamos todas las amplitudes
+alrededor de su media, $w_i\mapsto 2\bar w-w_i$.
+
+Probá con cuatro entradas y una marca en $10$.
+
+| Paso | 00 | 01 | 10 | 11 |
+|---|---:|---:|---:|---:|
+| Preparación uniforme | 1/2 | 1/2 | 1/2 | 1/2 |
+| Oráculo | 1/2 | 1/2 | −1/2 | 1/2 |
+| Reflexión | 0 | 0 | 1 | 0 |
+
+Después del oráculo la media es $1/4$. Para $10$, la amplitud final es
+$2(1/4)-(-1/2)=1$. Si registrás la cadena completa justo después del
+oráculo, las cuatro alternativas quedan con peso $1/4$. Al ignorar ese
+registro, cualquier continuación unitaria conserva la distribución uniforme
+porque cada fila de $B(U)$ suma uno. El éxito baja de $1$ a $1/4$.
+
+Para generalizar, medí las amplitudes en unidades de $1/\sqrt N$ y llamá
+$a,b$ a los valores marcado y sin marcar. Escribí $p=M/N=\sin^2\theta$,
+con $0<\theta<\pi/2$. La media tras la consulta es $\mu=-pa+(1-p)b$.
+Una ronda transforma $(a,b)$ en $(2\mu+a,2\mu-b)$. Al sustituir
+$(a,b)=(\sin\alpha/\sin\theta,\cos\alpha/\cos\theta)$, la ronda suma
+$2\theta$ a $\alpha$. Partimos de $\alpha=\theta$. Al sumar los cuadrados
+sobre las $M$ salidas marcadas obtenemos
+
+$$P_k=p\,a_k^2=\sin^2((2k+1)\theta).$$
+
+`Examples/Grover` prueba la reducción desde el vector completo y esta ley
+en `marked`. Elegí $k=\lfloor\pi/(4\theta)\rfloor$. El ángulo final queda
+a lo sumo a $\theta$ del primer máximo, así que el éxito es al menos $1-p$.
+Para una marca, $\sin\theta=1/\sqrt N\le\theta$, y bastan a lo sumo
+$(\pi/4)\sqrt N$ consultas. La cuenta excluye el costo de construir el oráculo.
+
+## De los picos de Fourier a un factor
+
+En la búsqueda de período de [Shor](https://arxiv.org/abs/quant-ph/9508027),
+supongamos que, tras leer el segundo registro, quedan $m$ entradas
+equiprobables $a+jr$ en el primero, todas dentro de $0,\ldots,N-1$.
+Para una raíz primitiva $\zeta$ de orden $N$, la probabilidad del índice $k$ es
+
+$$P(k)=\frac1{Nm}\left|\zeta^{ak}\sum_{j=0}^{m-1}(\zeta^{rk})^j\right|^2.$$
+
+Si $N=rm$, la suma geométrica se anula salvo en los múltiplos de $m$,
+donde $P(k)=1/r$. Por ejemplo, para $N=16$ y $r=4$ obtenés $0,4,8,12$.
+La lectura $8$ da $8/16=1/2$ y pierde el denominador $4$. Incluso con
+picos exactos podés necesitar repetir.
+
+`Examples/Period` verifica la suma de Fourier recursiva por índices pares
+e impares y los picos exactos. Para otros tamaños, `aligned` garantiza
+$P(k)\ge m/(4N)$ si cada término de la suma tiene parte real al menos
+$1/2$. `factor` verifica el paso clásico para un módulo $D$. Si
+$x^2\equiv1\pmod D$ y $x\not\equiv\pm1\pmod D$, entonces
+$\gcd(D,x-1)$ es un divisor propio mayor que uno. Por ejemplo, para
+$D=15$, $2$ tiene orden $4$ y $x=2^{4/2}=4$ da el factor $3$.
+
+¿Qué pasa si el período no divide a $N$? Escribí $\zeta^{rk}=e^{i\delta}$.
+Si $m|\delta|\le\pi$, `near_bin` da $P(k)\ge4m/(\pi^2N)$ al acotar el
+módulo de la suma geométrica con el seno. Para una fracción reducida $q$
+de denominador $d$, si $N>d^2$ y $|k/N-q|\le1/(2N)$, el teorema de
+Legendre asegura que $q$ aparece entre los convergentes de $k/N$.
+`recover` usa esa prueba de Mathlib para recuperar $d$. Solo cuando el
+numerador original es coprimo con $r$ tenemos $d=r$.
+
+`modPow_eq` verifica la aritmética de $a^e\bmod D$ procesando los bits de
+$e$ desde el más significativo. Por cada bit $b$ actualizá el residuo con
+$y\mapsto y^2 a^b\bmod D$. Con éxito por intento de al menos $p$, el
+riesgo de fallar en $s$ intentos independientes es a lo sumo
+$(1-p)^s\le e^{-sp}$ (`retries`). Falta demostrar la garantía general
+sobre $p$, construir los circuitos de Fourier con inversión de bits y de
+aritmética reversible, y contar el costo total de factorizar.
+
+## ¿Qué precisión tiene una simulación?
+
+Para el qubit del [capítulo 6](06-indivisible-qubit.md), repetir $r$ veces
+$U(t)$ da exactamente $U(rt)$. Con $H=\sum_{\ell=1}^L H_\ell$, los términos
+pueden no conmutar. Siguiendo la fórmula de producto de
+[Lloyd](https://doi.org/10.1126/science.273.5278.1073), tomá $r>0$ pasos de
+duración $t=T/r$ y usá $V(t)=\prod_\ell e^{-itH_\ell}$.
+Sea $S=\sum_\ell\|H_\ell\|$ en norma de operador.
+
+En `Examples/Simulation` obtenemos una cota explícita. Si $2|T|S\le r$,
+
+$$\operatorname{colTV}(B(U(T)),B(V(t)^r))
+\le \frac{5L(|T|S)^2}{r}.$$
+
+El resto de la exponencial es cuadrático en el paso. Al repetir, la
+unitariedad permite sumar los errores. Finalmente, Cauchy–Schwarz acota
+la distancia de variación total de cada columna por el error en norma de
+operador. Para tolerancia $\varepsilon>0$, exigí además
+$r\varepsilon\ge5L(|T|S)^2$. `precision` prueba esa garantía.
+Contamos $rL$ exponenciales exactas. Si cada término actúa sobre a lo sumo
+$q$ qubits, cada exponencial tiene ese mismo alcance. Descomponerla en
+compuertas elementales requiere una cuenta adicional.
+
+Las demostraciones en Lean y la cota conservadora con constante $5$ son
+el desarrollo de este proyecto.
+
 ## Qué quedó verificado
 
 - `ISM.Circuit.prefixMatrix_append` y `process_nat` dan el orden del producto
@@ -208,3 +355,9 @@ y con registro coinciden la mitad de las veces.
    ¿Qué ganás al reemplazar $q$ por la distribución uniforme?
 3. Para $\theta=\pi/3$, calculá la probabilidad de salida $1$ con y sin
    registro si entra $0$. ¿Podés distinguir $\theta$ de $-\theta$ con esta lectura?
+4. En Deutsch–Jozsa, calculá la amplitud si tres de cuatro entradas dan $1$.
+   ¿Qué hipótesis falla?
+5. Repetí Grover con dos marcas entre cuatro entradas. ¿Mejora la primera ronda?
+6. Para $N=16$ y $r=4$, ¿qué lecturas recuperan el denominador completo?
+7. Tomá $L=2$, $S=3$, $T=1$ y $\varepsilon=0.1$. ¿Cuántos pasos y
+   exponenciales garantiza la cota? ¿Qué cambia si los términos conmutan?

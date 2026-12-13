@@ -74,6 +74,12 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Quantum/IdenticalParticles` | two identical particles: unordered pairs as configurations; the two-boson, two-fermion, `N`-fermion (Slater) and `N`-boson (permanent) processes of a unitary are stochastic |
 | `Quantum/Composite` | composite systems: independent systems give product processes; **no signalling** for any local operation, including measurements |
 | `Quantum/Circuit` | ordered gate lists, stochastic process at each cut, parallel composition on bit strings and the exact defect of uniform mixing followed by inversion |
+| `Quantum/AdaptiveCircuit` | adaptive Kraus instruments, joint transcript and output, discarded records |
+| `Examples/DeutschJozsa` | one-query phase-oracle test for constant and balanced functions |
+| `Examples/Grover` | reflection on a finite search space, rotation, query bound and recorded input |
+| `Examples/Period` | recursive Fourier sum, exact period peaks and the conditional gcd step |
+| `Examples/Simulation` | first-order product formula with a total-variation guarantee |
+| `Examples/HydrogenResidual` | quantitative exclusion below the hydrogen ground energy |
 | `Quantum/CircuitReadout` | selected wires, reversible gates, zero-initialized ancillas and the interference correction to a partial readout |
 | `Quantum/Bell` | the CHSH inequality for local hidden-variable models; Tsirelson's bound `2√2`, also for transition probabilities and for local apparatuses' pointers |
 | `Examples/Oscillator` | the harmonic oscillator in the number representation: `H eₙ = ω (n + ½) eₙ` is self-adjoint, and its Born process is periodic with period `2π/ω` in every countable configuration basis |

@@ -297,6 +297,8 @@ must retain between gates.
 - [x] The continuous spectrum: every `E ≥ 0` is an approximate eigenvalue of hydrogen, so
       `[0, ∞)` is in the spectrum (Weyl sequences; `ISM.Hydrogen.exists_hydrogen_continuum`,
       `Examples/HydrogenContinuum.lean`)
+      The converse exclusion below the ground energy has a quantitative residual
+      bound (`Examples/HydrogenResidual`, ch. 16). The negative gaps remain open.
 - [ ] Completeness of the hydrogen spectrum: the Bohr levels are all the eigenvalues, with
       degeneracy `n²`, and the spectrum is exactly `{-κ²/2n²} ∪ [0, ∞)`
 - [x] Identical particles, two of them: unordered pairs as configurations, and the
@@ -352,40 +354,38 @@ See [chapter 18](book/en/18-quantum-computing.md)
       recovers the chapter 11 preparation. For input 00, `output` and `recorded`
       give both joint laws in two bases. The first bit alone stays uniform
       (`first_bit`, `first_bit_recorded`).
-- [ ] **Adaptive circuits** (`Quantum/AdaptiveCircuit`). Model measurements by
-      instruments with explicit classical records. For a finite tree of gates
-      controlled by earlier outcomes, prove by induction that the joint law of
-      the recorded transcript and final output agrees with the usual quantum
-      calculation. Sum over discarded records. Do not infer a joint law of
-      unobserved intermediate configurations from the prefix matrices.
+- [x] **Adaptive circuits** (`Quantum/AdaptiveCircuit`). `Plan` branches on recorded
+      Kraus indices. `evolve_eq` and `complete` use tree induction. `joint` gives
+      the record and final outcome, `discard` the stochastic marginal. Coarse
+      records can be obtained by summing finer branches. No hidden path law.
 
-**Algorithm milestones** (proposed `Examples/` modules, in order). For each
-example specify the inputs, oracle or gate set, success event and cost model.
-Derive the success probability from the circuit and transfer it to ISM.
+**Algorithm milestones** (ch. 18, modules in `Examples/`).
 
-- [ ] **Deutsch–Jozsa.** For the promised Boolean oracle, prove that the
-      probability of the all-zero readout on the input register is 1 for a
-      constant function and 0 for a balanced one. Track the single oracle call
-      and distinguish exact deterministic from randomized classical comparisons
-      ([Cleve, Ekert, Macchiavello and Mosca](https://arxiv.org/abs/quant-ph/9708016)).
-- [ ] **Grover search.** For `0 < M < N = 2ⁿ` marked strings, reduce the iteration
-      to a rotation and prove `P(success after k queries) = sin²((2k+1)θ)`,
-      `sin² θ = M/N`. Choose an iteration count for one marked string and
-      derive the square-root query bound. Test what an intermediate measurement
-      does to amplification ([Grover](https://arxiv.org/abs/quant-ph/9605043)).
+- [x] **Deutsch–Jozsa** (`DeutschJozsa`). One phase query between two layers.
+      `constant` and `balanced` give exact zero-string probabilities. The book
+      distinguishes deterministic exact from randomized classical queries.
+- [x] **Grover search** (`Grover`). `reduce` and `marked` give the probability
+      after k iterations on a finite set via the two-class rotation. `cost`
+      and `near_peak` bound queries and error. `recorded` covers a uniform
+      mixture followed by any unitary without feedback.
 - [ ] **Quantum Fourier transform and Shor.** Prove the transform circuit correct
       including wire reversal. Derive the peaks for periods dividing the register
       size, then bound success for general periods. For factoring, account for
       modular exponentiation, continued fractions, retries and classical gcd
       postprocessing. Separate the order-finding lemma from the full algorithm
       ([Shor](https://arxiv.org/abs/quant-ph/9508027)).
-- [ ] **Quantum simulation.** Start with the ch. 6 qubit, then a sum of local
-      Hamiltonians. Transfer a product-formula approximation bound to total
-      variation distance on measured outputs. Track time, locality, precision
-      and gate count ([Lloyd](https://doi.org/10.1126/science.273.5278.1073)).
-- [ ] **Extend the bilingual circuit chapter** with a worked search and
-      exercises on the algorithm milestones. Register new definitions and
-      physical statements in `TRUSTED.md` as they land.
+      **Partial** (`Period`). `transform_eq` verifies the recursive Fourier sum,
+      `peaks` the divisible case, `near_bin` a phase-drift bound, `modPow_eq`
+      binary modular arithmetic and `recover` conditional Legendre reconstruction.
+      `factor` and `retries` give conditional gcd and failure bounds. Still open
+      are the gate circuits with wire reversal and reversible arithmetic, the
+      general probability of a useful order and the full factoring cost.
+- [x] **Quantum simulation** (`Simulation`). `qubit`, `simulate` and `precision`
+      give exact qubit slicing and a first-order bound in column TV for any
+      finite sum of Hermitian terms. Count one exact exponential per local
+      term per slice. Elementary gate synthesis is outside that cost model.
+- [x] **Extend the bilingual circuit chapter** with a worked search, cost
+      conventions, limitations and exercises (ch. 18).
 
 ## Stage III: Extend the theory (open research)
 

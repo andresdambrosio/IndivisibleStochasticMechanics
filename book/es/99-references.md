@@ -172,6 +172,8 @@ se obtienen cuando podemos modificar el sistema entre dos lecturas.
 Para las etapas II.4 y III.1, los cuatro primeros trabajos dan los algoritmos
 y los siguientes permiten comparar recursos y costos de simulación.
 
+El [capítulo 18](18-quantum-computing.md) indica qué partes de cada algoritmo se verificaron en Lean.
+
 - R. Cleve, A. Ekert, C. Macchiavello & M. Mosca, *Quantum Algorithms Revisited*,
   [arXiv:quant-ph/9708016](https://arxiv.org/abs/quant-ph/9708016).
 - L. K. Grover, *A fast quantum mechanical algorithm for database search*,

@@ -1,8 +1,10 @@
-# 18. Quantum computing: two gates that cancel
+# 18. Quantum computing from qubits to algorithms
 
 > Code: `IndivisibleStochasticMechanics/Quantum/Circuit.lean`,
 > `Quantum/CircuitReadout.lean`, `Examples/DoubleHadamard.lean`,
-> `Examples/CircuitGates.lean` and `Examples/BellCircuit.lean`
+> `Examples/CircuitGates.lean`, `Examples/BellCircuit.lean`,
+> `Quantum/AdaptiveCircuit.lean`, `Examples/DeutschJozsa.lean`,
+> `Examples/Grover.lean`, `Examples/Period.lean` and `Examples/Simulation.lean`
 
 I give you a bit, $0$ or $1$. You prepare a qubit in that state and apply
 the same gate twice. Read the qubit at the end and you recover the bit with
@@ -182,6 +184,147 @@ first and lose $1/4$ in the second. The answer stays at $1/2$. To detect
 the effect of the record, compare the bits. They always agree without a
 record and agree half the time with one.
 
+## When a readout controls the next gate
+
+Prepare $|+\rangle$, measure in the computational basis and apply $X$ only
+if you read $1$. The final bit is always $0$. Keep the record and you can
+distinguish two histories of probability $1/2$ each. Erase it and you have
+one certain output. What happens if you erase it *before* deciding whether
+to apply $X$?
+
+We use the Kraus operators of [Nielsen and Chuang, ch. 2 and 8](https://doi.org/10.1017/CBO9780511976667).
+At each node choose a family with $\sum_a K_a^\dagger K_a=I$. Outcome $a$
+selects the next node. A unitary gate has just one branch. For the complete
+record $r$, multiply the operators along that branch, first operation on the right.
+
+$$P(r,i\mid j)=|(K_r)_{ij}|^2,\qquad
+P(i\mid j)=\sum_r P(r,i\mid j).$$
+
+In `Quantum/AdaptiveCircuit`, `Plan.evolve_eq` proves by induction that
+updating the unnormalized density matrix at every node gives
+$K_r\rho K_r^\dagger$. This retains the branch weight even when it vanishes.
+`Plan.complete` proves normalization and `Plan.joint` gives the first equality.
+If several indices encode the same visible outcome, add their probabilities.
+The formula applies to physically produced records.
+
+## Deutsch–Jozsa in one query
+
+You are promised that $f$ is constant or takes the value $1$ on exactly half
+of its $N=2^n$ inputs, with $n\ge1$. Use the phase oracle
+$O_f|x\rangle=(-1)^{f(x)}|x\rangle$. Prepare the zero string, apply a layer
+of Hadamards, query once and undo the layer. Following
+[Cleve and colleagues](https://arxiv.org/abs/quant-ph/9708016), the amplitude
+of returning to the input is
+
+$$\frac1N\sum_x(-1)^{f(x)}.$$
+
+For a constant function this is $1$ or $-1$. For a balanced function it
+vanishes. `Examples/DeutschJozsa` proves that the corresponding probabilities
+in $\Gamma_3$ are $1$ and $0$. We count one phase oracle call. With classical
+value queries, $N/2$ identical replies still allow both promises. One more
+distinct input settles the deterministic worst case. Allow error and the
+probability that a balanced function looks constant in $q$ independent uniform
+samples is $2^{1-q}$ for $q\ge1$.
+
+## Grover by hand
+
+We want a marked string among $N$ strings, of which $M$ are marked,
+$0<M<N$. In [Grover's algorithm](https://arxiv.org/abs/quant-ph/9605043),
+one query flips the signs of the marked amplitudes. Then reflect every
+amplitude about the mean, $w_i\mapsto 2\bar w-w_i$.
+
+Try four strings with just $10$ marked.
+
+| Step | 00 | 01 | 10 | 11 |
+|---|---:|---:|---:|---:|
+| Uniform preparation | 1/2 | 1/2 | 1/2 | 1/2 |
+| Oracle | 1/2 | 1/2 | −1/2 | 1/2 |
+| Reflection | 0 | 0 | 1 | 0 |
+
+After the oracle the mean is $1/4$. For $10$ the final amplitude is
+$2(1/4)-(-1/2)=1$. Record the full string immediately after the oracle and
+each alternative has weight $1/4$. Ignore that record and any subsequent
+unitary preserves the uniform distribution because each row of $B(U)$ sums
+to one. Success drops from $1$ to $1/4$.
+
+In general, measure amplitudes in units of $1/\sqrt N$ and write $a,b$ for
+the marked and unmarked values. Set $p=M/N=\sin^2\theta$, with
+$0<\theta<\pi/2$. The mean after the query is $\mu=-pa+(1-p)b$.
+One round maps $(a,b)$ to $(2\mu+a,2\mu-b)$. Substituting
+$(a,b)=(\sin\alpha/\sin\theta,\cos\alpha/\cos\theta)$ shows that a round
+adds $2\theta$ to $\alpha$. Start at $\alpha=\theta$. Summing squares over
+the $M$ marked outputs gives
+
+$$P_k=p\,a_k^2=\sin^2((2k+1)\theta).$$
+
+`Examples/Grover` proves the reduction from the full vector and this law
+in `marked`. Choose $k=\lfloor\pi/(4\theta)\rfloor$. The final angle is
+within $\theta$ of the first maximum, so success is at least $1-p$.
+For one target $\sin\theta=1/\sqrt N\le\theta$, giving at most
+$(\pi/4)\sqrt N$ queries. This excludes the cost of building the oracle.
+
+## From Fourier peaks to a factor
+
+In [Shor's period search](https://arxiv.org/abs/quant-ph/9508027), suppose
+reading the second register leaves $m$ equally weighted inputs $a+jr$ in
+the first, all in $0,\ldots,N-1$. For a primitive root $\zeta$ of order $N$,
+the probability of index $k$ is
+
+$$P(k)=\frac1{Nm}\left|\zeta^{ak}\sum_{j=0}^{m-1}(\zeta^{rk})^j\right|^2.$$
+
+If $N=rm$, the geometric sum vanishes except at multiples of $m$, where
+$P(k)=1/r$. For example, $N=16$ and $r=4$ give $0,4,8,12$. Reading $8$
+gives $8/16=1/2$, losing the denominator $4$. Even exact peaks may require
+repeated trials.
+
+`Examples/Period` verifies the recursive even–odd Fourier sum and exact
+peaks. For other sizes, `aligned` guarantees $P(k)\ge m/(4N)$ if each
+summand has real part at least $1/2$. For a modulus $D$, `factor` checks
+the classical step. If $x^2\equiv1\pmod D$ and $x\not\equiv\pm1\pmod D$,
+then $\gcd(D,x-1)$ is a proper divisor greater than one. For instance, for
+$D=15$, $2$ has order $4$ and $x=2^{4/2}=4$ yields the factor $3$.
+
+What if the period does not divide $N$? Write $\zeta^{rk}=e^{i\delta}$.
+If $m|\delta|\le\pi$, `near_bin` gives $P(k)\ge4m/(\pi^2N)$ by bounding
+the magnitude of the geometric sum with the sine. For a reduced fraction
+$q$ with denominator $d$, if $N>d^2$ and $|k/N-q|\le1/(2N)$, Legendre's
+theorem places $q$ among the convergents of $k/N$. The theorem `recover`
+uses Mathlib's proof to recover $d$. We have $d=r$ only when the original
+numerator is coprime to $r$.
+
+`modPow_eq` verifies the arithmetic of $a^e\bmod D$ by processing the bits
+of $e$ from the most significant end. For each bit $b$ update the residue
+by $y\mapsto y^2 a^b\bmod D$. Given success at least $p$ per trial, the
+risk of failing in $s$ independent trials is at most
+$(1-p)^s\le e^{-sp}$ (`retries`). A general guarantee on $p$, Fourier
+gates with wire reversal, reversible arithmetic circuits and the full
+cost of factoring remain to be proved.
+
+## How precise is a simulation?
+
+For the qubit of [Chapter 6](06-indivisible-qubit.md), repeating $U(t)$
+$r$ times gives exactly $U(rt)$. For $H=\sum_{\ell=1}^L H_\ell$ the terms
+may fail to commute. Following the product formula of
+[Lloyd](https://doi.org/10.1126/science.273.5278.1073), take $r>0$ steps
+of duration $t=T/r$ and use $V(t)=\prod_\ell e^{-itH_\ell}$.
+Write $S=\sum_\ell\|H_\ell\|$ in operator norm.
+
+In `Examples/Simulation` we obtain an explicit bound. If $2|T|S\le r$,
+
+$$\operatorname{colTV}(B(U(T)),B(V(t)^r))
+\le \frac{5L(|T|S)^2}{r}.$$
+
+The exponential remainder is quadratic in the step size. On repetition,
+unitarity lets us add errors. Finally, Cauchy–Schwarz bounds each column's
+total variation distance by the operator norm error. For tolerance
+$\varepsilon>0$, also require $r\varepsilon\ge5L(|T|S)^2$. The theorem
+`precision` proves this guarantee. We count $rL$ exact exponentials. If
+each term acts on at most $q$ qubits, each exponential has the same reach.
+Decomposing it into elementary gates requires a separate count.
+
+The Lean proofs and the conservative bound with constant $5$ are the
+project's derivation.
+
 ## What Lean verifies
 
 - `ISM.Circuit.prefixMatrix_append` and `process_nat` give the product order
@@ -206,3 +349,9 @@ record and agree half the time with one.
    error? What do you gain by replacing $q$ with the uniform distribution?
 3. For $\theta=\pi/3$ and input $0$, find the probability of output $1$
    with and without a record. Can this readout distinguish $\theta$ from $-\theta$?
+4. In Deutsch–Jozsa, compute the amplitude if three of four inputs give $1$.
+   Which hypothesis fails?
+5. Repeat Grover with two targets among four strings. Does the first round help?
+6. For $N=16$ and $r=4$, which readouts recover the full denominator?
+7. Take $L=2$, $S=3$, $T=1$ and $\varepsilon=0.1$. How many steps and
+   exponentials does the bound require? What changes for commuting terms?

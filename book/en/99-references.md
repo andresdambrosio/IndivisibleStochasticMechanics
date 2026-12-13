@@ -171,6 +171,8 @@ we can change the system between two readings.
 For Stages II.4 and III.1, the first four papers give the algorithms and the
 remaining papers let us compare resources and simulation costs.
 
+[Chapter 18](18-quantum-computing.md) identifies which parts of each algorithm have been verified in Lean.
+
 - R. Cleve, A. Ekert, C. Macchiavello & M. Mosca, *Quantum Algorithms Revisited*,
   [arXiv:quant-ph/9708016](https://arxiv.org/abs/quant-ph/9708016).
 - L. K. Grover, *A fast quantum mechanical algorithm for database search*,

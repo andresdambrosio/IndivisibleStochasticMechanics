@@ -68,5 +68,11 @@ public import IndivisibleStochasticMechanics.Examples.BellPair
 public import IndivisibleStochasticMechanics.Quantum.Circuit
 public import IndivisibleStochasticMechanics.Examples.DoubleHadamard
 public import IndivisibleStochasticMechanics.Quantum.CircuitReadout
+public import IndivisibleStochasticMechanics.Quantum.AdaptiveCircuit
+public import IndivisibleStochasticMechanics.Examples.Simulation
+public import IndivisibleStochasticMechanics.Examples.DeutschJozsa
+public import IndivisibleStochasticMechanics.Examples.Grover
+public import IndivisibleStochasticMechanics.Examples.HydrogenResidual
+public import IndivisibleStochasticMechanics.Examples.Period
 public import IndivisibleStochasticMechanics.Examples.CircuitGates
 public import IndivisibleStochasticMechanics.Examples.BellCircuit

@@ -404,6 +404,16 @@ give $\|H\psi_L - E\psi_L\| = O(1/L)$:
 Pushing the bump away from the nucleus as it spreads avoids any estimate of $1/r^2$ near the
 origin. The construction is standard; the formalization is ours.
 
+Could you do the same for $E<-\kappa^2/2$? For any unit vector in the domain,
+Cauchy–Schwarz and the lower bound give
+
+$$\|(H-E)\psi\|\ge\operatorname{Re}\langle\psi,(H-E)\psi\rangle
+\ge-\kappa^2/2-E>0.$$
+
+The error cannot tend to zero. `ISM.Hydrogen.exists_hydrogen_residual_bound`
+formalizes this estimate. Between the ground energy and zero the bound stops
+excluding energies. That region requires another argument.
+
 ## What is still missing
 
 - **The rest of the hydrogen spectrum**: that the Bohr levels are *all* the eigenvalues,
