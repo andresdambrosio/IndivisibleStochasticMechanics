@@ -3,12 +3,13 @@
 > Code: `IndivisibleStochasticMechanics/Stochastic/Kernel.lean`,
 > `IndivisibleStochasticMechanics/Quantum/BornKernel.lean`,
 > `IndivisibleStochasticMechanics/Quantum/ContinuumBorn.lean`,
+> `IndivisibleStochasticMechanics/Quantum/SharpLimit.lean`,
 > `IndivisibleStochasticMechanics/Examples/Oscillator.lean`,
 > `IndivisibleStochasticMechanics/Examples/OscillatorPosition.lean`,
 > `IndivisibleStochasticMechanics/Examples/Hydrogen.lean`,
 > `IndivisibleStochasticMechanics/Examples/HydrogenGroundState.lean`, and in
 > `ForMathlib/Analysis/`: `PointSpectrum`, `HermiteBasis`, `KatoRellich`,
-> `MultiplicationOperator`, `FreeHamiltonian` and `SchrodingerOperator`
+> `MultiplicationOperator`, `FreeHamiltonian`, `FourierIntegrable` and `SchrodingerOperator`
 
 ## The physical idea
 
@@ -108,9 +109,35 @@ atoms, such as $\mathbb R$ with Lebesgue measure, it puts no mass on any single 
 is **never** the identity kernel.
 
 So at $t = 0$ the process starts from the spread $|\varphi_y|^2\,d\mu$ rather than from $y$
-itself. This formulation, and the obstruction, are ours. The open question is the **sharp
-limit**: whether these kernels have a limit as the localized states shrink to points, for
-physical Hamiltonians.
+itself. This formulation, and the obstruction, are ours.
+
+### No sharp limit
+
+Could we at least take a limit, letting the localized states shrink to points? For the free
+particle $H_0 = -\tfrac12\frac{d^2}{dx^2}$ the answer is no. Take the Gaussian state
+$\varphi_\beta \propto e^{-\pi\beta x^2}$ centred at $0$, of width $1/\sqrt{4\pi\beta}$, and
+let $\beta \to \infty$. In Fourier space the free evolution multiplies by the phase
+$e^{-2\pi^2 i t\xi^2}$, and the Fourier transform of a Gaussian is a Gaussian, so the evolved
+state is again a Gaussian: with $B = 1/\beta + 2\pi i t$,
+
+$$e^{-itH_0}\,e^{-\pi\beta x^2} = \beta^{-1/2}B^{-1/2}\,e^{-\pi x^2/B}.$$
+
+Since $|B| \ge 2\pi t$ and $\operatorname{Re}(1/B) > 0$, the normalized density is at most
+$1/(\pi t\sqrt{2\beta})$ everywhere. So the probability of finding the particle in a set $A$
+of finite length is at most $|A|/(\pi t\sqrt{2\beta})$, which tends to $0$.
+
+**Theorem (no sharp limit).** *For the free particle at any time $t > 0$, the Born
+probabilities $\Gamma_\beta(t)(A \mid 0)$ of every set of finite length tend to $0$ as the
+initial Gaussian sharpens.*
+
+Each $\Gamma_\beta(t)(\cdot\mid 0)$ is a probability measure, yet every bounded set loses all
+its mass: the probability escapes to infinity, and no Markov kernel is the limit. A sharper
+initial position means a broader momentum distribution, hence faster spreading: the
+uncertainty principle at work. So on a continuum the localized states cannot be removed. The
+free spreading of Gaussian packets is textbook; its use as a no-go for the sharp limit of
+localized Born kernels is ours. To pass between the $L^2$ Fourier transform and the Fourier
+integral we prove that they agree on $L^1 \cap L^2$ (Mathlib had this for Schwartz functions
+only).
 
 ## 3. The harmonic oscillator
 
@@ -312,8 +339,6 @@ holds "against every test function" becomes an equation in the domain.
 
 ## What is still missing
 
-- **The sharp continuum limit**: whether the localized Born kernels have a limit as the
-  states $\varphi_y$ concentrate at $y$, for physical Hamiltonians.
 - **The rest of the hydrogen spectrum**: the excited states $-\kappa^2/2n^2$, the continuum
   $[0,\infty)$ and the lower bound $H \ge -\kappa^2/2$ are not proved.
 
@@ -326,6 +351,7 @@ holds "against every test function" becomes an equation in the domain.
 | uniform motion is divisible | `ISM.KernelProcess.translation_isDivisible` |
 | Born weights on countable spaces | `ISM.tsum_bornWeight_col`, `ISM.tsum_bornWeight_row`, `ISM.bornProcess` |
 | localized Born kernels | `ISM.isMarkovKernel_localBornKernel`, `ISM.localBornKernel_pointState_singleton`, `ISM.localBornKernel_ne_id` |
+| no sharp limit (free particle) | `ISM.FreeGaussian.freeGroup_gaussLp`, `ISM.FreeGaussian.tendsto_bornMeasure_freeGroup_gaussState`, `MeasureTheory.fourier_toLp_eq_of_integrable` |
 | pure point spectrum, oscillator | `HilbertBasis.exists_isSelfAdjoint_diag`, `ISM.exists_oscillator` |
 | oscillator: trivial in energy basis, periodic | `ISM.bornKernel_diagOp_self`, `ISM.oscillator_period`, `ISM.oscillator_bornKernel_periodic`, `ISM.oscillator_bornKernel_period` |
 | Hermite basis | `hermiteBasis`, `ae_eq_zero_of_moments`, `span_hermiteBasis_Iic`, `ISM.exists_oscillator_position` |

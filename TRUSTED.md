@@ -104,6 +104,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.blockEmbed` | auxiliary: a `2 × 2` matrix acting on two configurations (through an equivalence `n ≃ Fin 2 ⊕ Fin r`), identity on the rest | — | auxiliary construction | ⏳ |
 | `ISM.futureObservables` | the observables a fixed set `S` of later evolutions can reveal: the span of the Heisenberg-evolved configuration projectors `U† Pᵢ U`, `U ∈ S` | — (this project); standard Heisenberg picture | complex span of all matrices, not restricted to Hermitian ones; for unitary `S` the Hermitian part carries the physics | ⏳ |
 | `ISM.Triangle.shift` | the cyclic shift on the triangle's three configurations, `Cᵢⱼ = 1` iff `j = i + 1` mod 3 | — | `H = C + Cᵀ` (`ISM.Triangle.H_eq`) | ⏳ |
+| `ISM.FreeGaussian.gauss` | the Gaussian `e^{-π b x²}` on `ℝ`, `b` complex | standard | `b` real gives a Gaussian of width `1/√(4π b)` in `\|·\|²` | ⏳ |
+| `ISM.FreeGaussian.gaussLp` | `e^{-π b x²}` as a vector of `L²(ℝ)` (`Re b > 0`) | standard | | ⏳ |
+| `ISM.FreeGaussian.gaussState` | the normalized Gaussian state `φ_β ∝ e^{-πβx²}` centred at `0` (`0` if `β ≤ 0`) | standard | the localized states of the no-go | ⏳ |
 | `ISM.RulerQutrit.V` | eigenvectors of the three-level example: the columns of the reflection `1 − (2/3) J` | — (this project) | real, no zero entry | ⏳ |
 | `ISM.RulerQutrit.levels` | levels `0, 1, 4` of the three-level example (a Golomb ruler) | — (this project) | differences distinct; three add up to zero only around a triangle | ⏳ |
 | `ISM.RulerQutrit.H` | the three-level example `H = V diag(0, 1, 4) V†` | — (this project) | | ⏳ |
@@ -347,6 +350,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.exists_eq_exp_of_continuous` | a continuous one-parameter group of complex matrices is `e^{tA}` | von Neumann (1929) | finite dimensions; proof via `∫₀^δ Θ` invertible | ⏳ |
 | `ISM.exists_isHermitian_eq_hamiltonianEvolution` | **the Schrödinger equation from a continuous group:** a continuous one-parameter group of unitary matrices is `e^{-itH}` with `H` Hermitian | classical; Stone (1932) in infinite dimensions | the physical premise is time homogeneity of the Born representation | ⏳ |
 | `ISM.exists_isHermitian_forall_normSq_eq_Γ` | a process whose Born representation is a continuous one-parameter unitary group is the process of a Hermitian `H` | — (this project) | answers "what selects Γ(t)" in this reading; why time homogeneity is open (Stage III) | ⏳ |
+| `MeasureTheory.fourier_toLp_eq_of_integrable` | the `L²` Fourier transform of `f ∈ L¹ ∩ L²` with `𝓕 f ∈ L²` is the Fourier integral `𝓕 f` | standard (Plancherel) | in `ForMathlib/`; via tempered distributions | ⏳ |
+| `ISM.FreeGaussian.freeGroup_gaussLp` | the free evolution of a Gaussian: `e^{-itH₀} e^{-πβx²} = β^{-1/2} B^{-1/2} e^{-πx²/B}`, `B = 1/β + 2πit`, with `H₀ = -½ d²/dx²` | textbook | Mathlib's Fourier convention `e^{-2πixξ}` | ⏳ |
+| `ISM.FreeGaussian.tendsto_bornMeasure_freeGroup_gaussState` | **no sharp Born representation on ℝ:** for the free particle at `t > 0`, the Born probability of every set of finite length from the Gaussian state at `0` tends to `0` as its width tends to `0` | — (this project); free spreading is textbook | mass escapes to infinity, so no Markov kernel is the limit | ⏳ |
 | `ISM.monoidHom_perm_eq_one_or_sign` | a multiplicative map from the permutations to `ℂ` is trivial or the sign | standard | | ⏳ |
 | `ISM.exchange_symmetric_or_antisymmetric` | **bosons or fermions:** a nonzero wavefunction on ordered tuples whose relabelings act by phases (one phase per permutation) is symmetric or antisymmetric | textbook; Leinaas–Myrheim (1977) for why relabelings act through `Sₙ` in `d ≥ 3` | the topological half (fundamental group of the configuration space) is not formalized | ⏳ |
 | `Matrix.PosSemidef.exists_eq_conjTranspose_mul_self` | a positive semidefinite matrix is `Xᴴ X` | standard | in `ForMathlib/` | ⏳ |

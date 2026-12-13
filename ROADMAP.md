@@ -224,9 +224,12 @@ each item is in parentheses.
       on `L²(X, μ)` and localized states `φ_y`, `|(V φ_y)(x)|² dμ(x)` is a Markov kernel; it
       agrees with the countable Born representation, and on an atomless space it is never the
       identity (`ISM.localBornKernel_ne_id`), so `Γ(0)` must be smeared
-- [ ] The sharp Born representation on continuous spaces such as `ℝ`: the limit of localized
-      kernels as `φ_y` concentrates at `y` (for a general unitary on
-      `L²(ℝ)`, `|Θ(x, y)|²` need not be a probability density, so this needs a new formulation)
+- [x] The sharp Born representation on `ℝ` does not exist as a limit (`Quantum/SharpLimit`,
+      book ch. 16): for the free particle, the Born probabilities at `t > 0` of every set of
+      finite length tend to `0` as the initial Gaussian sharpens
+      (`ISM.FreeGaussian.tendsto_bornMeasure_freeGroup_gaussState`): the mass escapes to
+      infinity. Along the way, the `L²` Fourier transform agrees with the Fourier integral on
+      `L¹ ∩ L²` (`MeasureTheory.fourier_toLp_eq_of_integrable`, `ForMathlib/`)
 - [x] Where does the Schrödinger equation come from? (`Quantum/SchrodingerEquation`, book
       ch. 5): a Born representation that is a continuous one-parameter unitary group is
       `e^{-itH}` with `H` Hermitian (`ISM.exists_isHermitian_eq_hamiltonianEvolution`; Stone in

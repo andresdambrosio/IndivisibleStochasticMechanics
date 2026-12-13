@@ -3,12 +3,13 @@
 > Código: `IndivisibleStochasticMechanics/Stochastic/Kernel.lean`,
 > `IndivisibleStochasticMechanics/Quantum/BornKernel.lean`,
 > `IndivisibleStochasticMechanics/Quantum/ContinuumBorn.lean`,
+> `IndivisibleStochasticMechanics/Quantum/SharpLimit.lean`,
 > `IndivisibleStochasticMechanics/Examples/Oscillator.lean`,
 > `IndivisibleStochasticMechanics/Examples/OscillatorPosition.lean`,
 > `IndivisibleStochasticMechanics/Examples/Hydrogen.lean`,
 > `IndivisibleStochasticMechanics/Examples/HydrogenGroundState.lean`, y en
 > `ForMathlib/Analysis/`: `PointSpectrum`, `HermiteBasis`, `KatoRellich`,
-> `MultiplicationOperator`, `FreeHamiltonian` y `SchrodingerOperator`
+> `MultiplicationOperator`, `FreeHamiltonian`, `FourierIntegrable` y `SchrodingerOperator`
 
 ## La idea física
 
@@ -111,9 +112,37 @@ En un espacio sin átomos, como $\mathbb R$ con la medida de Lebesgue, no pone m
 punto, así que **nunca** es el núcleo identidad.
 
 O sea que en $t = 0$ el proceso arranca desde la dispersión $|\varphi_y|^2\,d\mu$ y no desde
-$y$ mismo. Esta formulación, y la obstrucción, son nuestras. La pregunta abierta es el
-**límite puntual**: si estos núcleos tienen límite cuando los estados localizados se
-achican a puntos, para hamiltonianos físicos.
+$y$ mismo. Esta formulación, y la obstrucción, son nuestras.
+
+### No hay límite puntual
+
+¿Podríamos al menos tomar un límite, achicando los estados localizados a puntos? Para la
+partícula libre $H_0 = -\tfrac12\frac{d^2}{dx^2}$ la respuesta es no. Tomemos el estado
+gaussiano $\varphi_\beta \propto e^{-\pi\beta x^2}$ centrado en $0$, de ancho
+$1/\sqrt{4\pi\beta}$, y hagamos $\beta \to \infty$. En el espacio de Fourier la evolución libre
+multiplica por la fase $e^{-2\pi^2 i t\xi^2}$, y la transformada de Fourier de una gaussiana es
+una gaussiana, así que el estado evolucionado vuelve a ser una gaussiana: con
+$B = 1/\beta + 2\pi i t$,
+
+$$e^{-itH_0}\,e^{-\pi\beta x^2} = \beta^{-1/2}B^{-1/2}\,e^{-\pi x^2/B}.$$
+
+Como $|B| \ge 2\pi t$ y $\operatorname{Re}(1/B) > 0$, la densidad normalizada es a lo sumo
+$1/(\pi t\sqrt{2\beta})$ en todo punto. Entonces la probabilidad de encontrar la partícula en
+un conjunto $A$ de longitud finita es a lo sumo $|A|/(\pi t\sqrt{2\beta})$, que tiende a $0$.
+
+**Teorema (no hay límite puntual).** *Para la partícula libre en cualquier instante $t > 0$,
+las probabilidades de Born $\Gamma_\beta(t)(A \mid 0)$ de todo conjunto de longitud finita
+tienden a $0$ a medida que la gaussiana inicial se afina.*
+
+Cada $\Gamma_\beta(t)(\cdot\mid 0)$ es una medida de probabilidad, y sin embargo todo conjunto
+acotado pierde toda su masa: la probabilidad se escapa al infinito, y ningún núcleo de Markov
+es el límite. Una posición inicial más nítida significa una distribución de momentos más
+ancha, y por lo tanto una dispersión más rápida: el principio de incertidumbre en acción. Así
+que en un continuo los estados localizados no se pueden sacar. La dispersión libre de paquetes
+gaussianos es de libro de texto; su uso como un no-go para el límite puntual de los núcleos de
+Born localizados es nuestro. Para pasar entre la transformada de Fourier en $L^2$ y la
+integral de Fourier probamos que coinciden en $L^1 \cap L^2$ (Mathlib lo tenía solo para
+funciones de Schwartz).
 
 ## 3. El oscilador armónico
 
@@ -325,8 +354,6 @@ En el paso 4 es donde la autoadjunción, y no la mera simetría, rinde: una ecua
 
 ## Lo que todavía falta
 
-- **El límite puntual en el continuo**: si los núcleos de Born localizados tienen límite
-  cuando los estados $\varphi_y$ se concentran en $y$, para hamiltonianos físicos.
 - **El resto del espectro del hidrógeno**: los estados excitados $-\kappa^2/2n^2$, el
   continuo $[0,\infty)$ y la cota inferior $H \ge -\kappa^2/2$ no están demostrados.
 
@@ -339,6 +366,7 @@ En el paso 4 es donde la autoadjunción, y no la mera simetría, rinde: una ecua
 | el movimiento uniforme es divisible | `ISM.KernelProcess.translation_isDivisible` |
 | pesos de Born en espacios numerables | `ISM.tsum_bornWeight_col`, `ISM.tsum_bornWeight_row`, `ISM.bornProcess` |
 | núcleos de Born localizados | `ISM.isMarkovKernel_localBornKernel`, `ISM.localBornKernel_pointState_singleton`, `ISM.localBornKernel_ne_id` |
+| no hay límite puntual (partícula libre) | `ISM.FreeGaussian.freeGroup_gaussLp`, `ISM.FreeGaussian.tendsto_bornMeasure_freeGroup_gaussState`, `MeasureTheory.fourier_toLp_eq_of_integrable` |
 | espectro puntual, oscilador | `HilbertBasis.exists_isSelfAdjoint_diag`, `ISM.exists_oscillator` |
 | oscilador: trivial en la base de energía, periódico | `ISM.bornKernel_diagOp_self`, `ISM.oscillator_period`, `ISM.oscillator_bornKernel_periodic`, `ISM.oscillator_bornKernel_period` |
 | base de Hermite | `hermiteBasis`, `ae_eq_zero_of_moments`, `span_hermiteBasis_Iic`, `ISM.exists_oscillator_position` |
