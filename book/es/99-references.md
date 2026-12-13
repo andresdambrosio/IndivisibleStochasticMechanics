@@ -38,6 +38,9 @@
 - M. Born, *Zur Quantenmechanik der Stoßvorgänge*, Z. Phys. 37, 863 (1926),
   [doi:10.1007/BF01397477](https://doi.org/10.1007/BF01397477). La regla de Born.
 - P. A. M. Dirac, *The Principles of Quantum Mechanics* (Oxford, 1930).
+- **[von Neumann, 1929]** J. von Neumann, *Über die analytischen Eigenschaften von Gruppen
+  linearer Transformationen und ihrer Darstellungen*, Math. Z. 30, 3 (1929). Los grupos
+  continuos de un parámetro de matrices son exponenciales (capítulo 5).
 - **[von Neumann, 1930]** J. von Neumann, *Allgemeine Eigenwerttheorie Hermitescher
   Funktionaloperatoren*, Math. Ann. 102, 49 (1930). El teorema espectral para operadores
   autoadjuntos no acotados, mediante la transformada de Cayley.

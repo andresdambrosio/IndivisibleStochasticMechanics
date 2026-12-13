@@ -1,6 +1,7 @@
 # 5. The Born representation and unitary evolution
 
-> Code: `Stochastic/Unistochastic.lean`, `Quantum/UnitaryProcess.lean`, `Quantum/Hamiltonian.lean`
+> Code: `Stochastic/Unistochastic.lean`, `Quantum/UnitaryProcess.lean`, `Quantum/Hamiltonian.lean`,
+> `Quantum/SchrodingerEquation.lean`
 
 ## The physical idea
 
@@ -146,6 +147,40 @@ Note what does **not** carry over. $U$ satisfies the group law, but $\Gamma_{ij}
 in general does not: $\Gamma(s+t) \neq \Gamma(s)\,\Gamma(t)$. Taking squared moduli
 destroys the composition law, and that gap is precisely indivisibility. The next chapter
 shows it in the simplest example.
+
+## And conversely: why a Hamiltonian?
+
+The correspondence of chapter 8 gives every indivisible process a Born representation
+$\Theta(t)$, a family of unitaries, but nothing forces that family to be a group. So what
+singles out the processes that come from a Hamiltonian? Exactly the group law. If $\Theta$ is
+**continuous** and satisfies $\Theta(s+t) = \Theta(s)\,\Theta(t)$, then
+$\Theta(t) = e^{-itH}$ for a Hermitian $H$, and $i\dot\Theta = H\Theta$ is the Schrödinger
+equation.
+
+*Proof (finite dimensions).* For small $\delta > 0$ the average $\frac1\delta\int_0^\delta
+\Theta$ is close to $\Theta(0) = \mathbb 1$, so $M = \int_0^\delta \Theta$ is invertible. The
+group law gives $\Theta(t)\,M = \int_0^\delta \Theta(t+s)\,ds = \int_t^{t+\delta}\Theta$, and
+the right side is differentiable in $t$. So $\Theta$ is differentiable, with
+$\dot\Theta(t) = (\Theta(t+\delta) - \Theta(t))M^{-1} = \Theta(t)\,A$, where
+$A = (\Theta(\delta) - \mathbb 1)M^{-1}$. Then $\Theta(t)e^{-tA}$ has derivative
+$\Theta A e^{-tA} - \Theta A e^{-tA} = 0$, so it is constant, equal to $\mathbb 1$:
+$\Theta(t) = e^{tA}$. Unitarity gives $e^{tA^\dagger} = \Theta(t)^\dagger = \Theta(-t) =
+e^{-tA}$ for every $t$; differentiating at $t = 0$, $A^\dagger = -A$. So $H = iA$ is
+Hermitian and $\Theta(t) = e^{-itH}$. $\blacksquare$
+
+That continuous one-parameter groups of matrices are exponentials is classical
+(J. von Neumann, Math. Z. 30, 3 (1929)); in infinite dimensions it is Stone's theorem
+(chapter 15). Read in this framework, it answers the question "what selects $\Gamma(t)$?":
+time homogeneity of the Born representation, not a law for $\Gamma$ itself (chapter 13 shows
+that $\Gamma$ obeys no autonomous law). Why nature should be time homogeneous in this sense
+is a foundational question we leave open. This reading and the formalization are ours.
+
+```lean
+theorem exists_isHermitian_eq_hamiltonianEvolution {Θ : ℝ → Matrix n n ℂ}
+    (hc : Continuous Θ) (hadd : ∀ s t, Θ (s + t) = Θ s * Θ t)
+    (hU : ∀ t, Θ t ∈ unitaryGroup n ℂ) :
+    ∃ H : Matrix n n ℂ, H.IsHermitian ∧ ∀ t, Θ t = hamiltonianEvolution H t
+```
 
 ## Exercises
 

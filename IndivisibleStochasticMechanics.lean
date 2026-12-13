@@ -9,6 +9,7 @@ public import IndivisibleStochasticMechanics.Quantum.UnitaryProcess
 public import IndivisibleStochasticMechanics.Quantum.Interference
 public import IndivisibleStochasticMechanics.Quantum.Hamiltonian
 public import IndivisibleStochasticMechanics.Quantum.HamiltonianDivision
+public import IndivisibleStochasticMechanics.Quantum.SchrodingerEquation
 public import IndivisibleStochasticMechanics.Quantum.RealDilation
 public import IndivisibleStochasticMechanics.Examples.Qubit
 public import IndivisibleStochasticMechanics.Examples.Triangle

@@ -68,6 +68,7 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Quantum/ContinuumBorn` | the Born representation on continuous spaces via Markov kernels: localized Born kernels `|(V φ_y)(x)|² dμ(x)` are Markov, agree with the countable case, and can never be the identity on an atomless space |
 | `Quantum/BornKernel` | the Born representation on countably infinite configuration spaces: Born weights of a unitary are doubly stochastic, and a unitary evolution gives a kernel process |
 | `Quantum/ExchangeSymmetry` | why only bosons and fermions, the algebraic half: the characters of `Sₙ` are trivial or the sign, so relabelings that act by phases make `ψ` symmetric or antisymmetric |
+| `Quantum/SchrodingerEquation` | where the Schrödinger equation comes from: a Born representation that is a continuous one-parameter unitary group is `e^{-itH}` with `H` Hermitian, so the process is a Hamiltonian process |
 | `Quantum/IdenticalParticles` | two identical particles: unordered pairs as configurations; the two-boson, two-fermion, `N`-fermion (Slater) and `N`-boson (permanent) processes of a unitary are stochastic |
 | `Quantum/Composite` | composite systems: independent systems give product processes; **no signalling** for any local operation, including measurements |
 | `Quantum/Bell` | the CHSH inequality for local hidden-variable models; Tsirelson's bound `2√2`, also for transition probabilities and for local apparatuses' pointers |

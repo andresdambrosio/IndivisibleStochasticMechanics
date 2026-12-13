@@ -1,6 +1,7 @@
 # 5. La representación de Born y la evolución unitaria
 
-> Código: `Stochastic/Unistochastic.lean`, `Quantum/UnitaryProcess.lean`, `Quantum/Hamiltonian.lean`
+> Código: `Stochastic/Unistochastic.lean`, `Quantum/UnitaryProcess.lean`, `Quantum/Hamiltonian.lean`,
+> `Quantum/SchrodingerEquation.lean`
 
 ## La idea física
 
@@ -144,6 +145,42 @@ Fijate qué es lo que **no** se traslada. $U$ cumple la ley de grupo, pero
 $\Gamma_{ij}(t) = |U_{ij}(t)|^2$ en general no: $\Gamma(s+t) \neq \Gamma(s)\,\Gamma(t)$.
 Tomar módulos al cuadrado destruye la ley de composición, y esa brecha es justamente la
 indivisibilidad. El capítulo siguiente lo muestra en el ejemplo más simple.
+
+## Y al revés: ¿por qué un hamiltoniano?
+
+La correspondencia del capítulo 8 le da a todo proceso indivisible una representación de Born
+$\Theta(t)$, una familia de unitarias, pero nada obliga a esa familia a ser un grupo. ¿Qué
+distingue, entonces, a los procesos que vienen de un hamiltoniano? Exactamente la ley de
+grupo. Si $\Theta$ es **continua** y cumple $\Theta(s+t) = \Theta(s)\,\Theta(t)$, entonces
+$\Theta(t) = e^{-itH}$ para un $H$ hermítico, e $i\dot\Theta = H\Theta$ es la ecuación de
+Schrödinger.
+
+*Demostración (dimensión finita).* Para $\delta > 0$ chico, el promedio
+$\frac1\delta\int_0^\delta \Theta$ está cerca de $\Theta(0) = \mathbb 1$, así que
+$M = \int_0^\delta \Theta$ es invertible. La ley de grupo da
+$\Theta(t)\,M = \int_0^\delta \Theta(t+s)\,ds = \int_t^{t+\delta}\Theta$, y el lado derecho
+es derivable en $t$. Entonces $\Theta$ es derivable, con
+$\dot\Theta(t) = (\Theta(t+\delta) - \Theta(t))M^{-1} = \Theta(t)\,A$, donde
+$A = (\Theta(\delta) - \mathbb 1)M^{-1}$. Luego $\Theta(t)e^{-tA}$ tiene derivada
+$\Theta A e^{-tA} - \Theta A e^{-tA} = 0$, así que es constante, igual a $\mathbb 1$:
+$\Theta(t) = e^{tA}$. La unitariedad da $e^{tA^\dagger} = \Theta(t)^\dagger = \Theta(-t) =
+e^{-tA}$ para todo $t$; derivando en $t = 0$, $A^\dagger = -A$. Así que $H = iA$ es hermítico
+y $\Theta(t) = e^{-itH}$. $\blacksquare$
+
+Que los grupos continuos de un parámetro de matrices son exponenciales es clásico
+(J. von Neumann, Math. Z. 30, 3 (1929)); en dimensión infinita es el teorema de Stone
+(capítulo 15). Leído en este marco, responde la pregunta "¿qué selecciona $\Gamma(t)$?": la
+homogeneidad temporal de la representación de Born, no una ley para $\Gamma$ misma (el
+capítulo 13 muestra que $\Gamma$ no obedece ninguna ley autónoma). Por qué la naturaleza
+debería ser homogénea en el tiempo en este sentido es una pregunta de fundamentos que dejamos
+abierta. Esta lectura y la formalización son nuestras.
+
+```lean
+theorem exists_isHermitian_eq_hamiltonianEvolution {Θ : ℝ → Matrix n n ℂ}
+    (hc : Continuous Θ) (hadd : ∀ s t, Θ (s + t) = Θ s * Θ t)
+    (hU : ∀ t, Θ t ∈ unitaryGroup n ℂ) :
+    ∃ H : Matrix n n ℂ, H.IsHermitian ∧ ∀ t, Θ t = hamiltonianEvolution H t
+```
 
 ## Ejercicios
 

@@ -227,8 +227,12 @@ each item is in parentheses.
 - [ ] The sharp Born representation on continuous spaces such as `ℝ`: the limit of localized
       kernels as `φ_y` concentrates at `y` (for a general unitary on
       `L²(ℝ)`, `|Θ(x, y)|²` need not be a probability density, so this needs a new formulation)
-- [ ] Where does the Schrödinger equation come from? The stochastic counterpart of the
-      Hamiltonian, i.e. what principle selects `Γ(t)`
+- [x] Where does the Schrödinger equation come from? (`Quantum/SchrodingerEquation`, book
+      ch. 5): a Born representation that is a continuous one-parameter unitary group is
+      `e^{-itH}` with `H` Hermitian (`ISM.exists_isHermitian_eq_hamiltonianEvolution`; Stone in
+      infinite dimensions), and `Γ(t)` then fixes a generic `H` up to its three symmetries. The
+      principle is time homogeneity of `Θ`, not a law for `Γ`. Why time homogeneity: moved
+      to Stage III
 - [x] Worked system: spin-½ in a field (the qubit, `Examples/Qubit.lean`, `H = σₓ`)
 - [x] Worked system: the harmonic oscillator in the number representation, `H eₙ = ω (n + ½) eₙ`
       self-adjoint via a diagonal unitary group and Stone (`ISM.exists_oscillator`,
@@ -291,6 +295,9 @@ each item is in parentheses.
       environment that dilates every `Γ`? We know `n` suffices, and `1` does not for
       `n ≥ 3`
 - [→] No autonomous law for Γ: moved to Stage V
+- [ ] Time homogeneity: why should the Born representation of physical processes be a
+      continuous one-parameter group, which is what yields the Schrödinger equation
+      (`Quantum/SchrodingerEquation`)?
 - [ ] Topology of identical particles: formalize that the fundamental group of the
       configuration space of `N` identical particles in `ℝᵈ` is `Sₙ` for `d ≥ 3` and the braid
       group for `d = 2` (anyons), after Leinaas and Myrheim (1977). Needs fundamental groups
