@@ -30,6 +30,7 @@
 - [Identical particles](14-identical-particles.md)
 - [Quantum mechanics in infinite dimensions](15-infinite-dimensions.md)
 - [Processes on a continuum: the oscillator and the hydrogen atom](16-processes-on-a-continuum.md)
+- [How to look for new physics with a quantum clock](17-gravity.md)
 - [Towards relativity and fields]()
 - [Open problems]()
 

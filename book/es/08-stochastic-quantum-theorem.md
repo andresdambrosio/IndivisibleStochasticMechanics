@@ -223,7 +223,26 @@ más finos demostrados:
   (`ISM.isUnistochastic_iff_exists_isUnitaryDilation_unit`), y eso falla para la matriz
   del principio del capítulo (`ISM.not_isUnistochastic_nonUnistochastic`).
 
-Si siempre alcanza algo entre $2$ y $N - 1$ es una pregunta abierta del roadmap.
+[Barandes, ecs. 42–43 y 50](https://arxiv.org/abs/2608.04354) también presenta la
+construcción de dimensión $N^2$ y atribuye la mejora a Gopalkrishnan.
+
+**¿Podemos garantizar un entorno más chico?** Imaginá una operación que lleva
+todas las entradas a la misma salida $i$. La evolución conjunta es reversible.
+Si el sistema ya no distingue las entradas, el entorno tiene que distinguirlas.
+
+Para verlo, llamá $m$ al número de configuraciones del entorno. En cada fila
+$(i,e)$ de la unitaria, la suma de los módulos al cuadrado vale uno. Si nos
+quedamos solo con las columnas cuyo entorno empieza en $e_0$, obtenemos
+
+$$\sum_j \Gamma_{ij}=\sum_e\sum_j |U_{(i,e),(j,e_0)}|^2
+\leq \sum_e 1=m.$$
+
+En la operación de reinicio, esa fila de $\Gamma$ suma $N$. Por lo tanto,
+**$N$ es el mínimo universal** para matrices estocásticas por columnas con
+entorno inicial fijo. En Lean lo prueban
+`ISM.IsUnitaryDilation.row_sum_le_card` e `ISM.IsUnitaryDilation.card_le_of_reset`.
+Para una matriz concreta el mínimo puede ser menor. En el ejemplo del comienzo
+todas las filas suman uno y aun así un solo estado de entorno no alcanza.
 
 ## Ejercicios
 

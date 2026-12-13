@@ -32,6 +32,22 @@
   dynamics*, [arXiv:2505.08785](https://arxiv.org/abs/2505.08785) (2025). Geometric
   characterization of divisible two-configuration dynamics.
 
+- J. A. Barandes, *The Born Representation Theorem and the Unistochastic Theorem*,
+  [arXiv:2608.04354](https://arxiv.org/abs/2608.04354).
+- S. Gudder, *Quantum Conditional Stochastic Processes*,
+  [arXiv:2603.27369](https://arxiv.org/abs/2603.27369).
+- G. Egri, M. Gomori, B. Gyenis & G. Hofer-Szabó, *Trajectory of Probabilities,
+  Probability on Trajectories, and the Stochastic-Quantum Correspondence*,
+  [arXiv:2602.23491](https://arxiv.org/abs/2602.23491).
+- J. Doukas, *On the emergence of quantum mechanics from stochastic processes*,
+  [arXiv:2602.22095](https://arxiv.org/abs/2602.22095).
+- J. Doukas, *Phase information and measurement in the Stochastic–Quantum
+  correspondence*,
+  [arXiv:2611.32578](https://arxiv.org/abs/2611.32578).
+- E. Poem-Kalogerakis, *Hidden information in indivisible stochastic processes: a bound
+  on indivisibility and a limit on redundant exposure*,
+  [arXiv:2612.14608](https://arxiv.org/abs/2612.14608).
+
 ## Quantum mechanics: classic results
 
 - M. Born, *Zur Quantenmechanik der Stoßvorgänge*, Z. Phys. 37, 863 (1926),
@@ -123,6 +139,98 @@
   Transmission Through the Quantum Mechanical Measurement Process*, Lett. Nuovo Cimento 27,
   293 (1980), [doi:10.1007/BF02817189](https://doi.org/10.1007/BF02817189).
 
+## Comparing experiments, memory and interventions
+
+For Stage III.3 start with Mariucci's Definition 2.5 and Buscemi and Datta's
+criterion. The papers on interventions ask what statistics we obtain when
+we can change the system between two readings.
+
+- D. Blackwell, *Equivalent Comparisons of Experiments* (1953),
+  [doi:10.1214/aoms/1177729032](https://doi.org/10.1214/aoms/1177729032).
+- L. Le Cam, *Sufficiency and Approximate Sufficiency* (1964),
+  [doi:10.1214/aoms/1177700372](https://doi.org/10.1214/aoms/1177700372).
+- E. Mariucci, *Le Cam theory on the comparison of statistical models*,
+  [arXiv:1605.03301](https://arxiv.org/abs/1605.03301).
+- F. Buscemi & N. Datta, *Equivalence between divisibility and monotonic decrease of
+  information in classical and quantum stochastic processes*,
+  [arXiv:1408.7062](https://arxiv.org/abs/1408.7062).
+- F. A. Pollock et al., *Operational Markov condition for quantum processes*,
+  [arXiv:1801.09811](https://arxiv.org/abs/1801.09811).
+- S. Milz, F. Sakuldee, F. A. Pollock & K. Modi, *Kolmogorov extension theorem for
+  (quantum) causal modelling and general probabilistic theories*,
+  [arXiv:1712.02589](https://arxiv.org/abs/1712.02589).
+- S. Milz, M. S. Kim, F. A. Pollock & K. Modi, *Completely Positive Divisibility Does
+  Not Mean Markovianity*,
+  [arXiv:1901.05223](https://arxiv.org/abs/1901.05223).
+- G. Zambon & G. Adesso, *Quantum processes as thermodynamic resources: the role of
+  non-Markovianity*,
+  [arXiv:2411.05559](https://arxiv.org/abs/2411.05559).
+
+## Quantum computing and classical simulation
+
+For Stages II.4 and III.1, the first four papers give the algorithms and the
+remaining papers let us compare resources and simulation costs.
+
+- R. Cleve, A. Ekert, C. Macchiavello & M. Mosca, *Quantum Algorithms Revisited*,
+  [arXiv:quant-ph/9708016](https://arxiv.org/abs/quant-ph/9708016).
+- L. K. Grover, *A fast quantum mechanical algorithm for database search*,
+  [arXiv:quant-ph/9605043](https://arxiv.org/abs/quant-ph/9605043).
+- P. W. Shor, *Polynomial-Time Algorithms for Prime Factorization and Discrete
+  Logarithms on a Quantum Computer*,
+  [arXiv:quant-ph/9508027](https://arxiv.org/abs/quant-ph/9508027).
+- S. Lloyd, *Universal Quantum Simulators*,
+  [doi:10.1126/science.273.5278.1073](https://doi.org/10.1126/science.273.5278.1073).
+- S. Aaronson & D. Gottesman, *Improved Simulation of Stabilizer Circuits*,
+  [arXiv:quant-ph/0406196](https://arxiv.org/abs/quant-ph/0406196).
+- G. Vidal, *Efficient classical simulation of slightly entangled quantum computations*,
+  [arXiv:quant-ph/0301063](https://arxiv.org/abs/quant-ph/0301063).
+- D. Stahlke, *Quantum interference as a resource for quantum speedup*,
+  [arXiv:1305.2186](https://arxiv.org/abs/1305.2186).
+- H. Pashayan, J. J. Wallman & S. D. Bartlett, *Estimating outcome probabilities of
+  quantum circuits using quasiprobabilities*,
+  [arXiv:1503.07525](https://arxiv.org/abs/1503.07525).
+
+## Gravity and quantum clocks
+
+- M. Zych, F. Costa, I. Pikovski & Č. Brukner, *Quantum interferometric visibility
+  as a witness of general relativistic proper time*,
+  [arXiv:1105.4531](https://arxiv.org/abs/1105.4531).
+- A. Roura, *Gravitational redshift in quantum-clock interferometry*,
+  [arXiv:1810.06744](https://arxiv.org/abs/1810.06744).
+- B. L. Hu & E. Verdaguer, *Stochastic Gravity: Theory and Applications*,
+  [arXiv:0802.0658](https://arxiv.org/abs/0802.0658).
+
+Margalit's clock simulates a proper time lag. Bose and colleagues and
+Marletto and Vedral propose a different experiment. Read their conclusions
+alongside the assumptions about the mediator discussed by Hall and Reginatto
+and by Galley and colleagues. Stage III.2 specifies the comparisons.
+
+- Y. Margalit et al., *A self-interfering clock as a “which path” witness*,
+  [arXiv:1505.05765](https://arxiv.org/abs/1505.05765).
+- Z. Zhou et al., *Quantum complementarity of clocks in the context of general
+  relativity*,
+  [arXiv:1802.09235](https://arxiv.org/abs/1802.09235).
+- S. Bose et al., *A Spin Entanglement Witness for Quantum Gravity*,
+  [arXiv:1707.06050](https://arxiv.org/abs/1707.06050).
+- C. Marletto & V. Vedral, *Gravitationally-induced entanglement between two massive
+  particles is sufficient evidence of quantum effects in gravity*,
+  [arXiv:1707.06036](https://arxiv.org/abs/1707.06036).
+- D. Kafri, J. M. Taylor & G. J. Milburn, *A classical channel model for gravitational
+  decoherence*,
+  [arXiv:1401.0946](https://arxiv.org/abs/1401.0946).
+- M. J. W. Hall & M. Reginatto, *On two recent proposals for witnessing nonclassical
+  gravity*,
+  [arXiv:1707.07974](https://arxiv.org/abs/1707.07974).
+- T. D. Galley, F. Giacomini & J. H. Selby, *A no-go theorem on the nature of the
+  gravitational field beyond quantum theory*,
+  [arXiv:2012.01441](https://arxiv.org/abs/2012.01441).
+- J. Oppenheim, C. Sparaciari, B. Šoda & Z. Weller-Davies, *Gravitationally induced
+  decoherence vs space-time diffusion: testing the quantum nature of gravity*,
+  [arXiv:2203.01982](https://arxiv.org/abs/2203.01982).
+- R. Brunetti, K. Fredenhagen & R. Verch, *The generally covariant locality principle —
+  A new paradigm for local quantum physics*,
+  [arXiv:math-ph/0112041](https://arxiv.org/abs/math-ph/0112041).
+
 ## Decoherence
 
 - H. D. Zeh, *On the Interpretation of Measurement in Quantum Theory*, Found. Phys. 1, 69
@@ -142,6 +250,26 @@
   A measure of non-Markovianity based on divisibility.
 
 ## Real quantum theory and gauge phases
+
+Stage V compares recent proposals. The titles state the authors' claims.
+Track how each proposal composes systems and defines independent sources.
+
+- M. McKague, M. Mosca & N. Gisin, *Simulating quantum systems using real Hilbert spaces*,
+  [arXiv:0810.1923](https://arxiv.org/abs/0810.1923).
+- M.-O. Renou et al., *Quantum theory based on real numbers can be experimentally falsified*,
+  [arXiv:2101.10873](https://arxiv.org/abs/2101.10873).
+- P. Barrios Hita et al., *Quantum mechanics based on real numbers: A consistent
+  description*,
+  [arXiv:2503.17307](https://arxiv.org/abs/2503.17307).
+- T. Hoffreumon & M. P. Woods, *The Locality of Quantum Theory Does Not Require Complex
+  Numbers*,
+  [arXiv:2504.02808](https://arxiv.org/abs/2504.02808).
+- T. Hoffreumon & M. P. Woods, *Quantum theory based on real numbers cannot be
+  experimentally falsified*,
+  [arXiv:2603.19208](https://arxiv.org/abs/2603.19208).
+
+- T. Hoffreumon & M. P. Woods, *Clarifications on the Experimental Status of Real Quantum Theory*,
+  [arXiv:2610.03644](https://arxiv.org/abs/2610.03644).
 
 - E. C. G. Stueckelberg, *Quantum theory in real Hilbert space*, Helv. Phys. Acta 33, 727
   (1960). Quantum theory on a real Hilbert space with an operator $J$, $J^2 = -1$.
@@ -240,10 +368,11 @@ contributions, by Andrés D'Ambrosio, are these:
   CHSH and Tsirelson's bound stated for the transition probabilities of a composite
   process and for the pointers of local apparatuses (a direct version; Barandes, Hasan and
   Kagan derive the bound in this framework from causal locality).
-- **Approximate division events** (chapter 10): the division defect, the theorem that it
-  vanishes exactly at division events, the bound $(N-1)\varepsilon/2$ for imperfect
-  records and its exact value $|\cos\theta|/2$ for the qubit. Barandes, Hasan and Kagan
-  ask for such a measure; as far as we know none had been given.
+- **Approximate division events** (chapter 10). We apply Le Cam deficiency
+  to pairs of times and take the supremum over later times. We formalize the
+  zero criterion, the bound $(N-1)\varepsilon/2$ for imperfect records and the
+  exact value $|\cos\theta|/2$ for the qubit. Comparison with the intervention
+  of Poem-Kalogerakis is a Stage III.3 task.
 - **What $\Gamma(t)$ fixes** (chapter 12): for a Hamiltonian with nondegenerate Bohr
   frequencies and eigenvectors with no zero entry, on at least three configurations, and
   levels known up to a shift (or a reflection), the transition probabilities at every time
@@ -292,8 +421,10 @@ contributions, by Andrés D'Ambrosio, are these:
   Barandes' lemma on stochastic matrices with nonnegative inverses, and is related to
   [Benatti, Chruściński and Nichele, 2024]); the explicit real dilation by rotations,
   continuous in $t$ with $U(0) = \mathbb{1}$ (Barandes notes that $U(0) = \mathbb{1}$ can be
-  arranged); and the environment sizes $N$ (always) and $1$ (iff unistochastic). As far
-  as we know, these precise statements are new; their ingredients are standard.
+  arranged). The construction of dimension $N^2$ appears in
+  [Barandes](https://arxiv.org/abs/2608.04354), who credits the improvement to
+  Gopalkrishnan. We also formalize worst-case optimality for a fixed initial
+  environment by bounding each row sum.
 - **Measurement and decoherence, completed in finite dimensions** (chapters 9 and 10):
   the division-event theorem for measurements with rank-one Kraus operators, which covers
   ideal measurements in any basis (Barandes states that measurements create division

@@ -24,8 +24,8 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.GenStochasticProcess.IsIndivisible` | not divisible | arXiv:2302.10778 | "indivisible" means *some* time fails, not *every* time | ⏳ |
 | `ISM.GenStochasticProcess.evolve` | `p(t) = Γ(t) p(0)` | arXiv:2302.10778 | | ⏳ |
 | `ISM.colTV` | worst-case total-variation distance between corresponding columns, `max_j ½ ∑ᵢ \|Aᵢⱼ − Bᵢⱼ\|` | — (this project) | **Interpretive choice:** total variation, worst case over the initial configuration; other norms are possible | ⏳ |
-| `ISM.GenStochasticProcess.factorDefect` | `inf` over stochastic `Δ` of `colTV(Γ(t), Δ Γ(t'))` | — (this project) | | ⏳ |
-| `ISM.GenStochasticProcess.divisionDefect` | the division defect of `t'`: `sup_{t ≥ t'}` of the factorization defect | — (this project); asked for by arXiv:2512.18105 §3.1 | **Original definition.** Zero iff `t'` is a division event; meaningful for `t' ≥ 0` | ⏳ |
+| `ISM.GenStochasticProcess.factorDefect` | `inf` over stochastic `Δ` of `colTV(Γ(t), Δ Γ(t'))` | Le Cam deficiency (arXiv:1605.03301, Def. 2.5) | the initial state indexes the experiment | ⏳ |
+| `ISM.GenStochasticProcess.divisionDefect` | the division defect of `t'`: `sup_{t ≥ t'}` of the factorization defect | application of Le Cam deficiency to arXiv:2512.18105 §3.1 | Zero iff `t'` is a division event; meaningful for `t' ≥ 0` | ⏳ |
 | `ISM.IsBornRep` | `Γᵢⱼ = ‖Θᵢⱼ‖²` | arXiv:2309.03085 | | ⏳ |
 | `ISM.IsUnistochastic` | `Γ` has a unitary Born representation | standard | | ⏳ |
 | `ISM.GenStochasticProcess.ofUnitary` | the process `Γᵢⱼ(t) = ‖Uᵢⱼ(t)‖²` induced by a unitary evolution | arXiv:2302.10778 | rows and columns of `U` are indexed by the configurations, i.e. the basis is fixed | ⏳ |
@@ -303,7 +303,9 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.Triangle.not_exists_gauge_imaginary` | the real triangle Hamiltonian is not gauge-equivalent to a purely imaginary matrix | — | proved from the stochastic side | ⏳ |
 | `ISM.isBornRep_sqrt` | every stochastic matrix has the Born representation `Θ = √Γ` | arXiv:2309.03085 | a Born representation need not be unitary | ⏳ |
 | `ISM.not_isUnistochastic_nonUnistochastic` | not every stochastic matrix is unistochastic | standard (arXiv:math/0402325) | | ⏳ |
-| `ISM.exists_isUnitaryDilation_self` | an environment of size `n` (total dimension `N²`) always suffices for a unitary dilation | — (this project) | compare `N³` (arXiv:2309.03085, eq. 94). Whether fewer environment states suffice in general is open | ⏳ |
+| `ISM.exists_isUnitaryDilation_self` | an environment of size `n` (total dimension `N²`) always suffices for a unitary dilation | arXiv:2608.04354, eqs. 42–43, 50, crediting Gopalkrishnan | optimal in the worst case for a fixed initial environment | ⏳ |
+| `ISM.IsUnitaryDilation.row_sum_le_card` | each row sum of Γ is at most the environment size | unitary row normalization | fixed initial environment | ⏳ |
+| `ISM.IsUnitaryDilation.card_le_of_reset` | a deterministic reset requires at least as many environment configurations as inputs | row sum bound | unrestricted column-stochastic matrices, not just bistochastic ones | ⏳ |
 | `ISM.isUnistochastic_iff_exists_isUnitaryDilation_unit` | no environment is needed iff `Γ` is unistochastic | standard | | ⏳ |
 | `ISM.GenStochasticProcess.ofUnitary_Γ_eq_add_interference` | for a unitary process, `Γ(t) = \|U(t) U(t')†\|² Γ(t') + interference` | standard algebra; arXiv:2302.10778 | | ⏳ |
 | `ISM.GenStochasticProcess.ofUnitary_isDivisionEvent_of_interference_eq_zero` | no interference after `t'` makes `t'` a division event | — | | ⏳ |

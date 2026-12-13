@@ -15,6 +15,19 @@ There are two different goals, and we keep them apart:
 Legend: `[x]` done (in Lean, no `sorry`), `[ ]` to do, `[→]` moved to another stage. The book chapter that explains
 each item is in parentheses.
 
+**Research priorities after the December 2026 literature review.** First test
+what can be inferred from the data we already have. Work through the
+[two-Hadamard circuit](#ii4-quantum-computing), the
+[comparison of experiments](#iii3-what-can-a-later-observation-reveal) and the
+[two-interval clock](#iii2-gravity-and-new-predictions), in that order. Each
+tests a different claim about memory. The clock example uses a law for source histories.
+Before proposing a gravitational coupling, work through the
+[Bell and causality tests](#iii4-bell-causality-and-the-limits-of-physical-correlations).
+They specify which correlations a candidate mediator must explain.
+The hydrogen completeness proof can proceed independently. The bilingual
+[bibliography](book/en/99-references.md) ([español](book/es/99-references.md))
+includes the sources and distinguishes proposals from established results.
+
 ---
 
 ## Stage I: Formalize Barandes' published results
@@ -63,10 +76,13 @@ each item is in parentheses.
 - [x] Smaller environments: an environment of size `n` always suffices
       (`exists_isUnitaryDilation_self`, total dimension `N²`), and none suffices iff `Γ` is
       unistochastic (`isUnistochastic_iff_exists_isUnitaryDilation_unit`), which fails for
-      `nonUnistochastic` (issue #5). *Known bounds:* Barandes' Stinespring construction
-      needs dimension at most `N³` ([arXiv:2602.01043](https://arxiv.org/abs/2602.01043)
-      §5). Unistochasticity is characterized for `N = 3` but open in general for `N ≥ 4`.
-      The minimal environment size between `2` and `n − 1` is open (Stage III)
+      `nonUnistochastic` (issue #5). [Barandes, eqs. 42–43 and 50](https://arxiv.org/abs/2608.04354)
+      credits Gopalkrishnan for the improved total dimension `N²`.
+- [x] **Optimal universal environment size** (ch. 8). For a fixed initial environment
+      of size `m`, each row of Γ sums to at most `m`
+      (`IsUnitaryDilation.row_sum_le_card`). A reset to one output has a row sum
+      of `N`, so `N` is necessary in the worst case (`IsUnitaryDilation.card_le_of_reset`).
+      This concerns one matrix and allows all column-stochastic inputs.
 - [x] Barandes' exact statement, "every indivisible stochastic process can be regarded
       as a subsystem of a unistochastic process" (arXiv:2309.03085 §4.1, eq. 69):
       `exists_isUnistochasticProcess_isSubsystem`. *Difference:* our processes are
@@ -103,6 +119,12 @@ each item is in parentheses.
    ourselves in `ForMathlib/` and upstream. See `ForMathlib/README.md`.
 4. **Fields:** QFT. See Stage III.
 
+The [quantum computing track](#ii4-quantum-computing) branches off after II.1.
+It can proceed independently of the continuum work. Stage II asks whether ISM
+reproduces circuit outputs, [Stage III](#iii1-computational-complexity-and-simulation)
+asks what it costs to generate them, and Stage V asks what information a simulator
+must retain between gates.
+
 ### II.1 Finite dimensions, everything else (book ch. 7, 9, 10, 11)
 - [x] Barandes' density matrix is a density matrix whose diagonal is the stochastic distribution
 - [x] Quantum channels (Kraus form) induce stochastic matrices
@@ -132,7 +154,7 @@ each item is in parentheses.
       formula weights interference by the overlaps of the records
 - [x] Partial decoherence of the qubit: swap probability `(1 + cos θ)/2`, and `π/4` is a
       division event iff the record is perfect
-- [x] **Approximate division events** (original to this project): `divisionDefect`, zero iff
+- [x] **Approximate division events** (ch. 10): `divisionDefect`, zero iff
       division event; a record with overlaps `≤ ε` gives defect `≤ (N − 1) ε / 2`, attained
       by the qubit (`|cos θ| / 2`) (book ch. 10). Related to `qCor`: Barandes, Hasan and
       Kagan's `qCor(t ← t' ← t₀)` is our interference matrix, and small `qCor` bounds the
@@ -142,8 +164,9 @@ each item is in parentheses.
       "some given level of precision", but give no measure (PRA 114, 022208 (2026),
       [arXiv:2512.18105](https://arxiv.org/abs/2512.18105) §3.1; their discrepancy `qCor`,
       eqs. 19–20). RHP divisibility measure: Rivas, Huelga, Plenio, PRL 105, 050403 (2010).
-      No measure adapted to Barandes' definition was found in the literature (search of
-      November 2026)
+      The fixed-pair optimization is precisely Le Cam's directed deficiency
+      ([Mariucci, Def. 2.5](https://arxiv.org/abs/1605.03301)). See III.3 for
+      the distinction from a prescribed intervention.
 - [x] Continuous decoherence: records that build up, and division events that become exact
       only in the limit. With `M` independent records the overlap is a product, so the
       defect is at most `(N − 1) εᴹ / 2 → 0` (`recordedAt_divisionDefect_le_pow`;
@@ -292,19 +315,97 @@ each item is in parentheses.
       Myrheim 1977) is cited, not formalized: moved to Stage III
 - [x] Bell, CHSH and the Tsirelson bound, formally verified
 
+### II.4 Quantum computing
+
+**Can a register have a definite bit string at each instant and still exhibit
+quantum interference?** Start with one qubit and two Hadamards. Then prove the
+output law for a circuit of any size. Use the column convention of ch. 3 throughout.
+The proposed Lean modules and bilingual chapter below are future work.
+
+- [ ] **First proof** (`Examples/DoubleHadamard`, ch. 1 and 6). Reuse
+      `BellPair.hadamard` and `BellPair.normSq_hadamard`. Write `B(U)ᵢⱼ = |Uᵢⱼ|²`.
+      For the three circuit boundaries the matrices are `I, J, I`, where every
+      entry of `J` is ½. Prove `B(HH) = I` and `B(H) B(H) = J`. Starting in
+      `0`, the two paths to `1` have amplitudes ½ and −½, so the coherent
+      circuit returns `0` with certainty. Gatewise sampling gives ½. More strongly,
+      **no** stochastic matrix `Δ` satisfies `Δ J = I`, since the two columns
+      of `Δ J` coincide. This rules out every factorization at the middle cut.
+      Failure of the particular choice `Δ = B(H)` alone would not prove that.
+      Insert a computational-basis measurement there and use II.1 to recover
+      `J` even when the record is discarded. Compare with the swap in ch. 6.
+- [ ] **Gates and registers** (`Quantum/Circuit`, ch. 5 and 11). Index configurations
+      by `n` bits. Define wire order, gate placement, sequential and parallel
+      composition, ancillas initialized to zero and marginalization of unused wires.
+      Prove unitarity for Hadamard, Pauli X/Y/Z, phase rotations and CNOT. Check
+      permutation gates against classical reversible circuits. Show how a phase
+      invisible in `B(Z) = B(I)` changes a later readout via `HZH = X`.
+- [ ] **Circuit correspondence** (I.2, I.4). For every prefix set
+      `U₀ = I`, `Uₖ = Gₖ ⋯ G₁`, `Γₖ = B(Uₖ)`. Relate discrete cuts to
+      `IsDivisionEvent` by holding each prefix fixed until the next gate and
+      the last one fixed thereafter. Prove stochasticity and, for every basis
+      input `x` and output string `y`, `P(y | x) = Γₘ[y,x]` after all gates,
+      summing over hidden outputs as needed. Include state preparation in the
+      circuit. Use `Quantum/Interference` to compute the correction to composing
+      the two blocks across a cut. Give sufficient conditions for exact composition.
+- [ ] **Entanglement and readout** (II.1, ch. 9–11). Derive the Bell preparation
+      from `H` on the first wire followed by CNOT on input `00`. Recover the
+      existing Bell-pair predictions in two local bases, with and without a
+      record between preparation and readout.
+- [ ] **Adaptive circuits** (`Quantum/AdaptiveCircuit`). Model measurements by
+      instruments with explicit classical records. For a finite tree of gates
+      controlled by earlier outcomes, prove by induction that the joint law of
+      the recorded transcript and final output agrees with the usual quantum
+      calculation. Sum over discarded records. Do not infer a joint law of
+      unobserved intermediate configurations from the prefix matrices.
+
+**Algorithm milestones** (proposed `Examples/` modules, in order). For each
+example specify the inputs, oracle or gate set, success event and cost model.
+Derive the success probability from the circuit and transfer it to ISM.
+
+- [ ] **Deutsch–Jozsa.** For the promised Boolean oracle, prove that the
+      probability of the all-zero readout on the input register is 1 for a
+      constant function and 0 for a balanced one. Track the single oracle call
+      and distinguish exact deterministic from randomized classical comparisons
+      ([Cleve, Ekert, Macchiavello and Mosca](https://arxiv.org/abs/quant-ph/9708016)).
+- [ ] **Grover search.** For `0 < M < N = 2ⁿ` marked strings, reduce the iteration
+      to a rotation and prove `P(success after k queries) = sin²((2k+1)θ)`,
+      `sin² θ = M/N`. Choose an iteration count for one marked string and
+      derive the square-root query bound. Test what an intermediate measurement
+      does to amplification ([Grover](https://arxiv.org/abs/quant-ph/9605043)).
+- [ ] **Quantum Fourier transform and Shor.** Prove the transform circuit correct
+      including wire reversal. Derive the peaks for periods dividing the register
+      size, then bound success for general periods. For factoring, account for
+      modular exponentiation, continued fractions, retries and classical gcd
+      postprocessing. Separate the order-finding lemma from the full algorithm
+      ([Shor](https://arxiv.org/abs/quant-ph/9508027)).
+- [ ] **Quantum simulation.** Start with the ch. 6 qubit, then a sum of local
+      Hamiltonians. Transfer a product-formula approximation bound to total
+      variation distance on measured outputs. Track time, locality, precision
+      and gate count ([Lloyd](https://doi.org/10.1126/science.273.5278.1073)).
+- [ ] **Book and verification.** Add a chapter in English and Spanish with the
+      two-Hadamard experiment, a worked search, Lean declarations and exercises.
+      Ask readers to compare a coherent run, a measured run and a simulator
+      sampling each gate independently given its input. Link ch. 1, 6 and 9–12,
+      both tables of contents and bibliographies. Register new definitions and
+      physical statements in `TRUSTED.md` as they land.
+
 ## Stage III: Extend the theory (open research)
 
 - [ ] Relativity and quantum field theory: what is the configuration space of a field,
       and how is Lorentz invariance guaranteed?
-- [ ] Locality: a precise, formal statement of Barandes' claim of a causally local account
+- [→] Locality: the assumptions and tests of Barandes' proposal are now in III.4.
 - [ ] Multi-time statistics: the theory leaves multi-time joint probabilities
       unspecified. Should they be fixed, and would fixing them change predictions?
 - [ ] Open systems and thermodynamics: link to non-Markovian dynamics and CP-divisibility,
       including how `divisionDefect` relates to the Rivas–Huelga–Plenio measure
 - [ ] Which indivisible processes are "physical"? If only a subclass, there may be new physics
-- [ ] Minimal environment: for an `n`-configuration process, what is the smallest
-      environment that dilates every `Γ`? We know `n` suffices, and `1` does not for
-      `n ≥ 3`
+- [ ] **Minimal environment for a given matrix** (I.3). Prove that the maximum
+      row sum is attainable for deterministic maps by labelling each preimage.
+      More generally assign distinct environment labels to nonzero entries
+      within each output row, bounding the size by the largest row support.
+      Contrast with the bistochastic, non-unistochastic example of ch. 8, where
+      every row sums to one. Formalize why two labels are necessary and sufficient. Separately, can a
+      continuous dilation starting at identity always use just `N` environment states?
 - [→] No autonomous law for Γ: moved to Stage V
 - [ ] Time homogeneity: why should the Born representation of physical processes be a
       continuous one-parameter group, which is what yields the Schrödinger equation
@@ -313,6 +414,272 @@ each item is in parentheses.
       configuration space of `N` identical particles in `ℝᵈ` is `Sₙ` for `d ≥ 3` and the braid
       group for `d = 2` (anyons), after Leinaas and Myrheim (1977). Needs fundamental groups
       that Mathlib does not have yet
+
+### III.1 Computational complexity and simulation
+
+**What does a definite configuration buy us computationally?** For 300 qubits
+one configuration takes 300 bits, a dense state vector has `2³⁰⁰` complex entries
+and a full transition table has `2⁶⁰⁰` real entries. A circuit may specify the
+same distribution succinctly. These counts alone give no running-time lower bound.
+
+- [ ] **Define the task** (II.4). Take a uniform circuit family over a specified
+      finite gate set, a basis input and an error tolerance `ε`. Separate computing
+      an output probability to stated additive accuracy from sampling within
+      total variation distance `ε`. Track time, working bits, preprocessing,
+      precision and oracle calls in terms of qubits, circuit size and error.
+      Include the cost of obtaining transition probabilities. An oracle for the
+      final distribution would hide the problem.
+- [ ] **Classical baselines.** Compare dense amplitude evolution, sampling each
+      gate via `B(G)`, and a stabilizer simulator on the same small circuits.
+      Check exact output tables before benchmarking. Use permutation circuits
+      for a case where gatewise sampling works and repeated Hadamard pairs for
+      a family with indivisible cuts that is easy to simulate. Include entangled
+      Clifford circuits as a stronger control
+      ([Aaronson and Gottesman](https://arxiv.org/abs/quant-ph/0406196)).
+- [ ] **Is indivisibility a computational resource?** Compare `divisionDefect`,
+      interference and the Stage V memory needed at each cut. Test sensitivity
+      to basis changes, regrouping gates and inserting cancelling gate pairs.
+      Seek a simulation upper bound for a restricted family or a counterexample
+      to a proposed criterion. State any hardness assumptions explicitly.
+      Matching output laws alone gives neither an efficient classical sampler
+      nor a proof of quantum advantage.
+- [ ] **Reverse direction, simulating ISM on a quantum computer.** Follow
+      [Barandes' proposal](https://arxiv.org/abs/2309.03085) using I.3. Given a
+      description of `Γ(t ← 0)`, prepare the fixed environment, implement a
+      dilation and measure only the system. Prove the requested single-time
+      marginal, first for an explicit small process, then for a succinct family.
+      Bound data loading, ancillas, gate synthesis and sampling error. Compare
+      against a classical sampler with the same input access. A dilation at
+      each time leaves the multi-time question in Stage III open.
+- [ ] **A large defect at low cost.** On `n` qubits, take two layers of parallel
+      Hadamards. At the cut every column is uniform. At the end the channel is
+      identity. Prove the defect is `1 − 1/2ⁿ`: every postprocessing yields a
+      common output law `q`, so minimize `maxⱼ (1 − qⱼ)` by taking uniform `q`.
+      This approaches one while the circuit cancels exactly. Compare this
+      temporal quantity with [Stahlke's interference cost](https://arxiv.org/abs/1305.2186),
+      [Vidal's Schmidt ranks](https://arxiv.org/abs/quant-ph/0301063) and the
+      [quasiprobability estimator of Pashayan et al.](https://arxiv.org/abs/1503.07525).
+      Report what is bounded in each model, including the requested output and error.
+
+### III.2 Gravity and new predictions
+
+Start with [Chapter 17](book/en/17-gravity.md) ([español](book/es/17-gravity.md)).
+The correspondence preserves predictions for a specified quantum experiment.
+Any proposed departure needs an explicit additional physical law. A proof of
+agreement, or a consistency condition that rules out a coupling, also counts
+as progress. This track can start with II.1 while relativistic field theory
+remains open.
+
+- [ ] **Fixed geometry.** Derive the clock overlap and both detector probabilities
+      for arbitrary proper times and phase in a balanced interferometer
+      ([Zych et al.](https://arxiv.org/abs/1105.4531)). Prove visibility loss and
+      revival in Lean. Distinguish the held-arm weak-field approximation from
+      [Roura's free-fall protocol](https://arxiv.org/abs/1810.06744).
+- [ ] **Division and memory.** Use ch. 10 and 13 to specify the allowed readouts
+      and later evolutions. Prove conditions for the clock visibility to determine
+      the division defect, or exhibit two continuations with equal visibility at
+      readout and different defects.
+- [ ] **Which histories matter?** Formalize the two-interval source in ch. 17.
+      Prove equality of its one-time marginals and compute the probe return law
+      for arbitrary stay probability. Identify what the joint source and probe
+      dynamics must specify beyond the source marginals.
+- [ ] **Backreaction.** In the weak-field limit compare an expectation-value
+      source with a proposed configuration-dependent source. Derive the probe
+      phase from the potential difference and include the response of the matter.
+      Compare with classical correlated noise and with
+      [Hu and Verdaguer's stochastic gravity](https://arxiv.org/abs/0802.0658).
+      State any extra assumptions on histories and causal propagation.
+- [ ] **Relativistic consistency.** For a candidate coupled dynamics, check
+      coordinate independence of observables, dependence on the choice of time
+      slices, covariant conservation of total stress-energy and no signalling.
+      Recover the fixed-background quantum and classical gravity limits. Record
+      any obstruction before extrapolating to a theory of quantum gravity.
+- [ ] **Test a prediction.** For the same source preparation and clock protocol,
+      derive the difference in return probability versus separation and waiting
+      time. Specify controls, uncertainty and an exclusion criterion. If the
+      difference vanishes or ordinary noise reproduces it, state precisely what
+      the protocol cannot distinguish. Apply this method to other Stage III
+      proposals as well.
+
+- [ ] **Calibrate the clock first.** Reproduce the deliberately simulated clock
+      lag of [Margalit et al.](https://arxiv.org/abs/1505.05765) and the contrast
+      relation of [Zhou et al.](https://arxiv.org/abs/1802.09235). Which parameters
+      can be calibrated without gravity? Only then compute the relativistic signal
+      for the actual paths and clock initialization.
+- [ ] **Two masses as a second test** (ch. 11, II.4). In the proposals of
+      [Bose et al.](https://arxiv.org/abs/1707.06050) and
+      [Marletto and Vedral](https://arxiv.org/abs/1707.06036), compute a spin
+      witness from local readout probabilities after four path-dependent phases.
+      Remove local phases, then compare coherent coupling to a specified
+      [classical measurement channel](https://arxiv.org/abs/1401.0946).
+      List assumptions on mediation, locality, initial correlations and direct
+      interactions before interpreting entanglement. Compare the scope of
+      [Hall and Reginatto](https://arxiv.org/abs/1707.07974) and
+      [Galley et al.](https://arxiv.org/abs/2012.01441).
+- [ ] **Coupled noise test.** Check the hypotheses of the classical–quantum
+      [decoherence–diffusion bound](https://arxiv.org/abs/2203.01982) before
+      applying it to a proposed ISM coupling. If applicable, intersect bounds
+      from clock contrast and independent source noise. If an assumption fails,
+      exhibit the failure explicitly. Indivisibility alone decides neither case.
+- [ ] **Change the time slicing.** Start with two spacelike separated local
+      instruments. Prove equality of joint records in either order under the
+      relevant commutation assumptions. Then ask whether a family of transition
+      laws on spacelike surfaces can respect the locality and covariance
+      conditions of [Brunetti, Fredenhagen and Verch](https://arxiv.org/abs/math-ph/0112041).
+      A finite commutation proof is only the first consistency check.
+
+### III.3 What can a later observation reveal?
+
+Use ch. 4, 10 and 13 to connect three questions that require different data.
+Can an earlier observation simulate a later one? Does actually measuring change
+the answer? What can a sequence of interventions reveal about memory?
+
+- [ ] **Decision problems.** Regard column `j` as an experiment with unknown input
+      `j`. Prove the finite randomization criterion for `factorDefect` with losses
+      in `[0,1]` ([Blackwell](https://doi.org/10.1214/aoms/1177729032),
+      [Le Cam](https://doi.org/10.1214/aoms/1177700372)). Construct a decision problem witnessing a positive gap. Start
+      by guessing the initial bit in II.4. Compare [Le Cam's criterion](https://arxiv.org/abs/1605.03301)
+      with [Buscemi and Datta](https://arxiv.org/abs/1408.7062) on divisibility.
+- [ ] **Observation versus optimal simulation.** Compare the normalized
+      intervention distance in [Poem-Kalogerakis, eq. 17](https://arxiv.org/abs/2612.14608)
+      with our optimized distance. Remove the dimension factor, take the worst
+      input and prove an upper bound when the measured law factors through
+      the same observed configuration. Seek strict inequality. Start with
+      a qubit rotation by π/8 followed by another π/8: the final columns are
+      uniform, even though reading the intermediate configuration changes them.
+- [ ] **Data with error bars.** Write the finite-pair optimization as a linear
+      program. Use contraction of total variation to bound the change in the
+      optimum by the sum of the errors on the two transition tables. Return
+      a certified lower bound from sampled times. An upper bound over continuous
+      time also needs a regularity estimate and control beyond the sampled window.
+- [ ] **Histories and interventions** (II.4 and III.2). Reconcile the quantifiers
+      in [Egri et al.](https://arxiv.org/abs/2602.23491) and
+      [Doukas](https://arxiv.org/abs/2602.22095). Compare fitting a single family
+      of marginals with requiring one common transition rule for every initial
+      configuration. Using [Pollock et al.](https://arxiv.org/abs/1801.09811)
+      and [Milz et al.](https://arxiv.org/abs/1712.02589), tabulate the statistics
+      of doing nothing, reading and discarding, and measuring then preparing a
+      fixed state. Exhibit identical single-time laws with distinct responses.
+      Keep [CP-divisibility and operational Markovianity](https://arxiv.org/abs/1901.05223)
+      separate from the factorization of configuration matrices.
+- [ ] **Thermodynamic test.** Only after specifying interventions, compare two
+      processes with the same one-time outputs in a two-step work extraction
+      task ([Zambon and Adesso](https://arxiv.org/abs/2411.05559)). Fix the bath,
+      allowed operations and cost of record erasure. Test whether the defect
+      bounds any work advantage or misses an accessible correlation.
+
+### III.4 Bell, causality and the limits of physical correlations
+
+**Why can nature exceed the classical CHSH bound of 2, yet stop at 2√2 when
+no signalling alone allows 4?** Can we derive that boundary directly from
+stochastic assumptions? Use one preparation, settings `x,y ∈ {0,1}`, outcomes
+`a,b ∈ {−1,+1}`, correlations `Eₓᵧ = ⟨ab⟩` and `S = E₀₀ + E₀₁ + E₁₀ − E₁₁`.
+
+**Starting point.** [Chapter 11](book/en/11-composite-systems.md)
+([español](book/es/11-composite-systems.md)) and
+[`Quantum/Bell.lean`](IndivisibleStochasticMechanics/Quantum/Bell.lean)
+already establish CHSH for finite local models, Tsirelson's bound for a common
+unitary preparation and local operations, and its ideal-pointer version. The
+Bell pair attains the bound. II.1 also proves no signalling for local operations.
+The tasks below test the hypotheses behind those results.
+
+#### From probability tables to the three bounds
+
+- [ ] **Bell's assumptions.** Define normalized tables `P(a,b | x,y)` and
+      local response kernels. Make measurement independence
+      `P(λ | x,y) = μ(λ)` explicit. Under Bell factorization
+      `P(a,b | x,y,λ) = P(a | x,λ) P(b | y,λ)`, recover `LHVModel` by taking
+      conditional means. Identify exactly where the proof uses a common
+      distribution across settings. A definite configuration alone supplies
+      neither hypothesis ([Brunner et al.](https://arxiv.org/abs/1303.2849)).
+- [ ] **Independence and signalling.** Separate parameter independence
+      (each conditional marginal ignores the remote setting) from outcome
+      independence (conditional product at fixed settings and λ). Prove that
+      together they give Bell factorization, handling zero-probability cases.
+      Derive observable no signalling from parameter and measurement independence.
+      Give counterexamples to the converses.
+- [ ] **Fine's theorem.** For compatible binary pair marginals prove the
+      equivalence of all eight one-sided CHSH inequalities, a joint law of
+      `A₀,A₁,B₀,B₁` and a mixture of the 16 deterministic local strategies.
+      Extract a witness distribution or a violated inequality for a given
+      table ([Halliwell](https://arxiv.org/abs/1403.7136)).
+- [ ] **Popescu–Rohrlich box.** Assign probability ½ to each pair with
+      `ab = (−1)^(xy)` and zero otherwise. Check uniform marginals, no
+      signalling and `S = 4`. Apply `abs_chsh_stochCorr_le` to exclude a
+      common quantum preparation with local rotations. Use this as a test
+      for any proposed stochastic axiom ([Brunner et al.](https://arxiv.org/abs/1303.2849)).
+- [ ] **General local measurements.** Combine the POVM realization of ch. 9
+      with ch. 11. Prove the bound for binary local POVMs on mixed states
+      with local ancillas. Include every trial and state how a missing
+      detection is assigned an outcome. Treat postselection separately.
+
+#### From partial records to quantitative tests
+
+- [ ] **Horodecki criterion.** For a two-qubit density matrix form the Pauli
+      correlation matrix `Tᵢⱼ = tr(ρ (σᵢ ⊗ σⱼ))`. Prove that the maximum
+      absolute CHSH value over local spin directions is `2√(u₁ + u₂)`, where
+      `u₁,u₂` are the two largest eigenvalues of `TᵀT`. Construct attaining
+      settings ([Horodecki, Horodecki and Horodecki](https://doi.org/10.1016/0375-9601(95)00214-N)).
+- [ ] **Bell pair with a partial record.** Start from
+      `(|00⟩|E₀⟩ + |11⟩|E₁⟩)/√2` with normalized records. Trace out the
+      environment, absorb the overlap phase locally and derive
+      `Smax = 2√(1 + v²)` for `v = |⟨E₀|E₁⟩|`. Recover 2 for a perfect record
+      and 2√2 for indistinguishable records. Compare optimized settings with
+      the fixed angles in `BellPair.bellCorr`.
+- [ ] **Distance to local models.** Minimize the maximum, over the four setting
+      pairs, of total variation between the observed table and a *single*
+      local model. Prove `|S| ≤ 2 + 8ε` for distance ε, since each correlation
+      changes by at most `2ε`. At Tsirelson saturation this requires
+      `ε ≥ (√2 − 1)/4`. Use Fine's vertices for a linear program with III.3
+      error bars. Compare the worst-setting convention with the input-weighted
+      distance of [Brito, Amaral and Chaves](https://arxiv.org/abs/1709.04260).
+- [ ] **Does temporal indivisibility constrain Bell violation?** Specify the
+      cut, observed configurations, preparation columns and allowed futures.
+      The ch. 10 qubit yields `δ = v/2` for its particular evolution. Test
+      `Smax = 2√(1 + 4δ²)` only as a conjecture for a specified bipartite
+      family. Compare continuations that agree at readout but differ later.
+      A counterexample would delimit the conjecture. Bell distance optimizes
+      over local strategies, while `divisionDefect` optimizes over stochastic
+      postprocessings and takes a supremum over later times.
+
+#### Causal locality and physical applications
+
+- [ ] **Barandes' causal locality.** Encode the source, setting choices,
+      spacetime regions and records in the time-directed conditional laws of
+      [Barandes](https://arxiv.org/abs/2402.16935). Compare their dependencies
+      with Bell factorization and observable no signalling. For the ch. 11
+      example, identify which assumptions fail or lack a joint law. Failure
+      of a division event alone cannot establish causal locality.
+- [ ] **Stochastic route to Tsirelson's bound.** Reconstruct the argument of
+      [Barandes, Hasan and Kagan, §§3–4](https://arxiv.org/abs/2512.18105).
+      Track the step from causal restrictions to `Uₓᵧ = Aₓ ⊗ Bᵧ` after eq. 29.
+      State which assumptions ensure a common preparation and compatible
+      unitary representations for all settings. Try to derive the bound using
+      only stochastic data and Stage V memory. If a step fails, exhibit a
+      model satisfying the weaker assumptions and isolate the extra condition.
+- [ ] **Contextuality and histories.** Compare Fine's joint extension across
+      alternative settings with the temporal extension problem in III.3.
+      Specify compatible marginals and interventions in each case. Test any
+      proposed implication on a single indivisible qubit and on a Bell pair.
+      Distinguish potential outcomes from records obtained in one run.
+- [ ] **Gravitational mediation** (III.2, ch. 17). For two initially independent
+      masses compute the CHSH value after interaction, separation and local
+      readout. Compare it with the entanglement witness under the same noise.
+      Specify the mediator, its memory, initial correlations and other allowed
+      couplings. A violation excludes the corresponding Bell-local explanation
+      under measurement independence. A claim about gravity needs the additional
+      mediation assumptions of III.2.
+- [ ] **Relativistic consistency.** Apply III.2's change of time slicing to
+      spacelike separated choices and records. Compare both orders of the local
+      operations for the full joint table and for the proposed causal laws.
+      Identify any preferred slicing and distinguish invariance of the observed
+      statistics from covariance of the underlying dynamics.
+
+**Book deliverable.** Keep ch. 11 as the introduction. Add a bilingual research
+chapter, *Bell, causality and the limits of stochastic reality* /
+*Bell, causalidad y los límites de la realidad estocástica*. Include the three
+CHSH bounds, a worked partial-record example, a table of assumptions, Lean
+references and exercises. Mark conjectures and open steps explicitly.
 
 ## Stage IV: Community and infrastructure
 
@@ -354,8 +721,9 @@ What is already known, and what any answer has to respect:
   Experiments favour the complex theory
   ([Chen et al., PRL 128, 040403 (2022)](https://doi.org/10.1103/PhysRevLett.128.040403);
   [Li et al., PRL 128, 040402 (2022)](https://doi.org/10.1103/PhysRevLett.128.040402)).
-  So "replace ℂ by ℝ in the Hilbert space" does not work. A real reformulation has to
-  change something else, for example how composite systems are put together.
+  The inference depends on the composition rule and the meaning of independent
+  sources. [Hoffreumon and Woods](https://arxiv.org/abs/2610.03644) dispute
+  which independence assumptions can be tested operationally.
 - Real hydrodynamic reformulations (Madelung) are not equivalent to the Schrödinger
   equation without an extra quantization condition
   ([Wallstrom, PRA 49, 1613 (1994)](https://doi.org/10.1103/PhysRevA.49.1613)).
@@ -405,8 +773,15 @@ Tasks:
 - [ ] **Composite systems** (*known, to formalize*): one *shared* rebit suffices to simulate
       any multipartite quantum system, while one bit per subsystem does not (McKague, Mosca,
       Gisin, PRL 102, 020505 (2009), [arXiv:0810.1923](https://arxiv.org/abs/0810.1923)).
-      Renou et al. show that the local version is experimentally distinguishable. Formalize
-      the shared-bit construction for composite processes.
+      Formalize the shared-bit construction for composite processes and identify
+      where it uses a shared resource across sources.
+- [ ] **Which independence assumption?** Rebuild one two-source network under
+      the standard real tensor product, the shared-rebit construction and an
+      alternative composition rule ([Barrios Hita et al.](https://arxiv.org/abs/2503.17307),
+      [Hoffreumon and Woods](https://arxiv.org/abs/2504.02808)). Compare product
+      source states with [operational independence](https://arxiv.org/abs/2603.19208).
+      Specify allowed local observables, any shared structure and which joint
+      statistics each construction reproduces before drawing conclusions about ℂ.
 - [ ] **Real dilations of families** (candidate original result). Instant by instant, every
       stochastic matrix is the marginal of a *real* orthogonal matrix (our `Option n`
       dilation has real columns `√Γᵢⱼ`), so complex numbers are never needed at a single
@@ -478,6 +853,14 @@ Tasks:
         (`Examples/TiltedQubitMemory`); `σₓ` fails only the last condition (`|V|²` is all `½`).
   - [ ] *How generic is generic?* (open): show that the three conditions hold for `H` off a
         proper real-algebraic subset (a measure-zero set) of Hermitian matrices.
+- [ ] **Memory between gates** (II.4, III.1). Specialize `futureObservables` to
+      the allowed circuit suffixes. Characterize when two prefixes give the same
+      readout for every allowed continuation. Start with permutation gates,
+      Clifford gates and the unrestricted future of `Quantum/Memory`. Seek a
+      real update rule and bound storage at fixed precision and work per gate.
+      Count the cost of sharing the hidden rebit across wires. The dimension of
+      an observable span alone does not bound the bits needed to encode a
+      structured family of reachable states.
 - [ ] **Without the Hilbert space:** state and prove the main results of the book
       (interference, collapse, decoherence, Bell) using only real stochastic data plus that
       memory.
@@ -491,7 +874,7 @@ Tasks:
   (arXiv:2512.18105)
 - **Follow-ups:** S. Calvo, *On the stochastic-quantum correspondence* (arXiv:2601.18720);
   *Quantum Conditional Stochastic Processes* (arXiv:2603.27369);
-  *The Born Representation Theorem and the Unistochastic Theorem* (arXiv:2608.04354);
+  J. A. Barandes, *The Born Representation Theorem and the Unistochastic Theorem* (arXiv:2608.04354);
   L. S. Pimenta, *Divisible and indivisible Stochastic-Quantum dynamics* (arXiv:2505.08785);
   J. Doukas, arXiv:2602.22095 and arXiv:2611.32578
 - **Non-Markovianity and divisibility:** Rivas, Huelga, Plenio, PRL 105, 050403 (2010)

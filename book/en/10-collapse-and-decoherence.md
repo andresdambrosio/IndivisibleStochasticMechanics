@@ -207,8 +207,6 @@ precision. This project proposes one, in the next section.
 
 ## Approximate division events
 
-*The definitions and theorems of this section are original to this project.*
-
 We need a distance between transition matrices. We use the worst case, over the initial
 configuration $j$, of the total-variation distance between the columns:
 $$d(A, B) = \max_j \tfrac12 \sum_i |A_{ij} - B_{ij}| ,$$
@@ -219,6 +217,20 @@ configuration?
 The **division defect** of a time $t'$ is how well the best stochastic laws from $t'$ can
 reproduce the true evolution, in the worst later time:
 $$\delta(t') = \sup_{t \geq t'}\ \inf_{\Delta \text{ stochastic}} d\big(\Gamma(t),\ \Delta\,\Gamma(t')\big).$$
+
+Fix two times. With unknown input $j$, each column tells us what we would
+observe for that input. Can we simulate the later reading by processing
+only the earlier reading, with one rule for all inputs? The infimum is
+exactly **Le Cam's deficiency** in that direction
+([Mariucci, Def. 2.5](https://arxiv.org/abs/1605.03301)). The supremum asks
+about the worst later time. For the link to guessing games see
+[Buscemi and Datta](https://arxiv.org/abs/1408.7062).
+
+This separates two tests. [Poem-Kalogerakis, eq. 17](https://arxiv.org/abs/2612.14608)
+compares undisturbed evolution with recording the intermediate configuration
+and normalizes the distance by a dimension factor. Here we optimize over all
+postprocessings. A particular intervention can change the result even when
+some other rule reproduces the final statistics exactly.
 
 **Theorem.** For $t' \geq 0$, $\delta(t') = 0$ if and only if $t'$ is a division event.
 

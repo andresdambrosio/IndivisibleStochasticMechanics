@@ -43,7 +43,7 @@ Marginalizing `‖U‖²` over the environment then returns `Γ`.
   environment.
 
 * `ISM.exists_isUnitaryDilation_self`: an environment of size `n` (total dimension `N²`)
-  always suffices.
+  always suffices. The reset channel requires all of them (`IsUnitaryDilation.card_le_of_reset`).
 * `ISM.isUnistochastic_iff_exists_isUnitaryDilation_unit`: no environment suffices iff `Γ`
   is unistochastic.
 
@@ -54,6 +54,8 @@ The continuous dilation with `U(0) = 1`, and Barandes' theorem in his own words,
 
 * J. A. Barandes, *The Stochastic-Quantum Theorem*, arXiv:2309.03085. Our construction is
   a direct Stinespring-type dilation and need not coincide with the one in the paper.
+* J. A. Barandes, arXiv:2608.04354, eqs. 42–43 and 50, crediting Gopalkrishnan for
+  the N² construction. The lower bound below follows from row normalization.
 -/
 
 @[expose] public section
@@ -138,6 +140,29 @@ theorem GenStochasticProcess.exists_isUnitaryDilation (P : GenStochasticProcess 
   (forall_mem_colStochastic_iff_exists_isUnitaryDilation P.Γ).mp P.stochastic
 
 /-! ### Smaller environments -/
+
+/-- Summing the selected columns of each output row costs at most one per environment state. -/
+theorem IsUnitaryDilation.row_sum_le_card {Γ : Matrix n n ℝ}
+    {U : Matrix (n × m) (n × m) ℂ} {e₀ : m} (h : IsUnitaryDilation Γ U e₀) (i : n) :
+    ∑ j, Γ i j ≤ (Fintype.card m : ℝ) := by
+  simp_rw [h.2]
+  rw [Finset.sum_comm]
+  calc
+    _ ≤ ∑ _e : m, (1 : ℝ) := by
+      apply Finset.sum_le_sum
+      intro e _
+      rw [← unitary_row_normSq_sum h.1 (i, e), Fintype.sum_prod_type]
+      exact Finset.sum_le_sum fun j _ =>
+        Finset.single_le_sum (f := fun a => ‖U (i, e) (j, a)‖ ^ 2)
+          (fun _ _ => sq_nonneg _) (Finset.mem_univ e₀)
+    _ = _ := by simp
+
+/-- Resetting every input to one output requires at least one environment state per input. -/
+theorem IsUnitaryDilation.card_le_of_reset {i : n}
+    {U : Matrix (n × m) (n × m) ℂ} {e₀ : m}
+    (h : IsUnitaryDilation (Matrix.of fun k (_ : n) => if k = i then 1 else 0) U e₀) :
+    Fintype.card n ≤ Fintype.card m := by
+  simpa using h.row_sum_le_card i
 
 /-- Columns for a dilation with environment `n`: `v (j, _) = ∑ i, √Γᵢⱼ · |i⟩ ⊗ |j⟩`. The
 environment records the initial configuration. -/

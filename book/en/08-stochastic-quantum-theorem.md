@@ -215,8 +215,26 @@ proved:
   (`ISM.isUnistochastic_iff_exists_isUnitaryDilation_unit`), and that fails for the matrix
   at the start of the chapter (`ISM.not_isUnistochastic_nonUnistochastic`).
 
-Whether something between $2$ and $N - 1$ always suffices is an open question on the
-roadmap.
+[Barandes, eqs. 42–43 and 50](https://arxiv.org/abs/2608.04354) also gives the
+construction of dimension $N^2$ and credits the improvement to Gopalkrishnan.
+
+**Can we guarantee a smaller environment?** Consider a reset that sends every
+input to the same output $i$. Joint evolution is reversible. Once the system
+loses the distinction between inputs, the environment must retain it.
+
+Let $m$ be the number of environment configurations. In each row $(i,e)$ of
+the unitary the squared moduli sum to one. Keeping just the columns whose
+environment starts in $e_0$ gives
+
+$$\sum_j \Gamma_{ij}=\sum_e\sum_j |U_{(i,e),(j,e_0)}|^2
+\leq \sum_e 1=m.$$
+
+For a reset that row of $\Gamma$ sums to $N$. Thus **$N$ is the universal
+minimum** for column-stochastic matrices with a fixed initial environment.
+The Lean proofs are `ISM.IsUnitaryDilation.row_sum_le_card` and
+`ISM.IsUnitaryDilation.card_le_of_reset`. A particular matrix may require less.
+In the opening example every row sums to one and yet a single environment
+state fails.
 
 ## Exercises
 

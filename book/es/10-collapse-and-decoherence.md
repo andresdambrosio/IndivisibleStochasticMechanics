@@ -204,8 +204,6 @@ medida de esa precisión. Este proyecto propone una, en la sección siguiente.
 
 ## Eventos de división aproximados
 
-*Las definiciones y los teoremas de esta sección son originales de este proyecto.*
-
 Necesitamos una distancia entre matrices de transición. Usamos el peor caso, sobre la
 configuración inicial $j$, de la distancia de variación total entre las columnas:
 $$d(A, B) = \max_j \tfrac12 \sum_i |A_{ij} - B_{ij}| ,$$
@@ -217,6 +215,20 @@ El **defecto de división** de un instante $t'$ mide qué tan bien las mejores l
 estocásticas desde $t'$ pueden reproducir la evolución verdadera, en el peor instante
 posterior:
 $$\delta(t') = \sup_{t \geq t'}\ \inf_{\Delta \text{ estocástica}} d\big(\Gamma(t),\ \Delta\,\Gamma(t')\big).$$
+
+Fijá dos tiempos. Si la entrada desconocida es $j$, cada columna nos dice qué
+observaríamos para esa entrada. ¿Podemos simular la lectura tardía procesando
+solo la lectura temprana, con una misma regla para todas las entradas? El
+ínfimo de la fórmula es exactamente la **deficiencia de Le Cam** en esa dirección
+([Mariucci, def. 2.5](https://arxiv.org/abs/1605.03301)). El supremo pregunta
+por el peor tiempo posterior. Para la relación con juegos de adivinación, véase
+[Buscemi y Datta](https://arxiv.org/abs/1408.7062).
+
+Esto permite separar dos experimentos. [Poem-Kalogerakis, ec. 17](https://arxiv.org/abs/2612.14608)
+compara la evolución intacta con la que registra la configuración intermedia
+y normaliza la distancia por un factor dimensional. Acá buscamos el mejor
+procesamiento posible. Una intervención concreta puede cambiar el resultado
+aunque exista otra regla que reproduzca exactamente las estadísticas finales.
 
 **Teorema.** Para $t' \geq 0$, $\delta(t') = 0$ si y solo si $t'$ es un evento de división.
 

@@ -54,8 +54,9 @@ Chapters marked ✅ match code that is already verified. Chapters marked 🚧 ar
 14. ✅ [Identical particles](14-identical-particles.md)
 15. ✅ [Quantum mechanics in infinite dimensions](15-infinite-dimensions.md)
 16. 🚧 [Processes on a continuum: the oscillator and the hydrogen atom](16-processes-on-a-continuum.md) (the sharp limit and the rest of the hydrogen spectrum are open)
-17. 🚧 Towards relativity and fields
-18. 🚧 Open problems
+17. 🚧 [How to look for new physics with a quantum clock](17-gravity.md)
+18. 🚧 Towards relativity and fields
+19. 🚧 Open problems
 
 [References](99-references.md)
 

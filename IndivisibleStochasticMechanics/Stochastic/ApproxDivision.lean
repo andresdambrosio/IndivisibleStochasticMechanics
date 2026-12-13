@@ -32,9 +32,9 @@ defect** of `t'` is the worst case over later times:
 * `ISM.GenStochasticProcess.isDivisionEvent_iff_divisionDefect_eq_zero`: `t' ≥ 0` is a
   division event if and only if its division defect is `0`.
 
-The definitions are original to this project; the choice of the total-variation distance
-is one of several reasonable ones (compare the divisibility-based measure of Rivas, Huelga
-and Plenio, PRL 105, 050403 (2010)).
+For fixed times the factorization defect is Le Cam's directed deficiency of finite
+experiments (Mariucci, arXiv:1605.03301, Def. 2.5), indexed by the initial configuration.
+Here we take its supremum over later times to quantify approximate division.
 -/
 
 @[expose] public section

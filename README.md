@@ -36,7 +36,7 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Stochastic/Indivisible` | generalized stochastic processes, division events, (in)divisibility |
 | `Stochastic/Unistochastic` | Born representations (every stochastic matrix has `√Γ`), unistochastic ⇒ stochastic, and a stochastic matrix that is not unistochastic |
 | `Stochastic/Kernel` | **continuous configuration spaces**: processes of Markov kernels, whose division events agree with the matrix ones on finite spaces |
-| `Stochastic/ApproxDivision` | **approximate division events**: a division defect that is zero exactly at division events (original) |
+| `Stochastic/ApproxDivision` | **approximate division events**: the supremum of directed Le Cam deficiencies over later times vanishes exactly at division events |
 | `Quantum/UnitaryProcess` | unitary evolution ⇒ generalized stochastic process |
 | `Quantum/Hamiltonian` | Hamiltonian evolution `exp(-itH)`: unitary, group law, and the process it induces |
 | `Quantum/HamiltonianDivision` | **generic Hamiltonian dynamics are indivisible**: division events are exactly the times where `Γ` is a permutation, so a Hamiltonian process is divisible only if `Γ ≡ 1` |
@@ -54,7 +54,7 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Examples/TiltedQubitMemory` | a qubit in a tilted field (`H₀₁ ≠ 0`, `H₀₀ ≠ H₁₁`) needs the full memory: same future iff column phases |
 | `Examples/TriangleMemory` | the memory of the triangle: its future never sees exactly the energy and the circulation, so it needs 4 of the 6 off-diagonal numbers of each `ρⱼ` |
 | `Quantum/RealDilation` | **trading ℂ for a hidden bit**: every Hamiltonian process is the marginal of a real orthogonal group on `n × Bool` (Stueckelberg; Barandes); gauge-imaginary Hamiltonians, like the qubit's `σₓ`, need no bit |
-| `Quantum/Dilation` | **stochastic-quantum correspondence (finite dimensions)**: every stochastic process is the marginal of a unitary evolution on a larger system; an environment of size `n` suffices, and none suffices iff `Γ` is unistochastic |
+| `Quantum/Dilation` | **stochastic-quantum correspondence (finite dimensions)**: every stochastic process is the marginal of a unitary evolution on a larger system; an environment of size `n` suffices and is necessary for reset, and one state suffices iff `Γ` is unistochastic |
 | `Quantum/StochasticQuantumTheorem` | **Barandes' theorem in his words**: every process is a subsystem of a unistochastic process, via an explicit real dilation that is continuous in `t` with `U(0) = 1` |
 | `Quantum/DensityMatrix` | Barandes' density matrix `Θ diag(p) Θᴴ`: a genuine density matrix whose diagonal is the stochastic distribution |
 | `Quantum/Channel` | quantum channels ⇔ stochastic matrices |
