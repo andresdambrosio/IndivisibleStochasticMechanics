@@ -37,6 +37,11 @@
 
 - M. Born, *Zur Quantenmechanik der Stoßvorgänge*, Z. Phys. 37, 863 (1926),
   [doi:10.1007/BF01397477](https://doi.org/10.1007/BF01397477). La regla de Born.
+- W. Myrvold, *Philosophical Issues in Quantum Theory*,
+  [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/qt-issues/) (2022).
+- C. A. Fuchs, N. D. Mermin & R. Schack, *An Introduction to QBism with an Application
+  to the Locality of Quantum Mechanics*, Am. J. Phys. 82, 749 (2014),
+  [arXiv:1311.5253](https://arxiv.org/abs/1311.5253).
 - P. A. M. Dirac, *The Principles of Quantum Mechanics* (Oxford, 1930).
 - **[von Neumann, 1929]** J. von Neumann, *Über die analytischen Eigenschaften von Gruppen
   linearer Transformationen und ihrer Darstellungen*, Math. Z. 30, 3 (1929). Los grupos
