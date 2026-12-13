@@ -100,6 +100,8 @@ amplitudes for returning to $0$ cancel because
 $(1/\sqrt{2})^2+(-i/\sqrt{2})^2=0$. When the apparatus leaves distinguishable
 records, we add the probabilities of those alternatives. The difference
 between adding amplitudes and adding probabilities will be central to Chapter 6.
+In [Chapter 18](18-quantum-computing.md) we repeat the test with two gates
+of a quantum computer.
 
 ### What counts as a measurement?
 

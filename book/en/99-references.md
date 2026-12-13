@@ -354,6 +354,10 @@ contributions, by Andrés D'Ambrosio, are these:
 - **The Lean 4 formalization** of all the results of chapters 3 to 16, with
   computer-checked proofs. The interpretive choices we made when formalizing are in
   [`TRUSTED.md`](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/TRUSTED.md).
+- **Circuits** (chapter 18). The gates are standard
+  ([Nielsen and Chuang](https://doi.org/10.1017/CBO9780511976667)). We apply the
+  chapter 10 defect to a discrete circuit clock and prove in Lean its exact
+  value $1-1/N$ for uniform mixing followed by inversion.
 - **Concrete constructions:** the unitary dilation with environment `Option n`
   (chapter 8), which is of Stinespring type but not necessarily Barandes', and the general
   lemmas for completing orthonormal columns to a unitary and on Kronecker products of

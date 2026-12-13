@@ -251,6 +251,10 @@ theorem GenStochasticProcess.ofHamiltonian_isIndivisible_iff {H : Matrix n n ℂ
     (ofHamiltonian H hH).IsIndivisible ↔ ∃ t, 0 ≤ t ∧ (ofHamiltonian H hH).Γ t ≠ 1
 ```
 
+En el [capítulo 18](18-quantum-computing.md) el mismo argumento de las columnas
+iguales se aplica a dos compuertas que se cancelan. Allí calculamos el error
+mínimo de cualquier regla estocástica sobre el registro intermedio.
+
 ## Ejercicios
 
 1. (Papel) Da una segunda prueba de que ningún $t' \in (0, \pi/2)$ distinto de $\pi/4$ es

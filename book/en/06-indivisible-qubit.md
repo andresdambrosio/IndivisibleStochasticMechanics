@@ -250,6 +250,10 @@ theorem GenStochasticProcess.ofHamiltonian_isIndivisible_iff {H : Matrix n n ℂ
     (ofHamiltonian H hH).IsIndivisible ↔ ∃ t, 0 ≤ t ∧ (ofHamiltonian H hH).Γ t ≠ 1
 ```
 
+In [Chapter 18](18-quantum-computing.md) the same equal-column argument
+applies to two gates that cancel. There we compute the minimum error of any
+stochastic rule on the intermediate register.
+
 ## Exercises
 
 1. (Paper) Give a second proof that no $t' \in (0, \pi/2)$ other than $\pi/4$ is a

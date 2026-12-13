@@ -358,6 +358,10 @@ proyecto, de Andrés D'Ambrosio, son estos:
 - **La formalización en Lean 4** de todos los resultados de los capítulos 3 a 16, con
   demostraciones verificadas por computadora. Las decisiones de interpretación que tomamos
   al formalizar están en [`TRUSTED.md`](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/TRUSTED.md).
+- **Circuitos** (capítulo 18). Las compuertas son estándar
+  ([Nielsen y Chuang](https://doi.org/10.1017/CBO9780511976667)). Aplicamos el
+  defecto del capítulo 10 al reloj discreto del circuito y demostramos en Lean
+  el valor exacto $1-1/N$ para mezcla uniforme seguida de su inversa.
 - **Construcciones concretas:** la dilatación unitaria con entorno `Option n` (capítulo 8),
   que es del tipo de Stinespring pero no necesariamente la de Barandes, y los lemas
   generales para completar columnas ortonormales a una unitaria y sobre productos de

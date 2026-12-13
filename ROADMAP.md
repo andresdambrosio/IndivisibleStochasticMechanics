@@ -320,37 +320,38 @@ must retain between gates.
 **Can a register have a definite bit string at each instant and still exhibit
 quantum interference?** Start with one qubit and two Hadamards. Then prove the
 output law for a circuit of any size. Use the column convention of ch. 3 throughout.
-The proposed Lean modules and bilingual chapter below are future work.
+See [chapter 18](book/en/18-quantum-computing.md)
+([español](book/es/18-quantum-computing.md)) for the first results.
 
-- [ ] **First proof** (`Examples/DoubleHadamard`, ch. 1 and 6). Reuse
-      `BellPair.hadamard` and `BellPair.normSq_hadamard`. Write `B(U)ᵢⱼ = |Uᵢⱼ|²`.
-      For the three circuit boundaries the matrices are `I, J, I`, where every
-      entry of `J` is ½. Prove `B(HH) = I` and `B(H) B(H) = J`. Starting in
-      `0`, the two paths to `1` have amplitudes ½ and −½, so the coherent
-      circuit returns `0` with certainty. Gatewise sampling gives ½. More strongly,
-      **no** stochastic matrix `Δ` satisfies `Δ J = I`, since the two columns
-      of `Δ J` coincide. This rules out every factorization at the middle cut.
-      Failure of the particular choice `Δ = B(H)` alone would not prove that.
-      Insert a computational-basis measurement there and use II.1 to recover
-      `J` even when the record is discarded. Compare with the swap in ch. 6.
-- [ ] **Gates and registers** (`Quantum/Circuit`, ch. 5 and 11). Index configurations
-      by `n` bits. Define wire order, gate placement, sequential and parallel
-      composition, ancillas initialized to zero and marginalization of unused wires.
-      Prove unitarity for Hadamard, Pauli X/Y/Z, phase rotations and CNOT. Check
-      permutation gates against classical reversible circuits. Show how a phase
-      invisible in `B(Z) = B(I)` changes a later readout via `HZH = X`.
-- [ ] **Circuit correspondence** (I.2, I.4). For every prefix set
-      `U₀ = I`, `Uₖ = Gₖ ⋯ G₁`, `Γₖ = B(Uₖ)`. Relate discrete cuts to
-      `IsDivisionEvent` by holding each prefix fixed until the next gate and
-      the last one fixed thereafter. Prove stochasticity and, for every basis
-      input `x` and output string `y`, `P(y | x) = Γₘ[y,x]` after all gates,
-      summing over hidden outputs as needed. Include state preparation in the
-      circuit. Use `Quantum/Interference` to compute the correction to composing
-      the two blocks across a cut. Give sufficient conditions for exact composition.
-- [ ] **Entanglement and readout** (II.1, ch. 9–11). Derive the Bell preparation
-      from `H` on the first wire followed by CNOT on input `00`. Recover the
-      existing Bell-pair predictions in two local bases, with and without a
-      record between preparation and readout.
+- [x] **Two Hadamards** (`Examples/DoubleHadamard`, ch. 1, 6, 10 and 18).
+      The coherent transition matrices are `I, J, I` with every entry of `J`
+      equal to ½. Gatewise sampling gives `J² = J`. No matrix Δ satisfies
+      `Δ J = I` (`no_factor`, `not_division`). An ideal computational-basis
+      measurement makes the middle cut divide and gives uniform outputs
+      even after discarding the record (`measured`).
+- [x] **Unitary circuit prefixes** (`Quantum/Circuit`). Gate lists in execution
+      order compose by reversed matrix multiplication (`prefixMatrix_append`).
+      The Born process holds its last prefix between gates and after the end.
+      `process_nat` gives the output law for every basis input, and `division_iff`
+      reduces division at an integer cut to factorization at later integer cuts.
+- [x] **Parallel Hadamards** on bit strings. Wire zero comes first. `Circuit.onHead`
+      tensors a gate with an operation on the remaining wires. `layer_flat` and
+      `layer_square` give uniform mixing and cancellation for all register sizes.
+- [x] **Gates and registers** (ch. 18). `Circuit.place`, `onWire` and `pairSplit`
+      implement wire selection. `permutation_mul` gives reversible composition.
+      `CircuitGates` bundles Pauli X/Y/Z and phase gates with unitarity proofs.
+      `HZH` gives the bit flip. For arbitrary phase θ the final return probability
+      is `(1 + cos θ)/2` without a record and ½ with one. CNOT is the unitary
+      of the classical controlled permutation (`BellCircuit.cnot_eq`).
+- [x] **Circuit correspondence with partial readout** (ch. 18). Prepare ancillas
+      in zero, include preparation in the first block and sum over hidden outputs
+      (`Circuit.readout_apply`, `readout_stochastic`). At each visible entry
+      composing full Born tables before marginalizing is exact iff the summed
+      interference vanishes (`readout_append`, `readout_exact_iff`).
+- [x] **Entanglement and readout** (ch. 11, 18). `BellCircuit.prepare_eq`
+      recovers the chapter 11 preparation. For input 00, `output` and `recorded`
+      give both joint laws in two bases. The first bit alone stays uniform
+      (`first_bit`, `first_bit_recorded`).
 - [ ] **Adaptive circuits** (`Quantum/AdaptiveCircuit`). Model measurements by
       instruments with explicit classical records. For a finite tree of gates
       controlled by earlier outcomes, prove by induction that the joint law of
@@ -382,11 +383,8 @@ Derive the success probability from the circuit and transfer it to ISM.
       Hamiltonians. Transfer a product-formula approximation bound to total
       variation distance on measured outputs. Track time, locality, precision
       and gate count ([Lloyd](https://doi.org/10.1126/science.273.5278.1073)).
-- [ ] **Book and verification.** Add a chapter in English and Spanish with the
-      two-Hadamard experiment, a worked search, Lean declarations and exercises.
-      Ask readers to compare a coherent run, a measured run and a simulator
-      sampling each gate independently given its input. Link ch. 1, 6 and 9–12,
-      both tables of contents and bibliographies. Register new definitions and
+- [ ] **Extend the bilingual circuit chapter** with a worked search and
+      exercises on the algorithm milestones. Register new definitions and
       physical statements in `TRUSTED.md` as they land.
 
 ## Stage III: Extend the theory (open research)
@@ -451,12 +449,12 @@ same distribution succinctly. These counts alone give no running-time lower boun
       Bound data loading, ancillas, gate synthesis and sampling error. Compare
       against a classical sampler with the same input access. A dilation at
       each time leaves the multi-time question in Stage III open.
-- [ ] **A large defect at low cost.** On `n` qubits, take two layers of parallel
-      Hadamards. At the cut every column is uniform. At the end the channel is
-      identity. Prove the defect is `1 − 1/2ⁿ`: every postprocessing yields a
-      common output law `q`, so minimize `maxⱼ (1 − qⱼ)` by taking uniform `q`.
-      This approaches one while the circuit cancels exactly. Compare this
-      temporal quantity with [Stahlke's interference cost](https://arxiv.org/abs/1305.2186),
+- [x] **A large defect at low cost** (ch. 18). `Circuit.flat_return_defect`
+      gives a middle defect of `1 − 1/N` for a uniform first gate followed by
+      its inverse. For two parallel Hadamard layers on n qubits this becomes
+      `1 − 1/2ⁿ` (`DoubleHadamard.layers_defect`), even though the layers cancel.
+- [ ] **Compare simulation costs.** Contrast the temporal defect with
+      [Stahlke's interference cost](https://arxiv.org/abs/1305.2186),
       [Vidal's Schmidt ranks](https://arxiv.org/abs/quant-ph/0301063) and the
       [quasiprobability estimator of Pashayan et al.](https://arxiv.org/abs/1503.07525).
       Report what is bounded in each model, including the requested output and error.

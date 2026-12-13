@@ -31,6 +31,7 @@
 - [La mecánica cuántica en dimensión infinita](15-infinite-dimensions.md)
 - [Procesos sobre un continuo: el oscilador y el átomo de hidrógeno](16-processes-on-a-continuum.md)
 - [Cómo buscar física nueva con un reloj cuántico](17-gravity.md)
+- [Computación cuántica: dos compuertas que se cancelan](18-quantum-computing.md)
 - [Hacia la relatividad y los campos]()
 - [Problemas abiertos]()
 

@@ -73,6 +73,8 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Quantum/SchrodingerEquation` | where the Schrödinger equation comes from: a Born representation that is a continuous one-parameter unitary group is `e^{-itH}` with `H` Hermitian, so the process is a Hamiltonian process |
 | `Quantum/IdenticalParticles` | two identical particles: unordered pairs as configurations; the two-boson, two-fermion, `N`-fermion (Slater) and `N`-boson (permanent) processes of a unitary are stochastic |
 | `Quantum/Composite` | composite systems: independent systems give product processes; **no signalling** for any local operation, including measurements |
+| `Quantum/Circuit` | ordered gate lists, stochastic process at each cut, parallel composition on bit strings and the exact defect of uniform mixing followed by inversion |
+| `Quantum/CircuitReadout` | selected wires, reversible gates, zero-initialized ancillas and the interference correction to a partial readout |
 | `Quantum/Bell` | the CHSH inequality for local hidden-variable models; Tsirelson's bound `2√2`, also for transition probabilities and for local apparatuses' pointers |
 | `Examples/Oscillator` | the harmonic oscillator in the number representation: `H eₙ = ω (n + ½) eₙ` is self-adjoint, and its Born process is periodic with period `2π/ω` in every countable configuration basis |
 | `Examples/OscillatorPosition` | the oscillator on `L²(ℝ)` in the Hermite basis, acting as `ω (-½ d²/dx² + ½ x²)` on every `p(x) e^{-x²/2}`: its localized Born process on `ℝ` is Markov and `2π/ω`-periodic, returning to `Γ(0)`, which is not the identity |
@@ -80,6 +82,9 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Examples/HydrogenSpectrum` | the Bohr levels: every `-κ²/2n²` is an eigenvalue of hydrogen (eigenfunction `e^{-κr/n}(x + iy)ⁿ⁻¹`), and `H ≥ -κ²/2` by completing the square |
 | `Examples/HydrogenContinuum` | the continuous spectrum of hydrogen: every `E ≥ 0` is an approximate eigenvalue (Weyl sequences: a plane wave under a bump spread to size `L` and pushed out from the nucleus) |
 | `Examples/HydrogenGroundState` | the hydrogen ground state: `e^{-κr}` is in the domain of `-½Δ - κ/r` with eigenvalue `-κ²/2`, via Green's identity for a smoothed `e^{-κr}` and the Schwartz core |
+| `Examples/DoubleHadamard` | two Hadamards with and without an intermediate measurement, and the exact defect `1 − 2⁻ⁿ` for two layers on n qubits |
+| `Examples/CircuitGates` | Pauli gates and phase-sensitive readout with and without a record |
+| `Examples/BellCircuit` | Hadamard and CNOT preparation, joint and single-bit readout in two bases |
 | `Examples/BellPair` | a Bell pair: correlations that survive a local change of basis only without a division event |
 | `ForMathlib/` | general results we build for Mathlib and upstream ([details](IndivisibleStochasticMechanics/ForMathlib/README.md)) |
 

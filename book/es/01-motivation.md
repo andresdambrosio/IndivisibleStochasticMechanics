@@ -100,6 +100,8 @@ amplitudes para volver a $0$ se cancelan, porque
 $(1/\sqrt{2})^2+(-i/\sqrt{2})^2=0$. Cuando el aparato deja registros
 distinguibles, sumamos las probabilidades de esas alternativas. Esta diferencia
 entre sumar amplitudes y sumar probabilidades va a ser central en el capítulo 6.
+En el [capítulo 18](18-quantum-computing.md) repetimos la prueba con dos
+compuertas de una computadora cuántica.
 
 ### ¿Qué cuenta como una medición?
 

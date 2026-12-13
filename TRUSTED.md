@@ -62,6 +62,24 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.Qubit.recorder` | a unitary that records the qubit with `recordState θ` | — | chosen noncomputably; no result depends on the choice | ⏳ |
 | `ISM.Qubit.decoheredProcess` | the qubit process with a partial record at `π/4` | — | | ⏳ |
 | `ISM.GenStochasticProcess.prod` | the process of two independent systems, `Γ(t) = Γ₁(t) ⊗ Γ₂(t)` | standard | "independent" means no interaction at any time | ⏳ |
+| `ISM.Circuit.prefixMatrix` | product of the first k gates in execution order | Nielsen–Chuang, ch. 4 | the earliest gate acts on the right, excess steps do nothing | ⏳ |
+| `ISM.Circuit.evolution` | cumulative circuit unitary at floor(t) | ch. 18, this project | one integer step per gate, no interpolation | ⏳ |
+| `ISM.Circuit.process` | transition probabilities of the accumulated unitary | arXiv:2302.10778 applied to circuits | no intermediate measurement | ⏳ |
+| `ISM.Circuit.onHead` | tensor a one-qubit gate with an operation on the remaining wires | Nielsen–Chuang, ch. 4 | wire zero is first | ⏳ |
+| `ISM.DoubleHadamard.gate` | the unitary Hadamard of ch. 11 | Nielsen–Chuang, ch. 1 | same matrix as BellPair.hadamard | ⏳ |
+| `ISM.DoubleHadamard.layer` | parallel Hadamards on n bits | tensor power | identity on the empty register | ⏳ |
+| `ISM.Circuit.place` | gate on selected wires given a register split | Nielsen–Chuang ch. 4 | spectators evolve by identity | ⏳ |
+| `ISM.Circuit.onWire` | act on one labelled bit | ch. 18 | other wires keep their labels | ⏳ |
+| `ISM.Circuit.pairSplit` | select two ordered wires and the remaining bits | ch. 18 | distinct wire indices required | ⏳ |
+| `ISM.Circuit.permutation` | unitary of a reversible update f | Nielsen–Chuang ch. 4 | column j goes to f(j) | ⏳ |
+| `ISM.Circuit.readout` | marginal output distribution after preparing an auxiliary register in zero | ch. 8, 18 | sum after the full circuit | ⏳ |
+| `ISM.CircuitGates.X` | Pauli X | Nielsen–Chuang ch. 4 | Qubit.σx | ⏳ |
+| `ISM.CircuitGates.Y` | Pauli Y | Nielsen–Chuang ch. 4 | Qubit.σy | ⏳ |
+| `ISM.CircuitGates.Z` | Pauli Z | Nielsen–Chuang ch. 4 | Qubit.σz | ⏳ |
+| `ISM.CircuitGates.phase` | phase gate diag(1, exp(iθ)) | Nielsen–Chuang ch. 4 | θ in radians | ⏳ |
+| `ISM.BellCircuit.toggle` | controlled NOT as a bit permutation | Nielsen–Chuang §1.3.6 | first bit controls second | ⏳ |
+| `ISM.BellCircuit.prepare` | Hadamard on first wire followed by CNOT | ch. 11, 18 | apply to 00 for the Bell state | ⏳ |
+| `ISM.BellCircuit.basis` | readout basis change | ch. 11, 18 | false for identity, true for Hadamard on both wires | ⏳ |
 | `ISM.BellPair.hadamard` | the Hadamard gate `(1/√2)[[1, 1], [1, -1]]` | standard | | ⏳ |
 | `ISM.BellPair.cnot` | the CNOT gate `\|a, b⟩ ↦ \|a, b + a⟩` | standard | | ⏳ |
 | `ISM.BellPair.prep` | Bell-pair preparation `CNOT · (H ⊗ 1)` | Nielsen–Chuang §1.3.6 | | ⏳ |
@@ -277,6 +295,27 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.aliceMarginal_bobLocal` | **no signalling for any local operation of Bob** (any unitary on his system and ancilla) | Ghirardi–Rimini–Weber (1980) | covers Bob's measurements with his own apparatus, ideal or not | ⏳ |
 | `ISM.aliceMarginal_of_isIdealMeasurement` | no signalling for Bob's ideal measurements | Ghirardi–Rimini–Weber (1980) | | ⏳ |
 | `ISM.BellPair.not_product` | after the Bell preparation the two qubits' joint distribution is not a product | standard | | ⏳ |
+| `ISM.Circuit.process_nat` | at step k the transition matrix is the Born matrix of the first k gates | ch. 18 | all basis inputs | ⏳ |
+| `ISM.Circuit.division_iff` | integer cut divides iff each later prefix factors through it | ch. 18 | discrete gate clock held between boundaries | ⏳ |
+| `ISM.Circuit.flat_return_defect` | defect at step 1 equals 1 − 1/N after uniform mixing and inversion | ch. 18, finite Le Cam deficiency | nonempty finite alphabet, hold after step 2 | ⏳ |
+| `ISM.DoubleHadamard.coherent` | two Hadamards restore every input | Nielsen–Chuang, ch. 1 | no record | ⏳ |
+| `ISM.DoubleHadamard.not_division` | the first gate boundary is not a division event | ch. 18 | identical columns cannot yield identity | ⏳ |
+| `ISM.DoubleHadamard.measured` | ideal recording makes the middle cut divide and leaves uniform outputs | ch. 10 and 18 | computational basis, pointer marginalized | ⏳ |
+| `ISM.DoubleHadamard.layers_defect` | two parallel Hadamard layers have defect 1 − 2⁻ⁿ at the middle cut | ch. 18 | even though the layers cancel | ⏳ |
+| `ISM.Circuit.place_apply` | matrix entries vanish between distinct spectator labels | ch. 18 | any basis split | ⏳ |
+| `ISM.Circuit.permutation_mul` | unitaries of permutations compose in execution order | ch. 18 | first gate acts on the right | ⏳ |
+| `ISM.Circuit.readout_stochastic` | the partial output law is column stochastic | ch. 8, 18 | fixed initial auxiliary state | ⏳ |
+| `ISM.Circuit.readout_append` | interference correction to composition summed over hidden outputs | ch. 6, 18 | two blocks of unitary gates | ⏳ |
+| `ISM.Circuit.readout_exact_iff` | composition at one visible entry iff summed interference vanishes | ch. 18 | compose full tables before hiding outputs | ⏳ |
+| `ISM.CircuitGates.HZH` | Hadamard conjugates Z to X | Nielsen–Chuang ch. 4 | amplitude identity | ⏳ |
+| `ISM.CircuitGates.phase_prefix` | uniform probabilities immediately after the phase | ch. 18 | both inputs | ⏳ |
+| `ISM.CircuitGates.phase_readout` | return probability (1 + cos θ)/2 | ch. 18 | input zero | ⏳ |
+| `ISM.CircuitGates.phase_recorded` | uniform outputs after an intervening ideal record | ch. 10, 18 | pointer discarded | ⏳ |
+| `ISM.BellCircuit.prepare_eq` | the gate list realizes BellPair.prep | ch. 11, 18 | all columns | ⏳ |
+| `ISM.BellCircuit.output` | the two bits agree in both bases | ch. 11, 18 | input 00 | ⏳ |
+| `ISM.BellCircuit.recorded` | after recording, only the rotated joint readout becomes uniform | ch. 10, 11, 18 | ideal computational-basis record | ⏳ |
+| `ISM.BellCircuit.first_bit` | the control alone is fair | ch. 18 | target ignored | ⏳ |
+| `ISM.BellCircuit.first_bit_recorded` | the control alone stays fair with a record | ch. 18 | target and pointer ignored | ⏳ |
 | `ISM.BellPair.coherent` | without a division event, the qubits still agree after local Hadamards on both | Nielsen–Chuang | | ⏳ |
 | `ISM.BellPair.decohered_of_isRecording` | a perfect record right after the preparation makes the same local Hadamards give the uniform distribution | arXiv:2302.10778 §3.9 | | ⏳ |
 | `ISM.LHVModel.abs_chsh_corr_le_two` | **CHSH inequality:** every local hidden-variable model has `\|S\| ≤ 2` | CHSH (1969) | | ⏳ |

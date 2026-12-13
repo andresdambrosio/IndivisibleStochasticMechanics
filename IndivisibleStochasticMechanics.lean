@@ -65,3 +65,8 @@ public import IndivisibleStochasticMechanics.Quantum.IdenticalParticles
 public import IndivisibleStochasticMechanics.Quantum.ExchangeSymmetry
 public import IndivisibleStochasticMechanics.Quantum.BornKernel
 public import IndivisibleStochasticMechanics.Examples.BellPair
+public import IndivisibleStochasticMechanics.Quantum.Circuit
+public import IndivisibleStochasticMechanics.Examples.DoubleHadamard
+public import IndivisibleStochasticMechanics.Quantum.CircuitReadout
+public import IndivisibleStochasticMechanics.Examples.CircuitGates
+public import IndivisibleStochasticMechanics.Examples.BellCircuit
