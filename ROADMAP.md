@@ -268,7 +268,13 @@ each item is in parentheses.
       (`ISM.slaterMatrix_mem_colStochastic`)
 - [x] `N` identical bosons: the permanent process is stochastic
       (`ISM.boseMatrixN_mem_colStochastic`)
-- [ ] Why only bosons and fermions (a topological question about configuration space)
+- [x] Why only bosons and fermions, algebraic half (`Quantum/ExchangeSymmetry`, book ch. 14):
+      the one-dimensional characters of `Sₙ` are trivial or the sign
+      (`ISM.monoidHom_perm_eq_one_or_sign`), so a wavefunction on ordered tuples whose
+      relabelings act by phases is symmetric or antisymmetric
+      (`ISM.exchange_symmetric_or_antisymmetric`). The topological half (the fundamental group
+      of the configuration space is `Sₙ` for `d ≥ 3`, the braid group for `d = 2`; Leinaas and
+      Myrheim 1977) is cited, not formalized: moved to Stage III
 - [x] Bell, CHSH and the Tsirelson bound, formally verified
 
 ## Stage III: Extend the theory (open research)
@@ -285,6 +291,10 @@ each item is in parentheses.
       environment that dilates every `Γ`? We know `n` suffices, and `1` does not for
       `n ≥ 3`
 - [→] No autonomous law for Γ: moved to Stage V
+- [ ] Topology of identical particles: formalize that the fundamental group of the
+      configuration space of `N` identical particles in `ℝᵈ` is `Sₙ` for `d ≥ 3` and the braid
+      group for `d = 2` (anyons), after Leinaas and Myrheim (1977). Needs fundamental groups
+      that Mathlib does not have yet
 
 ## Stage IV: Community and infrastructure
 

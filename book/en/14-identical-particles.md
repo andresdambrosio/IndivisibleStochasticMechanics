@@ -1,6 +1,7 @@
 # 14. Identical particles
 
-> Code: `IndivisibleStochasticMechanics/Quantum/IdenticalParticles.lean`
+> Code: `IndivisibleStochasticMechanics/Quantum/IdenticalParticles.lean` and
+> `IndivisibleStochasticMechanics/Quantum/ExchangeSymmetry.lean`
 
 ## The physical idea
 
@@ -118,10 +119,32 @@ dividing gives $\sum_q P(q \leftarrow p) = 1$. $\blacksquare$
 
 ## Why only bosons and fermions?
 
-Here the two sign choices are put in by hand. Leinaas and Myrheim showed that the
-topology of the configuration space of identical particles allows only these two options in
-three dimensions, while in two dimensions other exchange phases are possible (*anyons*).
-Deriving that in this framework is still missing.
+So far the two sign choices were put in by hand. Why only these two? The answer has two
+halves.
+
+**The algebraic half.** Write a wavefunction of $N$ identical particles on *ordered* tuples
+$x = (x_1, \dots, x_N)$. Since the configuration is the unordered set, relabeling the
+particles, $x \mapsto x \circ \sigma$ for a permutation $\sigma$, can only change $\psi$ by a
+phase $c(\sigma)$, the same for every tuple. Relabeling twice multiplies the phases, so
+$c(\sigma\tau) = c(\sigma)\,c(\tau)$: $c$ is a one-dimensional character of the symmetric
+group $S_N$. And $S_N$ has only two of them. Any two transpositions are conjugate,
+$\tau' = \pi \tau \pi^{-1}$, so $c(\tau') = c(\pi)c(\tau)c(\pi)^{-1} = c(\tau)$: $c$ takes one
+value on all transpositions. Since $\tau^2 = 1$, that value is $\pm 1$. Every permutation is a
+product of transpositions, so $c \equiv 1$ (bosons) or $c = \operatorname{sign}$ (fermions).
+
+**Theorem (bosons or fermions).** A nonzero wavefunction on ordered tuples whose relabelings
+act by phases is either symmetric or antisymmetric.
+
+**The topological half.** Why should relabelings act through $S_N$ at all? Leinaas and
+Myrheim answered with the topology of the configuration space of identical particles in
+$\mathbb R^d$: the exchange phases form a one-dimensional representation of its fundamental
+group [Leinaas and Myrheim, 1977]. For $d \ge 3$ that group is $S_N$, and the theorem above
+applies. For $d = 2$ it is the braid group, whose one-dimensional representations allow any
+phase $e^{i\theta}$: *anyons*. We cite this half; computing fundamental groups of
+configuration spaces is beyond what Mathlib offers today.
+
+The classification of the characters of $S_N$ is standard, and the argument for
+wavefunctions is the textbook one; the formalization is ours.
 
 ## In Lean
 
@@ -136,6 +159,8 @@ and $N$-boson configurations (`ISM.BoseConfigN`) are multisets of size $N$.
 | the two-particle processes | `ISM.fermiProcess`, `ISM.boseProcess` |
 | $N$ fermions (Slater) | `ISM.slaterMatrix_mem_colStochastic`, `ISM.slaterProcess` |
 | $N$ bosons (permanent) | `ISM.boseMatrixN_mem_colStochastic`, `ISM.boseProcessN` |
+| the characters of $S_N$: trivial or sign | `ISM.monoidHom_perm_eq_one_or_sign` |
+| bosons or fermions | `ISM.exchange_symmetric_or_antisymmetric` |
 
 ## Exercises
 

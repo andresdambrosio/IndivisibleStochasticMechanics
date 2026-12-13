@@ -1,6 +1,7 @@
 # 14. Partículas idénticas
 
-> Código: `IndivisibleStochasticMechanics/Quantum/IdenticalParticles.lean`
+> Código: `IndivisibleStochasticMechanics/Quantum/IdenticalParticles.lean` y
+> `IndivisibleStochasticMechanics/Quantum/ExchangeSymmetry.lean`
 
 ## La idea física
 
@@ -129,10 +130,34 @@ $\blacksquare$
 
 ## ¿Por qué solo bosones y fermiones?
 
-Acá las dos elecciones de signo se ponen a mano. Leinaas y Myrheim mostraron que la
-topología del espacio de configuraciones de partículas idénticas permite solo estas dos
-opciones en tres dimensiones, mientras que en dos dimensiones son posibles otras fases de
-intercambio (los *anyones*). Deducir eso en este marco todavía falta.
+Hasta acá las dos elecciones de signo se pusieron a mano. ¿Por qué solo estas dos? La
+respuesta tiene dos mitades.
+
+**La mitad algebraica.** Escribamos una función de onda de $N$ partículas idénticas sobre
+tuplas *ordenadas* $x = (x_1, \dots, x_N)$. Como la configuración es el conjunto sin orden,
+reetiquetar las partículas, $x \mapsto x \circ \sigma$ para una permutación $\sigma$, solo
+puede cambiar $\psi$ en una fase $c(\sigma)$, la misma para toda tupla. Reetiquetar dos veces
+multiplica las fases, así que $c(\sigma\tau) = c(\sigma)\,c(\tau)$: $c$ es un carácter de
+dimensión uno del grupo simétrico $S_N$. Y $S_N$ tiene solo dos. Dos transposiciones
+cualesquiera son conjugadas, $\tau' = \pi \tau \pi^{-1}$, así que
+$c(\tau') = c(\pi)c(\tau)c(\pi)^{-1} = c(\tau)$: $c$ toma un único valor en todas las
+transposiciones. Como $\tau^2 = 1$, ese valor es $\pm 1$. Toda permutación es producto de
+transposiciones, así que $c \equiv 1$ (bosones) o $c = \operatorname{sign}$ (fermiones).
+
+**Teorema (bosones o fermiones).** Una función de onda no nula sobre tuplas ordenadas, cuyos
+reetiquetados actúan por fases, es simétrica o antisimétrica.
+
+**La mitad topológica.** ¿Por qué los reetiquetados deberían actuar a través de $S_N$? Leinaas
+y Myrheim lo respondieron con la topología del espacio de configuraciones de partículas
+idénticas en $\mathbb R^d$: las fases de intercambio forman una representación de dimensión
+uno de su grupo fundamental [Leinaas y Myrheim, 1977]. Para $d \ge 3$ ese grupo es $S_N$, y
+se aplica el teorema de arriba. Para $d = 2$ es el grupo de trenzas, cuyas representaciones de
+dimensión uno permiten cualquier fase $e^{i\theta}$: los *anyones*. Esta mitad la citamos;
+calcular grupos fundamentales de espacios de configuraciones está más allá de lo que Mathlib
+ofrece hoy.
+
+La clasificación de los caracteres de $S_N$ es estándar, y el argumento para funciones de onda
+es el de los libros de texto; la formalización es nuestra.
 
 ## En Lean
 
@@ -148,6 +173,8 @@ fermiones (`ISM.FermiConfigN`) son conjuntos de tamaño $N$, y las de $N$ bosone
 | los procesos de dos partículas | `ISM.fermiProcess`, `ISM.boseProcess` |
 | $N$ fermiones (Slater) | `ISM.slaterMatrix_mem_colStochastic`, `ISM.slaterProcess` |
 | $N$ bosones (permanente) | `ISM.boseMatrixN_mem_colStochastic`, `ISM.boseProcessN` |
+| los caracteres de $S_N$: trivial o signo | `ISM.monoidHom_perm_eq_one_or_sign` |
+| bosones o fermiones | `ISM.exchange_symmetric_or_antisymmetric` |
 
 ## Ejercicios
 
