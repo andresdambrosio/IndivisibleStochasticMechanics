@@ -16,6 +16,7 @@ public import IndivisibleStochasticMechanics.Examples.FieldReversal
 public import IndivisibleStochasticMechanics.Examples.QubitMemory
 public import IndivisibleStochasticMechanics.Examples.TiltedQubitMemory
 public import IndivisibleStochasticMechanics.Examples.TriangleMemory
+public import IndivisibleStochasticMechanics.Examples.RulerQutrit
 public import IndivisibleStochasticMechanics.ForMathlib.Matrix.Unitary
 public import IndivisibleStochasticMechanics.Quantum.Dilation
 public import IndivisibleStochasticMechanics.Quantum.StochasticQuantumTheorem
@@ -24,6 +25,7 @@ public import IndivisibleStochasticMechanics.Quantum.Memory
 public import IndivisibleStochasticMechanics.Quantum.BohrMemory
 public import IndivisibleStochasticMechanics.Quantum.GenericMemory
 public import IndivisibleStochasticMechanics.Quantum.Identifiability
+public import IndivisibleStochasticMechanics.Quantum.IdentifiabilityLevels
 public import IndivisibleStochasticMechanics.Quantum.Channel
 public import IndivisibleStochasticMechanics.Quantum.Measurement
 public import IndivisibleStochasticMechanics.Quantum.Observables

@@ -348,10 +348,20 @@ Tasks:
         the same `Γ(t)` at every time iff `H' = D H D† + c`
         (`ISM.forall_normSq_hamiltonianEvolution_eq_iff`); with the levels reflected, iff
         `H' = c - D H̄ D†`. The three symmetries are gauge, shift and `H ↦ -H̄`.
-  - [ ] *Without the levels* (open): the Bohr frequencies are read off `Γ(t)` and fix three
-        levels up to shift and reflection, but from six levels on two sets can share their
-        differences (the Golomb rulers `{0,1,4,10,12,17}`, `{0,1,8,11,13,17}`). Does `Γ(t)`
-        still fix a generic `H`? Numerical fits for three configurations say yes.
+  - [x] *Without the levels, in general position* (`Quantum/IdentifiabilityLevels`, book ch. 12):
+        the Bohr frequencies of any `H'` with the same `Γ(t)` are those of `H`
+        (`ISM.exists_sub_eq_sub_of_normSq_eq`), and differences that are distinct and add up
+        to zero in threes only around triangles fix the levels up to shift and reflection
+        (`ISM.exists_equiv_levels_of_frequencies`, an elementary case of Piccard's theorem on
+        Golomb rulers; Bekir and Golomb, IEEE Trans. Inf. Theory 53, 2864 (2007)). So `Γ(t)`
+        fixes a generic `H` up to gauge, shift and `H ↦ -H̄`, with no hypothesis on `H'`
+        (`ISM.forall_normSq_hamiltonianEvolution_eq_iff_of_generic_levels`). Example: levels
+        `0, 1, 4` (`Examples/RulerQutrit`). The statement is ours.
+  - [ ] *Bloom's rulers* (open): the homometric pair `{0,1,4,10,12,17}`, `{0,1,8,11,13,17}`
+        (Bloom 1977, the only one by Bekir–Golomb) fails the triangle condition. Do the
+        eigenvector coefficients of `Γ(t)` still tell the two apart? And formalize the full
+        Piccard–Bekir–Golomb theorem, which would cover every level set with distinct
+        differences except this pair.
 - [x] **Trading ℂ for a hidden bit** (*known*; `Quantum/RealDilation`, book ch. 12): every
       complex unitary `U = A + iB` gives a real orthogonal matrix `[[A, -B], [B, A]]` on
       `n × Bool`, and `Γ` is the marginal of its Born matrix. This is the real representation of quantum theory

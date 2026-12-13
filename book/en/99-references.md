@@ -156,6 +156,15 @@
   identification*, Phys. Rev. Lett. 108, 080502 (2012),
   [arXiv:1104.0583](https://arxiv.org/abs/1104.0583). What input–output data fix about a
   quantum system (chapter 12).
+- **[Bloom, 1977]** G. S. Bloom, *A counterexample to a theorem of S. Piccard*, J. Combin.
+  Theory A 22, 378 (1977). Two different Golomb rulers with the same differences,
+  $\{0,1,4,10,12,17\}$ and $\{0,1,8,11,13,17\}$; the claim it refutes is S. Piccard's,
+  *Sur les ensembles de distances des ensembles de points d'un espace euclidien* (1939)
+  (chapter 12).
+- **[Bekir and Golomb, 2007]** A. Bekir and S. W. Golomb, *There are no further
+  counterexamples to S. Piccard's theorem*, IEEE Trans. Inf. Theory 53, 2864 (2007),
+  [doi:10.1109/TIT.2007.899468](https://doi.org/10.1109/TIT.2007.899468). Bloom's pair is the
+  only one (chapter 12).
 
 - **[Stone, 1932]** M. H. Stone, *On one-parameter unitary groups in Hilbert space*, Ann.
   Math. 33, 643 (1932). Unitary groups and self-adjoint generators (chapter 15).
@@ -230,6 +239,10 @@ contributions, by Andrés D'Ambrosio, are these:
   standard [Zimborás et al., 2013] and Hamiltonian identification is a classic inverse
   problem [Le Bris et al., 2007; Burgarth and Yuasa, 2012]; as far as we know the
   statement, its conditions and its proof are ours.
+  The levels need not be known when they are in general position (distinct differences that
+  add up to zero in threes only around triangles): $\Gamma(t)$ fixes the Bohr frequencies,
+  and these fix the levels up to a shift and a reflection, an elementary case of Piccard's
+  theorem [Bloom, 1977; Bekir and Golomb, 2007] whose proof here is ours.
 - **When the hidden bit is needed** (chapter 12): if $H$ is gauge-equivalent to a
   purely imaginary matrix, its process is realized by a real orthogonal group on the
   configurations themselves; the qubit with $H = \sigma_x$ is the shadow of a plane

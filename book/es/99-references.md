@@ -158,6 +158,15 @@
   Phys. Rev. Lett. 108, 080502 (2012),
   [arXiv:1104.0583](https://arxiv.org/abs/1104.0583). Qué fijan los datos de entrada y salida de un sistema
   cuántico (capítulo 12).
+- **[Bloom, 1977]** G. S. Bloom, *A counterexample to a theorem of S. Piccard*, J. Combin.
+  Theory A 22, 378 (1977). Dos reglas de Golomb distintas con las mismas diferencias,
+  $\{0,1,4,10,12,17\}$ y $\{0,1,8,11,13,17\}$; refuta una afirmación de S. Piccard,
+  *Sur les ensembles de distances des ensembles de points d'un espace euclidien* (1939)
+  (capítulo 12).
+- **[Bekir y Golomb, 2007]** A. Bekir y S. W. Golomb, *There are no further
+  counterexamples to S. Piccard's theorem*, IEEE Trans. Inf. Theory 53, 2864 (2007),
+  [doi:10.1109/TIT.2007.899468](https://doi.org/10.1109/TIT.2007.899468). El par de Bloom es
+  el único (capítulo 12).
 
 - **[Stone, 1932]** M. H. Stone, *On one-parameter unitary groups in Hilbert space*, Ann.
   Math. 33, 643 (1932). Grupos unitarios y generadores autoadjuntos (capítulo 15).
@@ -234,6 +243,11 @@ proyecto, de Andrés D'Ambrosio, son estos:
   identificación de hamiltonianos es un problema inverso clásico [Le Bris et al., 2007;
   Burgarth y Yuasa, 2012]; hasta donde sabemos, el enunciado, sus condiciones y su prueba
   son nuestros.
+  No hace falta conocer los niveles cuando están en posición general (diferencias distintas
+  que suman cero de a tres solo alrededor de triángulos): $\Gamma(t)$ fija las frecuencias de
+  Bohr, y estas fijan los niveles salvo un corrimiento y una reflexión, un caso particular
+  elemental del teorema de Piccard [Bloom, 1977; Bekir y Golomb, 2007] cuya prueba acá es
+  nuestra.
 - **Cuándo hace falta el bit oculto** (capítulo 12): si $H$ es equivalente por
   gauge a una matriz puramente imaginaria, su proceso se realiza con un grupo ortogonal real
   sobre las propias configuraciones; el qubit con $H = \sigma_x$ es la sombra de una

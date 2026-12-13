@@ -49,6 +49,8 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Quantum/GenericMemory` | when the future of `H` needs the full memory: with nondegenerate Bohr frequencies and overlapping eigenvectors, invisible ⇔ conserved with zero diagonal; if `\|V\|²` is invertible, nothing is invisible |
 | `Examples/QubitMemory` | the memory for a fixed future: with field `σₓ` the qubit only needs `⟨σ_y⟩` of each `ρⱼ`, strictly less than for an arbitrary future |
 | `Quantum/Identifiability` | what the transition probabilities fix about `H`: for a generic `H` with known levels, `Γ(t)` at every time fixes `H` up to gauge, energy shift and `H ↦ -H̄` |
+| `Quantum/IdentifiabilityLevels` | the levels too: the Bohr frequencies are read off `Γ(t)`, and for levels in general position (an elementary case of Piccard's theorem on Golomb rulers) `Γ(t)` fixes a generic `H` up to gauge, shift and `H ↦ -H̄`, with no hypothesis on `H'` |
+| `Examples/RulerQutrit` | three levels `0, 1, 4` (a Golomb ruler) with eigenvectors of `1 - (2/3) J`: any Hermitian `H'` with the same `Γ(t)` is `D H D† + c` or `c - D H̄ D†` |
 | `Examples/TiltedQubitMemory` | a qubit in a tilted field (`H₀₁ ≠ 0`, `H₀₀ ≠ H₁₁`) needs the full memory: same future iff column phases |
 | `Examples/TriangleMemory` | the memory of the triangle: its future never sees exactly the energy and the circulation, so it needs 4 of the 6 off-diagonal numbers of each `ρⱼ` |
 | `Quantum/RealDilation` | **trading ℂ for a hidden bit**: every Hamiltonian process is the marginal of a real orthogonal group on `n × Bool` (Stueckelberg; Barandes); gauge-imaginary Hamiltonians, like the qubit's `σₓ`, need no bit |

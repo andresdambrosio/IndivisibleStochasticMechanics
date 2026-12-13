@@ -2,8 +2,10 @@
 
 > Code: `IndivisibleStochasticMechanics/Quantum/RealDilation.lean`,
 > `IndivisibleStochasticMechanics/Examples/Qubit.lean`,
-> `IndivisibleStochasticMechanics/Examples/Triangle.lean` and
-> `IndivisibleStochasticMechanics/Quantum/Identifiability.lean`
+> `IndivisibleStochasticMechanics/Examples/Triangle.lean`,
+> `IndivisibleStochasticMechanics/Quantum/Identifiability.lean`,
+> `IndivisibleStochasticMechanics/Quantum/IdentifiabilityLevels.lean` and
+> `IndivisibleStochasticMechanics/Examples/RulerQutrit.lean`
 
 ## The physical idea
 
@@ -243,14 +245,49 @@ only if $H' = DHD^\dagger + c\,\mathbb 1$. If $H'$ has the levels of $H$ reflect
 ($\lambda' = c - \lambda$), then the condition is $H' = c\,\mathbb 1 - D\bar H D^\dagger$.
 
 The hypothesis on the levels is there to tell which pair of eigenvectors each frequency
-belongs to. The frequencies themselves can be read off $\Gamma(t)$, and for three levels
-they fix the levels up to a shift and a reflection. From six levels on, though, two
-genuinely different sets can have the same differences: the rulers
-$\{0, 1, 4, 10, 12, 17\}$ and $\{0, 1, 8, 11, 13, 17\}$ have the same fifteen differences,
-all distinct. (This is the *turnpike problem* of reconstructing points from their
-distances.) Whether $\Gamma(t)$ alone always fixes a generic $H$ up to the three symmetries
-is open. Numerically, for three configurations, every Hermitian matrix we fitted to the
-$\Gamma(t)$ of a random $H$ fell in the expected orbit.
+belongs to. Can we drop it? The frequencies themselves can be read off $\Gamma(t)$. Look at a
+diagonal entry: the coefficient of $\lambda_a - \lambda_b$ in $\Gamma_{ii}(t)$ is
+$|w^{ab}_i|^2 = |V_{ia}|^2|V_{ib}|^2$, which is not zero when $V$ has no zero entry. So every
+Bohr frequency of $H$ is a Bohr frequency of any $H'$ with the same $\Gamma$. Counting
+finishes the job. $H$ has $n(n-1)$ distinct nonzero frequencies, one for each ordered pair
+$a \neq b$, and $H'$ has at most $n(n-1)$ ordered pairs. So the nonzero frequencies of $H'$ are
+exactly those of $H$, and the levels of $H'$ are distinct.
+
+What remains is a question about numbers: do the differences of a set of levels fix the set,
+up to a shift and a reflection? This is the *turnpike problem* of recovering points on a line
+from their distances, and the answer is "not always". The rulers $\{0, 1, 4, 10, 12, 17\}$ and
+$\{0, 1, 8, 11, 13, 17\}$ have the same fifteen differences, all distinct. A set whose
+differences are all distinct is a **Golomb ruler**. S. Piccard claimed in 1939 that two Golomb
+rulers with the same differences are always congruent. G. S. Bloom found the pair above as a
+counterexample (J. Combin. Theory A 22, 378 (1977)), and A. Bekir and S. W. Golomb showed
+that it is the only one
+([IEEE Trans. Inf. Theory 53, 2864 (2007)](https://doi.org/10.1109/TIT.2007.899468)).
+
+We prove an elementary special case, which is enough for a generic $H$. Call three ordered
+pairs a **triangle** if they go around $a \to b \to c \to a$; their differences always add up
+to zero, $(\lambda_a - \lambda_b) + (\lambda_b - \lambda_c) + (\lambda_c - \lambda_a) = 0$.
+Suppose that the differences are distinct and that three of them add up to zero *only* around
+a triangle. Fix a level $a_0$ of $H'$. Each difference $\lambda'_b - \lambda'_{a_0}$ is a
+difference $\lambda_x - \lambda_y$ of $H$, and the three differences
+$\lambda'_b - \lambda'_{a_0}$, $\lambda'_{a_0} - \lambda'_c$, $\lambda'_c - \lambda'_b$ add up
+to zero. So their pairs in $H$ form a triangle. This forces the pairs for $b$ and for $c$ to
+share their first level or their second. With three or more levels, they then all share the
+first (the levels of $H'$ are those of $H$ reflected) or all share the second (shifted).
+Bloom's rulers fail the triangle condition: $1 + 1 - 2 = 0$, with $1 = 1 - 0$ and
+$2 = 12 - 10$, uses a pair twice and goes around no triangle. The
+condition holds whenever the levels form a $B_3$ set (all sums of three levels distinct up to
+order), so it fails only on finitely many hyperplanes.
+
+**Theorem ($\Gamma$ fixes $H$, levels included).** Let $H$ have eigenvectors with no zero
+entry, on at least three configurations, and levels whose differences are distinct and add up
+to zero in threes only around triangles. Then a Hermitian $H'$ has the same $\Gamma(t)$ as $H$
+at every time if and only if $H' = DHD^\dagger + c\,\mathbb 1$ or
+$H' = c\,\mathbb 1 - D\bar H D^\dagger$.
+
+For example, the levels $0, 1, 4$ (the Golomb ruler with three marks) with the eigenvectors of
+the reflection $\mathbb 1 - \tfrac23 J$, where $J$ is the all-ones matrix, satisfy every
+hypothesis. Whether $\Gamma(t)$ also tells Bloom's two rulers apart, through the eigenvector
+coefficients $w^{ab}$, is open. So is the full Piccard–Bekir–Golomb theorem in Lean.
 
 This also answers part of the question of when the hidden bit can be removed. For $S$ real
 antisymmetric, $iS$ is Hermitian and $\Gamma_{iS}(t) = |e^{tS}|^2$. So if a generic $H$
@@ -263,7 +300,8 @@ quantum walks ([Zimborás et al., 2013](https://arxiv.org/abs/1208.4049)), and r
 Hamiltonian from measured dynamics is a classic inverse problem
 ([Le Bris et al., 2007](https://doi.org/10.1051/cocv:2007013); [Burgarth and Yuasa, 2012](https://arxiv.org/abs/1104.0583)). As
 far as we know, the statement for the transition probabilities of an indivisible process,
-its conditions and its proof are ours.
+its conditions and its proof are ours. The step from frequencies to levels is an elementary
+case of Piccard's theorem, cited above; its proof here is ours.
 
 The next chapter asks the complementary question: not how much *real* structure a process
 needs, but how much it must *remember* beyond $\Gamma$.
@@ -339,6 +377,26 @@ theorem forall_normSq_hamiltonianEvolution_eq_iff
         H' = diagonal d * H * star (diagonal d) + (c : ℂ) • 1
 ```
 
+Without the levels, for $H'$ any Hermitian matrix (`htri` is the triangle condition):
+
+```lean
+theorem forall_normSq_hamiltonianEvolution_eq_iff_of_generic_levels
+    (hV : V ∈ unitaryGroup n ℂ) (hH : H = V * diagonal (fun a => (l a : ℂ)) * star V)
+    (hH' : H'.IsHermitian)
+    (hgap : ∀ a b c d, a ≠ b → l a - l b = l c - l d → a = c ∧ b = d)
+    (htri : ∀ a b c d e f, a ≠ b → c ≠ d → e ≠ f →
+      l a - l b + (l c - l d) + (l e - l f) = 0 →
+        (b = c ∧ d = e ∧ f = a) ∨ (b = e ∧ f = c ∧ d = a))
+    (hsupp : ∀ i a, V i a ≠ 0) (hab : a₀ ≠ b₀) (hac : a₀ ≠ c₀) (hbc : b₀ ≠ c₀) :
+    (∀ t i j, ‖hamiltonianEvolution H t i j‖ ^ 2 = ‖hamiltonianEvolution H' t i j‖ ^ 2) ↔
+      ∃ d : n → ℂ, (∀ i, ‖d i‖ = 1) ∧ ∃ c : ℝ,
+        H' = diagonal d * H * star (diagonal d) + (c : ℂ) • 1 ∨
+        H' = (c : ℂ) • 1 - diagonal d * H.map (starRingEnd ℂ) * star (diagonal d)
+```
+
+For the levels $0, 1, 4$ the two conditions are checked by `decide` on the integers, over the
+$3^4$ and $3^6$ choices of indices (`RulerQutrit.levels_gap`, `RulerQutrit.levels_triangle`).
+
 ## Exercises
 
 1. (Paper) Check that $\mathrm{realify}(UV) = \mathrm{realify}(U)\,\mathrm{realify}(V)$ for
@@ -358,3 +416,6 @@ theorem forall_normSq_hamiltonianEvolution_eq_iff
    for everything else?
 8. (Paper) Check that $\{0,1,4,10,12,17\}$ and $\{0,1,8,11,13,17\}$ have the same
    differences, and that neither is a shift or a reflection of the other.
+9. (Paper) Besides $1 + 1 - 2$, find another triple of differences of
+   $\{0,1,4,10,12,17\}$ that adds up to zero without going around a triangle. Why does that
+   never happen for $\{0, 1, 4\}$?

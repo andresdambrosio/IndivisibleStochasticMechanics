@@ -2,8 +2,10 @@
 
 > Código: `IndivisibleStochasticMechanics/Quantum/RealDilation.lean`,
 > `IndivisibleStochasticMechanics/Examples/Qubit.lean`,
-> `IndivisibleStochasticMechanics/Examples/Triangle.lean` y
-> `IndivisibleStochasticMechanics/Quantum/Identifiability.lean`
+> `IndivisibleStochasticMechanics/Examples/Triangle.lean`,
+> `IndivisibleStochasticMechanics/Quantum/Identifiability.lean`,
+> `IndivisibleStochasticMechanics/Quantum/IdentifiabilityLevels.lean` y
+> `IndivisibleStochasticMechanics/Examples/RulerQutrit.lean`
 
 ## La idea física
 
@@ -247,14 +249,51 @@ instante si y solo si $H' = DHD^\dagger + c\,\mathbb 1$. Si $H'$ tiene los nivel
 reflejados ($\lambda' = c - \lambda$), la condición es $H' = c\,\mathbb 1 - D\bar H D^\dagger$.
 
 La hipótesis sobre los niveles sirve para saber a qué par de autovectores pertenece cada
-frecuencia. Las frecuencias mismas se leen de $\Gamma(t)$, y con tres niveles fijan los
-niveles salvo un corrimiento y una reflexión. Pero a partir de seis niveles, dos conjuntos
-realmente distintos pueden tener las mismas diferencias: las reglas
+frecuencia. ¿Podemos sacarla? Las frecuencias mismas se leen de $\Gamma(t)$. Mirá una entrada
+diagonal: el coeficiente de $\lambda_a - \lambda_b$ en $\Gamma_{ii}(t)$ es
+$|w^{ab}_i|^2 = |V_{ia}|^2|V_{ib}|^2$, que no es cero si $V$ no tiene entradas nulas. Así que
+toda frecuencia de Bohr de $H$ es frecuencia de Bohr de cualquier $H'$ con la misma $\Gamma$.
+Contar termina el trabajo. $H$ tiene $n(n-1)$ frecuencias no nulas distintas, una por cada
+par ordenado $a \neq b$, y $H'$ tiene a lo sumo $n(n-1)$ pares ordenados. Entonces las
+frecuencias no nulas de $H'$ son exactamente las de $H$, y los niveles de $H'$ son distintos.
+
+Lo que queda es una pregunta sobre números: ¿las diferencias de un conjunto de niveles fijan
+el conjunto, salvo un corrimiento y una reflexión? Es el *problema del turnpike*: recuperar
+puntos de una recta a partir de sus distancias. La respuesta es "no siempre". Las reglas
 $\{0, 1, 4, 10, 12, 17\}$ y $\{0, 1, 8, 11, 13, 17\}$ tienen las mismas quince diferencias,
-todas distintas. (Es el *problema del turnpike*: reconstruir puntos a partir de sus
-distancias.) Si $\Gamma(t)$ sola fija siempre un $H$ genérico salvo las tres simetrías queda
-abierto. Numéricamente, con tres configuraciones, toda matriz hermítica que ajustamos a la
-$\Gamma(t)$ de un $H$ al azar cayó en la órbita esperada.
+todas distintas. Un conjunto con todas sus diferencias distintas es una **regla de Golomb**.
+S. Piccard afirmó en 1939 que dos reglas de Golomb con las mismas diferencias son siempre
+congruentes. G. S. Bloom encontró el par de arriba como contraejemplo (J. Combin. Theory A 22,
+378 (1977)), y A. Bekir y S. W. Golomb mostraron que es el único
+([IEEE Trans. Inf. Theory 53, 2864 (2007)](https://doi.org/10.1109/TIT.2007.899468)).
+
+Probamos un caso particular elemental, que alcanza para un $H$ genérico. Llamemos
+**triángulo** a tres pares ordenados que dan la vuelta $a \to b \to c \to a$; sus diferencias
+siempre suman cero, $(\lambda_a - \lambda_b) + (\lambda_b - \lambda_c) + (\lambda_c -
+\lambda_a) = 0$. Supongamos que las diferencias son distintas y que tres de ellas suman cero
+*solo* alrededor de un triángulo. Fijemos un nivel $a_0$ de $H'$. Cada diferencia
+$\lambda'_b - \lambda'_{a_0}$ es una diferencia $\lambda_x - \lambda_y$ de $H$, y las tres
+diferencias $\lambda'_b - \lambda'_{a_0}$, $\lambda'_{a_0} - \lambda'_c$,
+$\lambda'_c - \lambda'_b$ suman cero. Entonces sus pares en $H$ forman un triángulo. Eso obliga
+a los pares de $b$ y de $c$ a compartir el primer nivel o el segundo. Con tres niveles o más,
+entonces o todos comparten el primero (los niveles de $H'$ son los de $H$ reflejados) o todos
+comparten el segundo (corridos). Las reglas de Bloom no cumplen la condición del triángulo:
+$1 + 1 - 2 = 0$, con $1 = 1 - 0$ y $2 = 12 - 10$, usa un par dos veces y no da la vuelta a
+ningún triángulo. La condición vale siempre que los niveles formen un conjunto $B_3$ (todas
+las sumas de tres niveles distintas salvo el orden), así que falla solo en una cantidad finita
+de hiperplanos.
+
+**Teorema ($\Gamma$ fija $H$, niveles incluidos).** Sea $H$ con autovectores sin entradas
+nulas, en al menos tres configuraciones, y con niveles cuyas diferencias son distintas y
+suman cero de a tres solo alrededor de triángulos. Entonces un $H'$ hermítico tiene la misma
+$\Gamma(t)$ que $H$ en todo instante si y solo si $H' = DHD^\dagger + c\,\mathbb 1$ o
+$H' = c\,\mathbb 1 - D\bar H D^\dagger$.
+
+Por ejemplo, los niveles $0, 1, 4$ (la regla de Golomb de tres marcas) con los autovectores de
+la reflexión $\mathbb 1 - \tfrac23 J$, donde $J$ es la matriz de unos, cumplen todas las
+hipótesis. Queda abierto si $\Gamma(t)$ distingue también las dos reglas de Bloom, a través de
+los coeficientes $w^{ab}$ de los autovectores. También queda abierto el teorema completo de
+Piccard–Bekir–Golomb en Lean.
 
 Esto también responde en parte cuándo se puede quitar el bit oculto. Para $S$ real
 antisimétrica, $iS$ es hermítica y $\Gamma_{iS}(t) = |e^{tS}|^2$. Así que si un $H$ genérico
@@ -268,7 +307,8 @@ teoría de caminatas cuánticas quirales
 partir de la dinámica medida es un problema inverso clásico
 ([Le Bris et al., 2007](https://doi.org/10.1051/cocv:2007013); [Burgarth y Yuasa, 2012](https://arxiv.org/abs/1104.0583)). Hasta
 donde sabemos, el enunciado para las probabilidades de transición de un proceso indivisible,
-sus condiciones y su prueba son nuestros.
+sus condiciones y su prueba son nuestros. El paso de las frecuencias a los niveles es un caso
+particular elemental del teorema de Piccard, citado arriba; su prueba acá es nuestra.
 
 El capítulo siguiente hace la pregunta complementaria: no cuánta estructura *real*
 necesita un proceso, sino cuánto tiene que *recordar* además de $\Gamma$.
@@ -346,6 +386,27 @@ theorem forall_normSq_hamiltonianEvolution_eq_iff
         H' = diagonal d * H * star (diagonal d) + (c : ℂ) • 1
 ```
 
+Sin los niveles, con $H'$ cualquier matriz hermítica (`htri` es la condición del triángulo):
+
+```lean
+theorem forall_normSq_hamiltonianEvolution_eq_iff_of_generic_levels
+    (hV : V ∈ unitaryGroup n ℂ) (hH : H = V * diagonal (fun a => (l a : ℂ)) * star V)
+    (hH' : H'.IsHermitian)
+    (hgap : ∀ a b c d, a ≠ b → l a - l b = l c - l d → a = c ∧ b = d)
+    (htri : ∀ a b c d e f, a ≠ b → c ≠ d → e ≠ f →
+      l a - l b + (l c - l d) + (l e - l f) = 0 →
+        (b = c ∧ d = e ∧ f = a) ∨ (b = e ∧ f = c ∧ d = a))
+    (hsupp : ∀ i a, V i a ≠ 0) (hab : a₀ ≠ b₀) (hac : a₀ ≠ c₀) (hbc : b₀ ≠ c₀) :
+    (∀ t i j, ‖hamiltonianEvolution H t i j‖ ^ 2 = ‖hamiltonianEvolution H' t i j‖ ^ 2) ↔
+      ∃ d : n → ℂ, (∀ i, ‖d i‖ = 1) ∧ ∃ c : ℝ,
+        H' = diagonal d * H * star (diagonal d) + (c : ℂ) • 1 ∨
+        H' = (c : ℂ) • 1 - diagonal d * H.map (starRingEnd ℂ) * star (diagonal d)
+```
+
+Para los niveles $0, 1, 4$ las dos condiciones se verifican con `decide` sobre los enteros, en
+las $3^4$ y $3^6$ elecciones de índices (`RulerQutrit.levels_gap`,
+`RulerQutrit.levels_triangle`).
+
 ## Ejercicios
 
 1. (Papel) Verificá que $\mathrm{realify}(UV) = \mathrm{realify}(U)\,\mathrm{realify}(V)$
@@ -366,3 +427,6 @@ theorem forall_normSq_hamiltonianEvolution_eq_iff
    demás?
 8. (Papel) Verificá que $\{0,1,4,10,12,17\}$ y $\{0,1,8,11,13,17\}$ tienen las mismas
    diferencias, y que ninguno es un corrimiento ni un reflejo del otro.
+9. (Papel) Además de $1 + 1 - 2$, encontrá otra terna de diferencias de
+   $\{0,1,4,10,12,17\}$ que sume cero sin dar la vuelta a un triángulo. ¿Por qué eso nunca
+   pasa con $\{0, 1, 4\}$?
