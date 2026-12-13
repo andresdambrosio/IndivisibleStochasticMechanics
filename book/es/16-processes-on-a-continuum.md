@@ -1,4 +1,4 @@
-# 16. Procesos sobre un continuo, el oscilador y el espectro del hidrógeno
+# 16. Procesos sobre un continuo, el oscilador y el espectro completo del hidrógeno
 
 > Código: `IndivisibleStochasticMechanics/Stochastic/Kernel.lean`,
 > `IndivisibleStochasticMechanics/Quantum/BornKernel.lean`,
@@ -13,7 +13,12 @@
 > `IndivisibleStochasticMechanics/Examples/HydrogenResidual.lean`,
 > `IndivisibleStochasticMechanics/Examples/HydrogenVirial.lean`,
 > `IndivisibleStochasticMechanics/Examples/HydrogenNegative.lean`,
-> `IndivisibleStochasticMechanics/Examples/HydrogenSturmians.lean`, y en
+> `IndivisibleStochasticMechanics/Examples/HydrogenSturmians.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenForms.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenWeights.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenTriangular.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenNormalization.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenCompleteness.lean`, y en
 > `ForMathlib/Analysis/`: `PointSpectrum`, `HermiteBasis`, `KatoRellich`,
 > `MultiplicationOperator`, `FreeHamiltonian`, `FourierIntegrable` y `SchrodingerOperator`
 
@@ -450,10 +455,10 @@ $$\boxed{\sigma(H)=
 Cada nivel negativo tiene multiplicidad espacial $n^2$. Cero pertenece al
 espectro continuo. Como $H$ es autoadjunto, su espectro es real. Para una
 energía real, la biyectividad de $H-E$ implica que su inversa es acotada
-por el teorema del gráfico cerrado. Esta sección da la demostración analítica. **Lean verifica
-la clasificación del continuo y el carácter discreto de la parte negativa.
-La identificación exacta de los niveles y sus multiplicidades todavía depende
-en Lean de la construcción de una familia de funciones de prueba.**
+por el teorema del gráfico cerrado. **Lean verifica el espectro completo y
+la multiplicidad espacial.** Primero vamos a ver el argumento con armónicos
+esféricos. Después vamos a construir las sturmianas en coordenadas cartesianas,
+como lo hace la prueba formal.
 
 ### El umbral de ionización
 
@@ -593,15 +598,93 @@ $r=2/\kappa$. Los tres estados $2p$ comparten el factor $re^{-ar}$ y
 difieren en la parte angular. El estado
 $e^{-\kappa r/2}(x+iy)$ construido antes es solo uno de esos cuatro.
 
-### Alcance de Lean
+### Cómo construye Lean las sturmianas
 
-`Model.continuous_spectrum`, `negative_spectrum`, `finite_multiplicity`
-y `finite_below` valen para el mismo operador construido en `model_nonempty`.
-`Radial.equation` y `card_shell` verifican el cálculo polinómico y angular.
-`Model.classification` verifica la deducción final **suponiendo** que existen
-las familias `Model.Sturmians` para todo $a>0$. Falta formalizar su
-construcción, incluida la identidad en el dominio, la normalización y la
-completitud que acabamos de demostrar en papel.
+¿Por qué aparecen cuatro estados en el segundo nivel? Podés verlos sin elegir
+un eje de cuantización. Fijá $a>0$ y empezá con las cuatro funciones
+$x,y,z,r$. Las tres primeras, multiplicadas por $e^{-ar}$, ya resuelven
+la ecuación de acoplamiento $2a$. La cuarta necesita una corrección constante.
+Para calcularla, escribí $T=-\Delta/2$ y definí $A_a$ por la identidad débil
+
+$$(T+a^2/2)(e^{-ar}P)=\frac{e^{-ar}}{r}A_a P.$$
+
+La ecuación del estado fundamental da $A_a 1=a$. Al derivarla respecto de $a$,
+obtenés $A_a r=2ar-1$. Entonces
+
+$$A_a(r-1/a)=2a(r-1/a).$$
+
+Ahí está el estado $2s$. El cero en $r=1/a$ reproduce el nodo que acabamos de
+calcular para $a=\kappa/2$. La corrección conserva el término de grado uno.
+
+**El mismo procedimiento funciona en todos los grados.** La ecuación a escala
+fija y su peso son los de [McCoy y Caprio, ecuaciones (7)–(9)](https://arxiv.org/pdf/1605.04994#page=7).
+Para formalizarlos en este proyecto usamos la siguiente construcción cartesiana.
+En grado $k$ escribí cada expresión como $P_k(x,y,z)+rQ_{k-1}(x,y,z)$, con
+polinomios homogéneos. Cuando $k=0$ solo está la constante. Basta una potencia
+de $r$ porque $r^2=x^2+y^2+z^2$. Al invertir las coordenadas, los dos sumandos
+tienen paridades opuestas. Por eso la dimensión total es
+
+$$\binom{k+2}{2}+\binom{k+1}{2}=(k+1)^2.$$
+
+Para separar grados, evaluá en $tx$, dividí por $t^k$ y hacé tender
+$t$ a infinito. Sobrevive la parte de grado $k$ y desaparecen las de grado menor.
+
+Fuera del origen, la regla del producto y la homogeneidad dan
+
+$$A_a P=a(k+1)P-\frac{r}{2}\Delta P.$$
+
+El último término tiene grado menor. Para controlar también el origen, Lean
+trabaja contra funciones de Schwartz. Parte de las identidades débiles para
+$e^{-ar}$, las deriva bajo la integral para obtener las de $re^{-ar}$ y aplica
+la regla del producto al multiplicar por cada coordenada. En el paso de
+derivación alcanza con mantener la escala por encima de $a/2$ para conservar
+una cota integrable. Así se prueba la fórmula triangular sin perder un posible
+término concentrado en el origen.
+
+Para resolver $A_a P=a(k+1)P$, corregí los grados inferiores de mayor a menor.
+En grado $j<k$ dividís por $a(j+1)-a(k+1)=a(j-k)$, que nunca se anula.
+Cada término inicial admite una corrección. Para $n=k+1$ quedan $n^2$
+soluciones independientes. Las normalizamos tomando una base ortonormal de
+las funciones $b/\sqrt r$ en $L^2$. Eso da exactamente el producto con peso
+$1/r$ entre las $b$. Como $H$ es autoadjunto y las funciones de Schwartz
+forman un core, la identidad débil da la ecuación en el dominio de $H$. Los índices de
+la base cuentan estados. En la construcción cartesiana pueden mezclar
+distintos valores de $\ell$ y $m$.
+
+### Qué significa que sean completas
+
+**Fijar $a$ es esencial.** Con esa escala, cambiamos el acoplamiento $an$
+al recorrer los niveles. En el átomo físico fijamos $\kappa$ y usamos una
+escala distinta $a=\kappa/n$ en cada nivel. La completitud a escala fija
+es compatible con que al átomo de acoplamiento fijo le haga falta también
+el continuo.
+
+Supongamos que $f\in L^2$ es ortogonal a todas las $b$ de escala fija.
+Las correcciones de grado menor permiten recuperar por inducción todos
+los momentos de $e^{-ar}f$. Si en cambio $f$ es ortogonal a todas las
+duales $d=b/r$, usá la misma inducción con $rP$ para cancelar el denominador.
+En ambos casos, para todo polinomio cartesiano $P$,
+
+$$\int_{\mathbb R^3}e^{-ar}P(x)f(x)\,d^3x=0.$$
+
+Como en la [prueba del oscilador](#3-el-oscilador-armónico), queremos
+introducir $e^{i w\cdot x}$ mediante su serie. Acá hay una dificultad.
+El valor absoluto de las sumas parciales se acota por $e^{\|w\|r}$ y
+solo queda decaimiento garantizado para $\|w\|<a$. Pero en ese paso
+**se anulan todos los momentos de nuevo**, porque cada término de la
+serie multiplica a $P$ por otro polinomio. Para llegar a una frecuencia
+arbitraria $\xi$, elegí $N$ con $\|\xi/N\|<a$ y repetí el paso $N$ veces.
+La fase acumulada tiene módulo uno. Por eso en cada paso sirve la misma
+cota integrable $e^{-(a-\|\xi/N\|)r}|P(x)f(x)|$, por Cauchy–Schwarz.
+La transformada de Fourier de $e^{-ar}f$ se anula en todas partes y la
+unicidad de Fourier da $f=0$.
+
+En Lean, `Coulomb.complete_family` prueba las dos afirmaciones de completitud
+y la relación $d=b/r$ casi en todas partes. `Coulomb.orthogonal_shells`
+verifica la ortogonalidad entre niveles con el peso de Coulomb.
+`Model.spectrum` combina esta construcción con la clasificación espectral
+del mismo operador que realiza `model_nonempty`. La identificación del
+espectro y la multiplicidad espacial ya se deducen para todo $\kappa>0$.
 
 ## En Lean
 
@@ -627,6 +710,10 @@ completitud que acabamos de demostrar en papel.
 | estado fundamental | `ISM.Hydrogen.exists_hydrogen_ground_state`, `integral_gsε_mul_laplacian`, `integral_gs_mul_laplacian` |
 | niveles de Bohr | `ISM.Hydrogen.exists_hydrogen_excited_states`, `ISM.Hydrogen.laplacian_zmul`, `ISM.Hydrogen.integral_gs_zmul_laplacian` |
 | espectro continuo | `ISM.Hydrogen.exists_hydrogen_continuum`, `ISM.Hydrogen.laplacian_pmul`, `ISM.Hydrogen.norm_hydrogen_sub_le` |
+| formas homogéneas y correcciones | `Coulomb.layer_dim`, `Coulomb.triangular`, `Coulomb.lift_exists` |
+| normalización y dominio | `Coulomb.normalized`, `Coulomb.domain_eq` |
+| completitud de ambas familias | `Coulomb.moment_unique`, `Coulomb.complete_family` |
+| espectro y multiplicidad espacial | `ISM.Hydrogen.Model.spectrum` |
 | cota inferior | `ISM.Hydrogen.exists_hydrogen_lower_bound`, `ISM.Hydrogen.energy_completed_square`, `ISM.Hydrogen.sum_integral_rad_mul_lineDeriv` |
 
 El enunciado de `ISM.exists_hydrogen` muestra cómo encajan las piezas: hay $H_0$ y $H$,
@@ -657,3 +744,7 @@ $H$.
    del origen tiene el estado $3s$?
 10. Si un detector registra la energía $-\kappa^2/18$, ¿cuántos estados
     espaciales independientes son compatibles con el resultado? ¿Cuántos tienen $\ell=1$?
+11. Recuperá los nueve estados del tercer nivel por el conteo cartesiano.
+    ¿Qué relación hace redundante agregar $r^2$ a la lista de monomios?
+12. Explicá por qué la existencia del continuo a $\kappa$ fijo es compatible
+    con la completitud de las sturmianas a escala fija.

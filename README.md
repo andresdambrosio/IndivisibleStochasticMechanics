@@ -81,7 +81,12 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Examples/Simulation` | first-order product formula with a total-variation guarantee |
 | `Examples/HydrogenVirial` | finite dilations exclude nonnegative eigenvalues, including zero. Every nonnegative shift has dense proper range |
 | `Examples/HydrogenNegative` | every negative spectral point is an eigenvalue of finite multiplicity, with only finitely many below each negative cutoff |
-| `Examples/HydrogenSturmians` | radial Laguerre equation, angular count, and exact spectrum conditional on the fixed-scale test families |
+| `Examples/HydrogenSturmians` | radial Laguerre equation, angular count and reduction of the spectral problem to fixed-scale tests |
+| `Examples/HydrogenForms` | dimension and independence by degree of the Cartesian forms in x, y, z and r |
+| `Examples/HydrogenWeights` | integrability of the duals at the nucleus and weak identities by differentiation in the scale |
+| `Examples/HydrogenTriangular` | correct each homogeneous form by lower degrees to solve the Sturmian equation |
+| `Examples/HydrogenNormalization` | weighted normalization and operator identity on the self-adjoint domain |
+| `Examples/HydrogenCompleteness` | totality of tests and duals by Fourier uniqueness, exact hydrogen spectrum and n² spatial multiplicity |
 | `Examples/HydrogenResidual` | quantitative exclusion below the hydrogen ground energy |
 | `Quantum/CircuitReadout` | selected wires, reversible gates, zero-initialized ancillas and the interference correction to a partial readout |
 | `Quantum/Bell` | the CHSH inequality for local hidden-variable models; Tsirelson's bound `2√2`, also for transition probabilities and for local apparatuses' pointers |

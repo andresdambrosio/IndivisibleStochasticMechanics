@@ -1,4 +1,4 @@
-# 16. Continuous configurations, the oscillator and the hydrogen spectrum
+# 16. Continuous configurations, the oscillator and the full hydrogen spectrum
 
 > Code: `IndivisibleStochasticMechanics/Stochastic/Kernel.lean`,
 > `IndivisibleStochasticMechanics/Quantum/BornKernel.lean`,
@@ -13,7 +13,12 @@
 > `IndivisibleStochasticMechanics/Examples/HydrogenResidual.lean`,
 > `IndivisibleStochasticMechanics/Examples/HydrogenVirial.lean`,
 > `IndivisibleStochasticMechanics/Examples/HydrogenNegative.lean`,
-> `IndivisibleStochasticMechanics/Examples/HydrogenSturmians.lean`, and in
+> `IndivisibleStochasticMechanics/Examples/HydrogenSturmians.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenForms.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenWeights.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenTriangular.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenNormalization.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenCompleteness.lean`, and in
 > `ForMathlib/Analysis/`: `PointSpectrum`, `HermiteBasis`, `KatoRellich`,
 > `MultiplicationOperator`, `FreeHamiltonian`, `FourierIntegrable` and `SchrodingerOperator`
 
@@ -433,10 +438,9 @@ $$\boxed{\sigma(H)=
 Each negative level has spatial multiplicity $n^2$. Zero belongs to the
 continuous spectrum. Self-adjointness makes the spectrum real. For real
 energies a bijective $H-E$ has bounded inverse by the closed graph theorem.
-This section gives the analytic proof. **Lean verifies
-the continuous spectrum on the nonnegative half-line and discreteness below
-zero. The exact identification of all levels and multiplicities in Lean
-still depends on constructing a family of test functions.**
+**Lean verifies the full spectrum and the spatial multiplicities.**
+We first give the argument using spherical harmonics. Then we construct
+the Sturmians in Cartesian coordinates as in the formal proof.
 
 ### The ionization threshold
 
@@ -575,15 +579,89 @@ $r=2/\kappa$. All three $2p$ states share the radial factor $re^{-ar}$
 and differ in their angular part. The state
 $e^{-\kappa r/2}(x+iy)$ constructed earlier is just one of those four.
 
-### Scope of the Lean proof
+### How Lean constructs the Sturmians
 
-`Model.continuous_spectrum`, `negative_spectrum`, `finite_multiplicity`
-and `finite_below` hold for the same operator constructed in `model_nonempty`.
-`Radial.equation` and `card_shell` verify the polynomial and angular calculations.
-`Model.classification` verifies the final deduction **assuming** that the
-families `Model.Sturmians` exist at every $a>0$. Their construction, including
-the domain identity, normalization and completeness established on paper
-above, remains to be formalized.
+Why are there four states in the second shell? You can see all four without
+choosing a quantization axis. Fix $a>0$ and start with the four functions
+$x,y,z,r$. Multiply them by $e^{-ar}$. The first three already solve the
+equation at coupling $2a$. The last needs a constant correction. To find it,
+write $T=-\Delta/2$ and define $A_a$ through the weak identity
+
+$$(T+a^2/2)(e^{-ar}P)=\frac{e^{-ar}}{r}A_a P.$$
+
+The ground-state equation gives $A_a 1=a$. Differentiating with respect to
+$a$ gives $A_a r=2ar-1$. Thus
+
+$$A_a(r-1/a)=2a(r-1/a).$$
+
+This gives the $2s$ state. Its zero at $r=1/a$ reproduces the node we just
+found for $a=\kappa/2$. The correction leaves the degree-one term intact.
+
+**The same procedure works in every degree.** The fixed-scale equation and
+weight are those of [McCoy and Caprio, equations (7)–(9)](https://arxiv.org/pdf/1605.04994#page=7).
+For this project's formalization we use the following Cartesian construction.
+In degree $k$ write each form as $P_k(x,y,z)+rQ_{k-1}(x,y,z)$, with
+homogeneous polynomials. For $k=0$ only the constant remains. One factor of
+$r$ suffices because $r^2=x^2+y^2+z^2$. Under spatial inversion the two terms
+have opposite parity, so their dimensions add up to
+
+$$\binom{k+2}{2}+\binom{k+1}{2}=(k+1)^2.$$
+
+To separate degrees, evaluate at $tx$, divide by $t^k$ and let $t$ tend to
+infinity. Only the degree $k$ part survives.
+
+Away from the origin the product rule and homogeneity give
+
+$$A_a P=a(k+1)P-\frac{r}{2}\Delta P.$$
+
+The last term has lower degree. To include the origin, Lean works against
+Schwartz tests. It starts with the weak identities for $e^{-ar}$, differentiates
+under the integral to obtain those for $re^{-ar}$ and uses the product rule
+for multiplication by each coordinate. Keeping the scale above $a/2$ during
+differentiation gives a common integrable bound. This proves the triangular
+identity while accounting for any possible term concentrated at the origin.
+
+To solve $A_a P=a(k+1)P$, correct the lower degrees in descending order.
+In degree $j<k$ the divisor $a(j+1)-a(k+1)=a(j-k)$ never vanishes.
+Each leading form therefore admits a correction. For $n=k+1$ we obtain
+$n^2$ independent solutions. Choose an orthonormal basis of the functions
+$b/\sqrt r$ in their finite-dimensional subspace of $L^2$. This gives precisely
+the inner product with weight $1/r$ for the $b$'s. Self-adjointness and the
+Schwartz core turn the weak identity into the equation on the domain of $H$.
+The indices count states. A Cartesian basis can mix different values of
+$\ell$ and $m$.
+
+### What completeness means here
+
+**Holding $a$ fixed matters.** At fixed scale the coupling $an$ changes
+from one shell to the next. In the physical atom we hold $\kappa$ fixed
+and use a different scale $a=\kappa/n$ at every level. Completeness at
+fixed scale is consistent with the need for a continuum at fixed coupling.
+
+Suppose $f\in L^2$ is orthogonal to every $b$ at fixed scale. The lower-degree
+corrections let us recover all moments of $e^{-ar}f$ by induction. If instead
+$f$ is orthogonal to every dual $d=b/r$, use the same induction with $rP$
+to cancel the denominator. In either case, for every Cartesian polynomial $P$,
+
+$$\int_{\mathbb R^3}e^{-ar}P(x)f(x)\,d^3x=0.$$
+
+As in the [oscillator proof](#3-the-harmonic-oscillator), we want to introduce
+$e^{i w\cdot x}$ through its series. This time the absolute value of each
+partial sum is bounded by $e^{\|w\|r}$, so decay is guaranteed only for
+$\|w\|<a$. But after this step **every moment still vanishes**, because each
+term multiplies $P$ by another polynomial. To reach an arbitrary frequency
+$\xi$, choose $N$ with $\|\xi/N\|<a$ and repeat the step $N$ times.
+The accumulated phase has modulus one, so the same integrable bound
+$e^{-(a-\|\xi/N\|)r}|P(x)f(x)|$ works at each step by Cauchy–Schwarz.
+The Fourier transform of $e^{-ar}f$ vanishes everywhere. Fourier uniqueness
+gives $f=0$.
+
+In Lean, `Coulomb.complete_family` proves both completeness claims and the
+identity $d=b/r$ almost everywhere. `Coulomb.orthogonal_shells` proves
+orthogonality between shells with the Coulomb weight. `Model.spectrum`
+combines this construction with the spectral classification for the same
+operator realized in `model_nonempty`. The full spectrum and spatial
+multiplicities now follow for every $\kappa>0$.
 
 ## In Lean
 
@@ -609,6 +687,10 @@ above, remains to be formalized.
 | ground state | `ISM.Hydrogen.exists_hydrogen_ground_state`, `integral_gsε_mul_laplacian`, `integral_gs_mul_laplacian` |
 | Bohr levels | `ISM.Hydrogen.exists_hydrogen_excited_states`, `ISM.Hydrogen.laplacian_zmul`, `ISM.Hydrogen.integral_gs_zmul_laplacian` |
 | continuous spectrum | `ISM.Hydrogen.exists_hydrogen_continuum`, `ISM.Hydrogen.laplacian_pmul`, `ISM.Hydrogen.norm_hydrogen_sub_le` |
+| homogeneous forms and corrections | `Coulomb.layer_dim`, `Coulomb.triangular`, `Coulomb.lift_exists` |
+| normalization and domain | `Coulomb.normalized`, `Coulomb.domain_eq` |
+| completeness of both families | `Coulomb.moment_unique`, `Coulomb.complete_family` |
+| spectrum and spatial multiplicities | `ISM.Hydrogen.Model.spectrum` |
 | lower bound | `ISM.Hydrogen.exists_hydrogen_lower_bound`, `ISM.Hydrogen.energy_completed_square`, `ISM.Hydrogen.sum_integral_rad_mul_lineDeriv` |
 
 The statement of `ISM.exists_hydrogen` shows how the pieces fit: there are $H_0$ and $H$,
@@ -637,3 +719,7 @@ Fourier condition, and $H_0 = -\tfrac12\Delta$ on Schwartz functions; and so on 
    from the origin does the $3s$ state have?
 10. A detector records energy $-\kappa^2/18$. How many independent spatial
     states are compatible with this outcome? How many have $\ell=1$?
+11. Recover the nine states of the third shell by the Cartesian count.
+    Which identity makes it redundant to add $r^2$ to the monomials?
+12. Explain why the continuum of an atom at fixed $\kappa$ is consistent
+    with completeness of the Sturmians at fixed scale.

@@ -85,7 +85,10 @@
   capítulo 10. Teorema del virial (10.3), discreción y armónicos esféricos.
 - A. E. McCoy y M. A. Caprio, *Algebraic evaluation of matrix elements in the
   Laguerre function basis*, [arXiv:1605.04994](https://arxiv.org/abs/1605.04994).
-  Funciones sturmianas de Coulomb y su peso radial en el capítulo 16.
+  Las [ecuaciones (7)–(9)](https://arxiv.org/pdf/1605.04994#page=7) dan la
+  escala fija y el peso de Coulomb. En el capítulo 16 usamos $a=1/b$ y
+  contamos los niveles desde uno. La construcción cartesiana en Lean y
+  la prueba de completitud por pasos de Fourier son de este proyecto.
 - D. J. Griffiths y D. F. Schroeter, *Introduction to Quantum Mechanics*, 3.ª edición
   (Cambridge University Press, 2018). El átomo de hidrógeno (§4.2).
 - T. Kato, *Fundamental properties of Hamiltonian operators of Schrödinger type*, Trans.

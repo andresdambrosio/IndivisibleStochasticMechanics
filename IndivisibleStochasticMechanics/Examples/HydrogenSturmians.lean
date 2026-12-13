@@ -11,7 +11,7 @@ public import IndivisibleStochasticMechanics.Examples.HydrogenNegative
 
 The angular count is unconditional. The final classification needs a total family
 of tests at every positive scale. See chapter 16 and McCoy–Caprio (arXiv:1605.04994).
-No existence of this family is assumed by the virial or discreteness theorems.
+`HydrogenCompleteness` constructs these families and proves `Model.spectrum`.
 -/
 
 @[expose] public section

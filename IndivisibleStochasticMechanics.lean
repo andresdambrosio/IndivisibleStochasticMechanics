@@ -76,6 +76,7 @@ public import IndivisibleStochasticMechanics.Examples.HydrogenResidual
 public import IndivisibleStochasticMechanics.Examples.HydrogenVirial
 public import IndivisibleStochasticMechanics.Examples.HydrogenNegative
 public import IndivisibleStochasticMechanics.Examples.HydrogenSturmians
+public import IndivisibleStochasticMechanics.Examples.HydrogenCompleteness
 public import IndivisibleStochasticMechanics.Examples.Period
 public import IndivisibleStochasticMechanics.Examples.CircuitGates
 public import IndivisibleStochasticMechanics.Examples.BellCircuit

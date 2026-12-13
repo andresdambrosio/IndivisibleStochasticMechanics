@@ -53,7 +53,7 @@ Chapters marked ✅ match code that is already verified. Chapters marked 🚧 ar
 
 14. ✅ [Identical particles](14-identical-particles.md)
 15. ✅ [Quantum mechanics in infinite dimensions](15-infinite-dimensions.md)
-16. 🚧 [Continuous configurations, the oscillator and the hydrogen spectrum](16-processes-on-a-continuum.md) (formal construction of the Sturmian family remains open)
+16. ✅ [Continuous configurations, the oscillator and the full hydrogen spectrum](16-processes-on-a-continuum.md)
 17. 🚧 [How to look for new physics with a quantum clock](17-gravity.md)
 18. ✅ [Quantum computing from qubits to algorithms](18-quantum-computing.md)
 19. 🚧 Towards relativity and fields

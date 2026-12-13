@@ -566,7 +566,7 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.Hydrogen.Shell` | angular labels at level n | Teschl §10.3 | orientation index shifted by ℓ | ⏳ |
 | `ISM.Hydrogen.Radial.coeff` | generalized Laguerre coefficients | McCoy–Caprio §II | constant term one | ⏳ |
 | `ISM.Hydrogen.Radial.series` | degree k radial polynomial over the rationals | ch. 16 | argument 2ar | ⏳ |
-| `ISM.Hydrogen.Model.Sturmians` | fixed-scale test family with dual, action and totality | ch. 16 | construction remains open in Lean | ⏳ |
+| `ISM.Hydrogen.Model.Sturmians` | fixed-scale test family with dual, action and totality | ch. 16 | realized by Coulomb.sturmians | ⏳ |
 | `ISM.Hydrogen.Model.Sturmians.coefficients` | dual coordinates in a resonant shell | ch. 16 | restricted to eigenvectors | ⏳ |
 | `ISM.Hydrogen.model_nonempty` | the model hypotheses are realized | Kato, ch. 16 | no Sturmian hypothesis | ⏳ |
 | `ISM.Hydrogen.Model.virial` | twice eigenenergy times norm squared equals mean potential | Teschl Thm. 10.3 | finite dilations and core | ⏳ |
@@ -579,7 +579,41 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.Hydrogen.card_shell` | the angular label count is n² | ch. 16 | excludes spin | ⏳ |
 | `ISM.Hydrogen.Radial.equation` | generalized Laguerre differential equation | ch. 16 | polynomial identity | ⏳ |
 | `ISM.Hydrogen.Model.Sturmians.coefficients_bijective` | resonant coefficients parametrize the full eigenspace | ch. 16 | conditional on a test family | ⏳ |
-| `ISM.Hydrogen.Model.classification` | exact real spectrum and n² multiplicity | ch. 16 | conditional on existence of Sturmians at each positive scale | ⏳ |
+| `ISM.Hydrogen.Model.classification` | exact real spectrum and n² multiplicity | ch. 16 | reduction used by Model.spectrum | ⏳ |
+| `ISM.Hydrogen.Coulomb.Fun3` | complex functions of three real coordinates | ch. 16 §5 | pointwise representatives | ⏳ |
+| `ISM.Hydrogen.Coulomb.R` | Euclidean radius r | ch. 16 §5 | real value embedded in ℂ | ⏳ |
+| `ISM.Hydrogen.Coulomb.X` | Cartesian coordinate | ch. 16 §5 | index in Fin 3 | ⏳ |
+| `ISM.Hydrogen.Coulomb.Term` | Cartesian monomial with zero or one radial factor | ch. 16 §5 | homogeneous degree includes r | ⏳ |
+| `ISM.Hydrogen.Coulomb.layer` | forms of degree k | ch. 16 §5 | complex linear span of terms | ⏳ |
+| `ISM.Hydrogen.Coulomb.low` | all degrees strictly below k | ch. 16 §5 | algebraic sum | ⏳ |
+| `ISM.Hydrogen.Coulomb.poly` | evaluate a complex polynomial on real triples | ch. 16 §5 | injective by polynomial uniqueness | ⏳ |
+| `ISM.Hydrogen.Coulomb.mon` | pure Cartesian monomial | ch. 16 §5 | multi-index | ⏳ |
+| `ISM.Hydrogen.Coulomb.plain` | homogeneous Cartesian polynomials | ch. 16 §5 | excludes an extra radial factor | ⏳ |
+| `ISM.Hydrogen.Coulomb.layer_dim` | degree k has dimension (k+1)² | ch. 16 §5 | parity separates the two summands | ⏳ |
+| `ISM.Hydrogen.Coulomb.slow` | continuous functions dominated by every positive exponential | ch. 16 §5 | constants may depend on the rate | ⏳ |
+| `ISM.Hydrogen.Coulomb.D` | multiply by exp(−ar)/r | ch. 16 §5 | value at zero immaterial in L² | ⏳ |
+| `ISM.Hydrogen.Coulomb.pairing` | bilinear integral of D against an L² function | ch. 16 §5 | linear extension outside slow, used only on slow | ⏳ |
+| `ISM.Hydrogen.Coulomb.br` | dual pairing on Schwartz tests | ch. 16 §5 | bilinear | ⏳ |
+| `ISM.Hydrogen.Coulomb.G` | ordinary exponential pairing | ch. 16 §5 | br applied to r times the form | ⏳ |
+| `ISM.Hydrogen.Coulomb.coord` | coordinate as a continuous real-linear map | ch. 16 §5 | complex codomain | ⏳ |
+| `ISM.Hydrogen.Coulomb.times` | coordinate multiplication on Schwartz functions | ch. 16 §5 | used for weak product rules | ⏳ |
+| `ISM.Hydrogen.Coulomb.L` | weak action of T + a²/2 | ch. 16 §5 | T acts on the Schwartz argument | ⏳ |
+| `ISM.Hydrogen.Coulomb.reachable` | lower terms solvable at a specified diagonal entry | ch. 16 §5 | only lower degrees allowed as preimages | ⏳ |
+| `ISM.Hydrogen.Coulomb.triangular` | leading coefficient a(k+1) in the dual pairing | ch. 16 §5 | lower-degree remainder | ⏳ |
+| `ISM.Hydrogen.Coulomb.lift_exists` | linear correction of every leading form | ch. 16 §5 | weak equation at fixed scale | ⏳ |
+| `ISM.Hydrogen.Coulomb.root` | square root of the radius | ch. 16 §5 | real nonnegative branch | ⏳ |
+| `ISM.Hydrogen.Coulomb.weight` | multiply by exp(−ar)/√r in L² | ch. 16 §5 | injective on continuous slow forms | ⏳ |
+| `ISM.Hydrogen.Coulomb.normalized` | weighted orthonormal basis of the corrected degree | ch. 16 §5 | shell indices need not diagonalize angular momentum | ⏳ |
+| `ISM.Hydrogen.Coulomb.test` | physical test exp(−ar) times conjugate form | ch. 16 §5 | conjugation converts bilinear pairing to inner product | ⏳ |
+| `ISM.Hydrogen.Coulomb.dual` | conjugated D in L² | ch. 16 §5 | test divided by radius almost everywhere | ⏳ |
+| `ISM.Hydrogen.Coulomb.domain_eq` | operator identity on the original hydrogen domain | ch. 16 §5 | via self-adjointness and the Schwartz core | ⏳ |
+| `ISM.Hydrogen.Coulomb.phase` | imaginary Fourier exponent | ch. 16 §5 | frequency absorbs 2π | ⏳ |
+| `ISM.Hydrogen.Coulomb.propagate` | shift all moments by a short frequency step | ch. 16 §5 | step length strictly less than a | ⏳ |
+| `ISM.Hydrogen.Coulomb.moment_unique` | vanishing Cartesian moments of exp(−ar) f imply f = 0 | ch. 16 §5 | Fourier uniqueness in L² | ⏳ |
+| `ISM.Hydrogen.Coulomb.complete_family` | both tests and duals total in ordinary L² | ch. 16 §5 | one fixed scale, dual equals test divided by radius almost everywhere | ⏳ |
+| `ISM.Hydrogen.Coulomb.orthogonal_shells` | unequal shells orthogonal with weight 1/r | McCoy–Caprio §II | uses the dual identity | ⏳ |
+| `ISM.Hydrogen.Coulomb.sturmians` | existence of a total fixed-scale family | ch. 16 §5 | every positive scale, any real coupling | ⏳ |
+| `ISM.Hydrogen.Model.spectrum` | exact spectrum and n² spatial multiplicity | ch. 16 §5 | κ positive, real shifts, no additional spectral or Sturmian hypothesis | ⏳ |
 | `ISM.Hydrogen.gsε` | the smoothed ground state `e^{-κ√(‖x‖² + ε²)}` | proof device | | ⏳ |
 | `ISM.Hydrogen.gsG` | the radial factor `-κ gε / s` of `∇gε = gsG · x` | proof device | | ⏳ |
 | `ISM.Hydrogen.dgs` | the line derivative `∂ᵥ gε` | proof device | | ⏳ |

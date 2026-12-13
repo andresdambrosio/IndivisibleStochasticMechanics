@@ -84,7 +84,10 @@
   chapter 10. Virial theorem (10.3), discreteness and spherical harmonics.
 - A. E. McCoy and M. A. Caprio, *Algebraic evaluation of matrix elements in the
   Laguerre function basis*, [arXiv:1605.04994](https://arxiv.org/abs/1605.04994).
-  Coulomb Sturmians and their radial weight in chapter 16.
+  [Equations (7)–(9)](https://arxiv.org/pdf/1605.04994#page=7) give the fixed
+  scale and Coulomb weight. Chapter 16 uses $a=1/b$ and numbers shells
+  from one. The Cartesian construction in Lean and the proof by short
+  Fourier steps are this project's formalization.
 - D. J. Griffiths and D. F. Schroeter, *Introduction to Quantum Mechanics*, 3rd edition
   (Cambridge University Press, 2018). The hydrogen atom (§4.2).
 - T. Kato, *Fundamental properties of Hamiltonian operators of Schrödinger type*, Trans.

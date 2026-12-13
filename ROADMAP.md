@@ -24,7 +24,7 @@ tests a different claim about memory. The clock example uses a law for source hi
 Before proposing a gravitational coupling, work through the
 [Bell and causality tests](#iii4-bell-causality-and-the-limits-of-physical-correlations).
 They specify which correlations a candidate mediator must explain.
-The hydrogen completeness proof can proceed independently. The bilingual
+The bilingual
 [bibliography](book/en/99-references.md) ([español](book/es/99-references.md))
 includes the sources and distinguishes proposals from established results.
 
@@ -299,18 +299,17 @@ must retain between gates.
       (`Examples/HydrogenContinuum`) with the virial theorem by finite dilations
       (`Examples/HydrogenVirial`, `Model.continuous_spectrum`). This is the operator
       definition of continuous spectrum. Absolute continuity is a separate question.
-- [ ] **Completeness of the hydrogen spectrum** (ch. 16). Prove unconditionally
-      that the spectrum is exactly `{-κ²/(2n²) : n ≥ 1} ∪ [0, ∞)`, with spatial
-      multiplicity n² at each Bohr energy.
-      **Verified.** Below the ground energy there is a residual bound.
-      Below zero all spectral points are eigenvalues of finite multiplicity,
-      finitely many below each strictly negative cutoff (`Examples/HydrogenNegative`).
-      `Examples/HydrogenSturmians` proves the radial polynomial equation, the
-      angular count and the conditional reduction `Model.classification`.
-      **Outstanding.** Construct `Model.Sturmians a` for each a > 0. Formalize
-      the angular basis, the weak operator identity across the origin, weighted
-      normalization and totality of the dual tests via moment uniqueness.
-      The analytic proof is in both editions of chapter 16, section 5.
+- [x] **Completeness of the hydrogen spectrum** (ch. 16 §5). For κ > 0,
+      `ISM.Hydrogen.Model.spectrum` proves the spectrum is exactly
+      `{-κ²/(2n²) : n ≥ 1} ∪ [0, ∞)` with spatial multiplicity n².
+      `HydrogenNegative` identifies negative spectral points with eigenvalues.
+      `HydrogenForms` counts homogeneous forms in x, y, z and r.
+      `HydrogenWeights` and `HydrogenTriangular` solve the weak equation
+      at every positive scale by correcting lower degrees.
+      `HydrogenNormalization` proves weighted orthogonality and domain membership.
+      `HydrogenCompleteness` proves totality of both families by Fourier uniqueness and
+      supplies `Coulomb.sturmians` to the reduction in `HydrogenSturmians`.
+      The Cartesian basis need not have definite angular momentum.
 - [x] Identical particles, two of them: unordered pairs as configurations, and the
       two-boson and two-fermion processes are stochastic (`Quantum/IdenticalParticles.lean`,
       book ch. 13)
