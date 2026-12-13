@@ -8,7 +8,8 @@
 > `IndivisibleStochasticMechanics/Examples/OscillatorPosition.lean`,
 > `IndivisibleStochasticMechanics/Examples/Hydrogen.lean`,
 > `IndivisibleStochasticMechanics/Examples/HydrogenGroundState.lean`,
-> `IndivisibleStochasticMechanics/Examples/HydrogenSpectrum.lean`, and in
+> `IndivisibleStochasticMechanics/Examples/HydrogenSpectrum.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenContinuum.lean`, and in
 > `ForMathlib/Analysis/`: `PointSpectrum`, `HermiteBasis`, `KatoRellich`,
 > `MultiplicationOperator`, `FreeHamiltonian`, `FourierIntegrable` and `SchrodingerOperator`
 
@@ -379,10 +380,35 @@ $\nabla\log e^{-\kappa r}$, so this is the ground-state substitution, a standard
 physics; the formalization is ours. The inequality passes from Schwartz functions to the
 whole domain because they are a core.
 
+### The continuous spectrum
+
+**Theorem.** *Every $E \ge 0$ is an approximate eigenvalue of $H$: for every
+$\varepsilon > 0$ there is a unit vector $\psi$ in the domain with
+$\|H\psi - E\psi\| < \varepsilon$.* So $[0,\infty)$ is in the spectrum: if $H - E$ had a
+bounded inverse $R$, then $1 = \|\psi\| \le \|R\|\,\|(H - E)\psi\| < \|R\|\varepsilon$ for
+every $\varepsilon$, which is impossible. This is Weyl's criterion (Weyl 1910; Reed and
+Simon I, Thm. VII.12).
+
+The states are the usual ones: a plane wave $e^{ikx}$ with $k = \sqrt{2E}$, under an envelope
+spread over a region of size $L$. Physically they describe an electron that is not bound,
+moving with energy $E$ far from the nucleus. We take a fixed smooth bump $\beta$ supported in
+the unit ball around $(2,0,0)$ and set $\psi_L \propto e^{ikx}\beta(x/L)$. Two estimates
+give $\|H\psi_L - E\psi_L\| = O(1/L)$:
+
+1. **The free part.** $-\tfrac12\Delta(e^{ikx}u) - \tfrac{k^2}{2}e^{ikx}u =
+   e^{ikx}\big(-\tfrac12\Delta u - ik\,\partial_x u\big)$. Spreading by $L$ divides
+   $\|\Delta u\|$ by $L^2$ and $\|\partial_x u\|$ by $L$, relative to $\|u\|$.
+2. **The Coulomb part.** $\beta(x/L)$ vanishes on the ball of radius $L$, so
+   $\|(\kappa/r)\psi_L\| \le (|\kappa|/L)\,\|\psi_L\|$.
+
+Pushing the bump away from the nucleus as it spreads avoids any estimate of $1/r^2$ near the
+origin. The construction is standard; the formalization is ours.
+
 ## What is still missing
 
 - **The rest of the hydrogen spectrum**: that the Bohr levels are *all* the eigenvalues,
-  with degeneracy $n^2$, and the continuous spectrum $[0,\infty)$.
+  with degeneracy $n^2$, and that the spectrum has nothing else (no eigenvalues in
+  $[0,\infty)$, no other spectrum below $0$).
 
 ## In Lean
 
@@ -407,6 +433,7 @@ whole domain because they are a core.
 | hydrogen | `ISM.exists_hydrogen`, `ISM.isMarkovKernel_hydrogen_localBornKernel` |
 | ground state | `ISM.Hydrogen.exists_hydrogen_ground_state`, `integral_gsε_mul_laplacian`, `integral_gs_mul_laplacian` |
 | Bohr levels | `ISM.Hydrogen.exists_hydrogen_excited_states`, `ISM.Hydrogen.laplacian_zmul`, `ISM.Hydrogen.integral_gs_zmul_laplacian` |
+| continuous spectrum | `ISM.Hydrogen.exists_hydrogen_continuum`, `ISM.Hydrogen.laplacian_pmul`, `ISM.Hydrogen.norm_hydrogen_sub_le` |
 | lower bound | `ISM.Hydrogen.exists_hydrogen_lower_bound`, `ISM.Hydrogen.energy_completed_square`, `ISM.Hydrogen.sum_integral_rad_mul_lineDeriv` |
 
 The statement of `ISM.exists_hydrogen` shows how the pieces fit: there are $H_0$ and $H$,

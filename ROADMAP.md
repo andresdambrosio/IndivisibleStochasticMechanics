@@ -271,8 +271,11 @@ each item is in parentheses.
       `Examples/HydrogenSpectrum.lean`)
 - [x] The bottom of the spectrum: `H ≥ -κ²/2`, by completing the square
       (`ISM.Hydrogen.exists_hydrogen_lower_bound`)
-- [ ] The continuous spectrum `[0, ∞)` of hydrogen
-- [ ] Completeness of the Bohr levels: they are all the eigenvalues, with degeneracy `n²`
+- [x] The continuous spectrum: every `E ≥ 0` is an approximate eigenvalue of hydrogen, so
+      `[0, ∞)` is in the spectrum (Weyl sequences; `ISM.Hydrogen.exists_hydrogen_continuum`,
+      `Examples/HydrogenContinuum.lean`)
+- [ ] Completeness of the hydrogen spectrum: the Bohr levels are all the eigenvalues, with
+      degeneracy `n²`, and the spectrum is exactly `{-κ²/2n²} ∪ [0, ∞)`
 - [x] Identical particles, two of them: unordered pairs as configurations, and the
       two-boson and two-fermion processes are stochastic (`Quantum/IdenticalParticles.lean`,
       book ch. 13)

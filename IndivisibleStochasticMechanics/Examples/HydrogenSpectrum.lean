@@ -45,8 +45,8 @@ physics literature; the formalization is ours.
 
 ## Not here
 
-That these are *all* the eigenvalues (completeness, and the `n²` degeneracy), and the continuous
-spectrum `[0, ∞)`.
+That these are *all* the eigenvalues (completeness, and the `n²` degeneracy). The continuous
+spectrum `[0, ∞)` is in `Examples/HydrogenContinuum.lean`.
 -/
 
 @[expose] public section

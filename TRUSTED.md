@@ -506,6 +506,14 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.Hydrogen.exists_hydrogen_excited_states` | **the Bohr levels**: for every `n ≥ 1`, `e^{-κr/n}(x₀ + i x₁)ⁿ⁻¹` is a nonzero vector in the domain of `-½Δ - κ/r` with eigenvalue `-κ²/(2n²)` | standard (Griffiths–Schroeter, §4.2) | proof reduces to the ground-state Green identity | ⏳ |
 | `ISM.Hydrogen.exists_hydrogen_lower_bound` | **hydrogen is bounded below**: `Re ⟪ψ, Hψ⟫ ≥ -κ²/2 ‖ψ‖²` on the domain, for every real `κ` | standard; proof by completing the square (ground-state substitution) | with the ground state, `-κ²/2` is the bottom of the spectrum | ⏳ |
 | `ISM.Hydrogen.energy_completed_square` | `⟪φ, Hφ⟫ + κ²/2 ‖φ‖² = ½ ∫ Σᵢ \|∂ᵢφ + κ (xᵢ/r) φ\|²` for Schwartz `φ` | standard | | ⏳ |
+| `ISM.Hydrogen.pw` | the plane wave `e^{i k x₀}` on `ℝ³` | standard | | ⏳ |
+| `ISM.Hydrogen.phL` | the linear phase `x ↦ i k x₀` | proof device | | ⏳ |
+| `ISM.Hydrogen.pmul` | `e^{i k x₀} u` as a Schwartz function | proof device | | ⏳ |
+| `ISM.Hydrogen.sc` | the dilation `x ↦ x / L` of `ℝ³` | proof device | | ⏳ |
+| `ISM.Hydrogen.dil` | `u(x / L)` as a Schwartz function | proof device | | ⏳ |
+| `ISM.Hydrogen.bumpC` | a smooth bump at `(2, 0, 0)`, `1` on radius `1/2`, supported in radius `1` | proof device | | ⏳ |
+| `ISM.Hydrogen.bump` | that bump as a Schwartz function | proof device | vanishes on the unit ball | ⏳ |
+| `ISM.Hydrogen.exists_hydrogen_continuum` | **the continuous spectrum of hydrogen**: every `E ≥ 0` is an approximate eigenvalue: `∀ ε > 0, ∃ ψ` in the domain, `‖ψ‖ = 1`, `‖Hψ - Eψ‖ < ε` | Weyl, *Math. Ann.* 68, 220 (1910); Reed–Simon I, Thm. VII.12 | approximate eigenvalue implies spectrum (no bounded inverse of `H - E`) | ⏳ |
 | `ISM.Hydrogen.exists_hydrogen_ground_state` | **the hydrogen ground state**: `e^{-κr}` is in the domain of `-½Δ - κ/r` with eigenvalue `-κ²/2` | standard (Griffiths–Schroeter, *Introduction to Quantum Mechanics*, 3rd ed., §4.2) | | ⏳ |
 | `HilbertBasis.hasSum_eigen` | for a self-adjoint `H` with an eigenbasis, `∑ ⟪bᵢ, x⟫ bᵢ → x` and `∑ λᵢ ⟪bᵢ, x⟫ bᵢ → H x`: the span of the eigenbasis is a core | standard | | ⏳ |
 | `ISM.localBornKernel_neg` | a global sign of the evolution does not change the localized Born kernel | this project | | ⏳ |

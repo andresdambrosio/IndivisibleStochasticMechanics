@@ -30,7 +30,8 @@ For `κ > 0` (`κ = Z` in atomic units), `e^{-κr}` is an eigenfunction of the h
 ## Not here
 
 The excited states `-κ²/2n²` and the bound `H ≥ -κ²/2` are in
-`Examples/HydrogenSpectrum.lean`. The continuous spectrum `[0, ∞)` is not computed.
+`Examples/HydrogenSpectrum.lean`, the continuous spectrum `[0, ∞)` in
+`Examples/HydrogenContinuum.lean`.
 -/
 
 @[expose] public section

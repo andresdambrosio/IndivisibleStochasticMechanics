@@ -8,7 +8,8 @@
 > `IndivisibleStochasticMechanics/Examples/OscillatorPosition.lean`,
 > `IndivisibleStochasticMechanics/Examples/Hydrogen.lean`,
 > `IndivisibleStochasticMechanics/Examples/HydrogenGroundState.lean`,
-> `IndivisibleStochasticMechanics/Examples/HydrogenSpectrum.lean`, y en
+> `IndivisibleStochasticMechanics/Examples/HydrogenSpectrum.lean`,
+> `IndivisibleStochasticMechanics/Examples/HydrogenContinuum.lean`, y en
 > `ForMathlib/Analysis/`: `PointSpectrum`, `HermiteBasis`, `KatoRellich`,
 > `MultiplicationOperator`, `FreeHamiltonian`, `FourierIntegrable` y `SchrodingerOperator`
 
@@ -395,10 +396,35 @@ es la sustitución por el estado fundamental, un truco estándar en física; la 
 es nuestra. La desigualdad pasa de las funciones de Schwartz a todo el dominio porque son un
 core.
 
+### El espectro continuo
+
+**Teorema.** *Todo $E \ge 0$ es un autovalor aproximado de $H$: para todo
+$\varepsilon > 0$ hay un vector unitario $\psi$ en el dominio con
+$\|H\psi - E\psi\| < \varepsilon$.* Así que $[0,\infty)$ está en el espectro: si $H - E$
+tuviera inversa acotada $R$, sería $1 = \|\psi\| \le \|R\|\,\|(H - E)\psi\| <
+\|R\|\varepsilon$ para todo $\varepsilon$, lo cual es imposible. Es el criterio de Weyl
+(Weyl 1910; Reed y Simon I, Thm. VII.12).
+
+Los estados son los de siempre: una onda plana $e^{ikx}$ con $k = \sqrt{2E}$, bajo una
+envolvente extendida sobre una región de tamaño $L$. Físicamente describen un electrón no
+ligado que se mueve con energía $E$ lejos del núcleo. Tomamos un bump suave fijo $\beta$ con
+soporte en la bola unidad alrededor de $(2,0,0)$ y ponemos
+$\psi_L \propto e^{ikx}\beta(x/L)$. Dos estimaciones dan $\|H\psi_L - E\psi_L\| = O(1/L)$:
+
+1. **La parte libre.** $-\tfrac12\Delta(e^{ikx}u) - \tfrac{k^2}{2}e^{ikx}u =
+   e^{ikx}\big(-\tfrac12\Delta u - ik\,\partial_x u\big)$. Estirar por $L$ divide
+   $\|\Delta u\|$ por $L^2$ y $\|\partial_x u\|$ por $L$, relativo a $\|u\|$.
+2. **La parte de Coulomb.** $\beta(x/L)$ se anula en la bola de radio $L$, así que
+   $\|(\kappa/r)\psi_L\| \le (|\kappa|/L)\,\|\psi_L\|$.
+
+Alejar el bump del núcleo a medida que se estira evita estimar $1/r^2$ cerca del origen. La
+construcción es estándar; la formalización es nuestra.
+
 ## Lo que todavía falta
 
 - **El resto del espectro del hidrógeno**: que los niveles de Bohr sean *todos* los
-  autovalores, con degeneración $n^2$, y el espectro continuo $[0,\infty)$.
+  autovalores, con degeneración $n^2$, y que el espectro no tenga nada más (ningún
+  autovalor en $[0,\infty)$, ningún otro espectro debajo de $0$).
 
 ## En Lean
 
@@ -423,6 +449,7 @@ core.
 | hidrógeno | `ISM.exists_hydrogen`, `ISM.isMarkovKernel_hydrogen_localBornKernel` |
 | estado fundamental | `ISM.Hydrogen.exists_hydrogen_ground_state`, `integral_gsε_mul_laplacian`, `integral_gs_mul_laplacian` |
 | niveles de Bohr | `ISM.Hydrogen.exists_hydrogen_excited_states`, `ISM.Hydrogen.laplacian_zmul`, `ISM.Hydrogen.integral_gs_zmul_laplacian` |
+| espectro continuo | `ISM.Hydrogen.exists_hydrogen_continuum`, `ISM.Hydrogen.laplacian_pmul`, `ISM.Hydrogen.norm_hydrogen_sub_le` |
 | cota inferior | `ISM.Hydrogen.exists_hydrogen_lower_bound`, `ISM.Hydrogen.energy_completed_square`, `ISM.Hydrogen.sum_integral_rad_mul_lineDeriv` |
 
 El enunciado de `ISM.exists_hydrogen` muestra cómo encajan las piezas: hay $H_0$ y $H$,

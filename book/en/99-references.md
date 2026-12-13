@@ -47,6 +47,10 @@
   edition: *Mathematical Foundations of Quantum Mechanics* (Princeton, 1955; new edition
   2018), [doi:10.1515/9781400889921](https://doi.org/10.1515/9781400889921). The ideal
   measurement model (ch. VI).
+- H. Weyl, "Über gewöhnliche Differentialgleichungen mit Singularitäten und die zugehörigen
+  Entwicklungen willkürlicher Funktionen", *Math. Ann.* **68**, 220–269 (1910),
+  [EuDML](https://eudml.org/doc/158437). Weyl's criterion for the
+  continuous spectrum, used for hydrogen in chapter 16.
 - M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
   revised edition (Academic Press, 1980). The polar decomposition (§VI.4), trace-class
   operators (§VI.6), and the Hermite functions (ch. V); the basic criterion for

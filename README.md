@@ -78,6 +78,7 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Examples/OscillatorPosition` | the oscillator on `L²(ℝ)` in the Hermite basis, acting as `ω (-½ d²/dx² + ½ x²)` on every `p(x) e^{-x²/2}`: its localized Born process on `ℝ` is Markov and `2π/ω`-periodic, returning to `Γ(0)`, which is not the identity |
 | `Examples/Hydrogen` | the hydrogen atom `-½Δ - κ/r` on `L²(ℝ³)` is self-adjoint (Kato's theorem), and its localized Born process on `ℝ³` is Markov at every time |
 | `Examples/HydrogenSpectrum` | the Bohr levels: every `-κ²/2n²` is an eigenvalue of hydrogen (eigenfunction `e^{-κr/n}(x + iy)ⁿ⁻¹`), and `H ≥ -κ²/2` by completing the square |
+| `Examples/HydrogenContinuum` | the continuous spectrum of hydrogen: every `E ≥ 0` is an approximate eigenvalue (Weyl sequences: a plane wave under a bump spread to size `L` and pushed out from the nucleus) |
 | `Examples/HydrogenGroundState` | the hydrogen ground state: `e^{-κr}` is in the domain of `-½Δ - κ/r` with eigenvalue `-κ²/2`, via Green's identity for a smoothed `e^{-κr}` and the Schwartz core |
 | `Examples/BellPair` | a Bell pair: correlations that survive a local change of basis only without a division event |
 | `ForMathlib/` | general results we build for Mathlib and upstream ([details](IndivisibleStochasticMechanics/ForMathlib/README.md)) |

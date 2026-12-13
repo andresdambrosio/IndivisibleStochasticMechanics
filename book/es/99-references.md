@@ -48,6 +48,10 @@
   en inglés: *Mathematical Foundations of Quantum Mechanics* (Princeton, 1955; nueva edición
   2018), [doi:10.1515/9781400889921](https://doi.org/10.1515/9781400889921). El modelo de
   medición ideal (cap. VI).
+- H. Weyl, "Über gewöhnliche Differentialgleichungen mit Singularitäten und die zugehörigen
+  Entwicklungen willkürlicher Funktionen", *Math. Ann.* **68**, 220–269 (1910),
+  [EuDML](https://eudml.org/doc/158437). El criterio de Weyl para el
+  espectro continuo, usado para el hidrógeno en el capítulo 16.
 - M. Reed y B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
   edición revisada (Academic Press, 1980). La descomposición polar (§VI.4), los operadores de
   clase de traza (§VI.6), las funciones de Hermite (cap. V) y el criterio básico de
