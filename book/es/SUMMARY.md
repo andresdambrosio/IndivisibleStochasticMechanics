@@ -31,7 +31,7 @@
 - [La mecánica cuántica en dimensión infinita](15-infinite-dimensions.md)
 - [Procesos sobre un continuo, el oscilador y el espectro completo del hidrógeno](16-processes-on-a-continuum.md)
 - [Cómo buscar física nueva con un reloj cuántico](17-gravity.md)
-- [Computación cuántica, del qubit a los algoritmos](18-quantum-computing.md)
+- [Computación cuántica, del qubit a Shor](18-quantum-computing.md)
 - [Hacia la relatividad y los campos]()
 - [Problemas abiertos]()
 

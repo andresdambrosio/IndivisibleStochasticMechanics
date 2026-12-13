@@ -1,10 +1,13 @@
-# 18. Quantum computing from qubits to algorithms
+# 18. Quantum computing from qubits to Shor
 
 > Code: `IndivisibleStochasticMechanics/Quantum/Circuit.lean`,
 > `Quantum/CircuitReadout.lean`, `Examples/DoubleHadamard.lean`,
 > `Examples/CircuitGates.lean`, `Examples/BellCircuit.lean`,
 > `Quantum/AdaptiveCircuit.lean`, `Examples/DeutschJozsa.lean`,
-> `Examples/Grover.lean`, `Examples/Period.lean` and `Examples/Simulation.lean`
+> `Examples/Grover.lean`, `Examples/Period.lean`,
+> `Examples/FourierCircuit.lean`, `Examples/ModularCircuit.lean`,
+> `Examples/FourierPeaks.lean`, `Examples/OrderFinding.lean`,
+> `Examples/ShorReduction.lean`, `Examples/Shor.lean` and `Examples/Simulation.lean`
 
 I give you a bit, $0$ or $1$. You prepare a qubit in that state and apply
 the same gate twice. Read the qubit at the end and you recover the bit with
@@ -292,13 +295,177 @@ theorem places $q$ among the convergents of $k/N$. The theorem `recover`
 uses Mathlib's proof to recover $d$. We have $d=r$ only when the original
 numerator is coprime to $r$.
 
-`modPow_eq` verifies the arithmetic of $a^e\bmod D$ by processing the bits
-of $e$ from the most significant end. For each bit $b$ update the residue
-by $y\mapsto y^2 a^b\bmod D$. Given success at least $p$ per trial, the
-risk of failing in $s$ independent trials is at most
-$(1-p)^s\le e^{-sp}$ (`retries`). A general guarantee on $p$, Fourier
-gates with wire reversal, reversible arithmetic circuits and the full
-cost of factoring remain to be proved.
+## Shor when the peaks fall between bins
+
+Try $D=21$ and base $a=2$. The powers modulo $21$ run through
+$1,2,4,8,16,11,1,\ldots$ The **order** is $r=6$, the smallest positive
+exponent that brings us back to one. With ten qubits in the exponent register,
+$N=1024$ and the
+first peak after zero lies at $1024/6=170.66\ldots$ What can you do with
+an integer reading such as $171$?
+
+The first convergents of $171/1024$ are $0$, $1/5$ and $1/6$. Try the
+denominators. The remainder of $2^5$ is $11$ and that of $2^6$ is $1$.
+With $r=6$ you get $\gcd(21,2^3-1)=7$. The theorem `twenty_one` checks
+this particular readout. We still need to see how often we get useful
+readings and how to choose the base without knowing the factors.
+
+### The Fourier circuit and wire order
+
+We follow [Shor, section 4](https://arxiv.org/pdf/quant-ph/9508027#page=13)
+and [Cleve, Ekert, Macchiavello and Mosca, sections 4 to 6](https://arxiv.org/pdf/quant-ph/9708016#page=8).
+From here on $d$ is the bit length of $D$, $n=2d$ and $N=2^n>D^2$.
+Wire zero carries the least significant bit. With a positive sign the
+quantum Fourier transform (QFT) has entries
+
+$$F_{kj}=\frac{1}{\sqrt N}\exp(2\pi i jk/N).$$
+
+To build it, write the input as $j=b+2u$ and the output as
+$k=v+(N/2)c$, where $b,c$ are bits. With $\zeta_N=e^{2\pi i/N}$ we get
+
+$$\zeta_N^{jk}=(-1)^{bc}\,\zeta_N^{bv}\,\zeta_{N/2}^{uv}.$$
+
+First apply the smaller transform to the high input bits. Each bit of
+$v$ contributes a phase controlled by that bit and $b$. Finally a
+Hadamard supplies the sign $(-1)^{bc}$ and the factor $1/\sqrt2$.
+The bit $c$ emerges on the low wire but carries weight $N/2$. This is
+why we reverse wire order after the recursion. The theorem `qft_eq`
+checks every entry of the resulting matrix.
+
+### Why clean the scratch register?
+
+The classical update in `modPow_eq`, $y\mapsto y^2a^b$, can lose information.
+In [Shor's modular exponentiation circuit](https://arxiv.org/pdf/quant-ph/9508027#page=8)
+we precompute the constants $c_i=a^{2^i}\bmod D$ by repeated squaring.
+If exponent bit $i$ is set, multiply by $c_i$. Each constant has an
+inverse because $\gcd(a,D)=1$. For one such constant we use
+
+$$(y,0)\longmapsto(y,cy)\longmapsto(cy,y)
+\longmapsto(cy,y-c^{-1}cy)=(cy,0)\pmod D.$$
+
+The first operation adds $cy$ to the second register. Implement it by
+adding $c\,2^j$ for each set bit of $y$. The last operation uses the
+same mechanism with $-c^{-1}$. Addition and swap are permutations even
+when the scratch register starts at another value. Returning it to zero
+keeps it from retaining extra information about the exponent.
+
+### When to add amplitudes
+
+Start with the uniform superposition and residues $(1,0)$. After modular
+exponentiation and the QFT the joint amplitude of bin $k$ and residue $y$ is
+
+$$A_y(k)=\frac1N\sum_{\substack{0\le j<N\\ a^j\equiv y\pmod D}}
+e^{2\pi i jk/N},\qquad P(k)=\sum_y|A_y(k)|^2.$$
+
+The theorem `prob_eq` derives this law from `Circuit.readout`. Exponents
+giving the same residue interfere. Distinct residues contribute as
+distinguishable alternatives. If you measure **all registers in the
+computational basis** just before the QFT and discard the record, each
+QFT column gives $1/N$ and the output is uniform. For $N\ge4D$ the
+coherent readout satisfies $P(0)>1/N$. The theorems `recorded` and
+`peak_above_uniform` distinguish the two experiments with a single
+statistic. Zero is useful for this comparison even though it cannot
+reveal the order on its own.
+
+In ISM terms, multiplying the stochastic matrices of the two stages
+predicts the experiment with an intermediate record. For the coherent
+experiment, compose the unitaries first and then take squared magnitudes.
+Measuring only the residue and forgetting the outcome also preserves
+$P(k)$ because it distinguishes values of $y$ while leaving interference
+between exponents with the same $y$ intact.
+
+### A guarantee for every period
+
+Fix $0\le s<r$ and take the nearest integer $k$ to $Ns/r$, rounding
+ties up. To estimate the mass of this bin, multiply each $A_{a^h}(k)$
+by $e^{-2\pi i hs/r}$ for $0\le h<r$. Since $a^j=a^h$ modulo $D$
+exactly when $j\equiv h\pmod r$,
+
+$$\sum_{h=0}^{r-1} e^{-2\pi i hs/r} A_{a^h}(k)
+=\frac1N\sum_{j=0}^{N-1}e^{ij\delta},
+\qquad \delta=2\pi(k/N-s/r).$$
+
+Cauchy–Schwarz bounds the squared magnitude on the left by $rP(k)$.
+On the right, $N|\delta|\le\pi$, so the sine bound gives a magnitude
+of at least $2/\pi$. Hence
+
+$$P(k)\ge\frac{4}{\pi^2r}.$$
+
+These $r$ indices are distinct because $N>r$. In the $\varphi(r)$
+cases where $\gcd(s,r)=1$, Legendre's theorem recovers the full
+denominator. Every two Euclidean steps at least halve the remaining
+denominator. The first $2n+2$ convergents computed in rational arithmetic
+suffice. Keep the smallest positive denominator $u\le D$ passing
+$a^u\equiv1\pmod D$. If $r$ is on the list, no smaller candidate passes.
+
+Euler's formula gives $r/\varphi(r)=\prod_{p\mid r}p/(p-1)$ over
+distinct primes. The $j$th prime in this ordered list is at least $j+1$.
+Thus the product is bounded by the telescoping product of $(j+1)/j$.
+There are at most $d$ primes since $r\le D\le 2^d$. We conclude
+
+$$\Pr(\widehat r=r)\ge \frac{4\varphi(r)}{\pi^2r}
+\ge\frac{4}{\pi^2(d+1)}.$$
+
+### From a correct order to a proper divisor
+
+For a composite integer $D>2$, first try the divisor $2$ and integer
+roots of indices $2$ through $d$. Always check $1<g<D$ and $g\mid D$.
+This covers even numbers and prime powers. If no factor has turned up,
+$D$ is odd and splits into two coprime factors greater than two.
+
+Why do at least half of the invertible bases work? Let $2t$ be the
+exponent of the unit group, the smallest common positive exponent
+taking every base to one. It is even because the group contains $-1$.
+By minimality some base raised to $t$ differs from one. By the Chinese
+remainder theorem we can keep a component where it differs and put
+one in the other. This gives $b$ with $b^t\ne\pm1$. If $a^t=\pm1$,
+then $(ba)^t\ne\pm1$. Multiplication by $b$ is a permutation.
+
+For a base with $a^t\ne\pm1$, the order $r$ divides $2t$ but does not
+divide $t$. Thus $r$ is even, $r/2$ divides $t$ and $a^{r/2}$ cannot
+be $\pm1$ either. Its square is one and the gcd step works. The
+algorithm never needs to know $t$, $b$ or the splitting of $D$.
+They are tools for the proof.
+
+Draw $d$ uniform bits. For simplicity, count out-of-range values and
+nonunits as failures. Even so, the chance of drawing a unit is
+$\varphi(D)/2^d\ge 1/[2(d+1)]$. Multiplying by $1/2$ and the order
+recovery bound gives
+
+$$p_{\rm trial}\ge \frac1{\pi^2(d+1)^2}.$$
+
+After $16(d+1)^2L$ independent trials the chance of failing to find
+a proper divisor is at most $e^{-L}$. For instance, $L=5$ guarantees
+less than one percent failure. This is a conservative bound.
+
+### Which costs are we counting?
+
+| Operation | Count per circuit run |
+|---|---:|
+| Preparation Hadamards | $2d$ |
+| Initialize the residue and multiply under control | $1+2d(2d+1)$ |
+| Fourier Hadamards and phases, plus one wire reversal | $d(2d+1)+1$ |
+| Quantum total | $6d^2+5d+2$ |
+
+A controlled modular addition, a controlled swap and the final wire
+permutation each count as one operation. Rotations are exact. The
+classical budget includes random bits, power tables, Euclidean steps,
+exponent tests and gcds. An integer root or modular inversion counts
+as one arithmetic operation. We can afford to recompute each convergent
+from scratch. The budget per trial is at most $32(d+1)^2$. Including
+classical preprocessing, `total_cost` gives the upper bound
+
+$$2d+3+512L(d+1)^4.$$
+
+The target is **one proper divisor**. Recursive prime decomposition,
+synthesis of arithmetic operations into elementary gates and noise
+tolerance lie outside this count. The bound also says nothing about
+the classical cost of computing the circuit's stochastic matrix.
+
+The algorithm is due to [Shor](https://arxiv.org/abs/quant-ph/9508027).
+The formalization, the pairing argument for bases, the conservative
+bounds and the comparison with an intermediate record are the
+derivations in this chapter.
 
 ## How precise is a simulation?
 
@@ -341,6 +508,10 @@ project's derivation.
 - `ISM.Circuit.readout_exact_iff` gives the partial readout criterion.
 - `ISM.BellCircuit.output`, `recorded`, `first_bit` and `first_bit_recorded`
   give the joint and marginal laws.
+- In `ISM.Shor`, `qft_eq`, `clean` and `prob_eq` connect the gates to
+  the readout law. `peak` and `find_order` cover arbitrary periods.
+  `checked` verifies the returned divisor, `shor` bounds failure
+  probability and `total_cost` bounds the operation budget.
 
 ## Exercises
 
@@ -355,3 +526,7 @@ project's derivation.
 6. For $N=16$ and $r=4$, which readouts recover the full denominator?
 7. Take $L=2$, $S=3$, $T=1$ and $\varepsilon=0.1$. How many steps and
    exponentials does the bound require? What changes for commuting terms?
+8. For $D=21$ and $a=2$, try readings $853$ and $512$ out of $1024$.
+   Which recovers the full order? What happens with the other one?
+9. Compare the bound on $P(0)$ for that circuit with $1/1024$. Why does
+   measuring only the residue preserve the amplitude sum within each class?

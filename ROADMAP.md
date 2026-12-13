@@ -109,6 +109,9 @@ includes the sources and distinguishes proposals from established results.
 
 ## Stage II: Complete the dictionary with textbook quantum mechanics
 
+All 73 primary milestones in II.1–II.4 are complete. Items explicitly
+moved to later stages remain there. Human review is tracked in [TRUSTED.md](TRUSTED.md).
+
 "All of quantum mechanics" means, in increasing difficulty:
 
 1. **Finite dimensions, closed systems:** unitary evolution. *(Stage I, done.)*
@@ -377,18 +380,18 @@ See [chapter 18](book/en/18-quantum-computing.md)
       after k iterations on a finite set via the two-class rotation. `cost`
       and `near_peak` bound queries and error. `recorded` covers a uniform
       mixture followed by any unitary without feedback.
-- [ ] **Quantum Fourier transform and Shor.** Prove the transform circuit correct
-      including wire reversal. Derive the peaks for periods dividing the register
-      size, then bound success for general periods. For factoring, account for
-      modular exponentiation, continued fractions, retries and classical gcd
-      postprocessing. Separate the order-finding lemma from the full algorithm
-      ([Shor](https://arxiv.org/abs/quant-ph/9508027)).
-      **Partial** (`Period`). `transform_eq` verifies the recursive Fourier sum,
-      `peaks` the divisible case, `near_bin` a phase-drift bound, `modPow_eq`
-      binary modular arithmetic and `recover` conditional Legendre reconstruction.
-      `factor` and `retries` give conditional gcd and failure bounds. Still open
-      are the gate circuits with wire reversal and reversible arithmetic, the
-      general probability of a useful order and the full factoring cost.
+- [x] **Quantum Fourier transform and Shor** (ch. 18). For a composite D,
+      find a proper divisor. See [Shor, §§3–5](https://arxiv.org/abs/quant-ph/9508027).
+      `FourierCircuit` verifies the gate list including reversal. `ModularCircuit`
+      verifies reversible modular translations, swaps, clean scratch and the Born
+      marginal. `Period` handles exact peaks. `FourierPeaks` bounds nearest bins
+      for arbitrary orders and proves a finite continued-fraction cutoff.
+      `OrderFinding` proves one-shot order recovery. `ShorReduction` pairs bases
+      by CRT and includes the gcd and rejected draws. `Shor.shor` bounds failure
+      by exp(−t) after at most 16(d+1)²t independent trials for d input bits.
+      `Shor.total_cost` counts exact rotations, controlled modular translations,
+      swaps, wire permutations and classical arithmetic operations. Elementary
+      synthesis, noise and recursive prime decomposition are outside this model.
 - [x] **Quantum simulation** (`Simulation`). `qubit`, `simulate` and `precision`
       give exact qubit slicing and a first-order bound in column TV for any
       finite sum of Hermitian terms. Count one exact exponential per local

@@ -77,6 +77,69 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.Grover.queries` | iteration count near first maximum | ch. 18 | floor of π/(4θ) | ⏳ |
 | `ISM.Grover.searchStep` | one full vector iteration | Grover 1996 | real amplitudes | ⏳ |
 | `ISM.Grover.expand` | assign class amplitudes to individual strings | ch. 18 | first component marked | ⏳ |
+| `ISM.Shor.Bits` | n binary wires | Shor (1997), ch. 18 | Fin 2 digits | ⏳ |
+| `ISM.Shor.value` | word interpreted as a natural | Shor (1997), ch. 18 | wire zero least significant | ⏳ |
+| `ISM.Shor.flipBits` | wire reversal | Shor (1997), ch. 18 | self-inverse permutation | ⏳ |
+| `ISM.Shor.encoding` | bijection of words and bins | Shor (1997), ch. 18 | 2ⁿ bins | ⏳ |
+| `ISM.Shor.root` | positive Fourier root of unity | Shor (1997), ch. 18 | primitive for positive register size | ⏳ |
+| `ISM.Shor.Gate` | unitary group on finite labels | Shor (1997), ch. 18 | bundled matrix | ⏳ |
+| `ISM.Shor.run` | product of a gate list | Shor (1997), ch. 18 | execution order | ⏳ |
+| `ISM.Shor.digit` | contribution to a controlled phase | Shor (1997), ch. 18 | head and one higher bit | ⏳ |
+| `ISM.Shor.rotation` | two-wire diagonal phase | Shor (1997), ch. 18 | exact angle | ⏳ |
+| `ISM.Shor.core` | recursive transform before reversal | Shor (1997), ch. 18 | higher bits processed first | ⏳ |
+| `ISM.Shor.qft` | Fourier circuit | Shor (1997), ch. 18 | final wire permutation | ⏳ |
+| `ISM.Shor.count` | number of operations before reversal | Shor (1997), ch. 18 | n(n+1)/2 | ⏳ |
+| `ISM.Shor.qft_eq` | positive-sign normalized Fourier matrix | Shor (1997), ch. 18 | all words, after reversal | ⏳ |
+| `ISM.Shor.Work` | two residue registers | Shor (1997), ch. 18 | second for scratch | ⏳ |
+| `ISM.Shor.act` | classical permutation program | Shor (1997), ch. 18 | execution order | ⏳ |
+| `ISM.Shor.bits` | d-bit encoding of a residue | Shor (1997), ch. 18 | reduced modulo 2ᵈ | ⏳ |
+| `ISM.Shor.addBit` | translation by a scaled constant | Shor (1997), ch. 18 | controlled by one source digit | ⏳ |
+| `ISM.Shor.multiply` | multiply by a unit | Shor (1997), ch. 18 | two addition passes and a swap | ⏳ |
+| `ISM.Shor.clean` | reversible multiplication returns scratch to zero | Shor (1997), ch. 18 | D ≤ 2ᵈ | ⏳ |
+| `ISM.Shor.control` | control a permutation | Shor (1997), ch. 18 | one exponent bit | ⏳ |
+| `ISM.Shor.modular` | controlled products of binary powers | Shor (1997), ch. 18 | constants precomputed | ⏳ |
+| `ISM.Shor.mod_count` | n(2d+1) reversible operations | Shor (1997), ch. 18 | controlled modular translations and swaps | ⏳ |
+| `ISM.Shor.modular_eq` | controlled modular powering | Shor (1997), ch. 18 | initial and final scratch zero | ⏳ |
+| `ISM.Shor.program` | initialize residue then exponentiate | Shor (1997), ch. 18 | initial target zero | ⏳ |
+| `ISM.Shor.label` | power of the unit and cleared scratch | Shor (1997), ch. 18 | work basis label | ⏳ |
+| `ISM.Shor.circuit` | preparation, reversible arithmetic and QFT | Shor (1997), ch. 18 | QFT bundled at readout | ⏳ |
+| `ISM.Shor.amp` | joint amplitude by work label | Shor (1997), ch. 18 | two factors of 1/√N | ⏳ |
+| `ISM.Shor.amplitude` | actual joint circuit entry | Shor (1997), ch. 18 | initial zero registers | ⏳ |
+| `ISM.Shor.prob` | first-register probability via Circuit.readout | Shor (1997), ch. 18 | hidden residues summed | ⏳ |
+| `ISM.Shor.prob_eq` | sum of squared joint amplitudes | Shor (1997), ch. 18 | arbitrary order | ⏳ |
+| `ISM.Shor.twist` | conjugate phase of an orbit character | Shor (1997), ch. 18 | indexed by numerator | ⏳ |
+| `ISM.Shor.correlation` | weighted sum over orbit labels | Shor (1997), ch. 18 | no auxiliary measurement required | ⏳ |
+| `ISM.Shor.nearest` | round the scaled numerator | Shor (1997), ch. 18 | ties upward | ⏳ |
+| `ISM.Shor.peak` | at least 4/(π²r) in each nearest bin | Shor (1997), ch. 18 | finite register | ⏳ |
+| `ISM.Shor.fraction` | finite Euclidean continued fraction | Shor (1997), ch. 18 | rational arithmetic | ⏳ |
+| `ISM.Shor.stable` | convergents stabilize by index 2n+1 | Shor (1997), ch. 18 | denominator at most 2ⁿ | ⏳ |
+| `ISM.Shor.denominators` | first 2n+2 candidate denominators | Shor (1997), ch. 18 | duplicates removed | ⏳ |
+| `ISM.Shor.recovered` | true order among candidates | Shor (1997), ch. 18 | coprime numerator and N greater than r² | ⏳ |
+| `ISM.Shor.guess` | least verified positive candidate at most D | Shor (1997), ch. 18 | zero if none | ⏳ |
+| `ISM.Shor.find_order` | one-shot order recovery bound | Shor (1997), ch. 18 | D ≤ 2ᵈ and D² < 2ⁿ | ⏳ |
+| `ISM.Shor.divisor` | gcd of D and the half-order power minus one | Shor (1997), ch. 18 | candidate only | ⏳ |
+| `ISM.Shor.proper` | proper divisor greater than one | Shor (1997), ch. 18 | checked before return | ⏳ |
+| `ISM.Shor.properDecidable` | decision procedure for the divisor check | Shor (1997), ch. 18 | natural arithmetic | ⏳ |
+| `ISM.Shor.partners` | pair bases to guarantee at least half are useful | Shor (1997), ch. 18 | CRT for odd inputs with distinct primes | ⏳ |
+| `ISM.Shor.success` | probability of a proper divisor given a unit | Shor (1997), ch. 18 | single readout | ⏳ |
+| `ISM.Shor.attempt` | unconditional mass per trial | Shor (1997), ch. 18 | nonunits and excess words rejected | ⏳ |
+| `ISM.Shor.attempt_ge` | success at least 1/(π²(d+1)²) | Shor (1997), ch. 18 | uniform bit draw and independent fresh registers | ⏳ |
+| `ISM.Shor.recorded` | uniform visible law after a full basis record | Shor (1997), ch. 18 | immediately before QFT | ⏳ |
+| `ISM.Shor.peak_above_uniform` | coherent zero bin exceeds uniform | Shor (1997), ch. 18 | N ≥ 4D | ⏳ |
+| `ISM.Shor.width` | input bit length | Shor (1997), ch. 18 | positive inputs | ⏳ |
+| `ISM.Shor.early` | classical divisor checks | Shor (1997), ch. 18 | two and integer roots | ⏳ |
+| `ISM.Shor.rounds` | trial budget | Shor (1997), ch. 18 | 16(d+1)²t | ⏳ |
+| `ISM.Shor.failure` | all trials fail after preliminary checks | Shor (1997), ch. 18 | independent trials | ⏳ |
+| `ISM.Shor.shor` | failure at most exp(−t) for one proper divisor | Shor (1997), ch. 18 | composite D greater than two | ⏳ |
+| `ISM.Shor.output` | checked result after readout | Shor (1997), ch. 18 | none triggers retry | ⏳ |
+| `ISM.Shor.checked` | every returned result is a proper divisor | Shor (1997), ch. 18 | even for incorrect order estimates | ⏳ |
+| `ISM.Shor.quantumCost` | expanded quantum operation count | Shor (1997), ch. 18 | residue gates and exact phase primitives | ⏳ |
+| `ISM.Shor.quantum_count` | 6d²+5d+2 quantum operations | Shor (1997), ch. 18 | one wire reversal | ⏳ |
+| `ISM.Shor.draw` | probability given a random word | Shor (1997), ch. 18 | reject out-of-range and nonunit words | ⏳ |
+| `ISM.Shor.uniform_draw` | average over 2ᵈ words equals attempt | Shor (1997), ch. 18 | all bit strings | ⏳ |
+| `ISM.Shor.scanCost` | continued fraction and power test budget | Shor (1997), ch. 18 | arithmetic operations | ⏳ |
+| `ISM.Shor.trialCost` | one full trial budget | Shor (1997), ch. 18 | including classical preparation and checks | ⏳ |
+| `ISM.Shor.total_cost` | polynomial budget through all trials | Shor (1997), ch. 18 | single split, exact arithmetic model | ⏳ |
 | `ISM.Period.modPow` | binary modular power | Shor 1997 | classical arithmetic, high bit first | ⏳ |
 | `ISM.Period.weight` | Born probability of Fourier bin k | Shor 1997 | uniform progression of m distinct indices in range | ⏳ |
 | `ISM.Period.transform` | recursive unnormalised DFT | ch. 18 | even and odd subproblems | ⏳ |

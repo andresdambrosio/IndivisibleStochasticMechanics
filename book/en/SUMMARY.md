@@ -31,7 +31,7 @@
 - [Quantum mechanics in infinite dimensions](15-infinite-dimensions.md)
 - [Continuous configurations, the oscillator and the full hydrogen spectrum](16-processes-on-a-continuum.md)
 - [How to look for new physics with a quantum clock](17-gravity.md)
-- [Quantum computing from qubits to algorithms](18-quantum-computing.md)
+- [Quantum computing from qubits to Shor](18-quantum-computing.md)
 - [Towards relativity and fields]()
 - [Open problems]()
 

@@ -184,11 +184,13 @@ El [capítulo 18](18-quantum-computing.md) indica qué partes de cada algoritmo 
 
 - R. Cleve, A. Ekert, C. Macchiavello & M. Mosca, *Quantum Algorithms Revisited*,
   [arXiv:quant-ph/9708016](https://arxiv.org/abs/quant-ph/9708016).
+  Las secciones 4 a 6 relacionan la estimación de fase con la búsqueda del orden.
 - L. K. Grover, *A fast quantum mechanical algorithm for database search*,
   [arXiv:quant-ph/9605043](https://arxiv.org/abs/quant-ph/9605043).
 - P. W. Shor, *Polynomial-Time Algorithms for Prime Factorization and Discrete
   Logarithms on a Quantum Computer*,
   [arXiv:quant-ph/9508027](https://arxiv.org/abs/quant-ph/9508027).
+  Las secciones 3 a 5 desarrollan la exponenciación modular, la QFT y la factorización.
 - S. Lloyd, *Universal Quantum Simulators*,
   [doi:10.1126/science.273.5278.1073](https://doi.org/10.1126/science.273.5278.1073).
 - S. Aaronson & D. Gottesman, *Improved Simulation of Stabilizer Circuits*,

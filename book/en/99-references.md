@@ -183,11 +183,13 @@ remaining papers let us compare resources and simulation costs.
 
 - R. Cleve, A. Ekert, C. Macchiavello & M. Mosca, *Quantum Algorithms Revisited*,
   [arXiv:quant-ph/9708016](https://arxiv.org/abs/quant-ph/9708016).
+  Sections 4 to 6 connect phase estimation with order finding.
 - L. K. Grover, *A fast quantum mechanical algorithm for database search*,
   [arXiv:quant-ph/9605043](https://arxiv.org/abs/quant-ph/9605043).
 - P. W. Shor, *Polynomial-Time Algorithms for Prime Factorization and Discrete
   Logarithms on a Quantum Computer*,
   [arXiv:quant-ph/9508027](https://arxiv.org/abs/quant-ph/9508027).
+  Sections 3 to 5 develop modular exponentiation, the QFT and factoring.
 - S. Lloyd, *Universal Quantum Simulators*,
   [doi:10.1126/science.273.5278.1073](https://doi.org/10.1126/science.273.5278.1073).
 - S. Aaronson & D. Gottesman, *Improved Simulation of Stabilizer Circuits*,

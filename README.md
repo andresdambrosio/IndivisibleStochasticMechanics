@@ -77,6 +77,12 @@ Early. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | `Quantum/AdaptiveCircuit` | adaptive Kraus instruments, joint transcript and output, discarded records |
 | `Examples/DeutschJozsa` | one-query phase-oracle test for constant and balanced functions |
 | `Examples/Grover` | reflection on a finite search space, rotation, query bound and recorded input |
+| `Examples/FourierCircuit` | little-endian quantum Fourier circuit, controlled rotations, reversal and exact normalized amplitudes |
+| `Examples/ModularCircuit` | reversible modular powering with clean scratch and the first-register Born law |
+| `Examples/FourierPeaks` | arbitrary-period peak bound and a finite rational continued-fraction scan |
+| `Examples/OrderFinding` | one-shot success probability for the measured order |
+| `Examples/ShorReduction` | a CRT pairing of bases, the gcd step and a lower bound including rejected random words |
+| `Examples/Shor` | a proper divisor with bounded failure and arithmetic cost, plus the effect of recording before the QFT |
 | `Examples/Period` | recursive Fourier sum, exact period peaks and the conditional gcd step |
 | `Examples/Simulation` | first-order product formula with a total-variation guarantee |
 | `Examples/HydrogenVirial` | finite dilations exclude nonnegative eigenvalues, including zero. Every nonnegative shift has dense proper range |

@@ -1,10 +1,13 @@
-# 18. Computación cuántica, del qubit a los algoritmos
+# 18. Computación cuántica, del qubit a Shor
 
 > Código: `IndivisibleStochasticMechanics/Quantum/Circuit.lean`,
 > `Quantum/CircuitReadout.lean`, `Examples/DoubleHadamard.lean`,
 > `Examples/CircuitGates.lean`, `Examples/BellCircuit.lean`,
 > `Quantum/AdaptiveCircuit.lean`, `Examples/DeutschJozsa.lean`,
-> `Examples/Grover.lean`, `Examples/Period.lean` y `Examples/Simulation.lean`
+> `Examples/Grover.lean`, `Examples/Period.lean`,
+> `Examples/FourierCircuit.lean`, `Examples/ModularCircuit.lean`,
+> `Examples/FourierPeaks.lean`, `Examples/OrderFinding.lean`,
+> `Examples/ShorReduction.lean`, `Examples/Shor.lean` y `Examples/Simulation.lean`
 
 Te doy un bit, $0$ o $1$. Lo preparás en un qubit y aplicás dos veces la misma
 compuerta. Si leés el qubit al final, recuperás el bit con certeza. Si lo leés
@@ -297,13 +300,178 @@ Legendre asegura que $q$ aparece entre los convergentes de $k/N$.
 `recover` usa esa prueba de Mathlib para recuperar $d$. Solo cuando el
 numerador original es coprimo con $r$ tenemos $d=r$.
 
-`modPow_eq` verifica la aritmética de $a^e\bmod D$ procesando los bits de
-$e$ desde el más significativo. Por cada bit $b$ actualizá el residuo con
-$y\mapsto y^2 a^b\bmod D$. Con éxito por intento de al menos $p$, el
-riesgo de fallar en $s$ intentos independientes es a lo sumo
-$(1-p)^s\le e^{-sp}$ (`retries`). Falta demostrar la garantía general
-sobre $p$, construir los circuitos de Fourier con inversión de bits y de
-aritmética reversible, y contar el costo total de factorizar.
+## Shor cuando los picos caen entre dos casillas
+
+Probá con $D=21$ y base $a=2$. Las potencias módulo $21$ dan
+$1,2,4,8,16,11,1,\ldots$ El **orden** es $r=6$, el menor exponente
+positivo que nos devuelve al uno. Con diez qubits en el registro del exponente,
+$N=1024$ y el primer
+pico después de cero cae en $1024/6=170{,}66\ldots$ ¿Qué podés hacer con
+una lectura entera como $171$?
+
+Los primeros convergentes de $171/1024$ son $0$, $1/5$ y $1/6$.
+Probá los denominadores. $2^5$ deja resto $11$ y $2^6$ deja resto $1$.
+Con $r=6$ calculás $\gcd(21,2^3-1)=7$. El teorema `twenty_one` verifica
+esa lectura concreta. Todavía hay que justificar por qué una lectura útil
+es suficientemente probable y cómo elegir la base sin conocer los factores.
+
+### El circuito de Fourier y el orden de los cables
+
+Seguimos a [Shor, sección 4](https://arxiv.org/pdf/quant-ph/9508027#page=13)
+y a [Cleve, Ekert, Macchiavello y Mosca, secciones 4 a 6](https://arxiv.org/pdf/quant-ph/9708016#page=8).
+Ahora $d$ denota la cantidad de bits de $D$, $n=2d$ y $N=2^n>D^2$.
+El cable cero lleva el bit menos significativo. Con signo positivo, la
+transformada cuántica de Fourier (QFT) tiene entradas
+
+$$F_{kj}=\frac{1}{\sqrt N}\exp(2\pi i jk/N).$$
+
+Para ver cómo se arma, escribí la entrada como $j=b+2u$ y la salida como
+$k=v+(N/2)c$, con $b,c$ bits. Si $\zeta_N=e^{2\pi i/N}$, entonces
+
+$$\zeta_N^{jk}=(-1)^{bc}\,\zeta_N^{bv}\,\zeta_{N/2}^{uv}.$$
+
+Primero aplicá la transformada más chica a los bits altos de la entrada.
+Cada bit de $v$ aporta una fase controlada por ese bit y por $b$. Finalmente,
+un Hadamard produce el signo $(-1)^{bc}$ y el factor $1/\sqrt2$.
+El bit $c$ sale en el cable bajo y tiene peso $N/2$. Por eso al terminar
+la recursión invertimos el orden de los cables. `qft_eq` verifica cada
+entrada de la matriz resultante.
+
+### Por qué hay que limpiar el registro auxiliar
+
+La actualización clásica de `modPow_eq`, $y\mapsto y^2a^b$, puede perder información.
+En el circuito de [exponenciación modular de Shor](https://arxiv.org/pdf/quant-ph/9508027#page=8)
+precalculamos por cuadrados sucesivos las constantes $c_i=a^{2^i}\bmod D$.
+Si el bit $i$ del exponente vale uno, multiplicamos por $c_i$. Como
+$\gcd(a,D)=1$, cada constante tiene inversa. Para una de ellas hacemos
+
+$$(y,0)\longmapsto(y,cy)\longmapsto(cy,y)
+\longmapsto(cy,y-c^{-1}cy)=(cy,0)\pmod D.$$
+
+La primera operación suma $cy$ al segundo registro. Se implementa sumando
+$c\,2^j$ por cada bit activo de $y$. La última usa el mismo mecanismo
+con $-c^{-1}$. La suma y el intercambio son permutaciones incluso si el
+auxiliar empieza en otro valor. Al devolverlo a cero evitamos que guarde
+una pista adicional sobre el exponente.
+
+### Cuándo se suman las amplitudes
+
+Partí de la superposición uniforme y de los residuos $(1,0)$. Después de la
+exponenciación y la QFT, la amplitud conjunta del resultado $k$ y del
+residuo $y$ es
+
+$$A_y(k)=\frac1N\sum_{\substack{0\le j<N\\ a^j\equiv y\pmod D}}
+e^{2\pi i jk/N},\qquad P(k)=\sum_y|A_y(k)|^2.$$
+
+`prob_eq` deduce esta ley de `Circuit.readout`. Los exponentes que dan
+el mismo residuo interfieren. Los residuos distintos se suman como
+alternativas distinguibles. Si medís **todos los registros en la base computacional** justo antes de
+la QFT y descartás el resultado, cada columna de la QFT da $1/N$ y la
+salida queda uniforme. En cambio, si $N\ge4D$, la lectura coherente
+satisface $P(0)>1/N$. Los teoremas `recorded` y `peak_above_uniform`
+permiten distinguir los dos experimentos con una sola estadística.
+El cero sirve para esta comparación aunque por sí solo no revele el orden.
+
+En el lenguaje de ISM, multiplicar las matrices estocásticas de las dos
+etapas predice el experimento con registro intermedio. Para el experimento
+coherente, primero componé las dos unitarias y recién entonces tomá los
+módulos al cuadrado. Medir solo el residuo y olvidar el resultado también
+conserva $P(k)$, porque esa medición distingue valores de $y$ y deja
+intacta la interferencia entre exponentes con el mismo $y$.
+
+### Una garantía para cualquier período
+
+Fijá $0\le s<r$ y elegí el entero $k$ más cercano a $Ns/r$, redondeando
+los empates hacia arriba. Para estimar la masa de esa casilla, multiplicá
+cada $A_{a^h}(k)$ por $e^{-2\pi i hs/r}$ para $0\le h<r$.
+Como $a^j=a^h$ módulo $D$ exactamente cuando $j\equiv h\pmod r$,
+
+$$\sum_{h=0}^{r-1} e^{-2\pi i hs/r} A_{a^h}(k)
+=\frac1N\sum_{j=0}^{N-1}e^{ij\delta},
+\qquad \delta=2\pi(k/N-s/r).$$
+
+Por Cauchy–Schwarz el módulo al cuadrado de la izquierda es a lo sumo
+$rP(k)$. A la derecha, $N|\delta|\le\pi$, así que la cota del seno
+da un módulo de al menos $2/\pi$. Por lo tanto
+
+$$P(k)\ge\frac{4}{\pi^2r}.$$
+
+Estos $r$ índices son distintos porque $N>r$. En los $\varphi(r)$ casos
+con $\gcd(s,r)=1$, Legendre recupera el denominador completo. Cada dos
+pasos de Euclides el denominador restante se reduce al menos a la mitad.
+Alcanza con los primeros $2n+2$ convergentes, calculados con aritmética
+racional. Conservá el menor denominador positivo $u\le D$ que pase
+$a^u\equiv1\pmod D$. Si $r$ está en la lista, ningún candidato menor pasa.
+
+La fórmula de Euler da $r/\varphi(r)=\prod_{p\mid r}p/(p-1)$ sobre los
+primos distintos. El primo número $j$ de esa lista ordenada es al menos
+$j+1$. Por eso el producto se acota por el producto telescópico de
+$(j+1)/j$. Hay a lo sumo $d$ primos porque $r\le D\le 2^d$. Concluimos
+
+$$\Pr(\widehat r=r)\ge \frac{4\varphi(r)}{\pi^2r}
+\ge\frac{4}{\pi^2(d+1)}.$$
+
+### De un orden correcto a un divisor propio
+
+Para un entero compuesto $D>2$, probá primero el divisor $2$ y las raíces
+enteras de índices $2$ a $d$. Verificá siempre que $1<g<D$ y $g\mid D$.
+Esto cubre los pares y las potencias de un primo. Si todavía no apareció
+un factor, $D$ es impar y admite una descomposición en dos factores
+coprimos mayores que dos.
+
+¿Por qué sirve al menos la mitad de las bases invertibles? Sea $2t$ el
+exponente del grupo de unidades, el mínimo exponente positivo común que
+lleva todas las bases al uno. Es par porque el grupo contiene $-1$.
+Por minimalidad, alguna base elevada a $t$ difiere de uno. Por el teorema
+chino del resto podemos conservar una componente donde difiere y poner
+uno en la otra. Así obtenemos $b$ con $b^t\ne\pm1$. Si $a^t=\pm1$,
+entonces $(ba)^t\ne\pm1$. Multiplicar por $b$ es una permutación.
+
+Para una base con $a^t\ne\pm1$, el orden $r$ divide $2t$ y no divide
+$t$. Entonces $r$ es par, $r/2$ divide $t$ y $a^{r/2}$ tampoco puede
+ser $\pm1$. Su cuadrado vale uno y el paso del máximo común divisor
+funciona. El algoritmo nunca necesita conocer $t$, $b$ o la descomposición
+de $D$. Son herramientas de la demostración.
+
+Sorteá $d$ bits. Por simplicidad contamos como fallas los números fuera
+de rango y los que carecen de inversa. Incluso así, la probabilidad de
+obtener una unidad es $\varphi(D)/2^d\ge 1/[2(d+1)]$. Al multiplicar
+por $1/2$ y por la cota de recuperación del orden obtenemos
+
+$$p_{\rm intento}\ge \frac1{\pi^2(d+1)^2}.$$
+
+Con $16(d+1)^2L$ intentos independientes, la probabilidad de no obtener
+un divisor propio es a lo sumo $e^{-L}$. Por ejemplo, $L=5$ garantiza
+menos del uno por ciento de fallas. Es una cota conservadora.
+
+### Qué costo estamos contando
+
+| Operación | Cantidad por ejecución del circuito |
+|---|---:|
+| Hadamards de preparación | $2d$ |
+| Inicializar el residuo y multiplicar bajo control | $1+2d(2d+1)$ |
+| Hadamards y fases de Fourier, más una inversión de cables | $d(2d+1)+1$ |
+| Total cuántico | $6d^2+5d+2$ |
+
+Contamos una suma modular controlada, un intercambio controlado y la
+permutación final como una operación cada uno. Las rotaciones son exactas.
+El presupuesto clásico incluye los bits aleatorios, las tablas de potencias,
+los pasos de Euclides, las pruebas de exponentes y los máximos comunes
+divisores. Una raíz entera o una inversión modular cuenta como una operación
+aritmética. Para acotar el trabajo podemos recalcular cada convergente desde
+cero. El costo por intento queda acotado por $32(d+1)^2$. Incluida la
+preparación clásica, `total_cost` da
+
+$$2d+3+512L(d+1)^4.$$
+
+El objetivo es **un divisor propio**. La descomposición recursiva en primos,
+la síntesis de las operaciones aritméticas en puertas elementales y la
+tolerancia al ruido quedan fuera de esta cuenta. Tampoco se deduce que
+sea barato calcular clásicamente la tabla estocástica del circuito.
+
+El algoritmo es de [Shor](https://arxiv.org/abs/quant-ph/9508027).
+La formalización, el argumento de emparejar bases, las cotas conservadoras
+y la comparación con el registro intermedio son el desarrollo de este capítulo.
 
 ## ¿Qué precisión tiene una simulación?
 
@@ -347,6 +515,10 @@ el desarrollo de este proyecto.
 - `ISM.Circuit.readout_exact_iff` da el criterio de lectura parcial.
 - `ISM.BellCircuit.output`, `recorded`, `first_bit` y `first_bit_recorded`
   dan las distribuciones conjuntas y marginales.
+- En `ISM.Shor`, `qft_eq`, `clean` y `prob_eq` conectan las compuertas
+  con la ley de lectura. `peak` y `find_order` cubren períodos arbitrarios.
+  `checked` verifica el divisor devuelto, `shor` acota la probabilidad
+  de falla y `total_cost` acota el presupuesto de operaciones.
 
 ## Ejercicios
 
@@ -361,3 +533,7 @@ el desarrollo de este proyecto.
 6. Para $N=16$ y $r=4$, ¿qué lecturas recuperan el denominador completo?
 7. Tomá $L=2$, $S=3$, $T=1$ y $\varepsilon=0.1$. ¿Cuántos pasos y
    exponenciales garantiza la cota? ¿Qué cambia si los términos conmutan?
+8. Para $D=21$ y $a=2$, probá las lecturas $853$ y $512$ sobre $1024$.
+   ¿En cuál recuperás el orden completo? ¿Qué pasa en la otra?
+9. Compará la cota de $P(0)$ para ese circuito con $1/1024$. ¿Por qué
+   medir solo el residuo deja intacta la suma de amplitudes dentro de cada clase?
