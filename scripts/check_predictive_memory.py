@@ -17,6 +17,7 @@ def prueba_qubit():
         assert paso(p, F(1, 2), 0, 1)[0] == F(1, 2)
     p, q = inicial
     c, s = F(3, 5), F(4, 5)
+    x, y = 1, 0
     for k in range(101):
         assert (2*p-1)**2+(2*q-1)**2 == 1
         # Independientemente, el numerador de cos(kθ) satisface
@@ -24,6 +25,10 @@ def prueba_qubit():
         if k == 0:
             u, v = 1, 3
         assert 2*p-1 == F(u, 5**k)
+        assert p.denominator == 5**k
+        assert (x, y) == ((2*p-1)*5**k, (2*q-1)*5**k)
+        assert max(abs(x), abs(y), 5**k).bit_length() <= 3*k+1
+        x, y = 3*x+4*y, -4*x+3*y
         u, v = v, 6*v-25*u
         p, q = paso(p, q, c, s)
     print("Qubit. Dos protocolos, el registro descartado y 101 pasos racionales verificados.")

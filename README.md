@@ -31,7 +31,10 @@ source and a human-review status, and CI enforces that the list is complete. See
 [Stage III.0](ROADMAP.md#iii0-predicting-from-experiments) now has a verified
 predictor for a qubit with fixed-axis rotations, resets and discarded basis
 measurements. Two binary test settings suffice and every single setting
-misses some pair of preparations. See [chapter 13](book/en/13-what-a-process-remembers.md)
+misses some pair of preparations. For the rational rotation, reproducing K exact
+probabilities starting at time zero takes at least K−1 hidden states of a
+time-homogeneous Markov chain with fixed readout. A K-state clock suffices
+for K positive. See [chapter 13](book/en/13-what-a-process-remembers.md)
 and the [Spanish research note](PROPUESTA.md). Run
 `python3 scripts/check_predictive_memory.py` for complementary finite checks.
 
@@ -40,6 +43,9 @@ and the [Spanish research note](PROPUESTA.md). Run
 | `Stochastic/Experiment` | equivalence under all finite control sequences and the induced predictor on equivalence classes |
 | `Examples/PredictiveQubit` | real two-test update, one-test obstruction, selection, reset and the discarded-record mixture |
 | `Examples/PredictiveComparison` | agreement with the quantum readout and failure of the summary for unrestricted unitaries |
+| `Stochastic/Peripheral` | finite order of peripheral roots and the characteristic root forced by m+2 samples |
+| `Examples/MarkovMemory` | K−1 lower bound for fixed Markov memory and a cyclic K-state realization |
+| `Examples/MarkovPrecision` | positive approximation gap at fixed size, exact integer arithmetic and accumulated errors |
 | `Stochastic/Basic` | probability distributions; evolution under Mathlib's `colStochastic` matrices |
 | `Stochastic/Indivisible` | generalized stochastic processes, division events, (in)divisibility |
 | `Stochastic/Unistochastic` | Born representations (every stochastic matrix has `√Γ`), unistochastic ⇒ stochastic, and a stochastic matrix that is not unistochastic |

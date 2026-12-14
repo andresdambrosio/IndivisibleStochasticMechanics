@@ -1,7 +1,7 @@
 # ¿Podemos calcular sin función de onda?
 
-Esta propuesta desarrolla las etapas [III.0](ROADMAP.md#iii0-predicting-from-experiments) y [III.5](ROADMAP.md#iii5-from-a-grid-to-detector-probabilities) del plan de investigación. Lean ya verifica los primeros tres hitos de III.0 para los controles del qubit.
-La cota de memoria de Markov, el ejemplo compuesto y el límite de grilla siguen abiertos.
+Esta propuesta desarrolla las etapas [III.0](ROADMAP.md#iii0-predicting-from-experiments) y [III.5](ROADMAP.md#iii5-from-a-grid-to-detector-probabilities) del plan de investigación. Lean ya verifica los primeros cuatro hitos de III.0 para los controles del qubit.
+El ejemplo compuesto y el límite de grilla siguen abiertos.
 
 ## Objetivo
 
@@ -47,17 +47,23 @@ Para estos controles, exigir que un predictor distinga ambas preparaciones es in
 - [PredictiveQubit](IndivisibleStochasticMechanics/Examples/PredictiveQubit.lean) demuestra que dos pruebas bastan y que ninguna prueba fija de lectura binaria distingue todo el disco. Se cuentan ajustes experimentales con probabilidades exactas. La cantidad de repeticiones y la precisión son problemas separados.
 - [PredictiveComparison](IndivisibleStochasticMechanics/Examples/PredictiveComparison.lean) comprueba el acuerdo con la evolución cuántica para toda secuencia de giros sobre el mismo eje, mediciones en la base con resultado descartado y reinicios. Al permitir unitarias arbitrarias aparece un par que las dos pruebas no distinguen.
 
-## Próximo teorema para Lean
+## Costo de la memoria de Markov verificado en Lean
 
-Fijemos $c=3/5,\ s=4/5$, preparación $(1,1/2)$ y lectura solo al final de cada ensayo. Sea $p_k$ la probabilidad después de $k$ pasos. Para $K$ valores exactos, desde $k=0$ hasta $K-1$, propongo demostrar la siguiente cota.
+Partimos de $(p,q)=(1,1/2)$ y repetimos el giro $c=3/5$, $s=4/5$. Cada $p_k$ es una probabilidad de cero obtenida en un experimento con $k$ giros y una única medición final. Los primeros valores son $1,4/5,9/25,4/125,49/625$.
 
-> Si $p_k=b^\top M^k a$ para esos valores, donde $a$ es una distribución fija, $M$ es una única matriz estocástica por columnas con $m$ estados y $0\le b_i\le1$ es una lectura fija, entonces $m\ge K-1$.
+> Para $K\ge 1$, el mínimo número de estados de una cadena de Markov homogénea que reproduce esas $K$ probabilidades exactas desde $k=0$ satisface $K-1\le m_{\min}(K)\le K$. Se fijan la distribución inicial $a$, la matriz $M$ y la lectura $b$ para todos los tiempos.
 
-**Bosquejo matemático pendiente de Lean.** La señal centrada $z_k=2p_k-1$ satisface $z_{k+2}=(6/5)z_{k+1}-z_k$ con $z_0=1,z_1=3/5$. Para el modelo de Markov, la señal centrada es $(2b-\mathbf 1)^\top M^k a$. Cayley–Hamilton le da una recurrencia mónica de orden $m$. El producto de ambos polinomios anula la diferencia de las señales. Coincidir en los primeros $m+2$ términos forzaría la igualdad para siempre.
+La [prueba espectral](IndivisibleStochasticMechanics/Stochastic/Peripheral.lean) sigue el enfoque de [Wolf y Pérez-García](https://arxiv.org/abs/0901.2542). De dos lecturas centradas sucesivas se recupera una potencia de $(3+4i)/5$. Con $m+2$ probabilidades, Cayley–Hamilton fuerza a ese número a ser raíz del polinomio característico de $M$. Tiene módulo uno y ninguna potencia positiva igual a uno, lo cual contradice `stochastic_period`.
 
-El polinomio mínimo de la primera sucesión real es $X^2-(6/5)X+1$. Es irreducible sobre los reales y la sucesión es no nula. Por lo tanto, la igualdad perpetua obligaría a que las raíces $(3\pm4i)/5$ fueran autovalores de $M$. Los autovalores de módulo uno de una matriz estocástica finita son raíces de la unidad, por la descomposición en clases y Perron–Frobenius. Aquí la suma de las dos raíces es $6/5$, un racional no entero, imposible para una suma de raíces de la unidad. Luego $K<m+2$.
+[MarkovMemory](IndivisibleStochasticMechanics/Examples/MarkovMemory.lean) contiene `markov_bound`, `no_finite_markov` y `clock`. Para la cota superior hay que cargar $K$ respuestas en un reloj cíclico. Permitir un reloj externo o una lectura distinta en cada paso cambiaría el modelo.
 
-Un reloj de $K$ estados con una lectura precargada por estado proporciona una cota superior para ese horizonte. El número de estados difiere del número de bits y también del costo de especificar la lectura. La cota inferior exacta deja abierta la aproximación con ruido, los modelos con reloj externo y las leyes con memoria no markoviana. Véanse [Wolf y Pérez-García](https://arxiv.org/abs/0901.2542) y [Fanizza, Lumbreras y Winter](https://arxiv.org/abs/2209.11225).
+[MarkovPrecision](IndivisibleStochasticMechanics/Examples/MarkovPrecision.lean) separa tres costos.
+
+- Para cada $m$ y lecturas en $[0,1]$ existe un error positivo inevitable en al menos uno de los primeros $m+2$ tiempos. Falta una estimación numérica del margen en función de $m$.
+- La fracción reducida para $p_k$ tiene denominador $5^k$. Los dos numeradores centrados y el denominador se actualizan exactamente con magnitudes de hasta $3k+1$ bits cada una.
+- La preparación y el giro especificados no requieren ajuste. Para una calibración inicial con error máximo $\eta$ en cada probabilidad y un error local máximo $u$ en cada coordenada centrada, el error de lectura hasta el paso $K$ está acotado por $2\eta+Ku$.
+
+El conteo de estados no prueba una ventaja de tiempo de cómputo ni una cota lineal en bits para almacenar el índice. Los registros secuenciales con ruido que estudian [Fanizza, Lumbreras y Winter](https://arxiv.org/abs/2209.11225) plantean otro problema.
 
 ## De un qubit al circuito de Fourier
 

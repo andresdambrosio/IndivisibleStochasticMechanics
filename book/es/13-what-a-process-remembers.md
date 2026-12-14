@@ -1,9 +1,12 @@
-# 13. Memoria, predicción y las dos pruebas del qubit
+# 13. El qubit y el costo de la memoria de Markov
 
 > Código: `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
 > `IndivisibleStochasticMechanics/Stochastic/Experiment.lean`,
 > `IndivisibleStochasticMechanics/Examples/PredictiveQubit.lean`,
 > `IndivisibleStochasticMechanics/Examples/PredictiveComparison.lean`,
+> `IndivisibleStochasticMechanics/Stochastic/Peripheral.lean`,
+> `IndivisibleStochasticMechanics/Examples/MarkovMemory.lean`,
+> `IndivisibleStochasticMechanics/Examples/MarkovPrecision.lean`,
 > `IndivisibleStochasticMechanics/Quantum/Memory.lean`,
 > `IndivisibleStochasticMechanics/Examples/QubitMemory.lean`,
 > `IndivisibleStochasticMechanics/Examples/TriangleMemory.lean`,
@@ -519,8 +522,97 @@ se vuelve distinguible (`enlarged`).
 La elección de las dos pruebas, la demostración de suficiencia y su límite
 para este modelo forman parte de nuestra formalización. El disco y la regla
 de giro son hipótesis del modelo. Sigue abierta la pregunta de cómo
-derivarlos de principios estocásticos y cuánto costaría reproducir estas
-predicciones con una cadena de Markov finita.
+derivarlos de principios estocásticos.
+
+## ¿Cuántos estados de Markov hacen falta?
+
+Prepará el bit en cero y repetí el giro $(c,s)=(3/5,4/5)$. En cada ensayo
+elegí de antemano cuántos giros hacer y leé una sola vez al final. Llamá
+$p_k$ a la probabilidad de cero tras $k$ giros. La regla anterior da
+
+| Giros $k$ | 0 | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|---:|
+| $p_k$ | $1$ | $4/5$ | $9/25$ | $4/125$ | $49/625$ |
+
+¿Podría un mecanismo de pocos estados ocultos producir exactamente la misma
+curva? Probá con una distribución inicial $a$, una matriz estocástica por
+columnas $M$ y una probabilidad de leer cero $b_i$ en cada estado oculto
+$i$. Los tres son fijos. La predicción tras $k$ pasos es $b^\top M^k a$.
+
+**Teorema.** Para reproducir las primeras $K$ probabilidades exactas,
+desde $k=0$ hasta $K-1$, el número mínimo de estados para $K\ge1$ satisface
+
+$$K-1\le m_{\min}(K)\le K.$$
+
+Para la tabla de arriba hacen falta al menos cuatro estados. Cinco bastan.
+Para cien probabilidades hacen falta al menos 99. Una misma cadena finita
+no puede reproducir toda la curva. Contamos valores exactos de probabilidad.
+Cien resultados individuales de un detector no dan cien probabilidades exactas.
+
+### Por qué alcanzan tan pocos datos para descartar una cadena
+
+Seguimos el método espectral de [Wolf y Pérez-García](https://arxiv.org/abs/0901.2542).
+La demostración para este giro y este horizonte finito se desarrolla en
+`Stochastic/Peripheral` y `Examples/MarkovMemory`.
+
+1. **Reconstruí el giro.** Centrá la señal con $z_k=2p_k-1$. La rotación
+   da $z_{k+2}=(6/5)z_{k+1}-z_k$. Para la prueba usá $\lambda=(3+4i)/5$.
+   Con nuestra convención $\lambda^k=z_k-i y_k$, y por lo tanto
+   $$\lambda^k=(1+3i/4)z_k-(5i/4)z_{k+1}.$$
+   El predictor puede seguir usando solo aritmética real.
+2. **Usá la dimensión.** En la cadena, centrar equivale a cambiar $b_i$
+   por $2b_i-1$. Si conocemos $m+2$ valores consecutivos desde cero,
+   recuperamos las potencias de $\lambda$ hasta el grado $m$. Sea
+   $\chi(X)=\sum_{j=0}^m d_j X^j$ el polinomio característico de $M$.
+   Por Cayley–Hamilton, $\chi(M)=0$. Aplicándolo a $a$ y a $Ma$,
+   ambas sumas $\sum_j d_j z_j$ y $\sum_j d_j z_{j+1}$ se anulan.
+   La fórmula anterior da $\chi(\lambda)=0$ (`root_of_samples`).
+3. **Usá la positividad.** Tomá un autovector izquierdo $v$ para esa raíz
+   y una componente $v_j$ de módulo máximo. Cada $\lambda^k v_j$ es un
+   promedio de las componentes de $v$ con pesos de la columna $j$ de $M^k$.
+   Como $|\lambda|=1$, el promedio sigue en el borde del disco. Alguna
+   componente tiene que coincidir con él. Hay a lo sumo $m$ componentes,
+   así que dos de los primeros $m+1$ valores se repiten. Como $v_j\ne0$,
+   $\lambda$ es una raíz de la unidad (`stochastic_period`).
+4. **Llegá a una contradicción.** Si $\lambda$ fuera una raíz de la unidad,
+   ella y su conjugada serían enteros algebraicos. Su suma $6/5$ sería un
+   entero algebraico racional y tendría que ser entera (`aperiodic`).
+   Por eso $m+2$ valores son imposibles para $m$ estados (`markov_bound`).
+
+Para la cota superior usá un reloj cíclico con $K$ posiciones. Empezá en
+cero, avanzá una posición por paso y asigná a cada posición $j$ la probabilidad
+$p_j$ (`clock`). Hay que cargar la tabla entera y después del primer ciclo
+la garantía termina.
+
+### Estados, bits y errores
+
+Para el giro y la preparación conocidos no hace falta calibrar parámetros.
+Empezá con $(A_0,B_0)=(1,0)$ y actualizá dos enteros
+
+$$(A_{k+1},B_{k+1})=(3A_k+4B_k,-4A_k+3B_k).$$
+
+Entonces $(z_k,y_k)=(A_k,B_k)/5^k$. Cada magnitud y el denominador
+caben en $3k+1$ bits, más los signos. La fracción reducida de $p_k$ tiene
+denominador exactamente $5^k$, que necesita al menos $2k+1$ bits
+(`storage`, `denominator`, `fraction`). Esta cuenta corresponde a escribir
+la fracción explícita. Se puede guardar la regla y el tiempo y volver a
+calcularla. La cota sobre estados ocultos tampoco implica una cota lineal
+en bits para guardar el índice del estado.
+
+Si calibrás las dos probabilidades iniciales con error absoluto a lo sumo
+$\eta$ en cada una y cada actualización de cada coordenada centrada introduce
+error a lo sumo $u$, hasta el paso $K$ el error de lectura es a lo sumo
+$2\eta+Ku$ (`precision_budget`). Esto permite elegir una precisión aritmética
+dada la tolerancia. Cuántos ensayos se necesitan para estimar las probabilidades
+con una confianza dada es otra pregunta.
+
+Para cada $m$ fijo, incluso admitiendo aproximaciones, hay un $\varepsilon_m>0$
+tal que toda cadena de $m$ estados con $0\le b_i\le1$ falla por al menos
+$\varepsilon_m$ en alguna de las primeras $m+2$ probabilidades. Las curvas
+alcanzables forman un conjunto compacto y el objetivo está afuera
+(`positive_gap`). La prueba no calcula $\varepsilon_m$ ni garantiza que sea
+el mismo para todos los tamaños. Para un problema relacionado de registros
+secuenciales con ruido, véase [Fanizza, Lumbreras y Winter](https://arxiv.org/abs/2209.11225).
 
 ## Ejercicios
 
@@ -553,3 +645,7 @@ predicciones con una cadena de Markov finita.
    con una medición descartada entre ambos. ¿Qué probabilidad de cero obtenés?
 10. Para dos preparaciones con $z=y=0$ y $r=1$ o $r=-1$, buscá una compuerta
     que las distinga. ¿Por qué no pertenece a los controles del predictor?
+11. Calculá $p_4$ con la regla entera. Si usás el reloj de cinco estados,
+    ¿en qué instante deja de acertar? ¿Qué cambiaría si la lectura dependiera del tiempo?
+12. Con $K=100$ y $\eta=10^{-4}$, ¿qué error máximo por coordenada y por
+    giro permite asegurar un error de lectura de a lo sumo $10^{-3}$?

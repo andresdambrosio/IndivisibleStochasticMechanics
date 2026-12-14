@@ -15,7 +15,8 @@ There are two different goals, and we keep them apart:
 Legend: `[x]` done (in Lean, no `sorry`), `[ ]` to do, `[→]` moved to another stage. The book chapter that explains
 each item is in parentheses.
 
-**Next research priority.** Study the cost of positive memory in [predicting from experiments](#iii0-predicting-from-experiments).
+**Next research priority.** Test the [predictive description](#iii0-predicting-from-experiments)
+on a composite circuit after the fixed-axis qubit.
 Can a finite list of observable probabilities, together with a controlled update
 rule, generate the statistics of experiments we have not tabulated? Use the
 memory results of Stage V now. Keep the general reconstruction problem there.
@@ -429,9 +430,9 @@ See [chapter 18](book/en/18-quantum-computing.md)
 
 See the [research note in Spanish](PROPUESTA.md). Run
 `python3 scripts/check_predictive_memory.py` for the finite checks below.
-The first three milestones are verified for the experiment class below.
-The next target is the cost of positive Markov memory. Exact test probabilities
-are inputs here. Estimating them from finite data belongs to III.3.
+The first four milestones are verified for the experiment class below.
+Next, test the Fourier circuit with two inputs. Estimating the exact test
+probabilities from finite data belongs to III.3.
 
 **Target.** Given a preparation and a sequence of laboratory controls, predict
 a final record. Allow a finite calibration and specify its cost. Supplying the
@@ -462,15 +463,19 @@ the calculation itself requires.
       connects to `QubitMemory` and `enlarged` uses `Quantum/Memory` to show
       that unrestricted unitary continuations defeat the two tests. Deriving
       the disk and rotation law from stochastic principles remains open in V.
-- [ ] **What does positivity cost?** Repeat the rotation with cosine 3/5
-      and sine 4/5. For K exact final-readout probabilities starting at step
-      zero, test the lower bound K − 1 on the number of hidden states of
-      a single time-homogeneous Markov chain with fixed initial law and
-      fixed readout. Try Cayley–Hamilton and the peripheral spectrum.
-      Compare [Wolf and Pérez-García](https://arxiv.org/abs/0901.2542)
-      and [Fanizza, Lumbreras and Winter](https://arxiv.org/abs/2209.11225).
-      Treat finite precision separately. Count the bits in exact rationals,
-      the calibration cost and errors accumulated through K steps (III.1).
+- [x] **What does positivity cost?** For the rational rotation (3/5, 4/5)
+      from zero, the minimum number of hidden states for the first K exact
+      terminal probabilities lies between K−1 and K for K positive. This uses
+      one time-homogeneous stochastic matrix and fixed preparation and readout
+      (`Predictive.markov_bound`, `clock`). The proof combines Cayley–Hamilton
+      and `stochastic_period`, following the spectral method of
+      [Wolf and Pérez-García](https://arxiv.org/abs/0901.2542). At fixed m,
+      `positive_gap` gives an existential error floor for bounded readouts.
+      `denominator` and `fraction` give the exact denominator 5^k. The specified
+      input and turn require no fitted parameters. `precision_budget` bounds
+      error from two calibrated initial probabilities and per-step rounding.
+      Explicit rates for the gap and sampling cost remain open (III.1, III.3).
+      Compare sequential records in [Fanizza et al.](https://arxiv.org/abs/2209.11225).
 - [ ] **Test a composite circuit.** For modulus 15, base 2 and 256 exponent
       values, vary the input of the first Hadamard layer between 0 and 128.
       Prove equal full configuration laws before the QFT and disjoint final

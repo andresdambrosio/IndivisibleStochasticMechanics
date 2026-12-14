@@ -152,7 +152,10 @@
 In [chapter 13](13-what-a-process-remembers.md#do-two-probabilities-suffice)
 we use Littman, Sutton and Singh’s predictive states. Lean verifies the two
 tests and the failure of any single test for the controls in that chapter.
-The next two papers motivate the open problem of Markov memory cost.
+The [memory bound](13-what-a-process-remembers.md#how-many-markov-states-are-needed)
+applies the spectral restriction of Wolf and Pérez-García to the rational turn.
+The proof with $m+2$ probabilities and the precision analysis are the project's
+derivations. Fanizza, Lumbreras and Winter study sequential records.
 
 - M. L. Littman, R. S. Sutton & S. Singh, [*Predictive Representations of State*](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf).
 - M. M. Wolf & D. Pérez-García, [*Assessing dimensions from evolution*](https://arxiv.org/abs/0901.2542).

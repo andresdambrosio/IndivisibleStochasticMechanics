@@ -2,6 +2,7 @@ module
 
 public import IndivisibleStochasticMechanics.Stochastic.Basic
 public import IndivisibleStochasticMechanics.Stochastic.Experiment
+public import IndivisibleStochasticMechanics.Stochastic.Peripheral
 public import IndivisibleStochasticMechanics.Stochastic.Indivisible
 public import IndivisibleStochasticMechanics.Stochastic.Kernel
 public import IndivisibleStochasticMechanics.Stochastic.ApproxDivision
@@ -18,6 +19,8 @@ public import IndivisibleStochasticMechanics.Examples.FieldReversal
 public import IndivisibleStochasticMechanics.Examples.QubitMemory
 public import IndivisibleStochasticMechanics.Examples.PredictiveQubit
 public import IndivisibleStochasticMechanics.Examples.PredictiveComparison
+public import IndivisibleStochasticMechanics.Examples.MarkovMemory
+public import IndivisibleStochasticMechanics.Examples.MarkovPrecision
 public import IndivisibleStochasticMechanics.Examples.TiltedQubitMemory
 public import IndivisibleStochasticMechanics.Examples.TriangleMemory
 public import IndivisibleStochasticMechanics.Examples.RulerQutrit

@@ -17,6 +17,10 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 
 | Declaration | What it is meant to capture | Source | Notes | Status |
 |---|---|---|---|---|
+| `ISM.Predictive.orbit` | state after k identical rational rotations | this project, ch. 13 | starts at zero | ⏳ |
+| `ISM.Predictive.signal` | probability of zero after k rotations | this project, ch. 13 | fresh preparation, one terminal measurement | ⏳ |
+| `ISM.Predictive.phase` | complex spectral parameter (3+4i)/5 | this project, ch. 13 | used in proofs only | ⏳ |
+| `ISM.Predictive.numerators` | integer coordinates scaled by 5^k | this project, ch. 13 | fixed exact input and control | ⏳ |
 | `ISM.Experiment` | controlled preparations with a normalized terminal law | Littman, Sutton and Singh (2001), adapted here | all finite words, one final record | ⏳ |
 | `ISM.Experiment.run` | execute a word from left to right | Littman, Sutton and Singh (2001), adapted here | empty word leaves the preparation intact | ⏳ |
 | `ISM.Experiment.Same` | equality of all future record laws | Littman, Sutton and Singh (2001), adapted here | alternative experiments on fresh copies | ⏳ |
@@ -358,6 +362,22 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 
 | Declaration | Statement in words | Source | Notes | Status |
 |---|---|---|---|---|
+| `ISM.stochastic_period` | every unit-modulus characteristic root has order at most the number of states | spectral method of Wolf and Pérez-García (arXiv:0901.2542), applied here | reducible chains allowed | ⏳ |
+| `ISM.root_of_samples` | two adjacent scalar samples force a characteristic root when they encode a geometric sequence | this project, ch. 13 | requires m+2 samples for dimension m | ⏳ |
+| `ISM.Predictive.recurrence` | second-order scalar recurrence | this project, ch. 13 | centered readout | ⏳ |
+| `ISM.Predictive.aperiodic` | the rational unit phase has no positive period | this project, ch. 13 | algebraic integer obstruction | ⏳ |
+| `ISM.Predictive.recover_phase` | two centered samples give the complex power | this project, ch. 13 | a proof device | ⏳ |
+| `ISM.Predictive.markov_bound` | K exact terminal probabilities require at least K−1 hidden Markov states | spectral method of Wolf and Pérez-García (arXiv:0901.2542), applied here | one homogeneous chain, fixed preparation and fixed real readout | ⏳ |
+| `ISM.Predictive.no_finite_markov` | every m-state chain fails at some time from 0 through m+1 | this project, ch. 13 | no intermediate records | ⏳ |
+| `ISM.Predictive.clock` | a cyclic counter with K states suffices for K samples when K is positive | this project, ch. 13 | K table entries, times zero through K−1 | ⏳ |
+| `ISM.Predictive.positive_gap` | some positive maximum error is unavoidable on the first m+2 samples | this project, ch. 13 | fixed state space and bounded readout, no explicit rate | ⏳ |
+| `ISM.Predictive.numerators_spec` | integer recursion gives both centered predictions | this project, ch. 13 | no fitted parameter | ⏳ |
+| `ISM.Predictive.exact_signal` | recover the probability from the first numerator | this project, ch. 13 | before cancelling factors | ⏳ |
+| `ISM.Predictive.storage` | bounds on the magnitudes in the integer update | this project, ch. 13 | ordinary binary representation | ⏳ |
+| `ISM.Predictive.denominator` | every exact fraction for the probability needs a denominator divisible by 5^k | this project, ch. 13 | positive integer denominator | ⏳ |
+| `ISM.Predictive.fraction` | a denominator of 5^k is attained | this project, ch. 13 | integer numerator | ⏳ |
+| `ISM.Predictive.read_error` | linear propagation of calibration and step error | this project, ch. 13 | Euclidean norm | ⏳ |
+| `ISM.Predictive.precision_budget` | absolute readout error through K is at most 2η + K u | this project, ch. 13 | coordinate error u per update and probability calibration error η | ⏳ |
 | `ISM.Experiment.same_run` | equivalence survives every common control word | Littman, Sutton and Singh (2001), adapted here | closed under prepending | ⏳ |
 | `ISM.Experiment.sufficient` | a stable summary preserving current readout predicts every word | Littman, Sutton and Singh (2001), adapted here | deterministic update | ⏳ |
 | `ISM.Experiment.reduced_run` | running a word commutes with passage to classes | Littman, Sutton and Singh (2001), adapted here | no choice of representative needed | ⏳ |
@@ -761,6 +781,8 @@ exists, and that it says what we cite it for).
 | Barandes, *New Prospects for a Causally Local Formulation of Quantum Theory*, arXiv:2402.16935 | code, book | ⏳ |
 | Bell, Physics Physique Fizika 1, 195 (1964); Clauser, Horne, Shimony, Holt, PRL 23, 880 (1969); Cirel'son, Lett. Math. Phys. 4, 93 (1980) | code, book | ⏳ |
 | Ghirardi, Rimini, Weber, Lett. Nuovo Cimento 27, 293 (1980) (no signalling) | code, book | ⏳ |
+| Wolf and Pérez-García, *Assessing dimensions from evolution*, arXiv:0901.2542 | code, book ch. 13 | ⏳ |
+| Fanizza, Lumbreras and Winter, *Quantum theory in finite dimension cannot explain every general process with finite memory*, arXiv:2209.11225 | code, book ch. 13 | ⏳ |
 | Littman, Sutton and Singh, [*Predictive Representations of State*](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf) (2001) | code, book ch. 13 | ⏳ |
 | Nielsen and Chuang, *Quantum Computation and Quantum Information* (Cambridge, 2000) | code, book | ⏳ |
 | Stueckelberg, *Quantum theory in real Hilbert space*, Helv. Phys. Acta 33, 727 (1960); Myrheim, arXiv:quant-ph/9905037 | code, book | ⏳ |

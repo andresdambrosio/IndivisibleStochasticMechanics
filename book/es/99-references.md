@@ -153,8 +153,10 @@
 En el [capítulo 13](13-what-a-process-remembers.md#alcanza-con-dos-probabilidades)
 usamos la idea de estado predictivo de Littman, Sutton y Singh. Las dos pruebas
 y el argumento de que una sola falla se verifican en Lean para los controles
-del capítulo. Los dos trabajos siguientes motivan la pregunta abierta sobre
-el costo de la memoria de Markov.
+del capítulo. La [cota de memoria](13-what-a-process-remembers.md#cuántos-estados-de-markov-hacen-falta)
+aplica la restricción espectral de Wolf y Pérez-García al giro racional. La
+prueba con $m+2$ probabilidades y el análisis de precisión son el desarrollo
+del proyecto. Fanizza, Lumbreras y Winter estudian registros secuenciales.
 
 - M. L. Littman, R. S. Sutton & S. Singh, [*Predictive Representations of State*](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf).
 - M. M. Wolf & D. Pérez-García, [*Assessing dimensions from evolution*](https://arxiv.org/abs/0901.2542).

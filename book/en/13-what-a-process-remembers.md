@@ -1,9 +1,12 @@
-# 13. Memory and prediction with two tests on a qubit
+# 13. The qubit and the cost of Markov memory
 
 > Code: `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
 > `IndivisibleStochasticMechanics/Stochastic/Experiment.lean`,
 > `IndivisibleStochasticMechanics/Examples/PredictiveQubit.lean`,
 > `IndivisibleStochasticMechanics/Examples/PredictiveComparison.lean`,
+> `IndivisibleStochasticMechanics/Stochastic/Peripheral.lean`,
+> `IndivisibleStochasticMechanics/Examples/MarkovMemory.lean`,
+> `IndivisibleStochasticMechanics/Examples/MarkovPrecision.lean`,
 > `IndivisibleStochasticMechanics/Quantum/Memory.lean`,
 > `IndivisibleStochasticMechanics/Examples/QubitMemory.lean`,
 > `IndivisibleStochasticMechanics/Examples/TriangleMemory.lean`,
@@ -503,8 +506,96 @@ indistinguishable pair (`enlarged`).
 
 The choice of tests, the sufficiency proof and its limit for this model
 are part of our formalization. The disk and rotation rule are assumptions.
-Deriving them from stochastic principles and determining the cost of
-reproducing these predictions with a finite Markov chain remain open.
+Deriving them from stochastic principles remains open.
+
+## How many Markov states are needed?
+
+Prepare zero and repeat the turn $(c,s)=(3/5,4/5)$. In each trial choose
+the number of turns in advance and read only once at the end. Write $p_k$
+for the probability of zero after $k$ turns. The update rule gives
+
+| Turns $k$ | 0 | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|---:|
+| $p_k$ | $1$ | $4/5$ | $9/25$ | $4/125$ | $49/625$ |
+
+Could a mechanism with a few hidden states produce exactly this curve?
+Try an initial distribution $a$, a column-stochastic matrix $M$ and
+a probability $b_i$ of reading zero in each hidden state $i$. All three
+are fixed. The prediction after $k$ steps is $b^\top M^k a$.
+
+**Theorem.** To match the first $K$ exact probabilities, from $k=0$ to
+$K-1$, the minimum number of states for $K\ge1$ satisfies
+
+$$K-1\le m_{\min}(K)\le K.$$
+
+The table above needs at least four states. Five suffice. A hundred
+probabilities require at least 99 states. No fixed finite chain matches
+the entire curve. We count exact probability values. A hundred individual
+detector outcomes do not provide a hundred exact probabilities.
+
+### Why so few data points can rule out a chain
+
+We follow the spectral method of [Wolf and Pérez-García](https://arxiv.org/abs/0901.2542).
+The proof for this turn and finite horizon is developed in
+`Stochastic/Peripheral` and `Examples/MarkovMemory`.
+
+1. **Recover the turn.** Center the signal with $z_k=2p_k-1$. The rotation
+   gives $z_{k+2}=(6/5)z_{k+1}-z_k$. For the proof use $\lambda=(3+4i)/5$.
+   In our convention $\lambda^k=z_k-i y_k$, so
+   $$\lambda^k=(1+3i/4)z_k-(5i/4)z_{k+1}.$$
+   The predictor can still use real arithmetic alone.
+2. **Use the dimension.** In the chain, centering replaces $b_i$ with
+   $2b_i-1$. Knowing $m+2$ consecutive values starting at zero recovers
+   the powers of $\lambda$ through degree $m$. Let
+   $\chi(X)=\sum_{j=0}^m d_j X^j$ be the characteristic polynomial of $M$.
+   By Cayley–Hamilton, $\chi(M)=0$. Applying it to $a$ and $Ma$ makes
+   both sums $\sum_j d_j z_j$ and $\sum_j d_j z_{j+1}$ vanish.
+   The formula above gives $\chi(\lambda)=0$ (`root_of_samples`).
+3. **Use positivity.** Take a left eigenvector $v$ for that root and a
+   component $v_j$ of maximum modulus. Each $\lambda^k v_j$ is an average
+   of the components of $v$ weighted by column $j$ of $M^k$. Since
+   $|\lambda|=1$, the average stays on the boundary of the disk. Some
+   component must equal it. There are at most $m$ components, so two of
+   the first $m+1$ values repeat. As $v_j\ne0$, $\lambda$ is a root of
+   unity (`stochastic_period`).
+4. **Derive a contradiction.** If $\lambda$ were a root of unity, both
+   it and its conjugate would be algebraic integers. Their sum $6/5$
+   would be a rational algebraic integer and would have to be an integer
+   (`aperiodic`). Thus $m$ states cannot match $m+2$ values (`markov_bound`).
+
+For the upper bound use a cyclic clock with $K$ positions. Start at zero,
+advance one position per step and assign probability $p_j$ to position $j$
+(`clock`). This requires loading the entire table. The guarantee ends after
+the first cycle.
+
+### States, bits and errors
+
+With known preparation and rotation we have no parameters to calibrate.
+Start with $(A_0,B_0)=(1,0)$ and update two integers
+
+$$(A_{k+1},B_{k+1})=(3A_k+4B_k,-4A_k+3B_k).$$
+
+Then $(z_k,y_k)=(A_k,B_k)/5^k$. Each magnitude and the denominator
+fit in $3k+1$ bits, plus signs. The reduced fraction for $p_k$ has
+denominator exactly $5^k$, requiring at least $2k+1$ bits
+(`storage`, `denominator`, `fraction`). This count concerns the explicit
+fraction. You could store the rule and the time and recompute it. The
+hidden-state bound does not imply a linear bit cost for a state index.
+
+If you calibrate both initial probabilities within absolute error $\eta$
+each and every centered coordinate update incurs at most $u$ absolute
+error, then the readout error through step $K$ is at most $2\eta+Ku$
+(`precision_budget`). This lets you choose arithmetic precision given
+a tolerance. How many trials are needed to estimate probabilities at a
+given confidence is a separate question.
+
+For each fixed $m$, even allowing approximation, some $\varepsilon_m>0$
+forces every $m$-state chain with $0\le b_i\le1$ to miss at least one of
+the first $m+2$ probabilities by at least $\varepsilon_m$. The achievable
+curves form a compact set and the target lies outside it (`positive_gap`).
+The proof gives no numerical $\varepsilon_m$ or uniform bound across sizes.
+For a related question about noisy sequential records see
+[Fanizza, Lumbreras and Winter](https://arxiv.org/abs/2209.11225).
 
 ## Exercises
 
@@ -535,3 +626,7 @@ reproducing these predictions with a finite Markov chain remain open.
    discarded measurement between them. What is the probability of zero?
 10. For two preparations with $z=y=0$ and $r=1$ or $r=-1$, find a gate
     separating them. Why is it outside the predictor's controls?
+11. Compute $p_4$ with the integer rule. When does the five-state clock first
+    miss? What changes if the readout can depend on time?
+12. For $K=100$ and $\eta=10^{-4}$, how much error per coordinate and turn
+    can you allow to guarantee a readout error of at most $10^{-3}$?
