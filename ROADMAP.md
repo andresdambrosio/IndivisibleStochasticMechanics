@@ -15,11 +15,11 @@ There are two different goals, and we keep them apart:
 Legend: `[x]` done (in Lean, no `sorry`), `[ ]` to do, `[→]` moved to another stage. The book chapter that explains
 each item is in parentheses.
 
-**Next research priority.** Start with [predicting from experiments](#iii0-predicting-from-experiments).
+**Next research priority.** Study the cost of positive memory in [predicting from experiments](#iii0-predicting-from-experiments).
 Can a finite list of observable probabilities, together with a controlled update
 rule, generate the statistics of experiments we have not tabulated? Use the
 memory results of Stage V now. Keep the general reconstruction problem there.
-Test the rule on the qubit, then on the [Fourier circuit](#ii4-quantum-computing).
+Extend the qubit tests to the [Fourier circuit](#ii4-quantum-computing).
 Use III.3 to compare interventions and III.1 to account for computation.
 The two-interval clock and the Bell tests remain prerequisites for claims
 about a gravitational mediator. A [discrete model](#iii5-from-a-grid-to-detector-probabilities)
@@ -429,7 +429,9 @@ See [chapter 18](book/en/18-quantum-computing.md)
 
 See the [research note in Spanish](PROPUESTA.md). Run
 `python3 scripts/check_predictive_memory.py` for the finite checks below.
-The general results remain open in Lean.
+The first three milestones are verified for the experiment class below.
+The next target is the cost of positive Markov memory. Exact test probabilities
+are inputs here. Estimating them from finite data belongs to III.3.
 
 **Target.** Given a preparation and a sequence of laboratory controls, predict
 a final record. Allow a finite calibration and specify its cost. Supplying the
@@ -438,30 +440,28 @@ answer for each sequence as an input would leave the problem unsolved.
 its Hilbert-space representation. Here we also ask which mathematical objects
 the calculation itself requires.
 
-- [ ] **Fix the allowed experiments.** Give preparations, controls, records
-      and a set of continuations closed under prepending allowed controls.
-      Identify two preparation histories when all such continuations have the
-      same record laws. Prove that appending a control respects this equivalence.
-      Treat reading and forgetting, conditioning on a positive-probability outcome,
-      resetting and doing nothing as distinct protocols (III.3). A table of
-      separate tests on fresh preparations supplies no joint law of those tests.
-- [ ] **Construct a finite description.** Select a finite set of tests whose
-      probabilities determine all allowed future records. Derive initialization,
-      update, allowed states and readout from the model or finite calibration.
-      Prove closure and normalization for every allowed sequence. Require the
-      prediction module to run without amplitudes, density matrices, unitary
-      dilations or a table of all answers. Use a separate comparison theorem
-      against `Quantum/Memory`. Compare [predictive state representations](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf)
+- [x] **Fix the allowed experiments** (`Stochastic/Experiment`, ch. 13).
+      A preparation, any finite word of total controls and a final finite
+      readout define one test. `same_run` and `reduced_run` give a well-defined
+      evolution on equivalence classes. `necessary` shows that every exact
+      predictor must separate distinct classes. Selection is a separate,
+      partial operation in the qubit example. Alternative tests are performed
+      on fresh preparations.
+- [x] **Construct a finite description for the fixed-axis qubit** (ch. 13).
+      In `Examples/PredictiveQubit` the probability of zero now and after one
+      reference quarter turn suffices (`prepare_tests`, `same_iff`). Every
+      single word with binary readout fails on some pair (`one_test`).
+      The disk and rotation rule are inputs. The predictor uses real arithmetic
+      with signed coefficients. Compare [predictive state representations](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf)
       and [gate set tomography](https://arxiv.org/abs/1310.4492).
-- [ ] **First example, a controlled qubit.** Read zero now with probability
-      p or after a fixed quarter turn with probability q. Test a disk of
-      allowed pairs, a rational rotation, its inverse and a discarded basis
-      measurement. Recover both outcomes of `Examples/FieldReversal`.
-      The same past Γ and same future controls can give opposite answers.
-      Prove sufficiency for this control set and failure for an enlarged one.
-      Identify the correspondence with Bloch coordinates explicitly. A real
-      update with signed coefficients still needs a separate positivity test
-      to qualify as a stochastic matrix on hidden configurations.
+- [x] **Test the controlled qubit.** `reversal` and `rational_turn` check
+      opposite turning directions and exact inversion. `forget_law` mixes
+      future branches, `conditional` requires positive probability, and
+      reset prepares either configuration. In `Examples/PredictiveComparison`,
+      `column_run` checks the quantum reference on all words. `same_field_iff`
+      connects to `QubitMemory` and `enlarged` uses `Quantum/Memory` to show
+      that unrestricted unitary continuations defeat the two tests. Deriving
+      the disk and rotation law from stochastic principles remains open in V.
 - [ ] **What does positivity cost?** Repeat the rotation with cosine 3/5
       and sine 4/5. For K exact final-readout probabilities starting at step
       zero, test the lower bound K − 1 on the number of hidden states of

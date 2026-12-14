@@ -17,6 +17,26 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 
 | Declaration | What it is meant to capture | Source | Notes | Status |
 |---|---|---|---|---|
+| `ISM.Experiment` | controlled preparations with a normalized terminal law | Littman, Sutton and Singh (2001), adapted here | all finite words, one final record | ⏳ |
+| `ISM.Experiment.run` | execute a word from left to right | Littman, Sutton and Singh (2001), adapted here | empty word leaves the preparation intact | ⏳ |
+| `ISM.Experiment.Same` | equality of all future record laws | Littman, Sutton and Singh (2001), adapted here | alternative experiments on fresh copies | ⏳ |
+| `ISM.Experiment.indistinguishable` | operational equivalence relation | Littman, Sutton and Singh (2001), adapted here | all controls are total | ⏳ |
+| `ISM.Experiment.state` | class of indistinguishable preparations | Littman, Sutton and Singh (2001), adapted here | may have infinitely many classes | ⏳ |
+| `ISM.Experiment.reduced` | induced experiment on the classes | Littman, Sutton and Singh (2001), adapted here | a mathematical quotient, with no efficiency claim | ⏳ |
+| `ISM.Predictive.Disk` | centered predictions z and y | this project, ch. 13 | unit disk in the two measured coordinates | ⏳ |
+| `ISM.Predictive.Control` | rotation, forgetting a basis result or resetting | this project, ch. 13 | selection is separate and partial | ⏳ |
+| `ISM.Predictive.basis` | prepare zero or one | this project, ch. 13 | the reference prediction is one half | ⏳ |
+| `ISM.Predictive.step` | update centered probabilities | this project, ch. 13 | rotation coefficients can be negative | ⏳ |
+| `ISM.Predictive.read` | configuration law | this project, ch. 13 | zero has probability (1+z)/2 | ⏳ |
+| `ISM.Predictive.model` | qubit prediction experiment | this project, ch. 13 | one rotation axis, two outcomes | ⏳ |
+| `ISM.Predictive.quarter` | reference test rotation | this project, ch. 13 | cosine zero and sine one | ⏳ |
+| `ISM.Predictive.tests` | probabilities of zero now and after a quarter turn | this project, ch. 13 | alternative settings | ⏳ |
+| `ISM.Predictive.prepare` | initialize the disk from calibration | this project, ch. 13 | admissibility assumed | ⏳ |
+| `ISM.Predictive.select` | conditional preparation from a selected basis result | this project, ch. 13 | none for zero probability | ⏳ |
+| `ISM.Predictive.bloch` | matrix for the two predictions plus a hidden x coordinate | Bloch coordinates, Nielsen and Chuang ch. 2 | physical for Bloch vectors of length at most one | ⏳ |
+| `ISM.Predictive.time` | half of the signed rotation angle | Bloch coordinates, Nielsen and Chuang ch. 2 | used only for comparison | ⏳ |
+| `ISM.Predictive.reference` | matrix updates for rotations, dephasing and reset | Bloch coordinates, Nielsen and Chuang ch. 2 | one-axis quantum reference | ⏳ |
+| `ISM.Predictive.column` | project a unitary column onto the disk | Bloch coordinates, Nielsen and Chuang ch. 2 | pure input in the comparison theorem | ⏳ |
 | `ISM.IsProbDist` | a probability distribution on a finite configuration space | standard | | ⏳ |
 | `ISM.GenStochasticProcess` | cumulative transition matrices `Γ(t ← 0)`, stochastic for `t ≥ 0`, with `Γ(0) = 1` | arXiv:2302.10778 | `Γ` is defined for every real `t`, but only `t ≥ 0` is constrained | ⏳ |
 | `ISM.GenStochasticProcess.IsDivisionEvent` | `t'` is a time through which the dynamics factor stochastically | arXiv:2302.10778 | **Interpretive choice:** one family `Δ(t)` must work for *all* `t ≥ t'` | ⏳ |
@@ -338,6 +358,23 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 
 | Declaration | Statement in words | Source | Notes | Status |
 |---|---|---|---|---|
+| `ISM.Experiment.same_run` | equivalence survives every common control word | Littman, Sutton and Singh (2001), adapted here | closed under prepending | ⏳ |
+| `ISM.Experiment.sufficient` | a stable summary preserving current readout predicts every word | Littman, Sutton and Singh (2001), adapted here | deterministic update | ⏳ |
+| `ISM.Experiment.reduced_run` | running a word commutes with passage to classes | Littman, Sutton and Singh (2001), adapted here | no choice of representative needed | ⏳ |
+| `ISM.Experiment.state_eq_iff` | class equality is agreement on all tests | Littman, Sutton and Singh (2001), adapted here | includes the empty word | ⏳ |
+| `ISM.Experiment.necessary` | an exact predictor separates distinguishable classes | Littman, Sutton and Singh (2001), adapted here | no storage bound | ⏳ |
+| `ISM.Predictive.prepare_tests` | the calibrated tests recover both probabilities | this project, ch. 13 | exact inputs | ⏳ |
+| `ISM.Predictive.same_iff` | two tests determine all allowed record laws | this project, ch. 13 | fixed-axis qubit | ⏳ |
+| `ISM.Predictive.forget_law` | discarding a basis result mixes the two future laws | this project, ch. 13 | all later control words | ⏳ |
+| `ISM.Predictive.conditional` | conditioning gives the selected branch law | this project, ch. 13 | positive probability required | ⏳ |
+| `ISM.Predictive.rational_turn` | the 3/5, 4/5 rotation has an exact inverse | this project, ch. 13 | real model | ⏳ |
+| `ISM.Predictive.reversal` | equal present laws and opposite predictions | this project, ch. 13 | erasure removes the difference | ⏳ |
+| `ISM.Predictive.no_present_rule` | the present law cannot predict the reference test | this project, ch. 13 | two witness preparations | ⏳ |
+| `ISM.Predictive.one_test` | each single allowed word misses some distinguishable pair | this project, ch. 13 | whole disk and binary readout | ⏳ |
+| `ISM.Predictive.reference_run` | the disk predictor matches the diagonal of the reference evolution | this project, ch. 13 | all finite control words | ⏳ |
+| `ISM.Predictive.column_run` | agreement starting from a pure unitary column | this project, ch. 13 | fixed-axis rotations, resets and dephasing | ⏳ |
+| `ISM.Predictive.same_field_iff` | adding resets and erasures preserves the fixed-field equivalence | this project, ch. 13 | compares every initial column | ⏳ |
+| `ISM.Predictive.enlarged` | arbitrary unitary continuations can separate a previously equivalent pair | this project, ch. 13 | uses Quantum/Memory | ⏳ |
 | `ISM.IsUnistochastic.mem_colStochastic` | every unistochastic matrix is stochastic | standard | | ⏳ |
 | `ISM.hamiltonianEvolution_mem_unitaryGroup` | for Hermitian `H`, `exp(-itH)` is unitary | standard | | ⏳ |
 | `ISM.hamiltonianEvolution_add` | the group law `U(s + t) = U(s) U(t)` | standard | | ⏳ |
@@ -724,6 +761,7 @@ exists, and that it says what we cite it for).
 | Barandes, *New Prospects for a Causally Local Formulation of Quantum Theory*, arXiv:2402.16935 | code, book | ⏳ |
 | Bell, Physics Physique Fizika 1, 195 (1964); Clauser, Horne, Shimony, Holt, PRL 23, 880 (1969); Cirel'son, Lett. Math. Phys. 4, 93 (1980) | code, book | ⏳ |
 | Ghirardi, Rimini, Weber, Lett. Nuovo Cimento 27, 293 (1980) (no signalling) | code, book | ⏳ |
+| Littman, Sutton and Singh, [*Predictive Representations of State*](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf) (2001) | code, book ch. 13 | ⏳ |
 | Nielsen and Chuang, *Quantum Computation and Quantum Information* (Cambridge, 2000) | code, book | ⏳ |
 | Stueckelberg, *Quantum theory in real Hilbert space*, Helv. Phys. Acta 33, 727 (1960); Myrheim, arXiv:quant-ph/9905037 | code, book | ⏳ |
 | Ahmadi, Belk, Tamon, Wendler, *On mixing in continuous-time quantum walks on some circulant graphs*, arXiv:quant-ph/0209106 | code, book | ⏳ |

@@ -149,7 +149,10 @@
 
 ## Comparing experiments, memory and interventions
 
-For the proposal on prediction in [chapter 13](13-what-a-process-remembers.md).
+In [chapter 13](13-what-a-process-remembers.md#do-two-probabilities-suffice)
+we use Littman, Sutton and Singh’s predictive states. Lean verifies the two
+tests and the failure of any single test for the controls in that chapter.
+The next two papers motivate the open problem of Markov memory cost.
 
 - M. L. Littman, R. S. Sutton & S. Singh, [*Predictive Representations of State*](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf).
 - M. M. Wolf & D. Pérez-García, [*Assessing dimensions from evolution*](https://arxiv.org/abs/0901.2542).

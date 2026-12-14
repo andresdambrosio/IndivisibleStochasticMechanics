@@ -1,6 +1,9 @@
-# 13. Memoria y predicción en un proceso indivisible
+# 13. Memoria, predicción y las dos pruebas del qubit
 
 > Código: `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
+> `IndivisibleStochasticMechanics/Stochastic/Experiment.lean`,
+> `IndivisibleStochasticMechanics/Examples/PredictiveQubit.lean`,
+> `IndivisibleStochasticMechanics/Examples/PredictiveComparison.lean`,
 > `IndivisibleStochasticMechanics/Quantum/Memory.lean`,
 > `IndivisibleStochasticMechanics/Examples/QubitMemory.lean`,
 > `IndivisibleStochasticMechanics/Examples/TriangleMemory.lean`,
@@ -426,18 +429,98 @@ Con solo las condiciones 1 y 2, `forall_trace_mul_eq_zero_iff_commute_of_generic
 
 ## ¿Alcanza con dos probabilidades?
 
-En dos ensayos con la misma preparación, medí la probabilidad $p$ de leer
-cero ahora y la probabilidad $q$ de leer cero después de un cuarto de vuelta
-de referencia. Si partís de cero, dos giros opuestos de un cuarto de vuelta
-dan el mismo $p=1/2$. El giro de referencia distingue las preparaciones.
-En una rama obtenés $q=0$ y en la otra $q=1$.
+Prepará el qubit en cero. En una serie de ensayos dale un cuarto de vuelta
+alrededor de $x$. En otra, dale el mismo giro en sentido contrario. Si leés
+el bit ahora, en las dos series obtenés cero la mitad de las veces. ¿Cómo
+averiguás qué giro se hizo? Aplicá un cuarto de vuelta positivo antes de
+leer. En una serie completás media vuelta. En la otra volvés al origen.
 
-La [propuesta de investigación](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/PROPUESTA.md)
-pregunta para qué controles podemos actualizar esas dos probabilidades
-sin reconstruir amplitudes. Seguimos la idea de [Littman, Sutton y Singh](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf)
-de describir un estado mediante predicciones de experimentos. Para estos
-giros recuperamos dos coordenadas de Bloch. Queda abierta en Lean la
-comparación con la memoria de una cadena de Markov finita.
+| Primer giro | Probabilidad de cero ahora | Después del giro de referencia |
+|---|---:|---:|
+| Positivo | $1/2$ | $0$ |
+| Negativo | $1/2$ | $1$ |
+| Cualquiera, si medís y olvidás antes del giro de referencia | $1/2$ | $1/2$ |
+
+Las columnas corresponden a **ensayos separados** con la misma preparación.
+Si primero medís qué pasa ahora, alterás lo que podés averiguar después.
+
+### Qué información hay que guardar
+
+Siguiendo la idea de [Littman, Sutton y Singh](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf),
+describimos la preparación por las predicciones de pruebas futuras.
+Cada prueba consiste en una secuencia finita de controles y una lectura
+final. La secuencia vacía significa leer ahora.
+
+Dos preparaciones son equivalentes cuando dan la misma distribución en
+todas las pruebas. Si aplicás un control común y después una prueba, la
+secuencia completa ya era una de las pruebas originales. Por eso el
+control conserva la equivalencia (`Experiment.same_run`). Podemos
+actualizar directamente la clase de preparaciones equivalentes
+(`reduced_run`). Cualquier predictor exacto tiene que distinguir clases
+distintas (`necessary`). Falta encontrar una forma concreta de representarlas.
+
+### Una regla que podés calcular a mano
+
+Llamá $p$ y $q$ a las probabilidades de las dos columnas. Guardá
+$z=2p-1$ e $y=2q-1$. Adoptamos el disco $z^2+y^2\leq1$ y, para cada
+giro con $c^2+s^2=1$, la regla
+
+$$z'=cz+sy,\qquad y'=-sz+cy.$$
+
+El disco se conserva porque $z'^2+y'^2=(c^2+s^2)(z^2+y^2)$.
+Leé cero con probabilidad $(1+z')/2$. El cuarto de vuelta de referencia
+tiene $c=0$, $s=1$ y lleva $y$ a la primera coordenada.
+
+Por ejemplo, desde $(z,y)=(1,0)$ aplicá $(c,s)=(3/5,4/5)$. Obtenés
+$(3/5,-4/5)$ y por lo tanto $p=4/5$, $q=1/10$. El giro inverso
+recupera la preparación inicial (`rational_turn`).
+
+¿Qué pasa si intercalás una medición?
+
+- **Medir y olvidar** deja $(z,0)$. Para cualquier secuencia posterior,
+  el resultado es la mezcla de las dos ramas con pesos $p$ y $1-p$
+  (`forget_law`).
+- **Seleccionar** el resultado cero deja $(1,0)$ si $p>0$. El resultado
+  uno deja $(-1,0)$ si $1-p>0$. Un resultado imposible no define una
+  preparación condicionada (`select_eq`, `conditional`).
+- **Reiniciar** en cero prepara $(1,0)$ incluso si $p=0$.
+
+### Por qué dos pruebas alcanzan y una falla
+
+Las dos probabilidades reconstruyen el punto del disco. Desde ahí, las
+reglas anteriores predicen la lectura de cualquier secuencia permitida
+(`Predictive.same_iff`).
+
+Elegí ahora **una sola** secuencia fija. Si empieza con una medición
+descartada o un reinicio, las dos preparaciones de la tabla se vuelven
+iguales. Si empieza con un giro, tomá dos preparaciones que la secuencia
+restante no distingue y aplicales el giro inverso. Para la secuencia
+vacía basta la primera columna de la tabla. Así se demuestra por inducción
+que toda prueba individual confunde algún par (`one_test`). Contamos
+ajustes experimentales con lectura binaria. Para estimar cada probabilidad
+pueden hacer falta muchas repeticiones.
+
+### Dónde vuelve a aparecer la teoría cuántica
+
+El predictor usa solo aritmética real. En un archivo separado lo comparamos
+con las [coordenadas de Bloch](https://doi.org/10.1017/CBO9780511976667).
+Con $r$ como componente sobre $x$, la matriz de referencia es
+
+$$\rho=\frac12\begin{pmatrix}1+z&r-iy\\r+iy&1-z\end{pmatrix}.$$
+
+El campo del capítulo 6 da $c=\cos(2t)$ y $s=\sin(2t)$. La componente
+$r$ nunca entra en la lectura para estos controles. `column_run` verifica
+el acuerdo para cualquier columna unitaria inicial y cualquier secuencia
+permitida. `same_field_iff` demuestra que sumar reinicios y mediciones
+descartadas no permite distinguir preparaciones que el campo fijo ya
+confundía. Con controles unitarios arbitrarios, un par antes indistinguible
+se vuelve distinguible (`enlarged`).
+
+La elección de las dos pruebas, la demostración de suficiencia y su límite
+para este modelo forman parte de nuestra formalización. El disco y la regla
+de giro son hipótesis del modelo. Sigue abierta la pregunta de cómo
+derivarlos de principios estocásticos y cuánto costaría reproducir estas
+predicciones con una cadena de Markov finita.
 
 ## Ejercicios
 
@@ -466,3 +549,7 @@ comparación con la memoria de una cadena de Markov finita.
    única que ve la diagonal de $M$? Mostrá que para $n = 2$ la condición 1 es lo mismo que
    un espectro no degenerado, pero no para $n = 3$: encontrá autovalores $\lambda_1,
    \lambda_2, \lambda_3$ distintos cuyas frecuencias de Bohr sean degeneradas.
+9. Desde $(1,0)$ aplicá el giro $(3/5,4/5)$ y su inverso. Repetí la cuenta
+   con una medición descartada entre ambos. ¿Qué probabilidad de cero obtenés?
+10. Para dos preparaciones con $z=y=0$ y $r=1$ o $r=-1$, buscá una compuerta
+    que las distinga. ¿Por qué no pertenece a los controles del predictor?

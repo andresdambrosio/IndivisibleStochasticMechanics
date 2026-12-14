@@ -28,14 +28,18 @@ source and a human-review status, and CI enforces that the list is complete. See
 
 ## Status
 
-The next [research milestone](ROADMAP.md#iii0-predicting-from-experiments)
-asks which experimental probabilities suffice to predict later records.
-See the [Spanish research note](PROPUESTA.md) and run
-`python3 scripts/check_predictive_memory.py` for exact finite checks.
-The [roadmap](ROADMAP.md) tracks the open proofs separately.
+[Stage III.0](ROADMAP.md#iii0-predicting-from-experiments) now has a verified
+predictor for a qubit with fixed-axis rotations, resets and discarded basis
+measurements. Two binary test settings suffice and every single setting
+misses some pair of preparations. See [chapter 13](book/en/13-what-a-process-remembers.md)
+and the [Spanish research note](PROPUESTA.md). Run
+`python3 scripts/check_predictive_memory.py` for complementary finite checks.
 
 | Module | Contents |
 |---|---|
+| `Stochastic/Experiment` | equivalence under all finite control sequences and the induced predictor on equivalence classes |
+| `Examples/PredictiveQubit` | real two-test update, one-test obstruction, selection, reset and the discarded-record mixture |
+| `Examples/PredictiveComparison` | agreement with the quantum readout and failure of the summary for unrestricted unitaries |
 | `Stochastic/Basic` | probability distributions; evolution under Mathlib's `colStochastic` matrices |
 | `Stochastic/Indivisible` | generalized stochastic processes, division events, (in)divisibility |
 | `Stochastic/Unistochastic` | Born representations (every stochastic matrix has `√Γ`), unistochastic ⇒ stochastic, and a stochastic matrix that is not unistochastic |

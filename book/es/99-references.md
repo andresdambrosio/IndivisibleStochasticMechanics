@@ -150,7 +150,11 @@
 
 ## Comparación de experimentos, memoria e intervenciones
 
-Para la propuesta sobre predicción del [capítulo 13](13-what-a-process-remembers.md).
+En el [capítulo 13](13-what-a-process-remembers.md#alcanza-con-dos-probabilidades)
+usamos la idea de estado predictivo de Littman, Sutton y Singh. Las dos pruebas
+y el argumento de que una sola falla se verifican en Lean para los controles
+del capítulo. Los dos trabajos siguientes motivan la pregunta abierta sobre
+el costo de la memoria de Markov.
 
 - M. L. Littman, R. S. Sutton & S. Singh, [*Predictive Representations of State*](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf).
 - M. M. Wolf & D. Pérez-García, [*Assessing dimensions from evolution*](https://arxiv.org/abs/0901.2542).

@@ -1,10 +1,11 @@
 # ¿Podemos calcular sin función de onda?
 
-Esta propuesta desarrolla las etapas [III.0](ROADMAP.md#iii0-predicting-from-experiments) y [III.5](ROADMAP.md#iii5-from-a-grid-to-detector-probabilities) del plan de investigación. Las demostraciones propuestas siguen pendientes en Lean.
+Esta propuesta desarrolla las etapas [III.0](ROADMAP.md#iii0-predicting-from-experiments) y [III.5](ROADMAP.md#iii5-from-a-grid-to-detector-probabilities) del plan de investigación. Lean ya verifica los primeros tres hitos de III.0 para los controles del qubit.
+La cota de memoria de Markov, el ejemplo compuesto y el límite de grilla siguen abiertos.
 
-## Qué adelantaría
+## Objetivo
 
-Empezaría la etapa III con un cálculo basado en probabilidades de experimentos. El programa debe poder recibir una preparación y una secuencia de controles que nunca se haya ensayado entera, y devolver la distribución de la lectura final. Se admite una calibración finita cuyo costo se contabiliza. Una tabla que contenga la respuesta para cada secuencia posible elude el problema.
+La etapa III empieza con un cálculo basado en probabilidades de experimentos. El programa debe poder recibir una preparación y una secuencia de controles que nunca se haya ensayado entera, y devolver la distribución de la lectura final. Se admite una calibración finita cuyo costo se contabiliza. Una tabla que contenga la respuesta para cada secuencia posible elude el problema.
 
 Conviene evaluar por separado cuatro logros.
 
@@ -30,7 +31,7 @@ $$
 z'=cz+sy,\qquad y'=-sz+cy,\qquad c^2+s^2=1.
 $$
 
-Las nuevas probabilidades son $(1+z')/2$ y $(1+y')/2$. El dominio se conserva porque $z'^2+y'^2=z^2+y^2$. La lectura en la base de configuración con resultado descartado se modela por $(p,q)\mapsto(p,1/2)$. Hay que justificar esta regla de intervención por separado.
+Las nuevas probabilidades son $(1+z')/2$ y $(1+y')/2$. El dominio se conserva porque $z'^2+y'^2=z^2+y^2$. La lectura en la base de configuración con resultado descartado se modela por $(p,q)\mapsto(p,1/2)$. `forget_law` demuestra que esta regla da la mezcla de los dos futuros condicionados. `reference_run` verifica su acuerdo con la eliminación de las entradas fuera de la diagonal en la matriz de referencia.
 
 | Preparación inicial | Primer control | Antes del control final | Probabilidad final de cero con un cuarto de vuelta positivo |
 |---|---|---|---|
@@ -38,9 +39,15 @@ Las nuevas probabilidades son $(1+z')/2$ y $(1+y')/2$. El dominio se conserva po
 | $(1,1/2)$ | cuarto de vuelta negativo | $(1/2,1)$ | 1 |
 | cualquiera de las dos ramas | medir y olvidar tras el primer control | $(1/2,1/2)$ | 1/2 |
 
-Para estos controles, exigir que un predictor distinga ambas preparaciones es indispensable. La regla propuesta reproduce dos coordenadas de Bloch. Tiene coeficientes con signo y conserva una geometría euclídea. Queda por derivar sus restricciones a partir de hipótesis operacionales y comprobar qué se pierde si se permite girar sobre un segundo eje. Presentarla como una eliminación de toda estructura cuántica sería prematuro.
+Para estos controles, exigir que un predictor distinga ambas preparaciones es indispensable. La regla propuesta reproduce dos coordenadas de Bloch. Tiene coeficientes con signo y conserva una geometría euclídea. Queda por derivar sus restricciones a partir de hipótesis operacionales.
 
-## Un primer teorema para Lean
+### Resultados verificados
+
+- [Experiment](IndivisibleStochasticMechanics/Stochastic/Experiment.lean) identifica las preparaciones con iguales predicciones para todas las secuencias finitas y demuestra que los controles preservan esa equivalencia.
+- [PredictiveQubit](IndivisibleStochasticMechanics/Examples/PredictiveQubit.lean) demuestra que dos pruebas bastan y que ninguna prueba fija de lectura binaria distingue todo el disco. Se cuentan ajustes experimentales con probabilidades exactas. La cantidad de repeticiones y la precisión son problemas separados.
+- [PredictiveComparison](IndivisibleStochasticMechanics/Examples/PredictiveComparison.lean) comprueba el acuerdo con la evolución cuántica para toda secuencia de giros sobre el mismo eje, mediciones en la base con resultado descartado y reinicios. Al permitir unitarias arbitrarias aparece un par que las dos pruebas no distinguen.
+
+## Próximo teorema para Lean
 
 Fijemos $c=3/5,\ s=4/5$, preparación $(1,1/2)$ y lectura solo al final de cada ensayo. Sea $p_k$ la probabilidad después de $k$ pasos. Para $K$ valores exactos, desde $k=0$ hasta $K-1$, propongo demostrar la siguiente cota.
 

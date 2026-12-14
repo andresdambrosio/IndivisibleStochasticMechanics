@@ -47,7 +47,7 @@ Chapters marked ✅ match code that is already verified. Chapters marked 🚧 ar
 10. ✅ [Collapse and decoherence as division events](10-collapse-and-decoherence.md)
 11. ✅ [Composite systems and entanglement](11-composite-systems.md)
 12. ✅ [Complex numbers and a hidden bit](12-complex-numbers-and-a-hidden-bit.md)
-13. ✅ [Memory and prediction in an indivisible process](13-what-a-process-remembers.md)
+13. ✅ [Memory and prediction with two tests on a qubit](13-what-a-process-remembers.md)
 
 **Part IV: Beyond** 🚧
 

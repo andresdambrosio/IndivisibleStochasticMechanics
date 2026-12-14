@@ -23,7 +23,7 @@
 - [Collapse and decoherence as division events](10-collapse-and-decoherence.md)
 - [Composite systems and entanglement](11-composite-systems.md)
 - [Complex numbers and a hidden bit](12-complex-numbers-and-a-hidden-bit.md)
-- [Memory and prediction in an indivisible process](13-what-a-process-remembers.md)
+- [Memory and prediction with two tests on a qubit](13-what-a-process-remembers.md)
 
 # Part IV: Beyond
 

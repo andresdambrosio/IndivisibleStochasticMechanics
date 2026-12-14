@@ -1,6 +1,9 @@
-# 13. Memory and prediction in an indivisible process
+# 13. Memory and prediction with two tests on a qubit
 
 > Code: `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
+> `IndivisibleStochasticMechanics/Stochastic/Experiment.lean`,
+> `IndivisibleStochasticMechanics/Examples/PredictiveQubit.lean`,
+> `IndivisibleStochasticMechanics/Examples/PredictiveComparison.lean`,
 > `IndivisibleStochasticMechanics/Quantum/Memory.lean`,
 > `IndivisibleStochasticMechanics/Examples/QubitMemory.lean`,
 > `IndivisibleStochasticMechanics/Examples/TriangleMemory.lean`,
@@ -413,18 +416,95 @@ With conditions 1 and 2 only, `forall_trace_mul_eq_zero_iff_commute_of_generic` 
 
 ## Do two probabilities suffice?
 
-In separate trials with the same preparation, measure the probability $p$
-of reading zero now and the probability $q$ of reading zero after a reference
-quarter turn. Starting from zero, opposite quarter turns give the same
-$p=1/2$. The reference turn distinguishes the preparations. One branch
-gives $q=0$ and the other gives $q=1$.
+Prepare the qubit in zero. In one series of trials give it a quarter turn
+about $x$. In another, turn it the same amount in the opposite direction.
+Read the bit now and both series give zero half the time. How can you tell
+which turn was applied? Give the qubit a positive quarter turn before
+reading. In one series you complete a half turn. In the other you return
+to the starting point.
 
-Our [research plan](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/ROADMAP.md#iii0-predicting-from-experiments)
-asks which controls let us update these two probabilities without reconstructing
-amplitudes. We follow [Littman, Sutton and Singh](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf)
-in describing a state by predictions of experiments. For these rotations
-we recover two Bloch coordinates. The comparison with the memory of a finite
-Markov chain remains open in Lean.
+| First turn | Probability of zero now | After the reference turn |
+|---|---:|---:|
+| Positive | $1/2$ | $0$ |
+| Negative | $1/2$ | $1$ |
+| Either, with a discarded measurement before the reference turn | $1/2$ | $1/2$ |
+
+The columns represent **separate trials** with the same preparation.
+Measuring now changes what you can learn later.
+
+### What information must we keep?
+
+Following [Littman, Sutton and Singh](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf),
+describe a preparation by predictions of future tests. Each test consists
+of a finite sequence of controls and a final readout. The empty sequence
+means reading now.
+
+Two preparations are equivalent if they give the same law in every test.
+When you apply a common control and then a test, the entire sequence was
+already one of the original tests. Thus the control preserves equivalence
+(`Experiment.same_run`). We can update the class of equivalent preparations
+directly (`reduced_run`). Every exact predictor must distinguish different
+classes (`necessary`). We still need a concrete way to represent them.
+
+### A rule you can compute by hand
+
+Call the two column probabilities $p$ and $q$. Keep $z=2p-1$ and
+$y=2q-1$. Assume the disk $z^2+y^2\leq1$ and, for each turn with
+$c^2+s^2=1$, the update
+
+$$z'=cz+sy,\qquad y'=-sz+cy.$$
+
+The disk is preserved because $z'^2+y'^2=(c^2+s^2)(z^2+y^2)$.
+Read zero with probability $(1+z')/2$. The reference quarter turn
+uses $c=0$, $s=1$ and moves $y$ to the first coordinate.
+
+For example, from $(z,y)=(1,0)$ apply $(c,s)=(3/5,4/5)$. This gives
+$(3/5,-4/5)$, hence $p=4/5$ and $q=1/10$. The inverse rotation
+recovers the original preparation (`rational_turn`).
+
+What if you insert a measurement?
+
+- **Measuring and forgetting** leaves $(z,0)$. For any subsequent sequence,
+  the readout is the mixture of both branches with weights $p$ and $1-p$
+  (`forget_law`).
+- **Selecting** outcome zero leaves $(1,0)$ if $p>0$. Outcome one leaves
+  $(-1,0)$ if $1-p>0$. An impossible outcome defines no conditional
+  preparation (`select_eq`, `conditional`).
+- **Resetting** to zero prepares $(1,0)$ even if $p=0$.
+
+### Why two tests suffice and one fails
+
+The two probabilities recover the disk point. From there the rules above
+predict the readout for any allowed sequence (`Predictive.same_iff`).
+
+Now choose **one** fixed sequence. If it begins with a discarded measurement
+or a reset, the two preparations in the table become identical. If it begins
+with a rotation, take a pair the remaining sequence cannot distinguish and
+apply the inverse rotation to both. For the empty sequence the first column
+of the table suffices. This proves by induction that every single test
+misses some pair (`one_test`). We count experimental settings with binary
+readout. Estimating each probability may take many trials.
+
+### Where quantum theory reappears
+
+The predictor uses only real arithmetic. A separate file compares it with
+[Bloch coordinates](https://doi.org/10.1017/CBO9780511976667).
+With $r$ the component along $x$, the reference matrix is
+
+$$\rho=\frac12\begin{pmatrix}1+z&r-iy\\r+iy&1-z\end{pmatrix}.$$
+
+The field in chapter 6 gives $c=\cos(2t)$ and $s=\sin(2t)$. The component
+$r$ never enters the readout for these controls. The theorem `column_run`
+checks agreement for any initial unitary column and any allowed sequence.
+The theorem `same_field_iff` shows that adding resets and discarded
+measurements cannot distinguish preparations the fixed field already
+confused. Arbitrary unitary controls can separate a previously
+indistinguishable pair (`enlarged`).
+
+The choice of tests, the sufficiency proof and its limit for this model
+are part of our formalization. The disk and rotation rule are assumptions.
+Deriving them from stochastic principles and determining the cost of
+reproducing these predictions with a finite Markov chain remain open.
 
 ## Exercises
 
@@ -451,3 +531,7 @@ Markov chain remains open in Lean.
    one that sees the diagonal of $M$? Show that for $n = 2$ condition 1 is the same as a
    nondegenerate spectrum, but not for $n = 3$: find eigenvalues $\lambda_1, \lambda_2,
    \lambda_3$ that are distinct but whose Bohr frequencies are degenerate.
+9. From $(1,0)$ apply the turn $(3/5,4/5)$ and its inverse. Repeat with a
+   discarded measurement between them. What is the probability of zero?
+10. For two preparations with $z=y=0$ and $r=1$ or $r=-1$, find a gate
+    separating them. Why is it outside the predictor's controls?
