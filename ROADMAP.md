@@ -18,9 +18,9 @@ each item is in parentheses.
 **Next research priority.** Can a discrete rule produce the observed physics
 of composite systems? [III.0](#iii0-predicting-from-experiments) now has a
 qubit predictor and a sharp obstruction on the Fourier circuit. [III.6](#iii6-discrete-physics-from-first-principles)
-starts from a local integer walk. Next specify composition and test it against
-[III.4](#iii4-bell-causality-and-the-limits-of-physical-correlations) before
-extrapolating to fields or gravity. Keep the general reconstruction problem
+now has a two-port composition rule with a sharp CHSH supremum. Next test
+which preparations the dynamics can generate, then extend the two ports
+to two rings and the independent sources of [III.4](#iii4-bell-causality-and-the-limits-of-physical-correlations). Keep the general reconstruction problem
 in Stage V. Use III.3 to compare interventions and III.1 to count resources.
 The two-interval clock and the Bell tests remain prerequisites for claims
 about a gravitational mediator. A [discrete model](#iii5-from-a-grid-to-detector-probabilities)
@@ -484,8 +484,8 @@ the calculation itself requires.
       (`fifteen`). The optimal common stochastic postprocessing has worst-case
       TV error 1/2 (`half_error`, `attain_half`). One extra bit selects the
       two known laws (`bit_iff`). The cost of generating the laws is separate.
-      Shor starts at zero. The second input tests the circuit. Local composition
-      with independent Bell settings remains in III.4 and III.6.
+      Shor starts at zero. The second input tests the circuit. III.4 and III.6
+      now test one signed composition rule with independent Bell settings.
 
 **Success criteria.** Report separately whether a prediction uses only
 operational data, whether its state reconstructs all quantum information
@@ -663,13 +663,12 @@ The tasks below test the hypotheses behind those results.
 
 #### From probability tables to the three bounds
 
-- [ ] **Bell's assumptions.** Define normalized tables `P(a,b | x,y)` and
-      local response kernels. Make measurement independence
-      `P(λ | x,y) = μ(λ)` explicit. Under Bell factorization
-      `P(a,b | x,y,λ) = P(a | x,λ) P(b | y,λ)`, recover `LHVModel` by taking
-      conditional means. Identify exactly where the proof uses a common
-      distribution across settings. A definite configuration alone supplies
-      neither hypothesis ([Brunner et al.](https://arxiv.org/abs/1303.2849)).
+- [x] **Bell's assumptions for finite hidden variables** (ch. 19).
+      `IntegerBell.classical_bound` starts from normalized local response
+      kernels and a common setting-independent distribution μ. Factorization
+      conditional on λ gives the table as a mixture of products. Conditional
+      means recover `LHVModel` and the bound 2. A definite configuration alone
+      supplies neither hypothesis ([Brunner et al.](https://arxiv.org/abs/1303.2849)).
 - [ ] **Independence and signalling.** Separate parameter independence
       (each conditional marginal ignores the remote setting) from outcome
       independence (conditional product at fixed settings and λ). Prove that
@@ -681,11 +680,11 @@ The tasks below test the hypotheses behind those results.
       `A₀,A₁,B₀,B₁` and a mixture of the 16 deterministic local strategies.
       Extract a witness distribution or a violated inequality for a given
       table ([Halliwell](https://arxiv.org/abs/1403.7136)).
-- [ ] **Popescu–Rohrlich box.** Assign probability ½ to each pair with
-      `ab = (−1)^(xy)` and zero otherwise. Check uniform marginals, no
-      signalling and `S = 4`. Apply `abs_chsh_stochCorr_le` to exclude a
-      common quantum preparation with local rotations. Use this as a test
-      for any proposed stochastic axiom ([Brunner et al.](https://arxiv.org/abs/1303.2849)).
+- [x] **Popescu–Rohrlich box** (ch. 19). `IntegerBell.pr_law`, `pr_uniform`
+      and `pr_score` verify normalization, uniform marginals and S = 4.
+      `pr_excluded` rules out the table given any Tsirelson bound, including
+      `abs_chsh_stochCorr_le` and the integer bound of III.6.
+      See [Popescu and Rohrlich](https://doi.org/10.1007/BF02058098).
 - [ ] **General local measurements.** Combine the POVM realization of ch. 9
       with ch. 11. Prove the bound for binary local POVMs on mixed states
       with local ancillas. Include every trial and state how a missing
@@ -793,16 +792,29 @@ consequences, reference calculations and potential falsifiers for each model.
       the three-site interference witness. Run `python3 scripts/integer_walk.py`.
       After normalization this is a [Hadamard walk](https://arxiv.org/abs/quant-ph/0010117).
       This conditional result assumes the mixer family and proportional readout.
-- [ ] **Compose two systems first** (III.4, V). Define products of preparations,
-      independent controls, local detectors and a source coupling. Compare
-      a shared classical variable with a joint signed array on pairs of sites.
-      For product inputs recover product outputs. For an entangled preparation
-      derive the four CHSH tables with settings independent of the source.
-      Check normalization, no signalling and order independence for separated
-      operations. If the model factorizes at fixed shared variable, exhibit
-      the bound 2. If it exceeds 2, identify which hypothesis fails and
-      account for storage on configuration space. Separate a shared source
-      from two sources in an independent-source network.
+- [x] **Two ports per party** (III.4, V). In `Examples/IntegerBell` use one
+      signed array fixed before the settings, direct readout or the walk mixer
+      on either index and joint square weights. Product preparations give
+      product outputs. A signed exchange couples them. Prove normalization,
+      order independence, no signalling and the relative sign witness
+      (`sign_memory`). `tables` gives the sixteen probabilities for (5,2),
+      yielding S = 82/29. `strict` and `sharp` prove that 2√2 is the supremum
+      over finite integer inputs, never attained. Run
+      `python3 scripts/integer_bell.py 5 2`. After normalization this is a
+      real two-qubit model. The joint composition rule is an assumption.
+- [ ] **Generate the source.** `from_basis` proves that iterating the original
+      two-port mixer on (1,0) before this coupling never exceeds 2. The
+      recurrence in `seeds` chooses preparations with increasing bit cost.
+      Find a physical preparation protocol from a fixed elementary alphabet
+      with a common balance rule, or prove a restriction. Count auxiliary
+      channels, discarded trials, precision and source preparation time.
+- [ ] **Transport and independent sources.** Lift the signed law to pairs
+      of sites on two rings. Separate commuting operations on a joint array
+      from a physical mechanism for distributed records. Track propagation,
+      information and storage. Distinguish a common source from a network
+      with two independent sources. Test inclusion of all trials and
+      independence of the settings. Derive or challenge the composition
+      assumption before using the model to infer anything about spacetime.
 - [ ] **Test the primitives** (III.0, III.1). Vary mixing coefficients, channel
       count and readout additivity. Classify counterexamples. Define interventions
       and the transition columns for basis preparations. Reproduce the Fourier

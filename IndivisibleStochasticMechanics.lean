@@ -87,5 +87,6 @@ public import IndivisibleStochasticMechanics.Examples.Period
 public import IndivisibleStochasticMechanics.Examples.Shor
 public import IndivisibleStochasticMechanics.Examples.FourierMemory
 public import IndivisibleStochasticMechanics.Examples.IntegerWalk
+public import IndivisibleStochasticMechanics.Examples.IntegerBell
 public import IndivisibleStochasticMechanics.Examples.CircuitGates
 public import IndivisibleStochasticMechanics.Examples.BellCircuit

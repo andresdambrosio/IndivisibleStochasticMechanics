@@ -43,8 +43,12 @@ and the [Spanish research note](PROPUESTA.md). Run
 
 [Chapter 19](book/en/19-integer-walk.md) starts the discrete research program
 with an integer walk. Local balance forces a square detector weight within
-a specified mixer family. The composition law and dynamical geometry are open.
-Try `python3 scripts/integer_walk.py --sitios 3 --pasos 1`.
+a specified mixer family. With a joint array of four signed integers and
+a choice between direct and mixed readout, the optimal absolute CHSH score
+has supremum 2√2. Every finite preparation falls strictly below it.
+The composition rule is an input. Its physical origin and dynamical geometry
+remain open. Try `python3 scripts/integer_walk.py --sitios 3 --pasos 1`
+and `python3 scripts/integer_bell.py 5 2`.
 
 | Module | Contents |
 |---|---|
@@ -53,6 +57,7 @@ Try `python3 scripts/integer_walk.py --sitios 3 --pasos 1`.
 | `Examples/PredictiveComparison` | agreement with the quantum readout and failure of the summary for unrestricted unitaries |
 | `Stochastic/Peripheral` | finite order of peripheral roots and the characteristic root forced by m+2 samples |
 | `Examples/FourierMemory` | exact supports for two probes, optimal error without the bit and a label criterion |
+| `Examples/IntegerBell` | two-port composition, no signalling, rational Bell violation and sharp CHSH supremum |
 | `Examples/IntegerWalk` | conditional square law, integer transport, finite propagation and three-site interference |
 | `Examples/MarkovMemory` | K−1 lower bound for fixed Markov memory and a cyclic K-state realization |
 | `Examples/MarkovPrecision` | positive approximation gap at fixed size, exact integer arithmetic and accumulated errors |

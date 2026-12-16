@@ -1,4 +1,4 @@
-# 19. Discrete physics from first principles
+# 19. Discrete physics from first principles and the Bell test
 
 > Code in `IndivisibleStochasticMechanics/Examples/IntegerWalk.lean`.
 > [Reproducible Python experiment](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/integer_walk.py).
@@ -96,6 +96,165 @@ the table verified by `interference`.
 Each time column represents a separate trial with a terminal measurement.
 Try `python3 scripts/integer_walk.py --sitios 3 --pasos 1`.
 
+## Memory of two systems
+
+> Code in `IndivisibleStochasticMechanics/Examples/IntegerBell.lean`.
+> [Experiment with exact fractions](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/integer_bell.py).
+
+Two laboratories each receive one system. Each lab chooses between reading
+its two channels directly (setting 0) and applying the sum and difference
+mixer first (setting 1). We read the ports before transport. We are looking
+for a difference **visible only when the records are compared**.
+
+### A composition hypothesis
+
+Postulate four signed integers, one per pair of ports. For independent inputs
+multiply their components. To couple them at the source, swap the entries
+of the second row and negate the new right entry. Starting with $(1,1)$
+and $(p,q)$ gives
+
+$$
+\begin{pmatrix}p&q\\p&q\end{pmatrix}
+\longrightarrow
+M(p,q)=\begin{pmatrix}p&q\\q&-p\end{pmatrix}.
+$$
+
+The exchange preserves the sum of squares (`prepare`, `couple_total`).
+The source is fixed before the settings $x,y$ are chosen independently
+of the preparation. Each trial uses a fresh copy. If $x=1$, Alice mixes
+the two entries of **each column**. If $y=1$, Bob mixes the entries of
+**each row**. Call the resulting array $C$ and the initial sum of four
+squares $W>0$. Our joint rule is
+
+$$
+P(i,j\mid x,y)=\frac{C_{ij}^2}{2^{x+y}W}.
+$$
+
+Both orders of evaluation give the same table (`commute`). Each mixing
+doubles the total weight, so probabilities sum to one (`law`). Without
+the coupling a product input still gives product probabilities (`product`).
+
+**Why no message can be sent.** When Bob mixes a row, both its sum of
+squares and the denominator double. Alice's probability for that row stays
+the same. The argument for columns is identical. Lean verifies both
+marginals for any nonzero initial table (`alice`, `bob`). For $M(p,q)$
+each side always sees 50/50 (`uniform`).
+
+Try $M(1,1)$ and $M(1,-1)$. Direct readout on both sides gives probability
+$1/4$ for each pair in both preparations. When only Bob mixes, the results
+always agree in the first case and always differ in the second
+(`sign_memory`). The missing information is **the relative sign in the
+joint array**. This identifies where we store it in the calculation.
+What physically sustains it across separated labs remains open.
+
+### The Bell test
+
+Assign $+1$ to port 0 and $-1$ to port 1. The correlation $E_{xy}$ is
+the probability of agreement minus that of disagreement. Use the
+[Clauser, Horne, Shimony and Holt](https://doi.org/10.1103/PhysRevLett.23.880)
+combination from [chapter 11](11-composite-systems.md),
+
+$$
+S=E_{00}+E_{01}+E_{10}-E_{11}.
+$$
+
+For $M(5,2)$ we get the following exact probabilities (`tables`).
+Each row represents an alternative experiment.
+
+| $xy$ | $P(00)$ | $P(01)$ | $P(10)$ | $P(11)$ | $E_{xy}$ |
+|---|---:|---:|---:|---:|---:|
+| 00 | 25/58 | 4/58 | 4/58 | 25/58 | 21/29 |
+| 01 | 49/116 | 9/116 | 9/116 | 49/116 | 20/29 |
+| 10 | 49/116 | 9/116 | 9/116 | 49/116 | 20/29 |
+| 11 | 4/58 | 25/58 | 25/58 | 4/58 | −21/29 |
+
+For instance, in the second row Bob sends $(5,2)$ to $(7,3)$ and
+$(2,-5)$ to $(-3,7)$. That accounts for the squares 49 and 9. In all,
+
+$$
+S=\frac{21+20+20+21}{29}=\frac{82}{29}\approx 2.827586.
+$$
+
+Suppose the devices carry shared instructions $\lambda$ whose distribution
+$\mu$ is independent of the settings. If they respond independently given
+these instructions, we would have
+
+$$
+P(i,j\mid x,y)=\sum_\lambda \mu(\lambda) A(i\mid x,\lambda) B(j\mid y,\lambda).
+$$
+
+The local means lie between $-1$ and $1$. Using the same $\mu$ in all four
+experiments gives $|S|\le 2$ by [Bell and CHSH](https://arxiv.org/abs/1303.2849)
+(`classical_bound`, finite hidden variable). Our table violates this
+(`witness`, `no_local`). The operations act on separate indices, but the rule
+computes a **joint probability**. How to generate two distant records on
+each trial remains open. No signalling and Bell factorization are different
+requirements.
+
+### Where the square root of two comes from
+
+For any source with rows $(a,b)$ and $(c,d)$, write $u=a-d$ and $v=b+c$.
+Expanding the four readouts (`score`) gives
+
+$$
+S=\frac{u^2+2uv-v^2}{W},\qquad
+2W-u^2-v^2=(a+d)^2+(b-c)^2.
+$$
+
+The key identity is
+
+$$
+(u^2+2uv-v^2)^2+(u^2-2uv-v^2)^2=2(u^2+v^2)^2.
+$$
+
+The second square is nonnegative, giving $|S|\le 2\sqrt2$.
+This is [Tsirelson’s bound](https://doi.org/10.1007/BF00417500).
+Here each finite preparation has a rational score, so the inequality
+is strict (`strict`).
+
+Could a smaller bound work? Start at $(1,0)$ and generate successive
+**preparations** by $(p,q)\mapsto(2p+q,p)$. The quantity $p^2-2pq-q^2$
+changes sign at each step. Its square remains 1. Thus, along this sequence
+(`seeds_spec`, `gap`),
+
+$$
+8-S^2=\frac{4}{(p^2+q^2)^2}.
+$$
+
+| $(p,q)$ | $S$ | $8-S^2$ |
+|---|---:|---:|
+| $(1,0)$ | 2 | 4 |
+| $(2,1)$ | 14/5 | 4/25 |
+| $(5,2)$ | 82/29 | 4/841 |
+| $(12,5)$ | 478/169 | 4/28561 |
+
+The denominator grows without bound. **The supremum is exactly $2\sqrt2$**
+(`sharp`). Reproduce the third row with
+`python3 scripts/integer_bell.py 5 2`.
+
+### What the rule explains and what it assumes
+
+No signalling alone also admits a
+[Popescu–Rohrlich box](https://doi.org/10.1007/BF02058098).
+Give each pair satisfying $i+j=xy\pmod 2$ probability $1/2$. Each side
+sees 50/50, yet the correlations are $1,1,1,-1$ and $S=4$ (`pr_uniform`,
+`pr_score`). Both our calculation and the quantum bound from chapter 11
+exclude that box (`pr_excluded`).
+
+The construction and arithmetic proof are this project's exercise.
+Normalizing the four integers by $\sqrt W$ recovers real two-qubit
+amplitudes and the $Z,X$ measurements. We assumed composition by pairs,
+linear mixing and a joint square rule. Deriving this composition from
+independent physical principles remains open.
+
+We also supplied the initial ratio $p:q$. Repeating the original mixer
+on $(1,0)$ before this coupling gives either one empty channel or equal
+channels. That protocol obeys $|S|\le 2$ (`from_basis`). The recurrence
+in the table selects different sources. It does not describe the free
+evolution of one source. Four growing integers also cost more and more
+bits. A dense array with two ports per system would have $2^k$ entries
+for $k$ systems.
+
 ## What would unification require?
 
 Divide each channel by $\sqrt{W_t}$ and the mixer becomes
@@ -103,11 +262,10 @@ $\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$. We recover a known
 quantum walk. The integers can grow without bound. We supplied the ring
 and the clock. Why nature would choose these ingredients is still open.
 
-- **Composition.** How do two rings prepared by independent sources combine?
-  Our first test will be [Bell](11-composite-systems.md). Settings independent
-  of the shared variable and responses that factor at fixed variable imply
-  $|S|\le 2$ ([Brunner et al.](https://arxiv.org/abs/1303.2849)).
-  The cone of one walk leaves the composition rule open.
+- **Composition.** We tested two ports per side and one common source.
+  Two full rings, transport and a network with two independent sources remain
+  open. The joint dynamics must explain which operations can be performed
+  separately.
 - **Matter and relativity.** We seek a family with a controlled low-energy
   limit. [D’Ariano and Perinotti](https://arxiv.org/abs/1306.1934) obtain
   Dirac dynamics in a regime of an automaton that assumes unitarity. We need
@@ -132,3 +290,7 @@ prediction that could rule the model out.
    and compare with discarding signs at every step.
 3. Which weights would the rule $(a,b)\mapsto(a,b)$ admit? What does this
    tell us about the role of the mixer in the theorem?
+4. Compute the tables of $M(1,1)$ and $M(1,-1)$ for settings 00 and 01.
+   What information can you obtain with access to Alice’s record alone?
+5. Show that $M(p,q)$ gives $S>2$ for $p>q>0$. What part of the preparation
+   would need justification if you had only the original mixer?

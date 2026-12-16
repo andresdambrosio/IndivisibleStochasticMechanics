@@ -32,7 +32,7 @@
 - [Procesos sobre un continuo, el oscilador y el espectro completo del hidrógeno](16-processes-on-a-continuum.md)
 - [Cómo buscar física nueva con un reloj cuántico](17-gravity.md)
 - [Computación cuántica, del qubit a Shor](18-quantum-computing.md)
-- [Física discreta desde primeros principios](19-integer-walk.md)
+- [Física discreta desde primeros principios y la prueba de Bell](19-integer-walk.md)
 - [Hacia la relatividad y los campos]()
 - [Problemas abiertos]()
 

@@ -17,6 +17,45 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 
 | Declaration | What it is meant to capture | Source | Notes | Status |
 |---|---|---|---|---|
+| `ISM.IntegerBell.Port` | two settings or two outcome labels | ch. 19, signed array model | bit 0 carries sign +1 | ⏳ |
+| `ISM.IntegerBell.Pair` | four signed integers | ch. 19, signed array model | pair of ports, before transport | ⏳ |
+| `ISM.IntegerBell.mix` | identity or sum and difference | ch. 19, signed array model | one control per side | ⏳ |
+| `ISM.IntegerBell.left` | mix the first index | ch. 19, signed array model | one column at a time | ⏳ |
+| `ISM.IntegerBell.right` | mix the second index | ch. 19, signed array model | one row at a time | ⏳ |
+| `ISM.IntegerBell.gain` | scale of squared weight | ch. 19, signed array model | 1 or 2 | ⏳ |
+| `ISM.IntegerBell.mass` | sum of two squared entries | ch. 19, signed array model | unscaled | ⏳ |
+| `ISM.IntegerBell.total` | weight of the four entries | ch. 19, signed array model | positive for a physical preparation | ⏳ |
+| `ISM.IntegerBell.prob` | joint readout | ch. 19, signed array model | common source and quadratic weights | ⏳ |
+| `ISM.IntegerBell.corr` | agreement minus disagreement | Bell (1964), CHSH (1969), ch. 19 | binary outputs | ⏳ |
+| `ISM.IntegerBell.source` | two-parameter signed source | ch. 19, signed array model | rows (p,q) and (q,−p) | ⏳ |
+| `ISM.IntegerBell.couple` | signed exchange on the second row | ch. 19, signed array model | assumed preparation interaction | ⏳ |
+| `ISM.IntegerBell.seeds` | integer recurrence approaching the bound | ch. 19, signed array model | chooses preparations, no claim about physical dynamics | ⏳ |
+| `ISM.IntegerBell.pr` | Popescu–Rohrlich box | Popescu and Rohrlich (1994), ch. 19 | binary addition modulo two | ⏳ |
+| `ISM.IntegerBell.commute` | operations commute | ch. 19, signed array model | algebraic order independence | ⏳ |
+| `ISM.IntegerBell.law` | normalized joint probabilities | ch. 19, signed array model | positive preparation weight | ⏳ |
+| `ISM.IntegerBell.alice` | first marginal independent of the second setting | ch. 19, signed array model | all integer arrays | ⏳ |
+| `ISM.IntegerBell.bob` | second marginal independent of the first setting | ch. 19, signed array model | all integer arrays | ⏳ |
+| `ISM.IntegerBell.product` | product readout for product input | ch. 19, signed array model | no coupling | ⏳ |
+| `ISM.IntegerBell.prepare` | source from coupling a product | ch. 19, signed array model | initial vectors (1,1) and (p,q) | ⏳ |
+| `ISM.IntegerBell.couple_total` | source interaction preserves squared weight | ch. 19, signed array model | signed permutation | ⏳ |
+| `ISM.IntegerBell.uniform` | both observers see fair outputs for this family | ch. 19, signed array model | positive total, either setting | ⏳ |
+| `ISM.IntegerBell.sign_memory` | same direct joint law, opposite correlations with one mixer | ch. 19, signed array model | sources (1,1) and (1,−1) | ⏳ |
+| `ISM.IntegerBell.score` | CHSH reduction to two real combinations | ch. 19, signed array model | same four integers for all settings | ⏳ |
+| `ISM.IntegerBell.strict` | every finite valid integer source lies strictly below the absolute Tsirelson bound | Cirel’son (1980), integer proof in ch. 19 | given composition and two settings | ⏳ |
+| `ISM.IntegerBell.sharp` | supremum of absolute CHSH is twice the square root of two | Cirel’son (1980), integer proof in ch. 19 | unbounded integer precision | ⏳ |
+| `ISM.IntegerBell.source_score` | closed form for CHSH | ch. 19, signed array model | two-parameter preparation | ⏳ |
+| `ISM.IntegerBell.tables` | all sixteen rational probabilities | ch. 19, signed array model | source (5,2) | ⏳ |
+| `ISM.IntegerBell.witness` | CHSH equals 82/29 | ch. 19, signed array model | source (5,2) | ⏳ |
+| `ISM.IntegerBell.no_local` | no finite local model reproduces this correlation table | Bell (1964), CHSH (1969), ch. 19 | setting-independent hidden law | ⏳ |
+| `ISM.IntegerBell.seeds_spec` | unbounded first component and squared Pell residual one | ch. 19, signed array model | starts at (1,0) | ⏳ |
+| `ISM.IntegerBell.gap` | exact squared-score gap | ch. 19, signed array model | unit squared residual, positive first component | ⏳ |
+| `ISM.IntegerBell.restricted` | one occupied port or equal magnitudes on second input obey CHSH bound 2 | ch. 19, signed array model | fixed source interaction | ⏳ |
+| `ISM.IntegerBell.from_basis` | repeated walk mixer on (1,0) cannot supply a violation | ch. 19, signed array model | only the specified source and readout protocol | ⏳ |
+| `ISM.IntegerBell.classical_bound` | factorized conditional responses imply CHSH at most two in absolute value | Bell (1964), CHSH (1969), ch. 19 | one finite hidden law independent of both settings | ⏳ |
+| `ISM.IntegerBell.pr_law` | normalized Popescu–Rohrlich probabilities | Popescu and Rohrlich (1994), ch. 19 | each setting pair | ⏳ |
+| `ISM.IntegerBell.pr_uniform` | uniform Popescu–Rohrlich marginals | Popescu and Rohrlich (1994), ch. 19 | no signalling | ⏳ |
+| `ISM.IntegerBell.pr_score` | Popescu–Rohrlich CHSH equals four | Popescu and Rohrlich (1994), ch. 19 | algebraic maximum | ⏳ |
+| `ISM.IntegerBell.pr_excluded` | Tsirelson bound excludes Popescu–Rohrlich correlations | Popescu and Rohrlich (1994), ch. 19 | any correlation table satisfying the bound | ⏳ |
 | `ISM.IntegerWalk.rigidity` | negative fourth sign, gain two and quadratic weight | project test of the Hadamard walk (Nayak and Vishwanath, quant-ph/0010117), ch. 19 | unit coefficient ansatz, nonnegative weights normalized at 0 and 1, common gain | ⏳ |
 | `ISM.IntegerWalk.RingState` | pair of signed integers at each site | project test of the Hadamard walk (Nayak and Vishwanath, quant-ph/0010117), ch. 19 | periodic spatial lattice | ⏳ |
 | `ISM.IntegerWalk.step` | sum goes right, difference goes left | project test of the Hadamard walk (Nayak and Vishwanath, quant-ph/0010117), ch. 19 | synchronous, no bound on stored integers | ⏳ |

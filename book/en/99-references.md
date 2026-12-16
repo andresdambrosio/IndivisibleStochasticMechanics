@@ -494,3 +494,11 @@ open research program on matter and geometry.
 - G. M. D’Ariano & P. Perinotti, [*Derivation of the Dirac Equation from Principles of Information Processing*](https://arxiv.org/abs/1306.1934).
 - P. Arrighi, S. Facchini & M. Forets, [*Quantum walking in curved spacetime*](https://arxiv.org/abs/1505.07023).
 - S. Surya, [*The causal set approach to quantum gravity*](https://arxiv.org/abs/1903.11544).
+
+For [memory of two systems](19-integer-walk.md#memory-of-two-systems) we use
+CHSH and Cirel’son’s bound cited above. The arithmetic proof for integer
+sources and the sequence approaching the supremum are this project's work.
+The contrast with no signalling follows Popescu and Rohrlich.
+
+- S. Popescu & D. Rohrlich, [*Quantum nonlocality as an axiom*](https://doi.org/10.1007/BF02058098) (1994).
+- N. Brunner et al., [*Bell nonlocality*](https://arxiv.org/abs/1303.2849) (2014).

@@ -56,7 +56,7 @@ Chapters marked ✅ match code that is already verified. Chapters marked 🚧 ar
 16. ✅ [Continuous configurations, the oscillator and the full hydrogen spectrum](16-processes-on-a-continuum.md)
 17. 🚧 [How to look for new physics with a quantum clock](17-gravity.md)
 18. ✅ [Quantum computing from qubits to Shor](18-quantum-computing.md)
-19. 🚧 [Discrete physics from first principles](19-integer-walk.md)
+19. 🚧 [Discrete physics from first principles and the Bell test](19-integer-walk.md)
 20. 🚧 Towards relativity and fields
 21. 🚧 Open problems
 

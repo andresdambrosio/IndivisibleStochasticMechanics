@@ -32,7 +32,7 @@
 - [Continuous configurations, the oscillator and the full hydrogen spectrum](16-processes-on-a-continuum.md)
 - [How to look for new physics with a quantum clock](17-gravity.md)
 - [Quantum computing from qubits to Shor](18-quantum-computing.md)
-- [Discrete physics from first principles](19-integer-walk.md)
+- [Discrete physics from first principles and the Bell test](19-integer-walk.md)
 - [Towards relativity and fields]()
 - [Open problems]()
 

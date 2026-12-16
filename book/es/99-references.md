@@ -504,3 +504,12 @@ otras obras orientan el programa abierto de materia y geometría.
 - G. M. D’Ariano & P. Perinotti, [*Derivation of the Dirac Equation from Principles of Information Processing*](https://arxiv.org/abs/1306.1934).
 - P. Arrighi, S. Facchini & M. Forets, [*Quantum walking in curved spacetime*](https://arxiv.org/abs/1505.07023).
 - S. Surya, [*The causal set approach to quantum gravity*](https://arxiv.org/abs/1903.11544).
+
+Para [la memoria de dos sistemas](19-integer-walk.md#la-memoria-de-dos-sistemas)
+usamos CHSH y la cota de Cirel’son citados arriba. La prueba aritmética
+para la familia entera y la sucesión que alcanza el supremo en el límite
+son el desarrollo del proyecto. El contraste con no señalización sigue a
+Popescu y Rohrlich.
+
+- S. Popescu & D. Rohrlich, [*Quantum nonlocality as an axiom*](https://doi.org/10.1007/BF02058098) (1994).
+- N. Brunner et al., [*Bell nonlocality*](https://arxiv.org/abs/1303.2849) (2014).

@@ -1,4 +1,4 @@
-# 19. Física discreta desde primeros principios
+# 19. Física discreta desde primeros principios y la prueba de Bell
 
 > Código en `IndivisibleStochasticMechanics/Examples/IntegerWalk.lean`.
 > [Experimento reproducible en Python](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/integer_walk.py).
@@ -99,6 +99,169 @@ transporte obtenés la tabla que verifica `interference`.
 Cada columna de tiempo corresponde a un ensayo con lectura terminal.
 Probalo con `python3 scripts/integer_walk.py --sitios 3 --pasos 1`.
 
+## La memoria de dos sistemas
+
+> Código en `IndivisibleStochasticMechanics/Examples/IntegerBell.lean`.
+> [Experimento con fracciones exactas](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/integer_bell.py).
+
+Dos laboratorios reciben un sistema cada uno. Cada laboratorio elige entre
+leer sus dos canales directamente (ajuste 0) o aplicar primero el mezclador
+de suma y resta (ajuste 1). Leemos los puertos antes del transporte.
+Vamos a buscar una diferencia que **solo se revela al comparar los registros**.
+
+### Una hipótesis de composición
+
+Postulamos cuatro enteros con signo, uno por par de puertos. Para preparar
+dos entradas independientes multiplicamos sus componentes. Para hacerlas
+interactuar en la fuente, intercambiamos los dos elementos de la segunda fila
+y cambiamos el signo del que queda a la derecha. Con entradas $(1,1)$ y
+$(p,q)$ obtenemos
+
+$$
+\begin{pmatrix}p&q\\p&q\end{pmatrix}
+\longrightarrow
+M(p,q)=\begin{pmatrix}p&q\\q&-p\end{pmatrix}.
+$$
+
+El intercambio conserva la suma de cuadrados (`prepare`, `couple_total`).
+La fuente se fija antes de elegir los ajustes $x,y$, independientes de la
+preparación. Para cada ensayo usamos una copia nueva. Si $x=1$, Alicia
+mezcla las dos entradas de **cada columna**. Si $y=1$, Bruno mezcla las
+dos entradas de **cada fila**. Llamemos $C$ al resultado y $W>0$ a la
+suma de los cuatro cuadrados iniciales. Proponemos la regla conjunta
+
+$$
+P(i,j\mid x,y)=\frac{C_{ij}^2}{2^{x+y}W}.
+$$
+
+Los dos órdenes de cálculo dan la misma tabla (`commute`). Cada mezcla
+duplica el peso total, así que las probabilidades suman uno (`law`).
+Sin el acoplamiento, una entrada producto sigue dando probabilidades
+producto (`product`).
+
+**Por qué no se puede enviar un mensaje.** Cuando Bruno mezcla una fila,
+la suma de sus dos cuadrados se duplica y el denominador también. Por eso
+la probabilidad que ve Alicia para esa fila queda igual. El mismo argumento
+vale para las columnas. Lean verifica ambas marginales para cualquier tabla
+inicial no nula (`alice`, `bob`). En la familia $M(p,q)$ cada lado siempre
+ve 50/50 (`uniform`).
+
+Probá $M(1,1)$ y $M(1,-1)$. Con lectura directa en ambos lados salen
+los cuatro pares con probabilidad $1/4$ en los dos casos. Si solo Bruno
+mezcla, en el primer caso los resultados siempre coinciden y en el segundo
+siempre difieren (`sign_memory`). El dato que faltaba es **el signo relativo
+en la tabla conjunta**. Esto identifica dónde se guarda en el cálculo.
+La prueba deja abierta la cuestión de qué lo sostiene físicamente en dos
+laboratorios separados.
+
+### La prueba de Bell
+
+Asigná $+1$ al puerto 0 y $-1$ al 1. La correlación $E_{xy}$ es la
+probabilidad de coincidir menos la de diferir. Usamos la combinación de
+[Clauser, Horne, Shimony y Holt](https://doi.org/10.1103/PhysRevLett.23.880)
+del [capítulo 11](11-composite-systems.md),
+
+$$
+S=E_{00}+E_{01}+E_{10}-E_{11}.
+$$
+
+Con $M(5,2)$ obtenemos las siguientes probabilidades exactas (`tables`).
+Cada fila es un experimento alternativo.
+
+| $xy$ | $P(00)$ | $P(01)$ | $P(10)$ | $P(11)$ | $E_{xy}$ |
+|---|---:|---:|---:|---:|---:|
+| 00 | 25/58 | 4/58 | 4/58 | 25/58 | 21/29 |
+| 01 | 49/116 | 9/116 | 9/116 | 49/116 | 20/29 |
+| 10 | 49/116 | 9/116 | 9/116 | 49/116 | 20/29 |
+| 11 | 4/58 | 25/58 | 25/58 | 4/58 | −21/29 |
+
+Por ejemplo, en la segunda fila Bruno transforma $(5,2)$ en $(7,3)$
+y $(2,-5)$ en $(-3,7)$. De ahí salen los cuadrados 49 y 9. En total,
+
+$$
+S=\frac{21+20+20+21}{29}=\frac{82}{29}\approx 2.827586.
+$$
+
+Supongamos que los dos aparatos llevan instrucciones compartidas $\lambda$
+con una distribución $\mu$ independiente de los ajustes y, dadas esas
+instrucciones, responden por separado. Eso exigiría
+
+$$
+P(i,j\mid x,y)=\sum_\lambda \mu(\lambda) A(i\mid x,\lambda) B(j\mid y,\lambda).
+$$
+
+Las medias locales quedan entre $-1$ y $1$. Para una misma $\mu$ en los
+cuatro experimentos se deduce $|S|\le 2$ por [Bell y CHSH](https://arxiv.org/abs/1303.2849)
+(`classical_bound`, variable oculta finita). Nuestra tabla lo viola
+(`witness`, `no_local`). Las operaciones actúan sobre índices separados,
+pero la regla calcula una **probabilidad conjunta**. Falta un mecanismo
+que produzca los dos registros distantes en cada ensayo. No señalizar y
+factorizar en el sentido de Bell son exigencias distintas.
+
+### Por qué aparece la raíz de dos
+
+Para una fuente cualquiera con filas $(a,b)$ y $(c,d)$, escribí
+$u=a-d$ y $v=b+c$. Al desarrollar las cuatro lecturas (`score`) queda
+
+$$
+S=\frac{u^2+2uv-v^2}{W},\qquad
+2W-u^2-v^2=(a+d)^2+(b-c)^2.
+$$
+
+La identidad que cierra la cuenta es
+
+$$
+(u^2+2uv-v^2)^2+(u^2-2uv-v^2)^2=2(u^2+v^2)^2.
+$$
+
+Como el segundo cuadrado es no negativo, $|S|\le 2\sqrt2$.
+Es la [cota de Tsirelson](https://doi.org/10.1007/BF00417500).
+En este modelo el resultado de cada preparación finita es racional, de modo
+que la desigualdad es estricta (`strict`).
+
+¿Podría haber una cota menor? Empezá con $(1,0)$ y generá sucesivas
+**preparaciones** mediante $(p,q)\mapsto(2p+q,p)$. La cantidad
+$p^2-2pq-q^2$ cambia de signo en cada paso. Su cuadrado sigue valiendo 1.
+Por eso, en esta sucesión (`seeds_spec`, `gap`),
+
+$$
+8-S^2=\frac{4}{(p^2+q^2)^2}.
+$$
+
+| $(p,q)$ | $S$ | $8-S^2$ |
+|---|---:|---:|
+| $(1,0)$ | 2 | 4 |
+| $(2,1)$ | 14/5 | 4/25 |
+| $(5,2)$ | 82/29 | 4/841 |
+| $(12,5)$ | 478/169 | 4/28561 |
+
+El denominador crece sin límite. **El supremo es exactamente $2\sqrt2$**
+(`sharp`). Podés reproducir la tercera fila con
+`python3 scripts/integer_bell.py 5 2`.
+
+### Qué explica la regla y qué presupone
+
+La no señalización por sí sola también admite una
+[caja de Popescu y Rohrlich](https://doi.org/10.1007/BF02058098).
+Dale probabilidad $1/2$ a cada par con $i+j=xy\pmod 2$. Cada lado ve
+50/50, pero las correlaciones son $1,1,1,-1$ y $S=4$ (`pr_uniform`,
+`pr_score`). Esa caja queda excluida tanto por el cálculo anterior como
+por la cota cuántica del capítulo 11 (`pr_excluded`).
+
+La construcción y la demostración aritmética son el ejercicio de este
+proyecto. Al normalizar los cuatro enteros por $\sqrt W$ recuperamos
+amplitudes reales de dos qubits y las mediciones $Z,X$. Hemos supuesto
+la composición por pares, la mezcla lineal y el peso cuadrático conjunto.
+Queda por deducir esa composición de principios físicos independientes.
+
+También aportamos la proporción inicial $p:q$. Repetir la mezcla original
+sobre $(1,0)$ antes de este acoplamiento solo produce entradas con un canal
+vacío o canales iguales. En ese protocolo $|S|\le 2$ (`from_basis`).
+La recurrencia de la tabla elige fuentes distintas y no representa la
+evolución libre de una de ellas. Además, cuatro enteros de tamaño creciente
+cuestan cada vez más bits. Una tabla densa con dos puertos por sistema
+tendría $2^k$ entradas para $k$ sistemas.
+
 ## ¿Qué falta para unificar?
 
 Si dividís cada canal por $\sqrt{W_t}$, el mezclador pasa a ser
@@ -107,12 +270,10 @@ caminata cuántica conocida. El cálculo usa enteros que pueden crecer
 sin límite. El anillo y el reloj son parte del modelo. Todavía tenemos
 que explicar por qué la naturaleza elegiría esos ingredientes.
 
-- **Composición.** ¿Cómo se combinan dos anillos preparados por fuentes
-  independientes? La primera prueba será [Bell](11-composite-systems.md).
-  Con ajustes independientes de la variable compartida y respuestas que
-  factorizan a variable fija se obtiene $|S|\le 2$
-  ([Brunner y colaboradores](https://arxiv.org/abs/1303.2849)).
-  El cono de una caminata individual deja abierta la regla de composición.
+- **Composición.** Probamos dos puertos por lado y una fuente compartida.
+  Queda por tratar dos anillos completos, el transporte y una red con dos
+  fuentes independientes. La evolución del registro conjunto debe explicar
+  qué operaciones pueden realizarse por separado.
 - **Materia y relatividad.** Buscamos una familia con un límite controlado
   de bajas energías. [D’Ariano y Perinotti](https://arxiv.org/abs/1306.1934)
   obtienen Dirac en un régimen de un autómata que supone unitariedad.
@@ -137,3 +298,7 @@ independiente y una predicción que permita descartar el modelo.
    $P_4(2)$ y compará con descartar los signos en cada paso.
 3. Si la regla fuese $(a,b)\mapsto(a,b)$, ¿qué pesos admitiría? ¿Qué nos
    dice esto sobre el papel del mezclador en el teorema?
+4. Calculá las tablas de $M(1,1)$ y $M(1,-1)$ para los ajustes 00 y 01.
+   ¿Qué información obtenés si solo tenés acceso al registro de Alicia?
+5. Mostrá que para $M(p,q)$ con $p>q>0$ se cumple $S>2$. ¿Qué parte
+   de la preparación queda por justificar si solo disponés del mezclador original?

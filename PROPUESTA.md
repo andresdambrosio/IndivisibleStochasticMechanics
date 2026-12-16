@@ -1,6 +1,6 @@
 # ¿Podemos calcular sin función de onda?
 
-Lean verifica los cinco ensayos de [III.0](ROADMAP.md#iii0-predicting-from-experiments) y el primer modelo de [III.6](ROADMAP.md#iii6-discrete-physics-from-first-principles). Quedan abiertos la composición, el límite de grilla de III.5 y el origen de la geometría.
+Lean verifica los cinco ensayos de [III.0](ROADMAP.md#iii0-predicting-from-experiments) y los primeros modelos de [III.6](ROADMAP.md#iii6-discrete-physics-from-first-principles). Quedan abiertos el origen de la regla de composición, el límite de grilla de III.5 y el origen de la geometría.
 
 ## Objetivo
 
@@ -92,15 +92,30 @@ La demostración es condicional. Al normalizar recuperamos una
 [caminata de Hadamard](https://arxiv.org/abs/quant-ph/0010117).
 Podés reproducir la interferencia con `python3 scripts/integer_walk.py --sitios 3 --pasos 1`.
 
-La primera decisión pendiente es dónde vive la memoria de dos partículas.
-Compararemos una variable compartida y respuestas locales con una tabla de
-enteros sobre pares de posiciones. Exigiremos que las preparaciones producto
-den resultados independientes en ausencia de interacción. Con una fuente común
-y ajustes independientes calcularemos las cuatro distribuciones de Bell,
-las marginales y el costo de mantener esa memoria. La factorización de Bell
-pone un límite de 2 a CHSH bajo independencia de los ajustes
-([Brunner y colaboradores](https://arxiv.org/abs/1303.2849)). Si usamos una
-tabla conjunta, habrá que explicar qué la genera y qué significa su localidad.
+### La primera prueba de composición
+
+En [dos sistemas de dos canales](book/es/19-integer-walk.md#la-memoria-de-dos-sistemas)
+postulamos una tabla de cuatro enteros con signo. Un intercambio con signo
+en la fuente acopla dos vectores producto. Cada lado elige entre leer y
+mezclar. Los dos órdenes de operación coinciden, las marginales son
+independientes del ajuste remoto y sin acoplar recuperamos el producto.
+Dos preparaciones con idénticas probabilidades directas y todas las
+marginales iguales pueden tener correlaciones opuestas después de una mezcla.
+
+Con la fuente de filas $(5,2)$ y $(2,-5)$ obtenemos $S=82/29$.
+La [factorización de Bell con ajustes independientes](https://arxiv.org/abs/1303.2849)
+implica $|S|\le 2$. El modelo calcula una ley conjunta que viola esa cota.
+En [IntegerBell](IndivisibleStochasticMechanics/Examples/IntegerBell.lean)
+Lean prueba que $2\sqrt2$ es el supremo y que ninguna tabla entera finita
+lo alcanza. El cálculo se reproduce con `python3 scripts/integer_bell.py 5 2`.
+
+La normalización recupera dos qubits con amplitudes reales. La tabla
+conjunta y la proporción inicial son hipótesis. Si solo repetimos el
+mezclador original sobre $(1,0)$ para preparar la segunda entrada del
+acoplamiento, el protocolo nunca supera 2. La próxima prueba es generar
+un desequilibrio adecuado mediante una dinámica explícita con recursos
+contados. Hay que distinguir preparación, propagación y generación de
+registros distantes. También falta estudiar redes con dos fuentes independientes.
 
 El programa de unificación debe explicar también por qué aparecen los canales,
 los signos y el reloj. Primero hay que recuperar una dinámica relativista
