@@ -34,9 +34,17 @@ measurements. Two binary test settings suffice and every single setting
 misses some pair of preparations. For the rational rotation, reproducing K exact
 probabilities starting at time zero takes at least K−1 hidden states of a
 time-homogeneous Markov chain with fixed readout. A K-state clock suffices
-for K positive. See [chapter 13](book/en/13-what-a-process-remembers.md)
+for K positive. When the order divides half the exponent register size,
+two probes of the modular circuit give identical full
+configuration laws before Fourier and disjoint readouts. The optimal common
+worst-case postprocessing error in total variation is 1/2. See [chapter 13](book/en/13-what-a-process-remembers.md)
 and the [Spanish research note](PROPUESTA.md). Run
 `python3 scripts/check_predictive_memory.py` for complementary finite checks.
+
+[Chapter 19](book/en/19-integer-walk.md) starts the discrete research program
+with an integer walk. Local balance forces a square detector weight within
+a specified mixer family. The composition law and dynamical geometry are open.
+Try `python3 scripts/integer_walk.py --sitios 3 --pasos 1`.
 
 | Module | Contents |
 |---|---|
@@ -44,6 +52,8 @@ and the [Spanish research note](PROPUESTA.md). Run
 | `Examples/PredictiveQubit` | real two-test update, one-test obstruction, selection, reset and the discarded-record mixture |
 | `Examples/PredictiveComparison` | agreement with the quantum readout and failure of the summary for unrestricted unitaries |
 | `Stochastic/Peripheral` | finite order of peripheral roots and the characteristic root forced by m+2 samples |
+| `Examples/FourierMemory` | exact supports for two probes, optimal error without the bit and a label criterion |
+| `Examples/IntegerWalk` | conditional square law, integer transport, finite propagation and three-site interference |
 | `Examples/MarkovMemory` | K−1 lower bound for fixed Markov memory and a cyclic K-state realization |
 | `Examples/MarkovPrecision` | positive approximation gap at fixed size, exact integer arithmetic and accumulated errors |
 | `Stochastic/Basic` | probability distributions; evolution under Mathlib's `colStochastic` matrices |

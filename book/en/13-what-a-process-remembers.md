@@ -1,4 +1,4 @@
-# 13. The qubit and the cost of Markov memory
+# 13. Predictive memory in a qubit and the Fourier circuit
 
 > Code: `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
 > `IndivisibleStochasticMechanics/Stochastic/Experiment.lean`,
@@ -7,6 +7,7 @@
 > `IndivisibleStochasticMechanics/Stochastic/Peripheral.lean`,
 > `IndivisibleStochasticMechanics/Examples/MarkovMemory.lean`,
 > `IndivisibleStochasticMechanics/Examples/MarkovPrecision.lean`,
+> `IndivisibleStochasticMechanics/Examples/FourierMemory.lean`,
 > `IndivisibleStochasticMechanics/Quantum/Memory.lean`,
 > `IndivisibleStochasticMechanics/Examples/QubitMemory.lean`,
 > `IndivisibleStochasticMechanics/Examples/TriangleMemory.lean`,
@@ -597,6 +598,75 @@ The proof gives no numerical $\varepsilon_m$ or uniform bound across sizes.
 For a related question about noisy sequential records see
 [Fanizza, Lumbreras and Winter](https://arxiv.org/abs/2209.11225).
 
+## One bit before Fourier
+
+Suppose you know the joint distribution of every register just before the
+last Fourier transform. You also know all remaining gates. Can you predict
+whether the outcome will be even?
+
+Consider [Shor’s circuit](https://arxiv.org/abs/quant-ph/9508027) from
+[chapter 18](18-quantum-computing.md). The algorithm starts at zero. To
+test what the circuit remembers, this project varies a single bit **before**
+the Hadamard layer. With $N=256$ exponents, modulus 15 and base 2, the inputs
+are 0 and 128. Both auxiliary registers start at zero.
+
+| Input | Configuration before Fourier | Outcomes with positive probability |
+|---|---|---|
+| 0 | $(j,2^j\bmod 15,0)$ with uniform $j$ | 0, 64, 128, 192 |
+| 128 | $(j,2^j\bmod 15,0)$ with uniform $j$ | Every odd number from 1 to 255 |
+
+To estimate the middle column you would use fresh copies. Measuring these
+registers in the same trial and discarding the result destroys interference
+(`Shor.recorded`). Here we let the circuit run uninterrupted.
+
+### The calculation for any compatible register
+
+Let $N=2^{n+1}$ and let $r$ be the order of the base $a$ modulo $D$,
+with $r\mid N/2$. Preparation $b\in\{0,1\}$ enters as $bN/2$.
+The Hadamard layer gives amplitudes of modulus $1/\sqrt N$ and multiplies
+the upper half by $(-1)^b$. Modular arithmetic permutes configurations.
+Hence the full laws agree at this point (`cut_column`, `same_cut`).
+
+Exponents $j$ and $j+N/2$ have the same work label. For outcome $k$,
+the transform contributes a relative phase $e^{2\pi i k/2}=(-1)^k$.
+Adding the pair gives a factor $1+(-1)^{b+k}$. **The parity of one final
+readout identifies the preparation.**
+
+To check for further zeros, pick a residue with first exponent $h<r$.
+With $m=N/(2r)$ and $z=e^{2\pi i k/N}$ its amplitude is
+
+$$
+\frac{z^h}{N}\left(1+(-1)^{b+k}\right)\sum_{i=0}^{m-1}(z^r)^i.
+$$
+
+For odd $k$, $(z^r)^m=-1$ and the geometric sum cannot vanish.
+For even $k$ it vanishes unless $z^r=1$, equivalently $N\mid rk$.
+In our example $r=4$. Lean verifies both supports in full
+(`paired`, `support_zero`, `support_high`, `fifteen`).
+
+### The best prediction without the bit
+
+Write $P_0,P_1$ for the final laws. Their disjoint supports give total
+variation distance $d(P_0,P_1)=1$, where $d(P,Q)=\tfrac12\sum_k|P(k)-Q(k)|$.
+Any common rule given only the intermediate distribution returns the same
+prediction $Q$ for both. By the triangle inequality,
+
+$$
+1\le d(P_0,Q)+d(P_1,Q)\le 2\max_b d(P_b,Q).
+$$
+
+The optimal worst-case error is exactly $1/2$. A kernel that ignores the
+configuration and returns $(P_0+P_1)/2$ attains it (`half_error`, `attain_half`).
+This is an instance of [Le Cam’s comparison of experiments](https://doi.org/10.1214/aoms/1177700372).
+With a single input we could always return its stored answer.
+
+For these two inputs and this continuation, a deterministic label works
+if and only if it takes different values on the two inputs (`bit_iff`).
+One bit selects between the known laws (`one_bit`). Computing or storing
+those laws still costs resources. Can we build a rule that updates the
+relevant information step by step? In [chapter 19](19-integer-walk.md)
+we try one on a simpler system.
+
 ## Exercises
 
 1. (Paper) Check that $e^{+it\sigma_x} = \sigma_z\, e^{-it\sigma_x}\,\sigma_z$, and that
@@ -630,3 +700,5 @@ For a related question about noisy sequential records see
     miss? What changes if the readout can depend on time?
 12. For $K=100$ and $\eta=10^{-4}$, how much error per coordinate and turn
     can you allow to guarantee a readout error of at most $10^{-3}$?
+13. Repeat the Fourier calculation with $N=8$, base 2 and modulus 7. Why
+    does bin zero have positive probability for both inputs?

@@ -17,6 +17,16 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 
 | Declaration | What it is meant to capture | Source | Notes | Status |
 |---|---|---|---|---|
+| `ISM.IntegerWalk.rigidity` | negative fourth sign, gain two and quadratic weight | project test of the Hadamard walk (Nayak and Vishwanath, quant-ph/0010117), ch. 19 | unit coefficient ansatz, nonnegative weights normalized at 0 and 1, common gain | ⏳ |
+| `ISM.IntegerWalk.RingState` | pair of signed integers at each site | project test of the Hadamard walk (Nayak and Vishwanath, quant-ph/0010117), ch. 19 | periodic spatial lattice | ⏳ |
+| `ISM.IntegerWalk.step` | sum goes right, difference goes left | project test of the Hadamard walk (Nayak and Vishwanath, quant-ph/0010117), ch. 19 | synchronous, no bound on stored integers | ⏳ |
+| `ISM.IntegerWalk.weight` | unnormalized site weight | project test of the Hadamard walk (Nayak and Vishwanath, quant-ph/0010117), ch. 19 | sum of squares across directions | ⏳ |
+| `ISM.IntegerWalk.double` | one tick doubles the total weight | project test of the Hadamard walk (Nayak and Vishwanath, quant-ph/0010117), ch. 19 | permutation after mixing | ⏳ |
+| `ISM.IntegerWalk.total` | weight scales by two to the number of ticks | project test of the Hadamard walk (Nayak and Vishwanath, quant-ph/0010117), ch. 19 | nonempty ring | ⏳ |
+| `ISM.IntegerWalk.detector` | position readout by relative weight | project test of the Hadamard walk (Nayak and Vishwanath, quant-ph/0010117), ch. 19 | physical use requires positive total | ⏳ |
+| `ISM.IntegerWalk.law` | normalized detector law at every tick | project test of the Hadamard walk (Nayak and Vishwanath, quant-ph/0010117), ch. 19 | positive initial weight | ⏳ |
+| `ISM.IntegerWalk.cone` | equal neighborhood inputs imply equal local integers at time t | project test of the Hadamard walk (Nayak and Vishwanath, quant-ph/0010117), ch. 19 | one lattice site per tick, normalized comparison also needs equal total weight | ⏳ |
+| `ISM.IntegerWalk.interference` | identical channel weights lead to opposite certain outputs | project test of the Hadamard walk (Nayak and Vishwanath, quant-ph/0010117), ch. 19 | three sites, one tick, single preparation per readout | ⏳ |
 | `ISM.Predictive.orbit` | state after k identical rational rotations | this project, ch. 13 | starts at zero | ⏳ |
 | `ISM.Predictive.signal` | probability of zero after k rotations | this project, ch. 13 | fresh preparation, one terminal measurement | ⏳ |
 | `ISM.Predictive.phase` | complex spectral parameter (3+4i)/5 | this project, ch. 13 | used in proofs only | ⏳ |
@@ -148,6 +158,25 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.Shor.success` | probability of a proper divisor given a unit | Shor (1997), ch. 18 | single readout | ⏳ |
 | `ISM.Shor.attempt` | unconditional mass per trial | Shor (1997), ch. 18 | nonunits and excess words rejected | ⏳ |
 | `ISM.Shor.attempt_ge` | success at least 1/(π²(d+1)²) | Shor (1997), ch. 18 | uniform bit draw and independent fresh registers | ⏳ |
+| `ISM.Shor.probe` | two exponent inputs | project comparison on the Shor circuit, ch. 13 and 18 | only the highest wire can differ | ⏳ |
+| `ISM.Shor.probe_value` | input has value bN/2 | project comparison on the Shor circuit, ch. 13 and 18 | N is a power of two at least two | ⏳ |
+| `ISM.Shor.probe_sign` | relative sign between halves | project comparison on the Shor circuit, ch. 13 and 18 | before modular powering | ⏳ |
+| `ISM.Shor.beforeQFT` | joint law immediately before Fourier | project comparison on the Shor circuit, ch. 13 and 18 | work starts clean | ⏳ |
+| `ISM.Shor.cut_column` | exact column of the process at the cut | project comparison on the Shor circuit, ch. 13 and 18 | QFT bundled as the last gate | ⏳ |
+| `ISM.Shor.same_cut` | same joint law for all basis inputs on the exponent register | project comparison on the Shor circuit, ch. 13 and 18 | includes scratch | ⏳ |
+| `ISM.Shor.probe_amp` | amplitude of either probe | project comparison on the Shor circuit, ch. 13 and 18 | actual modular gate list | ⏳ |
+| `ISM.Shor.paired` | sum over paired exponents and complete periods | project comparison on the Shor circuit, ch. 13 and 18 | order divides half the register | ⏳ |
+| `ISM.Shor.probeLaw` | terminal exponent law | project comparison on the Shor circuit, ch. 13 and 18 | auxiliary registers summed out | ⏳ |
+| `ISM.Shor.output_law` | normalized terminal probabilities | project comparison on the Shor circuit, ch. 13 and 18 | clean preparation | ⏳ |
+| `ISM.Shor.support_zero` | standard peaks are exactly the multiples of N/r | project comparison on the Shor circuit, ch. 13 and 18 | r divides N/2 | ⏳ |
+| `ISM.Shor.support_high` | exactly odd bins survive the high-bit flip | project comparison on the Shor circuit, ch. 13 and 18 | r divides N/2 | ⏳ |
+| `ISM.Shor.fifteen` | multiples of 64 versus odd bins | project comparison on the Shor circuit, ch. 13 and 18 | modulus 15, base 2, N = 256 | ⏳ |
+| `ISM.Shor.tv` | half the sum of absolute differences | project comparison on the Shor circuit, ch. 13 and 18 | finite output laws, Le Cam (1964) | ⏳ |
+| `ISM.Shor.separated` | output TV equals one | project comparison on the Shor circuit, ch. 13 and 18 | two inputs, r divides N/2 | ⏳ |
+| `ISM.Shor.half_error` | worst-case TV at least one half | project comparison on the Shor circuit, ch. 13 and 18 | any common function of the cut law | ⏳ |
+| `ISM.Shor.attain_half` | a stochastic kernel exactly reaches one half | project comparison on the Shor circuit, ch. 13 and 18 | mixture of the two known output laws | ⏳ |
+| `ISM.Shor.bit_iff` | exact deterministic label must separate the two inputs and conversely | project comparison on the Shor circuit, ch. 13 and 18 | fixed continuation, arbitrary decoder | ⏳ |
+| `ISM.Shor.one_bit` | two labels suffice | project comparison on the Shor circuit, ch. 13 and 18 | decoder may store the output laws | ⏳ |
 | `ISM.Shor.recorded` | uniform visible law after a full basis record | Shor (1997), ch. 18 | immediately before QFT | ⏳ |
 | `ISM.Shor.peak_above_uniform` | coherent zero bin exceeds uniform | Shor (1997), ch. 18 | N ≥ 4D | ⏳ |
 | `ISM.Shor.width` | input bit length | Shor (1997), ch. 18 | positive inputs | ⏳ |

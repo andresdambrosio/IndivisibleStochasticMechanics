@@ -47,7 +47,7 @@ Chapters marked ✅ match code that is already verified. Chapters marked 🚧 ar
 10. ✅ [Collapse and decoherence as division events](10-collapse-and-decoherence.md)
 11. ✅ [Composite systems and entanglement](11-composite-systems.md)
 12. ✅ [Complex numbers and a hidden bit](12-complex-numbers-and-a-hidden-bit.md)
-13. ✅ [The qubit and the cost of Markov memory](13-what-a-process-remembers.md)
+13. ✅ [Predictive memory in a qubit and the Fourier circuit](13-what-a-process-remembers.md)
 
 **Part IV: Beyond** 🚧
 
@@ -56,8 +56,9 @@ Chapters marked ✅ match code that is already verified. Chapters marked 🚧 ar
 16. ✅ [Continuous configurations, the oscillator and the full hydrogen spectrum](16-processes-on-a-continuum.md)
 17. 🚧 [How to look for new physics with a quantum clock](17-gravity.md)
 18. ✅ [Quantum computing from qubits to Shor](18-quantum-computing.md)
-19. 🚧 Towards relativity and fields
-20. 🚧 Open problems
+19. 🚧 [Discrete physics from first principles](19-integer-walk.md)
+20. 🚧 Towards relativity and fields
+21. 🚧 Open problems
 
 [References](99-references.md)
 

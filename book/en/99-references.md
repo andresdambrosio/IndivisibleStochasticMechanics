@@ -161,6 +161,10 @@ derivations. Fanizza, Lumbreras and Winter study sequential records.
 - M. M. Wolf & D. Pérez-García, [*Assessing dimensions from evolution*](https://arxiv.org/abs/0901.2542).
 - M. Fanizza, J. Lumbreras & A. Winter, [*Quantum theory in finite dimension cannot explain every general process with finite memory*](https://arxiv.org/abs/2209.11225).
 
+In the [Fourier example](13-what-a-process-remembers.md#one-bit-before-fourier)
+we apply Le Cam’s comparison to [Shor’s circuit](https://arxiv.org/abs/quant-ph/9508027).
+The choice of inputs and the proof of optimal error are this project's work.
+
 For Stage III.3 start with Mariucci's Definition 2.5 and Buscemi and Datta's
 criterion. The papers on interventions ask what statistics we obtain when
 we can change the system between two readings.
@@ -479,3 +483,14 @@ contributions, by Andrés D'Ambrosio, are these:
   periodic process on the line are, as far as we know, original to this project.
 - **The exposition:** the course itself, its organization, its exercises and its
   discussions.
+
+## Discrete physics and relativistic limits
+
+[Chapter 19](19-integer-walk.md) uses the Hadamard walk. The conditional derivation
+of integer weights uses the parallelogram identity. The remaining works guide the
+open research program on matter and geometry.
+
+- A. Nayak & A. Vishwanath, [*Quantum Walk on the Line*](https://arxiv.org/abs/quant-ph/0010117).
+- G. M. D’Ariano & P. Perinotti, [*Derivation of the Dirac Equation from Principles of Information Processing*](https://arxiv.org/abs/1306.1934).
+- P. Arrighi, S. Facchini & M. Forets, [*Quantum walking in curved spacetime*](https://arxiv.org/abs/1505.07023).
+- S. Surya, [*The causal set approach to quantum gravity*](https://arxiv.org/abs/1903.11544).

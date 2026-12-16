@@ -23,7 +23,7 @@
 - [Collapse and decoherence as division events](10-collapse-and-decoherence.md)
 - [Composite systems and entanglement](11-composite-systems.md)
 - [Complex numbers and a hidden bit](12-complex-numbers-and-a-hidden-bit.md)
-- [The qubit and the cost of Markov memory](13-what-a-process-remembers.md)
+- [Predictive memory in a qubit and the Fourier circuit](13-what-a-process-remembers.md)
 
 # Part IV: Beyond
 
@@ -32,6 +32,7 @@
 - [Continuous configurations, the oscillator and the full hydrogen spectrum](16-processes-on-a-continuum.md)
 - [How to look for new physics with a quantum clock](17-gravity.md)
 - [Quantum computing from qubits to Shor](18-quantum-computing.md)
+- [Discrete physics from first principles](19-integer-walk.md)
 - [Towards relativity and fields]()
 - [Open problems]()
 

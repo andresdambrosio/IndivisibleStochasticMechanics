@@ -1,7 +1,6 @@
 # ¿Podemos calcular sin función de onda?
 
-Esta propuesta desarrolla las etapas [III.0](ROADMAP.md#iii0-predicting-from-experiments) y [III.5](ROADMAP.md#iii5-from-a-grid-to-detector-probabilities) del plan de investigación. Lean ya verifica los primeros cuatro hitos de III.0 para los controles del qubit.
-El ejemplo compuesto y el límite de grilla siguen abiertos.
+Lean verifica los cinco ensayos de [III.0](ROADMAP.md#iii0-predicting-from-experiments) y el primer modelo de [III.6](ROADMAP.md#iii6-discrete-physics-from-first-principles). Quedan abiertos la composición, el límite de grilla de III.5 y el origen de la geometría.
 
 ## Objetivo
 
@@ -67,14 +66,14 @@ El conteo de estados no prueba una ventaja de tiempo de cómputo ni una cota lin
 
 ## De un qubit al circuito de Fourier
 
-En la implementación de Shor con módulo 15, base 2 y 256 exponentes, comparar dos entradas de prueba de la primera capa de Hadamard, 0 y 128. La segunda cambia el signo en la mitad superior de la superposición. La distribución completa antes de Fourier sigue siendo la misma porque las compuertas modulares son permutaciones. El orden es 4.
+En la implementación de [Shor](https://arxiv.org/abs/quant-ph/9508027) con módulo 15, base 2 y 256 exponentes, comparamos dos entradas de prueba de la primera capa de Hadamard, 0 y 128. La segunda cambia el signo en la mitad superior de la superposición. La distribución completa antes de Fourier sigue siendo la misma porque las compuertas modulares son permutaciones. El orden es 4.
 
 - Para la entrada 0, los únicos resultados posibles son 0, 64, 128 y 192.
 - Para la entrada 128, al emparejar $j$ con $j+128$ en cada clase de residuos aparece el factor $1-(-1)^k$. Todos los resultados pares se anulan.
 
 Una regla estocástica común aplicada a la misma distribución intermedia da la misma salida para ambas entradas. Como las salidas correctas tienen distancia de variación total 1, la desigualdad triangular exige un error de al menos 1/2 en una de ellas. La mezcla equiprobable de las dos salidas alcanza esa cota para el par. Esto no es una cota de complejidad para factorizar. La ejecución estándar de Shor usa la entrada 0.
 
-El [control reproducible](scripts/check_predictive_memory.py) verifica con aritmética exacta dos protocolos del qubit, la recurrencia para 101 tiempos y los soportes del ejemplo de Fourier. La verificación de Fourier usa la referencia de fases mediante aritmética polinómica. Las pruebas generales y el predictor autónomo compuesto siguen abiertos.
+El [control reproducible](scripts/check_predictive_memory.py) verifica con aritmética exacta dos protocolos del qubit, la recurrencia para 101 tiempos y los soportes del ejemplo de Fourier. La verificación de Fourier usa la referencia de fases mediante aritmética polinómica. En [FourierMemory](IndivisibleStochasticMechanics/Examples/FourierMemory.lean) Lean generaliza la prueba a $N=2^{n+1}$ cuando el orden divide $N/2$. Para las entradas 0 y $N/2$, una etiqueta determinista adicional basta si y solo si las distingue. Un bit permite elegir la ley correspondiente. El predictor autónomo compuesto sigue abierto.
 
 ## III.5 · Del modelo discreto a los detectores
 
@@ -83,3 +82,30 @@ El capítulo 16 ya incluye la completitud de las sturmianas de Coulomb y el espe
 Empezaría con una partícula libre en un anillo y dos modos que interfieren. Mantendría fijos la preparación física, las ventanas del detector y el intervalo temporal. Acotaría el error de variación total separando malla, paso temporal, truncamiento de energía y precisión. [Nakamura y Tadano](https://arxiv.org/abs/1903.10656) ofrecen un antecedente de convergencia de operadores en una red. La recuperación de probabilidades del detector a partir de una regla predictiva requiere su propia prueba.
 
 La hipótesis de un espaciado fundamental necesitaría una ley independiente que fijase la escala. La dependencia de la discretización elegida es una primera explicación que habría que descartar antes de atribuir una discrepancia a nueva física. Mantendría las pruebas de Bell y causalidad antes de proponer un acoplamiento gravitatorio.
+
+## III.6 · ¿Puede una sola regla discreta generar materia y geometría?
+
+El [capítulo 19](book/es/19-integer-walk.md) empieza en un anillo. La mezcla local
+$(a+b,a+s b)$ con $s=±1$, un peso no negativo por canal normalizado en 0 y 1
+y un factor de escala común obligan a elegir $s=-1$ y $w(z)=z^2$.
+La demostración es condicional. Al normalizar recuperamos una
+[caminata de Hadamard](https://arxiv.org/abs/quant-ph/0010117).
+Podés reproducir la interferencia con `python3 scripts/integer_walk.py --sitios 3 --pasos 1`.
+
+La primera decisión pendiente es dónde vive la memoria de dos partículas.
+Compararemos una variable compartida y respuestas locales con una tabla de
+enteros sobre pares de posiciones. Exigiremos que las preparaciones producto
+den resultados independientes en ausencia de interacción. Con una fuente común
+y ajustes independientes calcularemos las cuatro distribuciones de Bell,
+las marginales y el costo de mantener esa memoria. La factorización de Bell
+pone un límite de 2 a CHSH bajo independencia de los ajustes
+([Brunner y colaboradores](https://arxiv.org/abs/1303.2849)). Si usamos una
+tabla conjunta, habrá que explicar qué la genera y qué significa su localidad.
+
+El programa de unificación debe explicar también por qué aparecen los canales,
+los signos y el reloj. Primero hay que recuperar una dinámica relativista
+con error controlado y campos que interactúan. Después la misma regla debe
+hacer que la materia afecte a la geometría y viceversa. El primer control
+será el corrimiento de los relojes del capítulo 17. Una prueba más exigente
+será recuperar las ecuaciones de Einstein con fuentes. El [plan completo](ROADMAP.md#iii6-discrete-physics-from-first-principles)
+incluye controles de simetría y una predicción que pueda refutar la regla.

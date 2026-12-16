@@ -162,6 +162,10 @@ del proyecto. Fanizza, Lumbreras y Winter estudian registros secuenciales.
 - M. M. Wolf & D. Pérez-García, [*Assessing dimensions from evolution*](https://arxiv.org/abs/0901.2542).
 - M. Fanizza, J. Lumbreras & A. Winter, [*Quantum theory in finite dimension cannot explain every general process with finite memory*](https://arxiv.org/abs/2209.11225).
 
+En el [ejemplo de Fourier](13-what-a-process-remembers.md#un-bit-antes-de-fourier)
+aplicamos la comparación de Le Cam al circuito de [Shor](https://arxiv.org/abs/quant-ph/9508027).
+La elección de las dos entradas y la prueba del error óptimo son del proyecto.
+
 Para la etapa III.3, empezá por la definición 2.5 de Mariucci y el criterio de
 Buscemi y Datta. Los trabajos sobre intervenciones preguntan qué estadísticas
 se obtienen cuando podemos modificar el sistema entre dos lecturas.
@@ -489,3 +493,14 @@ proyecto, de Andrés D'Ambrosio, son estos:
   continuo, la observación de que nunca son el núcleo identidad, y el proceso periódico del
   oscilador en la recta son, hasta donde sabemos, originales del proyecto.
 - **La exposición:** el curso en sí, su organización, sus ejercicios y sus discusiones.
+
+## Física discreta y límites relativistas
+
+El [capítulo 19](19-integer-walk.md) usa la caminata de Hadamard. La deducción
+condicional del peso en enteros aplica la identidad del paralelogramo. Las
+otras obras orientan el programa abierto de materia y geometría.
+
+- A. Nayak & A. Vishwanath, [*Quantum Walk on the Line*](https://arxiv.org/abs/quant-ph/0010117).
+- G. M. D’Ariano & P. Perinotti, [*Derivation of the Dirac Equation from Principles of Information Processing*](https://arxiv.org/abs/1306.1934).
+- P. Arrighi, S. Facchini & M. Forets, [*Quantum walking in curved spacetime*](https://arxiv.org/abs/1505.07023).
+- S. Surya, [*The causal set approach to quantum gravity*](https://arxiv.org/abs/1903.11544).

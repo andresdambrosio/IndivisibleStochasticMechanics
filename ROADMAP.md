@@ -15,13 +15,13 @@ There are two different goals, and we keep them apart:
 Legend: `[x]` done (in Lean, no `sorry`), `[ ]` to do, `[→]` moved to another stage. The book chapter that explains
 each item is in parentheses.
 
-**Next research priority.** Test the [predictive description](#iii0-predicting-from-experiments)
-on a composite circuit after the fixed-axis qubit.
-Can a finite list of observable probabilities, together with a controlled update
-rule, generate the statistics of experiments we have not tabulated? Use the
-memory results of Stage V now. Keep the general reconstruction problem there.
-Extend the qubit tests to the [Fourier circuit](#ii4-quantum-computing).
-Use III.3 to compare interventions and III.1 to account for computation.
+**Next research priority.** Can a discrete rule produce the observed physics
+of composite systems? [III.0](#iii0-predicting-from-experiments) now has a
+qubit predictor and a sharp obstruction on the Fourier circuit. [III.6](#iii6-discrete-physics-from-first-principles)
+starts from a local integer walk. Next specify composition and test it against
+[III.4](#iii4-bell-causality-and-the-limits-of-physical-correlations) before
+extrapolating to fields or gravity. Keep the general reconstruction problem
+in Stage V. Use III.3 to compare interventions and III.1 to count resources.
 The two-interval clock and the Bell tests remain prerequisites for claims
 about a gravitational mediator. A [discrete model](#iii5-from-a-grid-to-detector-probabilities)
 can be tested independently of any claim that space is discrete.
@@ -430,9 +430,9 @@ See [chapter 18](book/en/18-quantum-computing.md)
 
 See the [research note in Spanish](PROPUESTA.md). Run
 `python3 scripts/check_predictive_memory.py` for the finite checks below.
-The first four milestones are verified for the experiment class below.
-Next, test the Fourier circuit with two inputs. Estimating the exact test
-probabilities from finite data belongs to III.3.
+All five tests below are verified for their stated experiment classes.
+Generating composite predictions from a common autonomous update is open.
+Estimating test probabilities from finite data belongs to III.3.
 
 **Target.** Given a preparation and a sequence of laboratory controls, predict
 a final record. Allow a finite calibration and specify its cost. Supplying the
@@ -476,15 +476,16 @@ the calculation itself requires.
       error from two calibrated initial probabilities and per-step rounding.
       Explicit rates for the gap and sampling cost remain open (III.1, III.3).
       Compare sequential records in [Fanizza et al.](https://arxiv.org/abs/2209.11225).
-- [ ] **Test a composite circuit.** For modulus 15, base 2 and 256 exponent
-      values, vary the input of the first Hadamard layer between 0 and 128.
-      Prove equal full configuration laws before the QFT and disjoint final
-      exponent supports. Bound the worst-case TV error of a common stochastic
-      postprocessing at that cut by at least 1/2 (III.3). These are two test
-      inputs to the circuit. Shor's algorithm itself starts at zero. The
-      fixed-input comparison in `Shor.recorded` alone cannot exclude every
-      stochastic postprocessing. Then test local composition with a Bell pair
-      under independently chosen settings (III.4).
+- [x] **Test a composite circuit** (`Examples/FourierMemory`, ch. 13).
+      For N a power of two and order dividing N/2, probe inputs 0 and N/2
+      before the Hadamards. The full laws agree before Fourier (`same_cut`).
+      Exactly the multiples of N/r and the odd bins survive respectively
+      (`support_zero`, `support_high`). For modulus 15 and base 2, N = 256
+      (`fifteen`). The optimal common stochastic postprocessing has worst-case
+      TV error 1/2 (`half_error`, `attain_half`). One extra bit selects the
+      two known laws (`bit_iff`). The cost of generating the laws is separate.
+      Shor starts at zero. The second input tests the circuit. Local composition
+      with independent Bell settings remains in III.4 and III.6.
 
 **Success criteria.** Report separately whether a prediction uses only
 operational data, whether its state reconstructs all quantum information
@@ -777,6 +778,54 @@ references and exercises. Mark conjectures and open steps explicitly.
       fundamental spacing requires an independently specified physical law
       and a resolution-dependent observable. If a discrete causal structure
       is proposed, test propagation and compatibility with III.4 separately.
+
+### III.6 Discrete physics from first principles
+
+**Research question.** Can a single computable rule generate the memory,
+composition and geometry needed by the experiments above? See [chapter 19](book/en/19-integer-walk.md)
+([español](book/es/19-integer-walk.md)). Keep a list of assumptions, derived
+consequences, reference calculations and potential falsifiers for each model.
+
+- [x] **One particle on a ring.** For a signed integer mixer (a+b,a+s b)
+      with s = ±1, normalized nonnegative additive channel weights and universal
+      gain force s = −1, gain 2 and w(z) = z² (`IntegerWalk.rigidity`).
+      Verify total weight, detector normalization, finite propagation and
+      the three-site interference witness. Run `python3 scripts/integer_walk.py`.
+      After normalization this is a [Hadamard walk](https://arxiv.org/abs/quant-ph/0010117).
+      This conditional result assumes the mixer family and proportional readout.
+- [ ] **Compose two systems first** (III.4, V). Define products of preparations,
+      independent controls, local detectors and a source coupling. Compare
+      a shared classical variable with a joint signed array on pairs of sites.
+      For product inputs recover product outputs. For an entangled preparation
+      derive the four CHSH tables with settings independent of the source.
+      Check normalization, no signalling and order independence for separated
+      operations. If the model factorizes at fixed shared variable, exhibit
+      the bound 2. If it exceeds 2, identify which hypothesis fails and
+      account for storage on configuration space. Separate a shared source
+      from two sources in an independent-source network.
+- [ ] **Test the primitives** (III.0, III.1). Vary mixing coefficients, channel
+      count and readout additivity. Classify counterexamples. Define interventions
+      and the transition columns for basis preparations. Reproduce the Fourier
+      experiment without supplying the answer tables. Bound integer growth,
+      rounding error and cost of locality. Test finite alphabets separately.
+- [ ] **Recover matter on a fixed background** (III.5). Seek a tunable family,
+      specify scaling, dispersion, detector error and preferred-frame tests.
+      Compare the assumptions of [D’Ariano and Perinotti](https://arxiv.org/abs/1306.1934).
+      Derive or flag as inputs the causal speed, mass and field statistics.
+      Add interacting fields, gauge constraints and scattering observables.
+      Test Lorentz symmetry and a common low-energy limit across species.
+- [ ] **Let spacetime respond** (III.2). First recover transport in a
+      [prescribed metric](https://arxiv.org/abs/1505.07023). Then specify
+      dynamical causal relations, clocks made of the same matter and reciprocal
+      coupling. Compare with [causal sets](https://arxiv.org/abs/1903.11544).
+      Test independence of slicing, conservation, universal free fall, clock
+      redshift, the Newtonian limit and the Einstein equations with sources.
+      Record every externally supplied geometry or preferred clock.
+- [ ] **Confront the same law with data.** Freeze the parameters across sectors.
+      Recover quantum and relativistic benchmarks with explicit tolerances.
+      Find a residual tied to an independently calibrated scale, robust to the
+      numerical regulator, and a measurement that could exclude it. Until then
+      unification and physical discreteness are hypotheses.
 
 ## Stage IV: Community and infrastructure
 

@@ -1,4 +1,4 @@
-# 13. El qubit y el costo de la memoria de Markov
+# 13. Memoria predictiva en el qubit y el circuito de Fourier
 
 > Código: `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
 > `IndivisibleStochasticMechanics/Stochastic/Experiment.lean`,
@@ -7,6 +7,7 @@
 > `IndivisibleStochasticMechanics/Stochastic/Peripheral.lean`,
 > `IndivisibleStochasticMechanics/Examples/MarkovMemory.lean`,
 > `IndivisibleStochasticMechanics/Examples/MarkovPrecision.lean`,
+> `IndivisibleStochasticMechanics/Examples/FourierMemory.lean`,
 > `IndivisibleStochasticMechanics/Quantum/Memory.lean`,
 > `IndivisibleStochasticMechanics/Examples/QubitMemory.lean`,
 > `IndivisibleStochasticMechanics/Examples/TriangleMemory.lean`,
@@ -614,6 +615,76 @@ alcanzables forman un conjunto compacto y el objetivo está afuera
 el mismo para todos los tamaños. Para un problema relacionado de registros
 secuenciales con ruido, véase [Fanizza, Lumbreras y Winter](https://arxiv.org/abs/2209.11225).
 
+## Un bit antes de Fourier
+
+Te dan la distribución conjunta de todos los registros justo antes de la
+última transformada de Fourier. Conocés las compuertas que faltan. ¿Podés
+predecir si el resultado será par?
+
+Tomemos el circuito de [Shor](https://arxiv.org/abs/quant-ph/9508027)
+del [capítulo 18](18-quantum-computing.md). El algoritmo empieza en cero.
+Para probar qué recuerda el circuito, en este proyecto variamos un solo bit
+**antes** de la capa de Hadamard. Con $N=256$ exponentes, módulo 15 y base 2,
+las dos entradas son 0 y 128. Los registros auxiliares empiezan en cero.
+
+| Entrada | Configuración antes de Fourier | Resultados con probabilidad positiva |
+|---|---|---|
+| 0 | $(j,2^j\bmod 15,0)$ con $j$ uniforme | 0, 64, 128, 192 |
+| 128 | $(j,2^j\bmod 15,0)$ con $j$ uniforme | Todos los impares del 1 al 255 |
+
+Para conocer la columna central usarías otras copias de la preparación.
+Medir esos registros en el mismo ensayo y descartar el resultado destruye
+la interferencia (`Shor.recorded`). Aquí dejamos que el circuito continúe.
+
+### La cuenta para cualquier registro compatible
+
+Sea $N=2^{n+1}$ y sea $r$ el orden de la base $a$ módulo $D$, con
+$r\mid N/2$. La preparación $b\in\{0,1\}$ entra como $bN/2$.
+La capa de Hadamard da amplitudes de módulo $1/\sqrt N$ y multiplica la
+mitad superior por $(-1)^b$. La aritmética modular permuta configuraciones.
+Por eso coinciden las leyes completas en ese punto (`cut_column`, `same_cut`).
+
+Los exponentes $j$ y $j+N/2$ dan el mismo residuo. Para un resultado $k$,
+la transformada agrega entre ellos la fase $e^{2\pi i k/2}=(-1)^k$.
+Al sumar el par aparece $1+(-1)^{b+k}$. **La paridad de una sola lectura
+final identifica la preparación.**
+
+Para saber si quedan otros ceros, elegí un residuo con primer exponente
+$h<r$. Con $m=N/(2r)$ y $z=e^{2\pi i k/N}$ su amplitud es
+
+$$
+\frac{z^h}{N}\left(1+(-1)^{b+k}\right)\sum_{i=0}^{m-1}(z^r)^i.
+$$
+
+Si $k$ es impar, $(z^r)^m=-1$ y la suma geométrica no se anula.
+Si es par, la suma vale cero salvo cuando $z^r=1$, o sea $N\mid rk$.
+En el ejemplo $r=4$. Lean verifica los dos soportes completos
+(`paired`, `support_zero`, `support_high`, `fifteen`).
+
+### El mejor pronóstico sin el bit
+
+Sean $P_0,P_1$ las leyes finales. Sus soportes disjuntos dan distancia
+de variación total $d(P_0,P_1)=1$, donde $d(P,Q)=\tfrac12\sum_k|P(k)-Q(k)|$.
+Cualquier regla común que reciba solo la distribución intermedia devuelve
+la misma predicción $Q$ en ambos casos. Por la desigualdad triangular,
+
+$$
+1\le d(P_0,Q)+d(P_1,Q)\le 2\max_b d(P_b,Q).
+$$
+
+El mejor error en el peor caso es exactamente $1/2$. Basta ignorar la
+configuración y devolver $(P_0+P_1)/2$ (`half_error`, `attain_half`).
+Es un caso de la comparación de experimentos de
+[Le Cam](https://doi.org/10.1214/aoms/1177700372). Con una sola entrada
+siempre podríamos devolver su respuesta de memoria.
+
+Para estas dos entradas y esta continuación, una etiqueta determinista
+sirve si y solo si toma valores distintos en ambas (`bit_iff`). Un bit
+alcanza para elegir entre las dos leyes conocidas (`one_bit`). Falta pagar
+el costo de calcularlas o almacenarlas. ¿Podemos construir una regla que
+actualice la información relevante paso a paso? En el
+[capítulo 19](19-integer-walk.md) ensayamos una para un sistema más simple.
+
 ## Ejercicios
 
 1. (Papel) Verificá que $e^{+it\sigma_x} = \sigma_z\, e^{-it\sigma_x}\,\sigma_z$, y que
@@ -649,3 +720,5 @@ secuenciales con ruido, véase [Fanizza, Lumbreras y Winter](https://arxiv.org/a
     ¿en qué instante deja de acertar? ¿Qué cambiaría si la lectura dependiera del tiempo?
 12. Con $K=100$ y $\eta=10^{-4}$, ¿qué error máximo por coordenada y por
     giro permite asegurar un error de lectura de a lo sumo $10^{-3}$?
+13. Repetí la cuenta de Fourier para $N=8$, base 2 y módulo 7. ¿Por qué
+    la salida cero tiene probabilidad positiva en ambos casos?
