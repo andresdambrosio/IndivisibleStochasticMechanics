@@ -513,3 +513,9 @@ Popescu y Rohrlich.
 
 - S. Popescu & D. Rohrlich, [*Quantum nonlocality as an axiom*](https://doi.org/10.1007/BF02058098) (1994).
 - N. Brunner et al., [*Bell nonlocality*](https://arxiv.org/abs/1303.2849) (2014).
+
+En [tres sitios y tres pasos](19-integer-walk.md#tres-sitios-y-tres-pasos)
+combinamos la caminata de [Nayak y Vishwanath](https://arxiv.org/abs/quant-ph/0010117)
+con el ensayo [CHSH](https://doi.org/10.1103/PhysRevLett.23.880). El protocolo
+de preparación, el promedio sobre sitios y la prueba del mínimo bajo estas
+reglas son el desarrollo del proyecto en `WalkSource`.

@@ -502,3 +502,9 @@ The contrast with no signalling follows Popescu and Rohrlich.
 
 - S. Popescu & D. Rohrlich, [*Quantum nonlocality as an axiom*](https://doi.org/10.1007/BF02058098) (1994).
 - N. Brunner et al., [*Bell nonlocality*](https://arxiv.org/abs/1303.2849) (2014).
+
+In [three sites and three steps](19-integer-walk.md#three-sites-and-three-steps)
+we combine the [Nayak and Vishwanath walk](https://arxiv.org/abs/quant-ph/0010117)
+with the [CHSH test](https://doi.org/10.1103/PhysRevLett.23.880). The source
+protocol, the site average and the minimality proof under these rules are
+this project's work in `WalkSource`.

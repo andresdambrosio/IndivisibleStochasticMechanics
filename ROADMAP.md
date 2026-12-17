@@ -18,10 +18,12 @@ each item is in parentheses.
 **Next research priority.** Can a discrete rule produce the observed physics
 of composite systems? [III.0](#iii0-predicting-from-experiments) now has a
 qubit predictor and a sharp obstruction on the Fourier circuit. [III.6](#iii6-discrete-physics-from-first-principles)
-now has a two-port composition rule with a sharp CHSH supremum. Next test
-which preparations the dynamics can generate, then extend the two ports
-to two rings and the independent sources of [III.4](#iii4-bell-causality-and-the-limits-of-physical-correlations). Keep the general reconstruction problem
-in Stage V. Use III.3 to compare interventions and III.1 to count resources.
+now has a two-port composition rule and a three-site walk that generates
+a violation without postselection. Next extend the two ports to separated
+rings (III.6.4) and distinguish a common source from the independent sources
+of [III.4](#iii4-bell-causality-and-the-limits-of-physical-correlations).
+Keep the general reconstruction problem in Stage V. Use III.3 to compare
+interventions and III.1 to count resources.
 The two-interval clock and the Bell tests remain prerequisites for claims
 about a gravitational mediator. A [discrete model](#iii5-from-a-grid-to-detector-probabilities)
 can be tested independently of any claim that space is discrete.
@@ -785,14 +787,14 @@ composition and geometry needed by the experiments above? See [chapter 19](book/
 ([español](book/es/19-integer-walk.md)). Keep a list of assumptions, derived
 consequences, reference calculations and potential falsifiers for each model.
 
-- [x] **One particle on a ring.** For a signed integer mixer (a+b,a+s b)
+- [x] **III.6.1 One particle on a ring.** For a signed integer mixer (a+b,a+s b)
       with s = ±1, normalized nonnegative additive channel weights and universal
       gain force s = −1, gain 2 and w(z) = z² (`IntegerWalk.rigidity`).
       Verify total weight, detector normalization, finite propagation and
       the three-site interference witness. Run `python3 scripts/integer_walk.py`.
       After normalization this is a [Hadamard walk](https://arxiv.org/abs/quant-ph/0010117).
       This conditional result assumes the mixer family and proportional readout.
-- [x] **Two ports per party** (III.4, V). In `Examples/IntegerBell` use one
+- [x] **III.6.2 Two ports per party** (III.4, V). In `Examples/IntegerBell` use one
       signed array fixed before the settings, direct readout or the walk mixer
       on either index and joint square weights. Product preparations give
       product outputs. A signed exchange couples them. Prove normalization,
@@ -802,13 +804,20 @@ consequences, reference calculations and potential falsifiers for each model.
       over finite integer inputs, never attained. Run
       `python3 scripts/integer_bell.py 5 2`. After normalization this is a
       real two-qubit model. The joint composition rule is an assumption.
-- [ ] **Generate the source.** `from_basis` proves that iterating the original
-      two-port mixer on (1,0) before this coupling never exceeds 2. The
-      recurrence in `seeds` chooses preparations with increasing bit cost.
-      Find a physical preparation protocol from a fixed elementary alphabet
-      with a common balance rule, or prove a restriction. Count auxiliary
-      channels, discarded trials, precision and source preparation time.
-- [ ] **Transport and independent sources.** Lift the signed law to pairs
+- [x] **III.6.3 Generate the source** (`Examples/WalkSource`, ch. 19).
+      Starting from one occupied channel, the original mixer plus transport
+      generates unequal inputs to the specified coupling. Retain a site label
+      and sum all squared weights. `split_site`, `law` and `uniform` check the
+      setting-independent mixture, normalization and fair marginals.
+      `violation_iff` tests S > 2 directly from the walk. `first_violation`
+      proves that three sites and three ticks are simultaneously sufficient
+      and necessary for absolute CHSH above 2 under these rules. The score is
+      5/2 with no discarded trials. The walk uses 2N integer channels and
+      2Nt additions or subtractions. `channel_bound` controls their bit length.
+      Run `python3 scripts/walk_source.py --sitios 3 --pasos 3`.
+      Whether this walk can approach the supremum of III.6.2 arbitrarily
+      closely remains open.
+- [ ] **III.6.4 Transport and independent sources.** Lift the signed law to pairs
       of sites on two rings. Separate commuting operations on a joint array
       from a physical mechanism for distributed records. Track propagation,
       information and storage. Distinguish a common source from a network

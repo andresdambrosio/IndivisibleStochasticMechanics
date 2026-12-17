@@ -17,6 +17,35 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 
 | Declaration | What it is meant to capture | Source | Notes | Status |
 |---|---|---|---|---|
+| `ISM.WalkSource.pulse` | single occupied channel at the origin | ch. 19, project walk protocol (III.6.3) | one unit in the first port | ⏳ |
+| `ISM.WalkSource.walk` | integer source state | ch. 19, project walk protocol (III.6.3) | t steps on a periodic ring | ⏳ |
+| `ISM.WalkSource.budget` | walk weight after t steps is 2^t | ch. 19, project walk protocol (III.6.3) | nonempty ring | ⏳ |
+| `ISM.WalkSource.channel_bound` | site weight never exceeds total weight | ch. 19, project walk protocol (III.6.3) | bound on integer storage | ⏳ |
+| `ISM.WalkSource.block` | couple a split input to the two channels at a site | ch. 19, project walk protocol (III.6.3) | same signed exchange at every site | ⏳ |
+| `ISM.WalkSource.block_eq` | local preparation agrees with IntegerBell.source | ch. 19, project walk protocol (III.6.3) | no fitted input ratio | ⏳ |
+| `ISM.WalkSource.count` | raw squared weight of two port records | ch. 19, project walk protocol (III.6.3) | site retained through the readout | ⏳ |
+| `ISM.WalkSource.joint` | joint law of site and port pair | ch. 19, project walk protocol (III.6.3) | common normalization across all sites | ⏳ |
+| `ISM.WalkSource.read` | observed law after forgetting the site | ch. 19, project walk protocol (III.6.3) | sum of squares over all sites | ⏳ |
+| `ISM.WalkSource.split_site` | factorization into site weight and conditional port table | ch. 19, project walk protocol (III.6.3) | empty sites contribute zero | ⏳ |
+| `ISM.WalkSource.site_law` | probability of a site equals its walk detector probability | ch. 19, project walk protocol (III.6.3) | independent of both settings | ⏳ |
+| `ISM.WalkSource.law` | normalized port distribution | ch. 19, project walk protocol (III.6.3) | all ring sizes and times | ⏳ |
+| `ISM.WalkSource.three_steps` | three local input pairs at t = 3 | ch. 19, project walk protocol (III.6.3) | three sites from the specified pulse | ⏳ |
+| `ISM.WalkSource.uniform` | fair marginals on both wings | ch. 19, project walk protocol (III.6.3) | all settings, times and nonempty rings | ⏳ |
+| `ISM.WalkSource.excess` | signed contribution q times (p−q) | ch. 19, project walk protocol (III.6.3) | orientation of the fixed CHSH expression | ⏳ |
+| `ISM.WalkSource.site_score` | CHSH contribution including the site probability | ch. 19, project walk protocol (III.6.3) | common denominator | ⏳ |
+| `ISM.WalkSource.score` | closed CHSH formula from the transported pairs | ch. 19, project walk protocol (III.6.3) | same source across settings | ⏳ |
+| `ISM.WalkSource.violation_iff` | positive CHSH violation iff the total excess is positive | ch. 19, project walk protocol (III.6.3) | tests S > 2 | ⏳ |
+| `ISM.WalkSource.evolution` | scores 2, 0, 1 and 5/2 at successive preparation times | ch. 19, project walk protocol (III.6.3) | fresh trials on three sites | ⏳ |
+| `ISM.WalkSource.counts` | sixteen raw joint weights | ch. 19, project walk protocol (III.6.3) | three sites and three steps | ⏳ |
+| `ISM.WalkSource.tables` | all sixteen unconditional probabilities | ch. 19, project walk protocol (III.6.3) | three sites and three steps | ⏳ |
+| `ISM.WalkSource.no_local` | no finite setting-independent local response model | ch. 19, project walk protocol (III.6.3) | all sites included | ⏳ |
+| `ISM.WalkSource.average` | CHSH is a convex combination of block scores | ch. 19, project walk protocol (III.6.3) | setting-independent weights | ⏳ |
+| `ISM.WalkSource.tsirelson` | absolute score bounded by twice the square root of two | ch. 19, project walk protocol (III.6.3) | all ring sizes and times | ⏳ |
+| `ISM.WalkSource.simple` | one zero port or equal magnitudes | ch. 19, project walk protocol (III.6.3) | sufficient for the restricted CHSH bound | ⏳ |
+| `ISM.WalkSource.small_ring` | simple inputs remain at every site for any time | ch. 19, project walk protocol (III.6.3) | one or two sites | ⏳ |
+| `ISM.WalkSource.early` | only simple inputs before the third step | ch. 19, project walk protocol (III.6.3) | all nonempty rings | ⏳ |
+| `ISM.WalkSource.minimal` | violation requires at least three sites and three ticks | ch. 19, project walk protocol (III.6.3) | specified source, coupling and CHSH expression | ⏳ |
+| `ISM.WalkSource.first_violation` | joint attainment of both minima | ch. 19, project walk protocol (III.6.3) | absolute CHSH score | ⏳ |
 | `ISM.IntegerBell.Port` | two settings or two outcome labels | ch. 19, signed array model | bit 0 carries sign +1 | ⏳ |
 | `ISM.IntegerBell.Pair` | four signed integers | ch. 19, signed array model | pair of ports, before transport | ⏳ |
 | `ISM.IntegerBell.mix` | identity or sum and difference | ch. 19, signed array model | one control per side | ⏳ |

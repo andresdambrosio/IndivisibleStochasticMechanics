@@ -112,10 +112,25 @@ lo alcanza. El cálculo se reproduce con `python3 scripts/integer_bell.py 5 2`.
 La normalización recupera dos qubits con amplitudes reales. La tabla
 conjunta y la proporción inicial son hipótesis. Si solo repetimos el
 mezclador original sobre $(1,0)$ para preparar la segunda entrada del
-acoplamiento, el protocolo nunca supera 2. La próxima prueba es generar
-un desequilibrio adecuado mediante una dinámica explícita con recursos
-contados. Hay que distinguir preparación, propagación y generación de
-registros distantes. También falta estudiar redes con dos fuentes independientes.
+acoplamiento, el protocolo nunca supera 2.
+
+### III.6.3 · Generar la fuente mediante transporte
+
+En [tres sitios y tres pasos](book/es/19-integer-walk.md#tres-sitios-y-tres-pasos)
+partimos de un único canal ocupado. El transporte reúne la suma de un
+vecino y la diferencia del otro. Aparecen los pares $(1,1)$, $(2,1)$ y
+$(-1,0)$. Aplicamos el mismo acoplamiento en cada sitio y sumamos los
+pesos de los puertos sobre todos los sitios. El promedio con pesos
+$2/8,5/8,1/8$ da $S=5/2$, con marginales uniformes y sin seleccionar ensayos.
+
+[WalkSource](IndivisibleStochasticMechanics/Examples/WalkSource.lean)
+prueba que ese tamaño y esa duración son los mínimos para superar 2 en
+valor absoluto con este protocolo. El [experimento](scripts/walk_source.py)
+reproduce las dieciséis probabilidades con fracciones exactas. Generamos
+el desequilibrio inicial. Seguimos postulando la composición por pares y
+el intercambio con signo. En III.6.4 estudiaremos la propagación desde
+la fuente a dos laboratorios y la diferencia entre una fuente compartida
+y dos fuentes independientes.
 
 El programa de unificación debe explicar también por qué aparecen los canales,
 los signos y el reloj. Primero hay que recuperar una dinámica relativista

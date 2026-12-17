@@ -255,6 +255,129 @@ evolution of one source. Four growing integers also cost more and more
 bits. A dense array with two ports per system would have $2^k$ entries
 for $k$ systems.
 
+## Three sites and three steps
+
+> Stage III.6.3. Code in `IndivisibleStochasticMechanics/Examples/WalkSource.lean`.
+> [Reproducible experiment](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/walk_source.py).
+
+Where could an unequal input such as $(2,1)$ come from? Repeating the mixer
+at an isolated site starting with $(1,0)$ gives $(1,1)$, then $(2,0)$,
+then $(2,2)$ and so on. On a ring, two integers can arrive **from different
+neighbors**. We will use that transport to prepare the source.
+
+### Preparing and counting all sites
+
+Choose the ring size $N$ and duration $t$ before the trial. Put $(1,0)$ at
+the origin and zeros elsewhere. Apply this chapter's integer version of
+the [Nayak and Vishwanath walk](https://arxiv.org/abs/quant-ph/0010117).
+At each site $z$ we now have a pair $(p_z,q_z)$. The total weight is
+$2^t$ (`budget`).
+
+Prepare the other two-channel input with the same mixer, $(1,0)\mapsto(1,1)$.
+Apply the signed exchange of the previous section at every site. This gives
+one block $M(p_z,q_z)$ per site (`block_eq`). Only then are the settings
+chosen independently of the source. Keep the site as an auxiliary label.
+The readout mixers act within each block and never mix different sites.
+
+Let $C_z$ be the block after applying settings $x,y$. The detector records
+ports $i,j$ and ignores the site. **We sum the squares**,
+
+$$
+P_t(i,j\mid x,y)=\frac{\sum_z C_z(i,j)^2}{2^{t+1+x+y}}.
+$$
+
+The additional factor of 2 comes from preparing $(1,1)$ and the two
+possible further factors of 2 come from the settings. Adding integers
+before squaring would describe a different experiment with interference
+between sites. Our rule is equivalent to averaging the site tables with
+weights
+
+$$
+\pi_z=\frac{p_z^2+q_z^2}{2^t}.
+$$
+
+These weights sum to one and are independent of the settings. An empty
+site contributes zero. Lean verifies the equivalence and normalization
+(`split_site`, `site_law`, `law`). For any $N\ge1$ and any $t$, each
+observer sees 50/50 regardless of the other observer's choice (`uniform`).
+
+### The first crossing of the classical bound
+
+Each row represents a fresh preparation stopped at the indicated step.
+
+| Step | Site 0 | Site 1 | Site 2 | $S$ |
+|---:|---|---|---|---:|
+| 0 | $(1,0)$ | $(0,0)$ | $(0,0)$ | 2 |
+| 1 | $(0,0)$ | $(1,0)$ | $(0,1)$ | 0 |
+| 2 | $(1,1)$ | $(0,-1)$ | $(1,0)$ | 1 |
+| 3 | $(1,1)$ | $(2,1)$ | $(-1,0)$ | 5/2 |
+
+Follow site 1 on the final step. It receives the sum $1+1=2$ from site 0
+and the difference $1-0=1$ from site 2. This produces the desired ratio.
+Keeping only that site would give $S=14/5$. In the full experiment
+the weights are $2/8,5/8,1/8$. Both other sites have $S=2$, giving
+
+$$
+S=\frac28\,2+\frac58\,\frac{14}{5}+\frac18\,2=\frac52.
+$$
+
+Check this directly in the sixteen probabilities
+(`three_steps`, `evolution`, `counts`, `tables`).
+
+| $xy$ | $P(00)$ | $P(01)$ | $P(10)$ | $P(11)$ | $E_{xy}$ |
+|---|---:|---:|---:|---:|---:|
+| 00 | 3/8 | 1/8 | 1/8 | 3/8 | 1/2 |
+| 01 | 7/16 | 1/16 | 1/16 | 7/16 | 3/4 |
+| 10 | 7/16 | 1/16 | 1/16 | 7/16 | 3/4 |
+| 11 | 1/8 | 3/8 | 3/8 | 1/8 | −1/2 |
+
+### When transport suffices
+
+Averaging the CHSH expression for each block cancels the local denominators.
+For our choice of signs,
+
+$$
+S=2+\frac{4}{2^t}\sum_z q_z(p_z-q_z).
+$$
+
+Therefore $S>2$ if and only if the sum is positive (`score`,
+`violation_iff`). Other blocks can offset a favorable one. The average
+obeys Tsirelson's bound (`tsirelson`).
+
+**Three sites and three steps are the minimum for $|S|>2$ in this
+protocol** (`first_violation`). There are two reasons.
+
+1. On a ring with one or two sites both neighbors coincide. Each pair
+   comes from a single mixer. Having one empty channel or two equally
+   large magnitudes is preserved forever (`small_ring`).
+2. On any ring through the second step every site has the same property
+   (`early`). The first step distributes two units. If they separate, on
+   the second step each channel receives at most one unit in absolute value.
+
+In both cases every positive-weight block satisfies $|S|\le2$, hence so
+does the average. The minimum depends on the specified initial pulse,
+walk, coupling and readouts.
+
+### Resources and physical scope
+
+The example uses six integer channels for three steps, with nine two-input
+mixes and three simultaneous shifts. Adding the second system gives twelve
+joint entries. The unreduced denominators are 16, 32 and 64. We keep
+every trial. In general, the walk integers satisfy
+$|p_z|,|q_z|\le\sqrt{2^t}$ (`channel_bound`). A direct implementation
+uses $2Nt$ additions or subtractions for the walk and $O(N(t+1))$
+working bits. From the project root try
+`python3 scripts/walk_source.py --sitios 3 --pasos 3`.
+
+The construction and the proof of minimality are this project's work.
+Transport explains how the imbalance arises. We still postulate the
+coupling and joint readout. The auxiliary position labels blocks which
+can themselves violate [CHSH](https://doi.org/10.1103/PhysRevLett.23.880).
+Averaging over that label therefore does not give a factorization into
+local responses (`no_local`). The walk takes place **at the source**.
+Propagation of the two systems to separated labs and the production of
+records at each lab remain to be modeled.
+
 ## What would unification require?
 
 Divide each channel by $\sqrt{W_t}$ and the mixer becomes
@@ -294,3 +417,7 @@ prediction that could rule the model out.
    What information can you obtain with access to Alice’s record alone?
 5. Show that $M(p,q)$ gives $S>2$ for $p>q>0$. What part of the preparation
    would need justification if you had only the original mixer?
+6. At the third step, compute each site's contribution to the sum in
+   `violation_iff`. What would change if you averaged the three sites equally?
+7. Run the experiment with two sites and ten steps. Explain why a longer
+   preparation time can never suffice on that ring.

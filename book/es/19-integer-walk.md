@@ -262,6 +262,131 @@ evolución libre de una de ellas. Además, cuatro enteros de tamaño creciente
 cuestan cada vez más bits. Una tabla densa con dos puertos por sistema
 tendría $2^k$ entradas para $k$ sistemas.
 
+## Tres sitios y tres pasos
+
+> Etapa III.6.3. Código en `IndivisibleStochasticMechanics/Examples/WalkSource.lean`.
+> [Experimento reproducible](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/walk_source.py).
+
+¿De dónde sale una entrada desigual como $(2,1)$? Si repetís el mezclador
+en un sitio aislado empezando en $(1,0)$, obtenés $(1,1)$, luego $(2,0)$,
+luego $(2,2)$ y así sucesivamente. En el anillo pueden llegar dos enteros
+**de vecinos distintos**. Vamos a usar ese transporte para preparar la fuente.
+
+### Preparar y contar todos los sitios
+
+Elegí el tamaño del anillo $N$ y la duración $t$ antes del ensayo. Poné
+$(1,0)$ en el origen y ceros en los demás sitios. Aplicá la caminata de
+[Nayak y Vishwanath](https://arxiv.org/abs/quant-ph/0010117) en su versión
+entera de este capítulo. En cada sitio $z$ queda un par $(p_z,q_z)$.
+El peso total es $2^t$ (`budget`).
+
+Prepará el otro puerto doble con la misma mezcla, $(1,0)\mapsto(1,1)$.
+Aplicá el intercambio con signo de la sección anterior en cada sitio.
+Así obtenés un bloque $M(p_z,q_z)$ por sitio (`block_eq`). Solo entonces
+se eligen los ajustes, independientes de la fuente. Conservamos el sitio
+como etiqueta auxiliar. Los mezcladores de lectura actúan dentro de cada
+bloque y nunca mezclan sitios diferentes.
+
+Sea $C_z$ el bloque después de aplicar los ajustes $x,y$. El detector
+registra los puertos $i,j$ e ignora el sitio. **Sumamos los cuadrados**,
+
+$$
+P_t(i,j\mid x,y)=\frac{\sum_z C_z(i,j)^2}{2^{t+1+x+y}}.
+$$
+
+El factor adicional 2 viene de preparar $(1,1)$ y los otros dos posibles
+factores de 2 vienen de los ajustes. Sumar los enteros antes de elevarlos
+al cuadrado describiría otro experimento, con interferencia entre sitios.
+La regla elegida equivale a promediar las tablas de cada sitio con pesos
+
+$$
+\pi_z=\frac{p_z^2+q_z^2}{2^t}.
+$$
+
+Esos pesos suman uno y son independientes de los ajustes. Un sitio vacío
+aporta cero. Lean verifica la equivalencia y la normalización
+(`split_site`, `site_law`, `law`). Para cualquier $N\ge1$ y cualquier $t$,
+cada observador ve 50/50, elija lo que elija el otro (`uniform`).
+
+### El primer cruce del límite clásico
+
+Cada fila corresponde a una preparación nueva que termina en el paso indicado.
+
+| Paso | Sitio 0 | Sitio 1 | Sitio 2 | $S$ |
+|---:|---|---|---|---:|
+| 0 | $(1,0)$ | $(0,0)$ | $(0,0)$ | 2 |
+| 1 | $(0,0)$ | $(1,0)$ | $(0,1)$ | 0 |
+| 2 | $(1,1)$ | $(0,-1)$ | $(1,0)$ | 1 |
+| 3 | $(1,1)$ | $(2,1)$ | $(-1,0)$ | 5/2 |
+
+Seguí el sitio 1 en el último paso. Desde el sitio 0 recibe la suma
+$1+1=2$ y desde el sitio 2 recibe la diferencia $1-0=1$. Aparece la
+proporción buscada. Si eligiéramos solo ese sitio, obtendríamos $S=14/5$.
+En el ensayo completo los pesos son $2/8,5/8,1/8$. Los otros dos sitios
+tienen $S=2$, de modo que el promedio da
+
+$$
+S=\frac28\,2+\frac58\,\frac{14}{5}+\frac18\,2=\frac52.
+$$
+
+Podés verificarlo directamente en las dieciséis probabilidades
+(`three_steps`, `evolution`, `counts`, `tables`).
+
+| $xy$ | $P(00)$ | $P(01)$ | $P(10)$ | $P(11)$ | $E_{xy}$ |
+|---|---:|---:|---:|---:|---:|
+| 00 | 3/8 | 1/8 | 1/8 | 3/8 | 1/2 |
+| 01 | 7/16 | 1/16 | 1/16 | 7/16 | 3/4 |
+| 10 | 7/16 | 1/16 | 1/16 | 7/16 | 3/4 |
+| 11 | 1/8 | 3/8 | 3/8 | 1/8 | −1/2 |
+
+### Cuándo alcanza el transporte
+
+Al promediar la expresión de CHSH de cada bloque se simplifican los
+denominadores. Para la combinación de signos elegida vale
+
+$$
+S=2+\frac{4}{2^t}\sum_z q_z(p_z-q_z).
+$$
+
+Por lo tanto, $S>2$ si y solo si la suma es positiva (`score`,
+`violation_iff`). Un bloque favorable puede quedar compensado por otros.
+El promedio respeta la cota de Tsirelson (`tsirelson`).
+
+**Tres sitios y tres pasos son el mínimo para obtener $|S|>2$ en este
+protocolo** (`first_violation`). Hay dos razones.
+
+1. En un anillo de uno o dos sitios los dos vecinos coinciden. Cada par
+   proviene de un único mezclador. Tener un canal vacío o dos canales de
+   igual magnitud se conserva para siempre (`small_ring`).
+2. En cualquier anillo, hasta el segundo paso inclusive, cada sitio tiene
+   esa misma propiedad (`early`). El primer paso reparte dos unidades.
+   Si se separan, en el segundo paso cada canal recibe a lo sumo una unidad
+   en valor absoluto.
+
+En ambos casos cada bloque con peso positivo cumple $|S|\le2$ y el promedio
+también. El mínimo depende del pulso inicial, la caminata, el acoplamiento
+y las lecturas especificadas.
+
+### Recursos y alcance físico
+
+En el ejemplo usamos seis canales enteros durante tres pasos, con nueve
+mezclas de dos entradas y tres desplazamientos simultáneos. Al incorporar
+el segundo sistema hay doce entradas conjuntas. Los denominadores antes
+de simplificar son 16, 32 y 64. Se conservan todos los ensayos. En general
+cada entero de la caminata satisface $|p_z|,|q_z|\le\sqrt{2^t}$
+(`channel_bound`). Una implementación directa usa $2Nt$ sumas o restas
+en la caminata y $O(N(t+1))$ bits de trabajo. Probalo desde la raíz con
+`python3 scripts/walk_source.py --sitios 3 --pasos 3`.
+
+La construcción y la prueba del mínimo son el desarrollo de este proyecto.
+El transporte explica cómo se genera el desequilibrio. El acoplamiento y
+la regla de lectura conjunta siguen postulados. La posición auxiliar
+etiqueta bloques que ya pueden violar [CHSH](https://doi.org/10.1103/PhysRevLett.23.880).
+Por eso promediar sobre ella no equivale a factorizar las respuestas de
+dos aparatos locales (`no_local`). La caminata ocurre **en la fuente**.
+Todavía falta modelar la propagación de los dos sistemas hasta laboratorios
+separados y la producción de registros en cada uno.
+
 ## ¿Qué falta para unificar?
 
 Si dividís cada canal por $\sqrt{W_t}$, el mezclador pasa a ser
@@ -302,3 +427,7 @@ independiente y una predicción que permita descartar el modelo.
    ¿Qué información obtenés si solo tenés acceso al registro de Alicia?
 5. Mostrá que para $M(p,q)$ con $p>q>0$ se cumple $S>2$. ¿Qué parte
    de la preparación queda por justificar si solo disponés del mezclador original?
+6. En el tercer paso, calculá la contribución de cada sitio a la suma
+   de `violation_iff`. ¿Qué cambiaría si promediaras los tres sitios por igual?
+7. Ejecutá el experimento con dos sitios y diez pasos. Explicá por qué
+   prolongar el tiempo de preparación nunca basta en ese anillo.
