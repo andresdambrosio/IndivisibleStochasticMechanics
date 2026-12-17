@@ -542,3 +542,11 @@ pruebas en Lean son trabajo de este proyecto. Usamos estos antecedentes.
 - S. Kannan, C. Mathieu & H. Zhou, [*Near-Linear Query Complexity for Graph Inference*](https://arxiv.org/abs/1402.4037) (2014).
 - N. M. Freris, S. R. Graham & P. R. Kumar, [*Fundamental Limits on Synchronizing Clocks Over Networks*](https://cs.nyu.edu/~apanda/classes/sp25/papers/time-sync-limits.pdf) (2011).
 - MIT 6.006, [*Lecture 12. Bellman-Ford*](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf) (2020).
+
+En [relojes a distintos ritmos](20-pulse-geometry.md#relojes-a-distintos-ritmos)
+aplicamos el modelo afín de Freris, Graham y Kumar a los tiempos mínimos.
+El criterio de enlaces indispensables procede de Goldman. En `AffineTiming`
+combinamos ambas ideas mediante una comparación de llegadas en un mismo
+reloj y verificamos los contraejemplos de dos estaciones.
+
+- A. J. Goldman, [*Realizing the Distance Matrix of a Graph*](https://nvlpubs.nist.gov/nistpubs/jres/70B/jresv70Bn2p153_A1b.pdf), J. Res. Natl. Bur. Stand. B 70, 153 (1966).

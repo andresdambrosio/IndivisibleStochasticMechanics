@@ -201,6 +201,152 @@ recorridos. Siguen abiertas la procedencia de esos enlaces y del reloj,
 la dimensión espacial y la dinámica gravitatoria del
 [capítulo 17](17-gravity.md).
 
+## Relojes a distintos ritmos
+
+> Etapa III.6.4.D. [Pruebas en Lean](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/AffineTiming.lean)
+> y [experimento con fracciones exactas](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/affine_timing.py).
+
+Mandás un pulso cuando tu reloj marca 0 y otro cuando marca 1. El
+receptor anota 6 y 8. ¿Su reloj avanza el doble de rápido o el segundo
+pulso tardó más? Para responder hay que distinguir dos cosas. Los viajes
+de ida y vuelta pueden tardar tiempos diferentes. Además, la demora de
+una misma ruta podría cambiar entre emisiones. Empecemos con demoras
+**distintas pero estables**.
+
+### Dos emisiones por par
+
+Seguimos el modelo de relojes afines de [Freris, Graham y Kumar (2011)](https://cs.nyu.edu/~apanda/classes/sp25/papers/time-sync-limits.pdf).
+El reloj del sitio $x$ marca $C_x(t)=a_x(t+b_x)$. Su ritmo $a_x$ es
+positivo y su desfase $b_x$ está expresado en unidades del tiempo de
+referencia. La demora mínima dirigida $d_{xy}$ sigue siendo un número
+entero de pasos. Los tiempos de emisión y las lecturas pueden ser
+racionales. Suponemos acceso a las primeras respuestas posibles, igual
+que en la sección anterior.
+
+Si emitís cuando el reloj de $x$ marca $s$, el reloj de $y$ indica
+a la primera llegada (`send`)
+
+$$
+F_{xy}(s)=a_y\left(\frac{s}{a_x}+d_{xy}+b_y-b_x\right).
+$$
+
+Restá dos llegadas y dividí por la diferencia entre las marcas de
+emisión. Para $s_1\ne s_2$ queda
+
+$$
+\frac{F_{xy}(s_2)-F_{xy}(s_1)}{s_2-s_1}=\frac{a_y}{a_x}.
+$$
+
+Así se obtiene el **ritmo relativo**. Dos muestras exactas por par
+permiten predecir todas las demás (`slope`, `two_samples`). Elegir un
+reloj de referencia $r$ fija la unidad de tiempo. Dividí $F_{xy}(0)$
+por el ritmo relativo $a_y/a_r$ y llamá al resultado $T_{xy}$. Ahora
+
+$$
+T_{xy}=a_r(d_{xy}+b_y-b_x).
+$$
+
+Dos modelos dan exactamente las mismas respuestas si y solo si coinciden
+sus ritmos relativos y todos estos $T_{xy}$ (`same_data`). El modelo de
+enlaces unitarios se recupera con ritmos iguales a uno y las distancias
+de la caminata (`unit_response`).
+
+### Cinco viajes indistinguibles
+
+El reloj A marca $t$ y el de B marca $2(t+3-n)$. La ida de A a B
+dura $n$ pasos y la vuelta $6-n$, con $n$ entre 1 y 5. Cada dirección
+se prueba en un ensayo separado, con la misma marca local de emisión
+$s$. Mantené la compensación activada y mové solo la demora de ida.
+Después desactivala y repetí.
+
+{{#include ../clock-lab.html}}
+
+Con compensación se obtiene siempre
+
+$$
+F_{AB}(s)=2s+6,\qquad F_{BA}(s)=s/2+3.
+$$
+
+Para $s=2$ los receptores anotan 10 y 4. Incluso con todos los sitios
+visibles, ninguna cantidad de emisiones distingue estos cinco repartos
+(`ambiguous`). El tiempo total sí queda determinado. Al sumar
+$T_{xy}+T_{yx}$ se cancelan los desfases (`echo`). Si una medición
+independiente garantiza simetría, la mitad de esa suma da cada viaje.
+Si conocés una demora de ida por otro medio, también podés despejar el
+desfase relativo (`symmetric_delay`, `offset_from_delay`).
+
+Todavía podemos decidir si un evento **podría influir** en otro. Si el
+emisor marca $s$ y el receptor marca $u$ en el evento de interés,
+basta comprobar $F_{xy}(s)\le u$, permitiendo esperar (`local_order`).
+Para el pulso que sale de A a las 2, un evento en B a las 9 queda fuera
+de alcance y uno a las 10 ya está al alcance en los cinco modelos.
+
+### Qué conexiones son indispensables
+
+Sumemos una tercera estación C. Para saber si una conexión de A a B es
+indispensable, compará la llegada más temprana con la llegada que se
+obtendría obligando al pulso a pasar por C. Suponemos reenvío inmediato.
+Ambas lecturas pertenecen al reloj B, así que podemos restarlas sin
+sincronizar ningún reloj (`relay_gap`),
+
+$$
+F_{CB}(F_{AC}(s))-F_{AB}(s)
+=a_B(d_{AC}+d_{CB}-d_{AB}).
+$$
+
+- Si la diferencia vale cero, existe un recorrido mínimo por C.
+- Si es positiva **para toda estación intermedia**, hace falta un enlace
+  de A a B en cualquier red con esos tiempos mínimos y esos mismos sitios.
+
+Este criterio adapta la realización mínima de [Goldman (1966)](https://nvlpubs.nist.gov/nistpubs/jres/70B/jresv70Bn2p153_A1b.pdf)
+a relojes locales. Cuando una ruta mínima admite una parada intermedia,
+podemos dividirla en dos rutas estrictamente más cortas. Como las demoras
+son enteras positivas entre sitios distintos, la división termina.
+Los enlaces indispensables bastan para reproducir todos los mínimos
+(`core_realizes`). Se pueden agregar enlaces que empaten o pierdan frente
+al mínimo sin cambiar las primeras llegadas (`realization_iff`).
+
+En el [experimento](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/affine_timing.py)
+hay un ciclo A → C → B → A con demoras 1, 2 y 3. Los relojes de A, B y C
+avanzan a ritmos $1,2,3/2$ y tienen desfase cero. Emitimos desde A cuando
+marca 2.
+
+| Destino | Primera lectura | Con parada obligatoria | Conclusión |
+|---|---:|---:|---|
+| B | $10$ | $10$ por C | El enlace A → B es opcional |
+| C | $9/2$ | $27/2$ por B | El enlace A → C es indispensable |
+
+Si hubiera estaciones ocultas, lo que llamamos enlace podría contener
+varios tramos. Incluso con acceso completo recuperamos la estructura
+mínima y dejamos abierta la existencia de cables redundantes.
+
+Hay otra comprobación que elimina los desfases. Sumá las marcas
+normalizadas $T$ alrededor de un triángulo y restá la suma del recorrido
+inverso. Si el resultado es distinto de cero, ninguna corrección de
+desfases explica por sí sola la asimetría. Si se anula en todos los
+triángulos que pasan por una referencia común, la diferencia entre las
+dos direcciones se puede escribir como una diferencia de valores locales
+(`circulation_eq`, `potential_iff`).
+
+### Cuando la demora cambia entre pulsos
+
+Volvé al ejemplo de los dos relojes. Ahora ambos marcan $t$. Para
+emisiones con $0\le s\le4$, asigná a la ida una demora $6+s$ y a la
+vuelta $3-s/2$. Ambas duran al menos una unidad. Al sumar cada demora
+a la emisión $s$, vuelven a aparecer $2s+6$ y $s/2+3$ (`mimic`).
+
+Por lo tanto, **hasta la inferencia del ritmo relativo depende de la
+estabilidad del viaje**. El contraejemplo permite demoras racionales
+que varían con la emisión y compara únicamente esa ventana. Una tercera
+muestra fuera de la recta refutaría el modelo afín estable. Encontrar
+más puntos sobre la recta dentro de la ventana deja abiertas las dos
+explicaciones.
+
+El proyecto aporta la combinación de estos resultados en Lean y los
+ejemplos reproducibles. Seguimos dando por supuestos los relojes y la
+propagación. Queda por construir un reloj con la misma dinámica discreta
+que transporta los pulsos y comprobar cuándo admite una descripción afín.
+
 ## Para experimentar
 
 Ejecutá `python3 scripts/pulse_geometry.py --red A` desde la raíz del
@@ -213,3 +359,7 @@ reconstrucción y compara el mapa obtenido con los cables conocidos.
    ¿Qué cantidades permanecen iguales?
 4. Si un enlace pudiera tardar dos pasos, ¿en qué línea de la prueba de
    calibración dejarías de poder garantizar la igualdad?
+5. Ejecutá `python3 scripts/affine_timing.py --ida 2 --salida 2`. Repetí
+   con `--ida 5`. ¿Qué tendría que saber B por otro medio para distinguirlos?
+6. Agregá al ciclo un enlace A → B de duración 4 y después uno de duración
+   1. ¿En qué caso cambian los tiempos mínimos?

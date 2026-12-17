@@ -530,3 +530,11 @@ proofs are this project's work. The following sources give the background.
 - S. Kannan, C. Mathieu & H. Zhou, [*Near-Linear Query Complexity for Graph Inference*](https://arxiv.org/abs/1402.4037) (2014).
 - N. M. Freris, S. R. Graham & P. R. Kumar, [*Fundamental Limits on Synchronizing Clocks Over Networks*](https://cs.nyu.edu/~apanda/classes/sp25/papers/time-sync-limits.pdf) (2011).
 - MIT 6.006, [*Lecture 12. Bellman-Ford*](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf) (2020).
+
+In [clocks running at different rates](20-pulse-geometry.md#clocks-running-at-different-rates)
+we apply the affine model of Freris, Graham and Kumar to minimum delays.
+The indispensable link criterion comes from Goldman. In `AffineTiming` we
+combine the two ideas by comparing arrivals on one clock and verify the
+two-station counterexamples.
+
+- A. J. Goldman, [*Realizing the Distance Matrix of a Graph*](https://nvlpubs.nist.gov/nistpubs/jres/70B/jresv70Bn2p153_A1b.pdf), J. Res. Natl. Bur. Stand. B 70, 153 (1966).

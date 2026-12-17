@@ -179,10 +179,27 @@ tiempos de ida y vuelta pueden admitir distintas distancias dirigidas.
 El [experimento](scripts/pulse_geometry.py) reconstruye la red a partir de
 las marcas y contrasta el resultado con los cables conocidos.
 
-Queda una pregunta sobre el origen de la geometría. ¿Puede la misma ley que
-propaga los canales generar las conexiones y construir los relojes necesarios
-para medirlas? El próximo control será variar el ritmo de los relojes y las
-demoras de los enlaces para determinar qué información queda identificada.
+### III.6.4.D · Relojes a distintos ritmos
+
+En el [capítulo 20](book/es/20-pulse-geometry.md#relojes-a-distintos-ritmos)
+permitimos demoras diferentes pero estables y relojes afines. Dos muestras
+exactas por par ordenado permiten identificar ritmos relativos y decidir si
+un evento puede influir en otro. Las demoras individuales quedan ambiguas.
+Un viaje de seis pasos admite cinco repartos enteros positivos con idénticas
+lecturas. Si la demora cambia entre pulsos puede imitar un ritmo distinto.
+
+[AffineTiming](IndivisibleStochasticMechanics/Examples/AffineTiming.lean)
+combina los relojes de [Freris y colaboradores](https://cs.nyu.edu/~apanda/classes/sp25/papers/time-sync-limits.pdf)
+con la realización mínima de [Goldman](https://nvlpubs.nist.gov/nistpubs/jres/70B/jresv70Bn2p153_A1b.pdf).
+Obligar al pulso a pasar por una tercera estación permite reconocer los
+enlaces indispensables comparando llegadas en un mismo reloj. El
+[experimento](scripts/affine_timing.py) recupera la red mínima sobre las
+estaciones observadas. Puede haber cables redundantes y estaciones ocultas.
+
+La próxima prueba será construir un reloj con la misma regla que transporta
+los pulsos. Hay que explicar cómo se registra cada ciclo, qué cuesta repetirlo
+y cuándo sus lecturas justifican el modelo afín. También queda por explicar
+de dónde provienen los enlaces.
 
 El programa de unificación debe explicar también por qué aparecen los canales,
 los signos y el reloj. Primero hay que recuperar una dinámica relativista

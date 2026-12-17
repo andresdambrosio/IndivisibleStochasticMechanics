@@ -17,6 +17,47 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 
 | Declaration | What it is meant to capture | Source | Notes | Status |
 |---|---|---|---|---|
+| `ISM.AffineTiming.Model` | directed minima and affine clocks | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | fixed integer delays, positive rates and rational offsets | ⏳ |
+| `ISM.AffineTiming.unitModel` | original unit wiring instance | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | strongly connected and unit rates | ⏳ |
+| `ISM.AffineTiming.clock` | local time reading | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | offset in underlying units | ⏳ |
+| `ISM.AffineTiming.shift` | directed minimum plus offset difference | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | underlying time units | ⏳ |
+| `ISM.AffineTiming.response` | earliest local receiving time | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | emission given in local units | ⏳ |
+| `ISM.AffineTiming.send` | response agrees with propagation | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | specified stationary model | ⏳ |
+| `ISM.AffineTiming.unit_response` | recovers the unit-clock timestamp difference | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | PulseGeometry | ⏳ |
+| `ISM.AffineTiming.slope` | two pulses give relative rate | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | distinct send readings and stable delay | ⏳ |
+| `ISM.AffineTiming.interpolate` | affine response interpolation | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | exact readings | ⏳ |
+| `ISM.AffineTiming.two_samples` | two readings per ordered pair characterize the response maps | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | at zero and one | ⏳ |
+| `ISM.AffineTiming.local_order` | test possible influence from local readings | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | allow waiting | ⏳ |
+| `ISM.AffineTiming.measured` | normalized observation | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | reference clock sets the unit | ⏳ |
+| `ISM.AffineTiming.measured_eq` | minimum plus offset difference in reference units | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | positive rate | ⏳ |
+| `ISM.AffineTiming.same_data` | exact observational equivalence | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | relative rates and normalized times | ⏳ |
+| `ISM.AffineTiming.echo` | sum removes offsets | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | outward and return trips in reference units | ⏳ |
+| `ISM.AffineTiming.symmetric_delay` | half the round trip recovers each delay | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | assume reciprocity | ⏳ |
+| `ISM.AffineTiming.excess` | extra time through a third station | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | normalized readings | ⏳ |
+| `ISM.AffineTiming.excess_eq` | factorization of extra travel time | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | reference units | ⏳ |
+| `ISM.AffineTiming.essential` | indispensable directed adjacency | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | no intermediate observed site can tie | ⏳ |
+| `ISM.AffineTiming.detect` | find indispensable links from measured excess | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | full access | ⏳ |
+| `ISM.AffineTiming.recover` | response equivalence preserves indispensable links | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | weights may differ | ⏳ |
+| `ISM.AffineTiming.Trip` | finite weighted routes | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | directed arcs on observed vertices | ⏳ |
+| `ISM.AffineTiming.Realizes` | all trips bounded below and minimum attained | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | same stations | ⏳ |
+| `ISM.AffineTiming.core` | indispensable arcs at minimum times | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | weights supplied by model | ⏳ |
+| `ISM.AffineTiming.core_lower` | core paths respect given distances | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | triangle inequality | ⏳ |
+| `ISM.AffineTiming.core_route` | core contains shortest paths | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | induction on integer delay | ⏳ |
+| `ISM.AffineTiming.core_realizes` | core reproduces all distances | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | positive off-diagonal minima | ⏳ |
+| `ISM.AffineTiming.forced` | every realization contains the core | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | same sites and minimum matrix | ⏳ |
+| `ISM.AffineTiming.offset_from_delay` | known travel time fixes an offset difference | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | reference units | ⏳ |
+| `ISM.AffineTiming.circulation` | difference of directed triangle totals | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | normalized observations | ⏳ |
+| `ISM.AffineTiming.circulation_eq` | triangle comparison removes offsets | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | fixed delays | ⏳ |
+| `ISM.AffineTiming.potential_iff` | directional imbalance is a potential difference iff rooted circulations vanish | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | algebraic criterion | ⏳ |
+| `ISM.AffineTiming.pair` | two clocks and five delay splits | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | fixed six-tick round trip | ⏳ |
+| `ISM.AffineTiming.pair_response` | same response for all five models | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | clock B runs twice as fast | ⏳ |
+| `ISM.AffineTiming.ambiguous` | one-way delay ambiguity with full access | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | identical response functions | ⏳ |
+| `ISM.AffineTiming.varying` | departure-dependent two-way delays | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | separate example with unit rates | ⏳ |
+| `ISM.AffineTiming.varying_positive` | at least one unit of travel | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | distinct sites and departures from zero to four | ⏳ |
+| `ISM.AffineTiming.mimic` | variable delays can mask rate ratio | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | physical interpretation restricted to stated window | ⏳ |
+| `ISM.AffineTiming.relay_gap` | extra time for a forced relay measured at receiver | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | immediate forwarding | ⏳ |
+| `ISM.AffineTiming.relay_test` | direct relay test of indispensable links | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | no synchronization needed | ⏳ |
+| `ISM.AffineTiming.realization_iff` | all weighted realizations characterized by core and lower bounds | ch. 20, III.6.4.D, Freris et al. (2011), Goldman (1966) | no hidden sites | ⏳ |
 | `ISM.PulseGeometry.Wiring` | two predecessor permutations | ch. 20, project model III.6.4.C | one link per port and site, with a common tick | ⏳ |
 | `ISM.PulseGeometry.edge` | directed one-step adjacency | ch. 20, project model III.6.4.C | port names and multiplicity suppressed | ⏳ |
 | `ISM.PulseGeometry.Route` | directed walk with prescribed length | ch. 20, project model III.6.4.C | no implicit waiting | ⏳ |

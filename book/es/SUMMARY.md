@@ -33,7 +33,7 @@
 - [Cómo buscar física nueva con un reloj cuántico](17-gravity.md)
 - [Computación cuántica, del qubit a Shor](18-quantum-computing.md)
 - [Anillos discretos, Bell y dos fuentes independientes](19-integer-walk.md)
-- [Reconstruir la geometría con pulsos](20-pulse-geometry.md)
+- [Geometría con pulsos y relojes a distintos ritmos](20-pulse-geometry.md)
 - [Hacia la relatividad y los campos]()
 - [Problemas abiertos]()
 

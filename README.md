@@ -69,6 +69,12 @@ and relative clock offsets from timed pulses with unit links, equal rates
 and full access to a strongly connected network. Try the interactive
 comparison of two six-site networks or run `python3 scripts/pulse_geometry.py`.
 
+With [unequal clock rates](book/en/20-pulse-geometry.md#clocks-running-at-different-rates)
+and stable heterogeneous delays, two exact local readings per ordered pair
+identify relative rates and the minimal directed graph on observed stations.
+One-way times can remain ambiguous. Run `python3 scripts/affine_timing.py` to
+compare five indistinguishable delay splits and test immediate relays.
+
 | Module | Contents |
 |---|---|
 | `Stochastic/Experiment` | equivalence under all finite control sequences and the induced predictor on equivalence classes |
@@ -76,6 +82,7 @@ comparison of two six-site networks or run `python3 scripts/pulse_geometry.py`.
 | `Examples/PredictiveComparison` | agreement with the quantum readout and failure of the summary for unrestricted unitaries |
 | `Stochastic/Peripheral` | finite order of peripheral roots and the characteristic root forced by m+2 samples |
 | `Examples/FourierMemory` | exact supports for two probes, optimal error without the bit and a label criterion |
+| `Examples/AffineTiming` | relative clock rates, causal accessibility and indispensable weighted links |
 | `Examples/PulseGeometry` | pulse propagation, clock calibration, causal order and limits of reconstruction |
 | `Examples/WalkSource` | dynamic Bell preparation, all-site readout and minimum ring size and time |
 | `Examples/BellNetwork` | two independent walk sources, central Bell readout and exact bilocality threshold |

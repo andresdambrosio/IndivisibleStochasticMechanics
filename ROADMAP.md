@@ -20,8 +20,10 @@ of composite systems? [III.0](#iii0-predicting-from-experiments) now has a
 qubit predictor and a sharp obstruction on the Fourier circuit. [III.6](#iii6-discrete-physics-from-first-principles)
 now has a three-site walk, a separation test and an independent-source network.
 Timed pulses identify directed hop distances under unit delays (III.6.4.C).
-Next vary the clock rates and link delays and test which aspects of causal
-order survive. The mechanism producing separate physical records remains
+With stable delays and different clock rates we can still identify the
+minimal directed graph and causal accessibility (III.6.4.D). Next build
+a clock from the walk and test the affine description against its readings.
+The mechanism producing separate physical records remains
 open in [III.4](#iii4-bell-causality-and-the-limits-of-physical-correlations).
 Keep the general reconstruction problem in Stage V. Use III.3 to compare
 interventions and III.1 to count resources.
@@ -862,11 +864,22 @@ consequences, reference calculations and potential falsifiers for each model.
       `blind` and `hidden` give ambiguities with incomplete access. Coherent
       interference distinguishes two networks at tick four yet can hide
       a shortest path. Run `python3 scripts/pulse_geometry.py --red C`.
-- [ ] **Clocks and variable delays** (III.2). Allow independent clock rates
-      and heterogeneous travel times. Test which causal relations survive
-      recalibration and which measurements distinguish delays from clock
-      errors. Build clocks from the dynamics and test the origin of the
-      links before making a claim about emergent spacetime.
+- [x] **III.6.4.D Clocks and heterogeneous delays** (`Examples/AffineTiming`,
+      [ch. 20](book/en/20-pulse-geometry.md#clocks-running-at-different-rates)).
+      With affine clocks and fixed directed integer delays, two exact
+      samples per ordered pair determine relative rates, first responses
+      and causal accessibility. A forced relay test identifies the minimal
+      graph on the observed sites. Five one-way splits give identical data.
+      Departure-dependent delays can even imitate rate changes over a window.
+      See [Freris et al.](https://cs.nyu.edu/~apanda/classes/sp25/papers/time-sync-limits.pdf)
+      and [Goldman](https://nvlpubs.nist.gov/nistpubs/jres/70B/jresv70Bn2p153_A1b.pdf).
+      Run `python3 scripts/affine_timing.py --ida 2 --salida 2`.
+- [ ] **Clocks built from the dynamics** (III.2). Define a repeatable
+      clock event using the same transport and readout as the signal.
+      Track the record, reset cost, periodicity and missed events. Compare
+      two clocks without supplying their affine rates and identify where
+      an external tick still enters. Derive or test the link dynamics
+      before making a claim about emergent spacetime.
 - [ ] **Test the primitives** (III.0, III.1). Vary mixing coefficients, channel
       count and readout additivity. Classify counterexamples. Define interventions
       and the transition columns for basis preparations. Reproduce the Fourier

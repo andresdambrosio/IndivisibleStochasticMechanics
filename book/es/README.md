@@ -58,7 +58,7 @@ planes.
 17. 🚧 [Cómo buscar física nueva con un reloj cuántico](17-gravity.md)
 18. ✅ [Computación cuántica, del qubit a Shor](18-quantum-computing.md)
 19. 🚧 [Física discreta desde primeros principios y la prueba de Bell](19-integer-walk.md) · [Tres sitios y tres pasos](19-integer-walk.md#tres-sitios-y-tres-pasos) · [Dos anillos y un registro](19-integer-walk.md#dos-anillos-y-un-registro) · [Dos fuentes y una memoria compartida](19-integer-walk.md#dos-fuentes-y-una-memoria-compartida)
-20. 🚧 [Reconstruir la geometría con pulsos](20-pulse-geometry.md)
+20. 🚧 [Reconstruir la geometría con pulsos](20-pulse-geometry.md) · [Relojes a distintos ritmos](20-pulse-geometry.md#relojes-a-distintos-ritmos)
 21. 🚧 Hacia la relatividad y los campos
 22. 🚧 Problemas abiertos
 

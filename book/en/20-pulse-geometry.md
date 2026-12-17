@@ -200,6 +200,146 @@ and recording operations. We recovered a geometry of travel times.
 The origin of the links and clock, spatial dimension and the gravitational
 dynamics of [chapter 17](17-gravity.md) remain open.
 
+## Clocks running at different rates
+
+> Stage III.6.4.D. [Lean proofs](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/AffineTiming.lean)
+> and [exact arithmetic experiment](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/affine_timing.py).
+
+You send one pulse when your clock reads 0 and another when it reads 1.
+The receiver records 6 and 8. Does the receiving clock run twice as fast,
+or did the second pulse take longer? Two effects matter. The outward and
+return trips may take different times. Also, travel time on a given route
+could change between emissions. Start with **different but stable** delays.
+
+### Two emissions per pair
+
+We follow the affine clock model of [Freris, Graham and Kumar (2011)](https://cs.nyu.edu/~apanda/classes/sp25/papers/time-sync-limits.pdf).
+The clock at site $x$ reads $C_x(t)=a_x(t+b_x)$. Its rate $a_x$ is
+positive and its offset $b_x$ is expressed in units of the underlying
+time. The minimum directed delay $d_{xy}$ is still an integer number of
+steps. Emission times and readings can be rational. As before we assume
+access to the earliest possible responses.
+
+For a pulse sent when the clock at $x$ reads $s$, the first arrival
+reading at $y$ is (`send`)
+
+$$
+F_{xy}(s)=a_y\left(\frac{s}{a_x}+d_{xy}+b_y-b_x\right).
+$$
+
+Subtract two arrival readings and divide by the difference in send
+readings. For $s_1\ne s_2$ this gives
+
+$$
+\frac{F_{xy}(s_2)-F_{xy}(s_1)}{s_2-s_1}=\frac{a_y}{a_x}.
+$$
+
+This determines the **relative rate**. Two exact samples per pair
+predict every other reading (`slope`, `two_samples`). Choose a reference
+clock $r$ to set the unit of time. Divide $F_{xy}(0)$ by the relative
+rate $a_y/a_r$ and call the result $T_{xy}$. Then
+
+$$
+T_{xy}=a_r(d_{xy}+b_y-b_x).
+$$
+
+Two models give exactly the same responses if and only if their relative
+rates and all these $T_{xy}$ agree (`same_data`). Rates of one and the
+walk distances recover the previous unit-link model (`unit_response`).
+
+### Five indistinguishable trips
+
+Clock A reads $t$ and clock B reads $2(t+3-n)$. The trip from A to B
+takes $n$ steps and the return trip $6-n$, with $n$ between 1 and 5.
+Each direction is tested on a separate trial with the same local send
+reading $s$. Leave compensation on and change only the outward delay.
+Then turn compensation off and repeat.
+
+{{#include ../clock-lab.html}}
+
+With compensation the responses are always
+
+$$
+F_{AB}(s)=2s+6,\qquad F_{BA}(s)=s/2+3.
+$$
+
+At $s=2$ the receivers record 10 and 4. Even with all sites visible,
+no number of emissions distinguishes the five delay splits (`ambiguous`).
+We do know the total travel time. Adding $T_{xy}+T_{yx}$ cancels offsets
+(`echo`). If an independent measurement guarantees symmetry, half the sum
+gives each trip. Knowing a one-way delay independently also lets us solve
+for the relative offset (`symmetric_delay`, `offset_from_delay`).
+
+We can still decide whether an event **could influence** another. If
+the sender reads $s$ and the receiving clock reads $u$ at the event of
+interest, test $F_{xy}(s)\le u$, allowing waiting (`local_order`).
+For a pulse leaving A at 2, an event at B at 9 is out of reach and one
+at 10 is within reach in all five models.
+
+### Which links are indispensable?
+
+Add a third station C. To test whether a link from A to B is indispensable,
+compare the earliest arrival with the arrival obtained by requiring the
+pulse to go through C. We assume immediate forwarding. Both readings are
+on clock B, so we can subtract them without synchronizing any clocks
+(`relay_gap`),
+
+$$
+F_{CB}(F_{AC}(s))-F_{AB}(s)
+=a_B(d_{AC}+d_{CB}-d_{AB}).
+$$
+
+- A zero difference means a shortest route goes through C.
+- A positive difference **for every intermediate station** means that
+  every network with those minimum times on those same sites needs a
+  link from A to B.
+
+This adapts the minimal realization of [Goldman (1966)](https://nvlpubs.nist.gov/nistpubs/jres/70B/jresv70Bn2p153_A1b.pdf)
+to local clocks. Whenever a shortest route admits an intermediate stop,
+we can divide it into two strictly shorter routes. Positive integer
+delays between distinct sites guarantee termination. The indispensable
+links suffice to reproduce all minimum times (`core_realizes`). Extra
+links matching or exceeding the minimum leave first arrivals unchanged
+(`realization_iff`).
+
+The [experiment](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/affine_timing.py)
+has a cycle A → C → B → A with delays 1, 2 and 3. Clocks A, B and C
+run at rates $1,2,3/2$ with zero offsets. We send from A at reading 2.
+
+| Destination | Earliest reading | With required stop | Conclusion |
+|---|---:|---:|---|
+| B | $10$ | $10$ via C | Link A → B is optional |
+| C | $9/2$ | $27/2$ via B | Link A → C is indispensable |
+
+With hidden stations a link could contain several segments. Even with
+full access we recover the minimal structure and leave the existence
+of redundant cables open.
+
+Another test eliminates offsets. Add the normalized readings $T$ around
+a triangle and subtract the sum for the opposite direction. A nonzero
+result rules out offsets alone as an explanation of the asymmetry.
+If it vanishes for all triangles through a common reference, the
+directional imbalance can be written as a difference of local values
+(`circulation_eq`, `potential_iff`).
+
+### When delay changes between pulses
+
+Return to the two clocks. Both now read $t$. For emissions with
+$0\le s\le4$, let the outward delay be $6+s$ and the return delay
+$3-s/2$. Each lasts at least one unit. Adding each delay to the send
+time $s$ gives $2s+6$ and $s/2+3$ again (`mimic`).
+
+Thus **even inference of relative rate depends on stable travel times**.
+This counterexample allows rational delays that change with emission
+time and compares only that window. A third sample off the line would
+falsify the stationary affine model. More points on the line within the
+window leave both explanations open.
+
+The project contributes the combined Lean development and reproducible
+examples. We still supply clocks and propagation. A remaining task is to
+build a clock from the discrete dynamics that carry the pulses and test
+when an affine description applies.
+
 ## Try it yourself
 
 Run `python3 scripts/pulse_geometry.py --red A` from the project root.
@@ -212,3 +352,7 @@ and compares the resulting map with the known wiring.
    quantities stay the same?
 4. If a link could take two ticks, where would the calibration proof
    lose its guarantee of equality?
+5. Run `python3 scripts/affine_timing.py --ida 2 --salida 2`. Repeat
+   with `--ida 5`. Which independent information would let B tell them apart?
+6. Add a link A → B of duration 4 to the cycle, then replace it with one
+   of duration 1. Which change affects the minimum times?

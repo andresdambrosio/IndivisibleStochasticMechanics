@@ -1,0 +1,61 @@
+<div id="clock-lab" hidden>
+<style>
+#clock-lab {border:1px solid currentColor; border-radius:10px; padding:1em; margin:1.4em 0; font-size:.94em; font-variant-numeric:tabular-nums}
+#clock-lab .controls {display:grid; gap:.8em}
+#clock-lab .slider {display:flex; gap:.6em; align-items:center; flex-wrap:wrap}
+#clock-lab .slider span {flex:1 1 10em}
+#clock-lab .slider input {min-width:6em; width:8em; flex:2}
+#clock-lab .split {display:flex; gap:3px; margin:1.2em 0 .4em}
+#clock-lab .split div {height:.8em; background:#23847c; border-radius:3px}
+#clock-lab .split div+div {background:#d67930}
+#clock-lab .trips {display:flex; justify-content:space-between; gap:.5em; flex-wrap:wrap}
+#clock-lab .readings {border-top:1px solid currentColor; margin-top:.9em; padding-top:.8em}
+#clock-lab .times {display:flex; justify-content:space-between; gap:.6em; flex-wrap:wrap; font-size:1.12em; margin-top:.4em}
+@media print {#clock-lab {display:none}}
+</style>
+<div class="controls">
+<label class="slider"><span data-label="out"></span>
+<input name="outbound" type="range" min="1" max="5" value="2"><output>2</output></label>
+<label class="slider"><span data-label="send"></span>
+<input name="emission" type="range" min="0" max="8" value="2"><output>2</output></label>
+<label><input name="adjust" type="checkbox" checked> <span data-label="adjust"></span></label>
+</div>
+<div class="split" aria-hidden="true"><div></div><div></div></div>
+<div class="trips"><span>A → B = <b data-out="ab"></b></span><span>B → A = <b data-out="ba"></b></span></div>
+<p><span data-label="offset"></span> <b data-out="offset"></b></p>
+<div class="readings" role="status">
+<span data-label="arrival"></span>
+<div class="times"><span>A → B &nbsp; <b data-out="b"></b></span><span>B → A &nbsp; <b data-out="a"></b></span></div>
+</div>
+<script>
+(() => {
+  const lab = document.currentScript.parentElement;
+  const labels = document.documentElement.lang.startsWith('es')
+    ? {out:'Demora de A a B', send:'Marca local de emisión',
+       adjust:'Compensar con el desfase de B', offset:'Desfase de B en unidades de A',
+       arrival:'Marcas de llegada en el reloj de destino'}
+    : {out:'Delay from A to B', send:'Local send time',
+       adjust:'Compensate with clock B’s offset', offset:'Offset of B in units of A',
+       arrival:'Arrival readings on the receiving clocks'};
+  lab.querySelectorAll('[data-label]').forEach(el => el.textContent = labels[el.dataset.label]);
+  const outbound = lab.querySelector('[name=outbound]');
+  const emission = lab.querySelector('[name=emission]');
+  const adjust = lab.querySelector('[name=adjust]');
+  function renderClock() {
+    const n = Number(outbound.value), s = Number(emission.value);
+    const offset = adjust.checked ? 3-n : 0;
+    const times = {ab:n, ba:6-n, offset, b:2*(s+n+offset), a:s/2-offset+6-n};
+    for (const control of [outbound, emission]) {
+      control.nextElementSibling.value = control.value;
+    }
+    lab.querySelectorAll('[data-out]').forEach(el => el.textContent = times[el.dataset.out]);
+    const bars = lab.querySelectorAll('.split div');
+    bars[0].style.flex = n;
+    bars[1].style.flex = 6-n;
+  }
+  lab.addEventListener('input', renderClock);
+  renderClock();
+  lab.hidden = false;
+})();
+</script>
+</div>
