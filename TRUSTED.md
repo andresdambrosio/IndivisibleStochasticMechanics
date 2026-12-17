@@ -17,6 +17,57 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 
 | Declaration | What it is meant to capture | Source | Notes | Status |
 |---|---|---|---|---|
+| `ISM.BellNetwork.Bits` | two bits | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | parity and phase at the center, mode and mask in a simulation | ⏳ |
+| `ISM.BellNetwork.Data` | three records | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | one outer bit on each side and two central bits | ⏳ |
+| `ISM.BellNetwork.Table` | full network probabilities | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | two outer settings and 16 possible outputs | ⏳ |
+| `ISM.BellNetwork.s` | binary sign | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | zero maps to one | ⏳ |
+| `ISM.BellNetwork.seed` | five integer source blocks | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | two pulses plus three walk sites, weighted by squared entries | ⏳ |
+| `ISM.BellNetwork.row` | outer mixing and row selection | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | fixed setting and proposed outcome | ⏳ |
+| `ISM.BellNetwork.joint` | signed product of the two rows | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | composition assumption | ⏳ |
+| `ISM.BellNetwork.center` | central Bell measurement | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | parity and unnormalized sum or difference | ⏳ |
+| `ISM.BellNetwork.counts` | unnormalized network weight | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | sum squares over every source label pair | ⏳ |
+| `ISM.BellNetwork.moments` | three integers per source query | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | total, imbalance and cross term | ⏳ |
+| `ISM.BellNetwork.values` | walk moments | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | fixed source mixture | ⏳ |
+| `ISM.BellNetwork.contract` | central square via three products | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | arbitrary integer rows | ⏳ |
+| `ISM.BellNetwork.pairwise` | pair summaries predict joint weights | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | fixed outer settings and prospective outcomes | ⏳ |
+| `ISM.BellNetwork.read` | network table | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | gain of two per mixer and two source masses of twenty | ⏳ |
+| `ISM.BellNetwork.family` | balanced network tables | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | parameter is half the visibility, physical from zero to one half | ⏳ |
+| `ISM.BellNetwork.table` | walk law has parameter 9/25 | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | all 64 entries | ⏳ |
+| `ISM.BellNetwork.endpoints` | uniform outer pair | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | sum over the four central outcomes | ⏳ |
+| `ISM.BellNetwork.left_center` | uniform left and center records | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | ignore the right | ⏳ |
+| `ISM.BellNetwork.right_center` | uniform right and center records | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | ignore the left | ⏳ |
+| `ISM.BellNetwork.law` | nonnegative normalized readout | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | all trials retained | ⏳ |
+| `ISM.BellNetwork.bit` | central sign for either output bit | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | both read on every trial | ⏳ |
+| `ISM.BellNetwork.phase` | setting sign for the two test terms | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | direct and alternating averages | ⏳ |
+| `ISM.BellNetwork.test` | I and J in Eq. 21–23 | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | four-output case with independent settings | ⏳ |
+| `ISM.BellNetwork.scores` | both tests equal the family parameter | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | balanced family | ⏳ |
+| `ISM.BellNetwork.coeff` | mean or difference of outer signs | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | binary local responses | ⏳ |
+| `ISM.BellNetwork.budget` | absolute coefficients sum to at most one | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | normalized outer response | ⏳ |
+| `ISM.BellNetwork.network` | bilocal probability formula | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | source weights multiply and center sees neither setting | ⏳ |
+| `ISM.BellNetwork.cost` | outer coefficient magnitude averaged over one source | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | bound on each contribution | ⏳ |
+| `ISM.BellNetwork.test_le` | each term bounded by product of outer costs | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | independent sources | ⏳ |
+| `ISM.BellNetwork.bilocal_bound` | sum of square roots bounded by one | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | finite sources and stochastic responses | ⏳ |
+| `ISM.BellNetwork.violation` | network score 6/5 | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | walk mixture with all four central outputs | ⏳ |
+| `ISM.BellNetwork.outer` | deterministic local response | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | mask XOR setting times mode | ⏳ |
+| `ISM.BellNetwork.prior` | joint law of mode and mask pairs | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | q is mode agreement probability | ⏳ |
+| `ISM.BellNetwork.relay` | conditional law for two central bits | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | bias only the selected bit when modes match | ⏳ |
+| `ISM.BellNetwork.linked` | common-cause simulation | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | two labels with possibly correlated modes | ⏳ |
+| `ISM.BellNetwork.linked_eq` | all entries have parameter qw/2 | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | physical parameters in unit interval | ⏳ |
+| `ISM.BellNetwork.common` | shared mode simulation of the walk | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | q equals one, w equals 18/25 | ⏳ |
+| `ISM.BellNetwork.independent` | mode agreement 1/2 yields product source labels | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | two uniform bit pairs | ⏳ |
+| `ISM.BellNetwork.Bilocal` | existence of a finite bilocal model | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | setting independent and private local randomness | ⏳ |
+| `ISM.BellNetwork.bilocal_iff` | sharp bound 1/4 on the nonnegative family parameter | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | constructive converse | ⏳ |
+| `ISM.BellNetwork.not_bilocal` | walk law has no finite bilocal model | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | two independent classical instructions | ⏳ |
+| `ISM.BellNetwork.randomize` | replace central record by independent fair bits | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | keep the actual outer records | ⏳ |
+| `ISM.BellNetwork.noise_threshold` | bilocal exactly from replacement rate 11/36 | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | walk mixture, central replacement only | ⏳ |
+| `ISM.BellNetwork.flip` | reverse the sign of one input row | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | phase operation before central mixing | ⏳ |
+| `ISM.BellNetwork.same_weights` | phase change preserves input squares | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | each entry separately | ⏳ |
+| `ISM.BellNetwork.swap` | phase change exchanges central sum and difference | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | parity intact | ⏳ |
+| `ISM.BellNetwork.memory` | four-zero event changes at identical input weights | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | direct outer settings | ⏳ |
+| `ISM.BellNetwork.central_mass` | Bell mixer doubles the weight | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | all central outcomes | ⏳ |
+| `ISM.BellNetwork.weight` | source probability per label | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | source mass twenty | ⏳ |
+| `ISM.BellNetwork.weight_law` | normalized source weights | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | walk mixture | ⏳ |
+| `ISM.BellNetwork.independent_labels` | label weights factor at every setting | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | sum over outputs of signed product preparation | ⏳ |
 | `ISM.BellFlight.Packet` | signed joint state per source label | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | two positions, one bit and two ports per side | ⏳ |
 | `ISM.BellFlight.launch` | emit a source block at the origin | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | record starts at zero | ⏳ |
 | `ISM.BellFlight.tick` | opposite shifts by one site | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | the two ports on each track move together | ⏳ |

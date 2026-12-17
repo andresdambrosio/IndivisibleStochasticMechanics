@@ -515,6 +515,180 @@ El protocolo y su demostración en Lean son trabajo de este proyecto.
 Probalo con `python3 scripts/bell_flight.py --largo 17 --pasos 4 --registro 2/5`.
 Cambiá el último valor a `39/100` y `41/100` para cruzar el umbral.
 
+## Dos fuentes y una memoria compartida
+
+> Etapa III.6.4.B. Código en `IndivisibleStochasticMechanics/Examples/BellNetwork.lean`.
+> [Experimento con las 64 probabilidades](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/bell_network.py).
+
+Imaginá que Alicia, Bruno y Carla llevan sus registros a una misma mesa.
+Comparan las listas de a dos y no encuentran ninguna correlación. Cuando
+usan las tres listas juntas, descubren que para reproducirlas con
+instrucciones locales las dos fuentes tendrían que haberse coordinado.
+¿Cómo puede verse algo que se pierde en **todas** las comparaciones de a dos?
+
+Usaremos la red de [Branciard, Rosset, Gisin y Pironio (2012), secciones II y III](https://arxiv.org/abs/1112.4502).
+Una fuente envía un sistema a Alicia y otro a Bruno. Una segunda fuente,
+independiente, envía uno a Bruno y otro a Carla.
+
+```text
+Alicia  ←  fuente izquierda  →  Bruno  ←  fuente derecha  →  Carla
+ x, a                           b₀, b₁                       z, c
+```
+
+Los extremos eligen entre lectura directa y mezcla. Los ajustes $x,z$
+son independientes de las fuentes y entre sí. Bruno aplica una operación
+fija a sus dos entradas y registra **dos bits en el mismo ensayo**.
+Guardamos las cuatro salidas centrales, incluso cuando ninguna pareja
+de extremos parece correlacionada.
+
+### De la caminata a las tres listas
+
+Cada fuente usa la preparación inicial con probabilidad $1/5$ y la
+caminata de tres pasos con probabilidad $4/5$. Elegimos esa mezcla para
+igualar las dos señales que vamos a medir. Se puede calcular con cinco
+bloques de enteros, dos copias del pulso y los tres sitios de la caminata.
+
+$$
+(p,q)=(1,0),(1,0),(1,1),(2,1),(-1,0).
+$$
+
+Sus probabilidades son $1,1,2,5,1$ divididos por diez, proporcionales
+a $p^2+q^2$. Para cada combinación de ajustes, Lean verifica que al sumar
+los resultados la probabilidad de un par de etiquetas es el producto de
+sus probabilidades (`independent_labels`). La preparación independiente
+es una hipótesis del diseño.
+
+Para calcular la probabilidad de los resultados exteriores $a,c$, tomá
+la fila $a$ del bloque izquierdo tras el ajuste $x$ y la fila $c$ del
+derecho tras $z$. Llamalas $u$ y $v$. La composición postulada asigna
+a los puertos centrales la tabla $M_{ij}=u_i v_j$. Bruno separa las
+entradas por paridad $b_0$ y calcula la suma o la diferencia según $b_1$.
+Es la lectura en la base de Bell de [Branciard y colaboradores](https://arxiv.org/abs/1112.4502)
+escrita con enteros. Con $\sigma(i)=(-1)^i$ queda
+
+$$
+F_b=M_{0,b_0}+\sigma(b_1)M_{1,1-b_0}.
+$$
+
+Sumá $F_b^2$ sobre los 25 pares de etiquetas y dividí por
+$800\cdot 2^{x+z}$. Cada fuente pesa 20, la mezcla central duplica el
+peso y cada mezcla exterior también. Así salen las 64 probabilidades
+(`table`, `law`), con $\eta=9/25$,
+
+$$
+P_\eta(a,b_0,b_1,c\mid x,z)=
+\frac{1+\eta\,\sigma(a)\sigma(c)
+[\sigma(b_0)+\sigma(x)\sigma(z)\sigma(b_1)]}{16}.
+$$
+
+Si ignorás a Bruno, cualquier par $(a,c)$ tiene probabilidad $1/4$.
+Si ignorás a cualquiera de los extremos, cada triple de bits restante
+tiene probabilidad $1/8$ (`endpoints`, `left_center`, `right_center`).
+En cambio, para $x=z=0$ los cuatro ceros juntos tienen probabilidad
+$43/400$, frente al $1/16$ que darían cuatro monedas independientes.
+
+### Qué información se puede descartar
+
+Invertí el signo de la segunda fila de $M$ antes de la lectura central.
+Se conserva **cada cuadrado de entrada**, incluso si conocés las dos
+etiquetas. Las salidas de suma y diferencia se intercambian. Ahora los
+cuatro ceros tienen probabilidad $1/16$ (`same_weights`, `swap`, `memory`).
+Si guardaste solo los cuadrados después de la intervención, perdiste
+la información necesaria para predecir el resultado.
+
+¿Hace falta guardar toda la tabla conjunta? Para esta lectura podés
+resumir cada pareja por separado. Fijados el ajuste y el resultado del
+extremo, sumá sobre sus cinco etiquetas y guardá tres enteros,
+
+$$
+T=\sum(u_0^2+u_1^2),\qquad D=\sum(u_0^2-u_1^2),\qquad
+K=\sum 2u_0u_1.
+$$
+
+$K$ conserva el signo relativo. Al expandir el cuadrado y usar la
+independencia de los bloques se obtiene (`contract`, `pairwise`)
+
+$$
+2\sum_{l,r}F_b^2=T_L T_R+\sigma(b_0)D_L D_R+\sigma(b_1)K_L K_R.
+$$
+
+Para la izquierda resulta $(T,D,K)=2^x(10,6\sigma(a),6\sigma(a)\sigma(x))$
+y para la derecha se reemplazan $x,a$ por $z,c$. De ahí sale $9/25=(6/10)^2$.
+Materializar la entrada completa requiere $25\cdot16=400$ enteros por
+par de ajustes. Para evaluar una probabilidad bastan dos ternas, o 24
+enteros si precalculás las ocho ternas. Son costos de cálculo. Las ternas
+dependen de los ajustes y de los resultados cuya probabilidad buscamos.
+Enviarlas a Bruno durante el ensayo introduciría comunicación.
+
+### Una causa común y dos causas independientes
+
+Probemos una explicación física precisa. Cada fuente reparte instrucciones
+clásicas a sus dos destinatarios. Alicia usa $x$ y la instrucción $l$,
+Carla usa $z$ y la instrucción $r$, y Bruno puede combinar $l,r$. Cada
+aparato puede usar azar privado. Nadie envía mensajes durante el ensayo.
+La **bilocalidad** exige que las instrucciones sean independientes,
+
+$$
+P(a,b,c\mid x,z)=\sum_{l,r}\mu(l)\nu(r)
+ A(a\mid x,l)B(b\mid l,r)C(c\mid z,r).
+$$
+
+Para comprobarlo calculá, para cada ajuste, el promedio
+$E^y_{xz}$ de $\sigma(a)\sigma(b_y)\sigma(c)$. El índice $y$ indica
+qué columna de la lista de Bruno usamos. Con la desigualdad de
+[Branciard y colaboradores, ecuaciones 21 a 23](https://arxiv.org/pdf/1112.4502#page=7),
+
+$$
+I=\frac14\sum_{x,z}E^0_{xz},\quad
+J=\frac14\sum_{x,z}\sigma(x)\sigma(z)E^1_{xz},\quad
+\sqrt{|I|}+\sqrt{|J|}\le1.
+$$
+
+¿Por qué importa la independencia? Si las respuestas medias de Alicia
+son $A_0,A_1$ para una instrucción fija, los valores absolutos de su
+semisuma y su semidiferencia suman como máximo uno. Lo mismo vale para
+Carla. Al promediar, la independencia permite acotar $|I|$ por el producto
+de los dos promedios de semisumas absolutas y $|J|$ por el de las
+semidiferencias. La media geométrica de cada par es a lo sumo su media
+aritmética (`budget`, `test_le`, `bilocal_bound`).
+
+En la caminata, **$I=J=9/25$ y la suma de raíces da $6/5$**.
+Esto excluye toda explicación bilocal finita de esa forma (`not_bilocal`).
+Si las fuentes comparten una causa, sí hay una explicación local exacta.
+
+1. Cada extremo recibe un modo y una máscara, $(s,u)$ y $(t,v)$. Los
+   modos son equiprobables y coinciden con probabilidad $q$. Las máscaras
+   son bits equiprobables independientes entre sí y de los modos.
+2. Alicia devuelve $u\oplus xs$ y Carla $v\oplus zt$. Bruno conoce las
+   dos instrucciones. Si los modos difieren, devuelve dos bits aleatorios
+   independientes. Si coinciden, el bit $b_s$ vale $u\oplus v$ con
+   probabilidad $(1+w)/2$ y el valor contrario en los demás casos.
+   El otro bit es equiprobable e independiente.
+3. Estas reglas dan $P_\eta$ con $\eta=qw/2$ (`linked_eq`). Con un único
+   modo compartido, $q=1$ y $w=18/25$, reproducen las 64 probabilidades
+   (`common`). Usan tres bits compartidos en total y azar privado en Bruno.
+   Con fuentes independientes, $q=1/2$, y alcanza elegir $w=4\eta$ siempre
+   que $0\le\eta\le1/4$ (`bilocal_iff`).
+
+**Un control con ruido.** Con probabilidad $r$ reemplazá los dos bits
+centrales por dos monedas independientes. Conservá los extremos y todos
+los ensayos. Ahora $\eta=(1-r)9/25$. La tabla admite un modelo bilocal
+finito exactamente cuando $r\ge11/36$ (`noise_threshold`). Es el umbral
+de visibilidad $2\eta=1/2$ de [Branciard y colaboradores, sección III](https://arxiv.org/abs/1112.4502)
+para esta preparación. El proyecto aporta la realización con caminatas,
+el cálculo mediante ternas y su verificación en Lean.
+
+Ejecutá `python3 scripts/bell_network.py --tabla` y repetí con
+`--ruido 11/36`. El programa compara las 64 probabilidades con fracciones
+exactas.
+
+**¿Dónde reside entonces la memoria?** Las tres listas juntas contienen
+información que ninguna pareja de listas revela. Para predecirlas bastan
+las ternas de cada fuente y la regla de composición. Para generar los
+resultados por separado, las instrucciones clásicas independientes fallan.
+Queda abierta la elección entre un soporte físico relacional y uno global,
+y también el mecanismo que produce un resultado concreto en cada aparato.
+
 ## ¿Qué falta para unificar?
 
 Si dividís cada canal por $\sqrt{W_t}$, el mezclador pasa a ser
@@ -523,9 +697,10 @@ caminata cuántica conocida. El cálculo usa enteros que pueden crecer
 sin límite. El anillo y el reloj son parte del modelo. Todavía tenemos
 que explicar por qué la naturaleza elegiría esos ingredientes.
 
-- **Composición.** En los dos anillos postulamos una fuente común y una
-  regla conjunta. Falta derivar o poner a prueba esa regla en una red con
-  dos fuentes independientes y registros separados.
+- **Composición.** Dos fuentes independientes ya permiten poner a prueba
+  las instrucciones locales. Falta derivar el producto de entradas con signo
+  y la producción de registros separados. Una prueba más exigente deberá
+  incluir operaciones fuera de esta familia real.
 - **Materia y relatividad.** Buscamos una familia con un límite controlado
   de bajas energías. [D’Ariano y Perinotti](https://arxiv.org/abs/1306.1934)
   obtienen Dirac en un régimen de un autómata que supone unitariedad.
@@ -562,3 +737,7 @@ independiente y una predicción que permita descartar el modelo.
    separación a partir del valor de $S$?
 9. Para $r=2/5$, calculá $P(0,0\mid 0,1)$ con los bits compartidos y con
    la mezcla de ensayos. ¿Qué información sigue faltando si solo ves una lista?
+10. Calculá la frecuencia de cuatro ceros si se invierte el signo en ambos
+    cables centrales. ¿Qué pasa con las tres distribuciones de a dos?
+11. En la simulación local mantené $w=18/25$ y cambiá $q$ de 1 a $1/2$.
+    ¿Cuánto valen ahora $I$ y $J$? ¿Qué dato perdió la red?

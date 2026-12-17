@@ -526,3 +526,10 @@ aplicamos la distinción entre interferencia y registros del entorno de
 [CHSH](https://doi.org/10.1103/PhysRevLett.23.880). El transporte, el
 umbral para esta fuente y la factorización explícita en `BellFlight`
 son el desarrollo del proyecto.
+
+Para [dos fuentes y una memoria compartida](19-integer-walk.md#dos-fuentes-y-una-memoria-compartida)
+seguimos a C. Branciard, D. Rosset, N. Gisin y S. Pironio,
+[*Bilocal versus non-bilocal correlations in entanglement swapping experiments*](https://arxiv.org/abs/1112.4502)
+(2012), ecuaciones 21–23 y sección III. La red, la desigualdad y el umbral
+de visibilidad son de los autores. En `BellNetwork` desarrollamos la
+preparación con caminatas, la reducción a ternas y las pruebas en Lean.

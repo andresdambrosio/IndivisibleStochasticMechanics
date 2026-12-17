@@ -503,6 +503,174 @@ This protocol and its Lean proof are the project's work.
 Try `python3 scripts/bell_flight.py --largo 17 --pasos 4 --registro 2/5`.
 Change the last value to `39/100` and `41/100` to cross the threshold.
 
+## Two sources and shared memory
+
+> Stage III.6.4.B. Code in `IndivisibleStochasticMechanics/Examples/BellNetwork.lean`.
+> [Experiment with all 64 probabilities](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/bell_network.py).
+
+Alice, Bob and Charlie bring their records to the same table. They compare
+their lists in pairs and find no correlations. When they use all three
+lists together, they discover that reproducing the data with local
+instructions would require coordination between the sources. How can
+something disappear from **every** pairwise comparison?
+
+We use the network of [Branciard, Rosset, Gisin and Pironio (2012), sections II and III](https://arxiv.org/abs/1112.4502).
+One source sends a system to Alice and one to Bob. A second, independent
+source sends one to Bob and one to Charlie.
+
+```text
+Alice  ←  left source  →  Bob  ←  right source  →  Charlie
+ x, a                    b₀, b₁                    z, c
+```
+
+The outer labs choose direct readout or mixing. Their settings $x,z$ are
+independent of the sources and of each other. Bob applies a fixed operation
+to both inputs and records **two bits on the same trial**. We keep all
+four central outcomes.
+
+### From the walk to the three lists
+
+Each source uses the initial preparation with probability $1/5$ and the
+three-step walk with probability $4/5$. We chose this mixture to balance
+the two signals we will measure. Five integer blocks suffice, two copies
+of the pulse and the three walk sites.
+
+$$
+(p,q)=(1,0),(1,0),(1,1),(2,1),(-1,0).
+$$
+
+Their probabilities are $1,1,2,5,1$ divided by ten, proportional to
+$p^2+q^2$. For every setting pair Lean checks that summing over the
+outcomes gives the product law for the two source labels
+(`independent_labels`). Independent preparation is a design assumption.
+
+To compute the probability of outer results $a,c$, take row $a$ of the
+left block after setting $x$ and row $c$ of the right block after $z$.
+Call them $u$ and $v$. Our assumed composition assigns the central ports
+the array $M_{ij}=u_i v_j$. Bob groups entries by parity $b_0$ and takes
+their sum or difference according to $b_1$. This implements the Bell
+basis readout of [Branciard et al.](https://arxiv.org/abs/1112.4502)
+in integers. Write $\sigma(i)=(-1)^i$. Then
+
+$$
+F_b=M_{0,b_0}+\sigma(b_1)M_{1,1-b_0}.
+$$
+
+Sum $F_b^2$ over all 25 label pairs and divide by $800\cdot 2^{x+z}$.
+Each source weighs 20, the central mixer doubles the weight and each
+outer mixer does the same. This gives all 64 probabilities (`table`,
+`law`) with $\eta=9/25$,
+
+$$
+P_\eta(a,b_0,b_1,c\mid x,z)=
+\frac{1+\eta\,\sigma(a)\sigma(c)
+[\sigma(b_0)+\sigma(x)\sigma(z)\sigma(b_1)]}{16}.
+$$
+
+Ignore Bob and each pair $(a,c)$ has probability $1/4$. Ignore either
+outer lab and each remaining triple of bits has probability $1/8$
+(`endpoints`, `left_center`, `right_center`). Yet at $x=z=0$ the probability
+of four zeros is $43/400$, compared with $1/16$ for four independent coins.
+
+### Which information can we discard?
+
+Reverse the sign of the second row of $M$ before the central readout.
+This preserves **every input square**, even with both labels known.
+The sum and difference outputs exchange places. Four zeros now have
+probability $1/16$ (`same_weights`, `swap`, `memory`). Keeping just the
+squares after the intervention loses information needed for prediction.
+
+Do we have to store the whole joint array? For this measurement we can
+summarize each pair separately. For a given outer setting and outcome,
+sum over the five labels on that side and store three integers,
+
+$$
+T=\sum(u_0^2+u_1^2),\qquad D=\sum(u_0^2-u_1^2),\qquad
+K=\sum 2u_0u_1.
+$$
+
+$K$ retains the relative sign. Expanding the square and using independent
+blocks gives (`contract`, `pairwise`)
+
+$$
+2\sum_{l,r}F_b^2=T_L T_R+\sigma(b_0)D_L D_R+\sigma(b_1)K_L K_R.
+$$
+
+The left triple is $2^x(10,6\sigma(a),6\sigma(a)\sigma(x))$. On the
+right replace $x,a$ by $z,c$. This explains $9/25=(6/10)^2$. Storing
+the complete input takes $25\cdot16=400$ integers per setting pair.
+Two triples suffice for one probability, or 24 integers to cache all
+eight triples. These are computational costs. The triples depend on the
+settings and on the outcomes whose probability we seek. Sending them to
+Bob during the trial would introduce communication.
+
+### One common cause and two independent causes
+
+Consider a specific physical explanation. Each source distributes
+classical instructions to its two recipients. Alice uses $x$ and instruction
+$l$, Charlie uses $z$ and instruction $r$, and Bob can combine $l,r$.
+Each device can use private randomness. No messages pass between labs
+during a trial. **Bilocality** requires independent instructions,
+
+$$
+P(a,b,c\mid x,z)=\sum_{l,r}\mu(l)\nu(r)
+ A(a\mid x,l)B(b\mid l,r)C(c\mid z,r).
+$$
+
+For each setting pair, compute the average $E^y_{xz}$ of
+$\sigma(a)\sigma(b_y)\sigma(c)$. The index $y$ selects a column from
+Bob's list. The inequality of [Branciard et al., equations 21–23](https://arxiv.org/pdf/1112.4502#page=7)
+reads
+
+$$
+I=\frac14\sum_{x,z}E^0_{xz},\quad
+J=\frac14\sum_{x,z}\sigma(x)\sigma(z)E^1_{xz},\quad
+\sqrt{|I|}+\sqrt{|J|}\le1.
+$$
+
+Why does independence matter? If Alice's mean responses at fixed instruction
+are $A_0,A_1$, the absolute values of their half-sum and half-difference
+add up to at most one. The same holds for Charlie. Independence bounds
+$|I|$ by the product of their mean absolute half-sums and $|J|$ by the
+product for the half-differences. The geometric mean of each pair is at
+most its arithmetic mean (`budget`, `test_le`, `bilocal_bound`).
+
+For our walk **$I=J=9/25$ and the sum of roots is $6/5$**.
+This excludes every finite bilocal model of this form (`not_bilocal`).
+Allowing a common cause gives an exact local explanation.
+
+1. Each outer lab receives a mode and a mask, $(s,u)$ and $(t,v)$. Modes
+   are fair and agree with probability $q$. Masks are independent fair
+   bits, independent also of the modes.
+2. Alice returns $u\oplus xs$ and Charlie returns $v\oplus zt$. Bob knows
+   both instructions. If the modes differ he returns two independent fair
+   bits. If they agree, bit $b_s$ equals $u\oplus v$ with probability
+   $(1+w)/2$ and its opposite otherwise. The other bit is fair and independent.
+3. These rules give $P_\eta$ with $\eta=qw/2$ (`linked_eq`). A single
+   shared mode, $q=1$ and $w=18/25$, reproduces all 64 probabilities
+   (`common`). This uses three shared bits in total and private randomness
+   at Bob's lab. Independent sources have $q=1/2$ and choosing $w=4\eta$
+   suffices whenever $0\le\eta\le1/4$ (`bilocal_iff`).
+
+**A noise control.** With probability $r$ replace both central bits by
+two independent fair coins. Keep the outer records and every trial.
+Now $\eta=(1-r)9/25$. A finite bilocal model exists exactly when
+$r\ge11/36$ (`noise_threshold`). This is the visibility threshold
+$2\eta=1/2$ of [Branciard et al., section III](https://arxiv.org/abs/1112.4502)
+applied to this preparation. The project contributes the walk realization,
+the calculation with triples and the Lean verification.
+
+Run `python3 scripts/bell_network.py --tabla` and repeat with
+`--ruido 11/36`. The program compares all 64 probabilities in exact
+arithmetic.
+
+**Where does memory reside?** The three lists together contain information
+that no pair of lists reveals. For prediction, the triples for each source
+and the composition rule suffice. For separate outcome generation,
+independent classical instructions fail. The choice between a relational
+and a global physical carrier remains open, as does the mechanism producing
+a definite outcome in each device.
+
 ## What would unification require?
 
 Divide each channel by $\sqrt{W_t}$ and the mixer becomes
@@ -510,9 +678,10 @@ $\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$. We recover a known
 quantum walk. The integers can grow without bound. We supplied the ring
 and the clock. Why nature would choose these ingredients is still open.
 
-- **Composition.** On the two rings we supplied a common source and a joint
-  rule. We still need to derive or test that rule in a network with two
-  independent sources and separate records.
+- **Composition.** Two independent sources let us test local instructions.
+  We still need to derive the signed product rule and explain how separate
+  records arise. A stronger test should include operations outside this
+  real family.
 - **Matter and relativity.** We seek a family with a controlled low-energy
   limit. [D’Ariano and Perinotti](https://arxiv.org/abs/1306.1934) obtain
   Dirac dynamics in a regime of an automaton that assumes unitarity. We need
@@ -549,3 +718,7 @@ prediction that could rule the model out.
    from the value of $S$?
 9. At $r=2/5$, compute $P(0,0\mid 0,1)$ using the shared bits and again
    from the trial mixture. What information is missing if you see only one list?
+10. Compute the frequency of four zeros if both central wires undergo
+    a phase reversal. What happens to the three pairwise distributions?
+11. In the local simulation keep $w=18/25$ and change $q$ from 1 to $1/2$.
+    What are $I$ and $J$ now? Which information did the network lose?

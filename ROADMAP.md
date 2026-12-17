@@ -18,10 +18,10 @@ each item is in parentheses.
 **Next research priority.** Can a discrete rule produce the observed physics
 of composite systems? [III.0](#iii0-predicting-from-experiments) now has a
 qubit predictor and a sharp obstruction on the Fourier circuit. [III.6](#iii6-discrete-physics-from-first-principles)
-now has a three-site walk and a test of separation and reversible records
-on two rings. Next compare individual, relational and joint descriptions
-of memory (III.6.4.B) using the independent sources
-of [III.4](#iii4-bell-causality-and-the-limits-of-physical-correlations).
+now has a three-site walk, a separation test and an independent-source network.
+Next ask which geometry can be inferred from timed interventions
+(III.6.4.C). The mechanism producing separate physical records remains
+open in [III.4](#iii4-bell-causality-and-the-limits-of-physical-correlations).
 Keep the general reconstruction problem in Stage V. Use III.3 to compare
 interventions and III.1 to count resources.
 The two-interval clock and the Bell tests remain prerequisites for claims
@@ -723,6 +723,10 @@ The tasks below test the hypotheses behind those results.
 
 #### Causal locality and physical applications
 
+- [x] **Finite bilocality.** III.6.4.B verifies the four-output inequality
+      and a sharp threshold in the balanced family. Separate the product
+      law for physical preparations from a product of classical instructions.
+
 - [ ] **Barandes' causal locality.** Encode the source, setting choices,
       spacetime regions and records in the time-directed conditional laws of
       [Barandes](https://arxiv.org/abs/2402.16935). Compare their dependencies
@@ -827,15 +831,25 @@ consequences, reference calculations and potential falsifiers for each model.
       The proof constructs all 16 probabilities with four hidden values.
       Run `python3 scripts/bell_flight.py --registro 2/5`. The common
       clock, transport, joint state and independent switch are inputs.
-- [ ] **III.6.4.B Where is the memory?** Compare individual records, data
-      attached to pairs and a joint array under the same interventions.
-      Start with two independently prepared sources and a central operation.
-      Specify which data each lab can update, factor the source distribution,
-      keep all central outcomes and require independent settings. Test the
-      full network law against the common-source alternative (III.4).
-      Identify an observable difference or prove equivalence under explicit
-      assumptions. Count storage and any communication. Explain how separate
-      records arise and test the assumed composition rule.
+- [x] **III.6.4.B Where is the memory?** (`Examples/BellNetwork`,
+      [ch. 19](book/en/19-integer-walk.md#two-sources-and-shared-memory)).
+      Compare independent classical instructions, pairwise signed summaries
+      and the joint array for the four-output network of
+      [Branciard et al.](https://arxiv.org/abs/1112.4502). Two independent
+      walk sources give I = J = 9/25 with all trials retained. The finite
+      bilocal bound is 1 and the test gives 6/5. A common mode and two
+      independent masks reproduce all 64 probabilities without messages.
+      Independent instructions suffice exactly from central replacement
+      probability 11/36 onward. A sign change preserves every input square
+      but changes the readout. Two triples give the joint prediction
+      (`pairwise`) for a fixed query. They depend on the settings and outcomes.
+      Run `python3 scripts/bell_network.py --ruido 11/36 --tabla`.
+- [ ] **Physical records and composition** (III.4, Stage V). Derive or
+      challenge the signed product rule for independent preparations.
+      Explain how each lab produces a definite record. Specify accessible
+      data, causal updates and any communication. Compare a physical
+      relational mechanism with a joint state beyond the real measurements
+      of III.6.4.B. Establish an operational distinction or equivalence.
 - [ ] **III.6.4.C Can the relations determine geometry?** The same port
       table occurs at different distances in III.6.4.A. Add timed interventions
       and ask which causal order or distances their responses determine.

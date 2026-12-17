@@ -142,12 +142,24 @@ que para esta fuente y estos ajustes hay un modelo local de Bell con variable
 compartida finita exactamente cuando $r\ge 2/5$. El [experimento](scripts/bell_flight.py)
 comprueba también las respuestas locales en el umbral.
 
-**III.6.4.B** preguntará qué soporte físico puede conservar esa información.
-Compararemos registros individuales, relaciones entre pares y un estado
-conjunto en una red con dos fuentes independientes. Habrá que especificar
-qué puede actualizar cada aparato, incluir todos los resultados y buscar una
-intervención que distinga las propuestas. Si predicen lo mismo, habrá que
-delimitar esa equivalencia.
+### III.6.4.B · Dos fuentes y una memoria compartida
+
+En [la red del capítulo 19](book/es/19-integer-walk.md#dos-fuentes-y-una-memoria-compartida)
+cada par de laboratorios observa una distribución uniforme. Al juntar los
+tres registros, la prueba de [Branciard y colaboradores](https://arxiv.org/abs/1112.4502)
+da $6/5$ frente al límite bilocal de 1. Una causa común reproduce las 64
+probabilidades sin enviar mensajes. Con fuentes clásicas independientes y
+respuestas locales, la tabla admite una simulación finita exactamente a partir
+de una probabilidad de reemplazo de los dos bits centrales de $11/36$.
+
+[BellNetwork](IndivisibleStochasticMechanics/Examples/BellNetwork.lean)
+muestra también que dos ternas de enteros bastan para cada predicción.
+Una inversión de signo conserva todos los pesos de entrada y cambia la
+probabilidad de cuatro ceros de $43/400$ a $1/16$. La intervención revela
+qué información hace falta para predecir. Identificar su soporte físico
+requiere derivar la composición y explicar cómo se generan registros
+separados. El [experimento](scripts/bell_network.py) compara las tres
+descripciones conservando todos los resultados.
 
 **III.6.4.C** pondrá a prueba el origen de la geometría. La misma tabla de
 puertos es compatible con separaciones distintas. ¿Qué se puede reconstruir

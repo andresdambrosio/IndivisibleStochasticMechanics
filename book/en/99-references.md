@@ -514,3 +514,10 @@ we apply [Zurek's account of environmental records and interference (2003)](http
 to the [CHSH test](https://doi.org/10.1103/PhysRevLett.23.880).
 The transport, threshold for this source and explicit factorization
 in `BellFlight` are this project's work.
+
+For [two sources and shared memory](19-integer-walk.md#two-sources-and-shared-memory)
+we follow C. Branciard, D. Rosset, N. Gisin and S. Pironio,
+[*Bilocal versus non-bilocal correlations in entanglement swapping experiments*](https://arxiv.org/abs/1112.4502)
+(2012), equations 21–23 and section III. The network, inequality and visibility
+threshold are theirs. In `BellNetwork` we develop the walk preparation,
+the reduction to triples and the proofs in Lean.
