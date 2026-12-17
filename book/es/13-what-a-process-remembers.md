@@ -685,6 +685,62 @@ el costo de calcularlas o almacenarlas. ¿Podemos construir una regla que
 actualice la información relevante paso a paso? En el
 [capítulo 19](19-integer-walk.md) ensayamos una para un sistema más simple.
 
+## Cuatro controles
+
+Tomá las [dos historias del capítulo 17](17-gravity.md) y permití que el
+signo persista con cualquier probabilidad $q$. ¿Una sola calibración
+predice [toda la tabla](roadmap.md#un-experimento-cuatro-controles)?
+Esta prueba del proyecto combina el [eco de Hahn](https://doi.org/10.1103/PhysRev.80.580)
+con la comparación de intervenciones de [Pollock y colaboradores](https://arxiv.org/abs/1801.09811).
+Suponemos una fuente clásica que la sonda deja intacta.
+
+Acá preparamos $+X$, giramos alrededor de $Z$ y leemos $X$. Extendemos
+el modelo anterior de eje fijo al condicionar por la fuente. Dado el primer
+signo $i=\pm1$, las medias de $X,Y$ son $(c,i s)$ con $c=\cos\alpha$,
+$s=\sin\alpha$. La evolución libre las conserva. Intercambiar los niveles
+invierte $Y$. Descartar la medición de $Z$ da $(0,0)$ y volver a preparar
+$+X$ da $(1,0)$. Llamemos $(x_i,y_i)$ al par resultante.
+
+Para cada segundo signo $j$, sumá los dos aportes $P(i,j)(1,x_i,y_i)$
+para obtener $(w_j,X_j,Y_j)$. Cada historia de signos iguales pesa $q/2$
+y cada una de signos opuestos pesa $(1-q)/2$. No hace falta dividir.
+El segundo giro da $c X_j-j s Y_j$ en el eje $X$. Con masa total uno,
+solo dos momentos intervienen en el último paso.
+
+$$
+A=X_++X_-,\quad B=Y_+-Y_-,\qquad P(+X)=\frac{1+cA-sB}{2}.
+$$
+
+En evolución libre $A=c$ y $B=(2q-1)s$. El eco invierte $B$.
+Con $q=0$ y $q=1$ el segundo signo es equiprobable y la sonda sola tiene
+medias $(c,0)$ en ambos casos. Sin embargo, para $\alpha=\pi/4$ los
+retornos libres son $1$ y $1/2$. Si guardás solo esas marginales,
+vas a fallar en al menos una de las dos leyes. Si conocés $q$ podés
+recalcular $B$. El ejemplo deja abierto el mínimo de coordenadas a guardar.
+
+**Calibración y costo.** Estimá $q$ por la fracción de pares de signos
+iguales y $p$ por los retornos tras un solo giro en sondas nuevas.
+Usá $c=2p-1$ y elegí $\alpha=\arccos c$ porque las cuatro leyes dependen
+solo de $c$ y $1-c^2$. Las cuatro historias requieren trabajo constante
+por acción. En `ISM.FourControls`, `laws` y `distinguish` dan la tabla
+y la pérdida de identificabilidad cuando $s=0$. El teorema `stability`
+acota el error absoluto por $|\Delta q|+|\Delta\alpha|$ en radianes.
+
+Para el muestreo conviene evitar invertir el coseno cerca de los extremos.
+Como $|\Delta(c^2)|\le 4|\Delta p|$, el error de cada predicción es a lo
+sumo $|\Delta q|+4|\Delta p|$. Con $n$ corridas independientes por
+frecuencia, cada frecuencia tiene varianza a lo sumo $1/(4n)$.
+Por la desigualdad de Chebyshev y la cota de la unión, las dos calibraciones
+y los cuatro retornos medidos se apartan de sus medias a lo sumo $t>0$
+simultáneamente, salvo con probabilidad a lo sumo $6/(4nt^2)$.
+Cuando se cumple esa condición, cada predicción y su frecuencia observada
+difieren a lo sumo en $6t$.
+
+Ejecutá `python3 scripts/four_controls.py` desde la raíz del repositorio.
+Usa calibraciones ideales simuladas y compara 144 casos con amplitudes
+complejas, sumando las probabilidades de los dos resultados descartados.
+El argumento de muestreo y la comparación numérica quedan fuera de Lean.
+
 ## Ejercicios
 
 1. (Papel) Verificá que $e^{+it\sigma_x} = \sigma_z\, e^{-it\sigma_x}\,\sigma_z$, y que

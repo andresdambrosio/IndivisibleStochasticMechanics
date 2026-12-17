@@ -667,6 +667,61 @@ those laws still costs resources. Can we build a rule that updates the
 relevant information step by step? In [chapter 19](19-integer-walk.md)
 we try one on a simpler system.
 
+## Four controls
+
+Take the [two histories of chapter 17](17-gravity.md) and allow the sign
+to persist with any probability $q$. Can a single calibration predict the
+[whole table](roadmap.md#one-experiment-four-controls)? This project's test
+combines [Hahn's echo](https://doi.org/10.1103/PhysRev.80.580) with the
+comparison of interventions in [Pollock et al.](https://arxiv.org/abs/1801.09811).
+We assume a classical source unaffected by the probe.
+
+Here we prepare $+X$, rotate about $Z$ and read $X$. We extend the earlier
+fixed-axis model by conditioning on the source. Given first sign $i=\pm1$,
+the probe's $X,Y$ means are $(c,i s)$ with $c=\cos\alpha$, $s=\sin\alpha$.
+Idling preserves them. Swapping levels negates $Y$. Discarding a $Z$
+measurement gives $(0,0)$ and preparing $+X$ again gives $(1,0)$.
+Call the resulting pair $(x_i,y_i)$.
+
+For second sign $j$, sum the two contributions
+$P(i,j)(1,x_i,y_i)$ to get $(w_j,X_j,Y_j)$. Equal signs have weight
+$q/2$ per path and opposite signs $(1-q)/2$. No division is needed.
+The second rotation gives $c X_j-j s Y_j$ along $X$. Thus only two
+moments enter the final step at unit mass.
+
+$$
+A=X_++X_-,\quad B=Y_+-Y_-,\qquad P(+X)=\frac{1+cA-sB}{2}.
+$$
+
+Under free evolution $A=c$ and $B=(2q-1)s$. The echo flips $B$.
+At $q=0$ and $q=1$ the incoming sign is fair and the probe alone has
+means $(c,0)$ in both cases. Yet at $\alpha=\pi/4$ the free returns
+are $1$ and $1/2$. A predictor given only these marginals must fail
+on one history law. With known $q$ one can recompute $B$. The example
+does not establish a minimum number of stored coordinates.
+
+**Calibration and cost.** Estimate $q$ from the fraction of matching
+sign pairs and $p$ from returns after a single kick on fresh probes.
+Use $c=2p-1$ and choose $\alpha=\arccos c$ since the four laws depend
+only on $c$ and $1-c^2$. The four paths take constant work per action.
+In `ISM.FourControls`, `laws` and `distinguish` give the table and the
+loss of identifiability at $s=0$. The theorem `stability` bounds the
+absolute prediction error by $|\Delta q|+|\Delta\alpha|$ in radians.
+
+For sampling, avoid inverting the cosine near its endpoints.
+Since $|\Delta(c^2)|\le 4|\Delta p|$, all four predictions have error
+at most $|\Delta q|+4|\Delta p|$. With $n$ independent trials per
+frequency, the variance of each frequency is at most $1/(4n)$.
+By Chebyshev's inequality and a union bound, both calibrations and four
+measured returns are simultaneously within $t>0$ of their means except
+with probability at most $6/(4nt^2)$. Hence each predicted return and
+its observed frequency differ by at most $6t$ on that event of agreement.
+
+Run `python3 scripts/four_controls.py` at the repository root. It uses
+ideal synthetic calibrations and checks 144 cases against complex
+amplitudes, summing the two measurement outcomes incoherently.
+The sampling argument and this numerical comparison are outside Lean.
+
 ## Exercises
 
 1. (Paper) Check that $e^{+it\sigma_x} = \sigma_z\, e^{-it\sigma_x}\,\sigma_z$, and that

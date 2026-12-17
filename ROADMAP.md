@@ -42,34 +42,25 @@ the project is to a theory of nature.
 
 ## Recommended sequence
 
-**First decision.** Determine whether a predictor can handle a change
-of control midway through a coupled experiment. This brings III.0, III.3,
-III.2 and V together. In parallel, build the first clock from III.6.4.D.
-The two experiments can start independently. Bring them together only
-after their respective input assumptions have been tested.
+The four-control test now works for a prescribed classical source.
+Next build a clock from the walk and test the timing assumptions before
+combining the two experiments.
 
 ### 1. Predict a record after an intervention
 
-- [ ] **Two intervals, one preparation, four controls** (III.0, III.2,
-      III.3, V). Use the [chapter 17 source](book/en/17-gravity.md)
-      and the [predictive experiment](book/en/13-what-a-process-remembers.md).
-      A fair two-valued source keeps its sign with probability q.
-      Each interval contributes phase ±α to a probe initially in the
-      equal superposition. Keep the source law fixed across actions.
-      Calibrate q and α independently of the final return data.
-      Compare doing nothing, an X echo, discarding a basis measurement
-      and re-preparing the probe. See the [four target laws](book/en/roadmap.md#one-experiment-four-controls).
-- [ ] **Proof and counterexample.** Prove equal source marginals for
-      different q. Exhibit a distinguishing continuation. Derive all
-      four return laws from one update and check them against a separate
-      quantum calculation. Record which memory can be removed, and give
-      a pair of histories any proposed smaller state would conflate.
-      Separate the fixed-axis controls already proved from the new
-      preparation, basis and conditioning needed here.
-- [ ] **Cost and uncertainty.** Return a reproducible table and a bound
-      on the effect of input and sampling errors. Include α = 0, q = 1/2
-      and q = 0 or 1. Report where q is unidentifiable. A classical
-      source suffices for this test. No gravitational coupling is assumed.
+- [x] **Two intervals, one preparation, four controls** (III.0, III.2,
+      III.3, V). [Chapter 13](book/en/13-what-a-process-remembers.md#four-controls)
+      extends the fixed-axis predictor to the [chapter 17 source](book/en/17-gravity.md)
+      with paired sign records and separate single-kick calibration.
+- [x] **Proof and counterexample.** `Examples/FourControls.lean` proves
+      the [four laws](book/en/roadmap.md#one-experiment-four-controls),
+      equal marginals, the two sufficient moments for the last step and
+      the precise degeneracy of the free readout. No general minimality claim.
+- [x] **Cost and uncertainty.** `python3 scripts/four_controls.py`
+      emits 144 CSV rows including both endpoints, fair resampling and
+      zero phase. Complex amplitudes provide a numerical cross-check.
+      Lean bounds calibration error. Chapter 13 bounds sampling error
+      for independent trials. No gravitational coupling is assumed.
 
 ### 2. Build a clock and compare descriptions
 

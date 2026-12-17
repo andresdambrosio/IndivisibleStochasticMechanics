@@ -286,6 +286,19 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.Experiment.indistinguishable` | operational equivalence relation | Littman, Sutton and Singh (2001), adapted here | all controls are total | ⏳ |
 | `ISM.Experiment.state` | class of indistinguishable preparations | Littman, Sutton and Singh (2001), adapted here | may have infinitely many classes | ⏳ |
 | `ISM.Experiment.reduced` | induced experiment on the classes | Littman, Sutton and Singh (2001), adapted here | a mathematical quotient, with no efficiency claim | ⏳ |
+| `ISM.FourControls.joint` | paired sign probabilities | this project, ch. 13 | fair initial sign, persistence in [0,1] | ⏳ |
+| `ISM.FourControls.marginals` | both signs are fair | this project, ch. 13 | individual intervals only | ⏳ |
+| `ISM.FourControls.rotateX` | X after a signed phase | this project, ch. 13 | positive sign for true | ⏳ |
+| `ISM.FourControls.readout` | return probability | this project, ch. 13 | sum weighted branches | ⏳ |
+| `ISM.FourControls.compress` | two moments suffice | this project, ch. 13 | unit mass, fixed terminal test | ⏳ |
+| `ISM.FourControls.Action` | four interventions | this project, ch. 13 | Hahn echo, discarded Z record, reset or idle | ⏳ |
+| `ISM.FourControls.prepare` | first kick and control | this project, ch. 13 | initial +X, reset to +X | ⏳ |
+| `ISM.FourControls.branch` | transfer by source law | this project, ch. 13 | unnormalized mass and X,Y moments | ⏳ |
+| `ISM.FourControls.predict` | two-kick test | this project, ch. 13 | source unaffected by actions | ⏳ |
+| `ISM.FourControls.laws` | four analytic probabilities | this project, ch. 13 | same phase magnitude | ⏳ |
+| `ISM.FourControls.hidden` | probe averages lose the correlation | this project, ch. 13 | free evolution | ⏳ |
+| `ISM.FourControls.distinguish` | identify persistence from free return | this project, ch. 13 | known angle, nonzero sine | ⏳ |
+| `ISM.FourControls.stability` | absolute calibration bound | this project, ch. 13 | radians, physical reference persistence | ⏳ |
 | `ISM.Predictive.Disk` | centered predictions z and y | this project, ch. 13 | unit disk in the two measured coordinates | ⏳ |
 | `ISM.Predictive.Control` | rotation, forgetting a basis result or resetting | this project, ch. 13 | selection is separate and partial | ⏳ |
 | `ISM.Predictive.basis` | prepare zero or one | this project, ch. 13 | the reference prediction is one half | ⏳ |

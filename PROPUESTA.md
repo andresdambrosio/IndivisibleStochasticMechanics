@@ -9,16 +9,12 @@ preguntas abiertas de las cinco etapas. Esta nota desarrolla los modelos
 que sustentan el plan. El [roadmap técnico](ROADMAP.md) conserva la lista
 de tareas, sus dependencias y los criterios de cierre.
 
-**Primero, una predicción con intervención.** Partimos de la fuente de
-dos intervalos del [capítulo 17](book/es/17-gravity.md#dos-historias-que-un-reloj-podría-distinguir).
-Con la misma calibración, un único predictor debe reproducir las
-[cuatro acciones](book/es/roadmap.md#un-experimento-cuatro-controles).
-El estado de prueba puede guardar el peso de cada signo de la fuente y
-dos coordenadas de la sonda condicionadas a ese signo, multiplicadas
-por dicho peso. Esto permite actualizar ramas de peso cero sin dividir.
-Habrá que demostrar que la propuesta alcanza para estos controles y
-buscar qué parte de esa memoria es indispensable. El cálculo cuántico
-servirá como verificación externa.
+**Predicción con intervención.** Para la fuente del [capítulo 17](book/es/17-gravity.md),
+[un predictor](book/es/13-what-a-process-remembers.md#cuatro-controles)
+reproduce las cuatro acciones. Lean verifica qué correlación se pierde
+al guardar solo las marginales y cuánto influyen los errores de calibración.
+El cálculo independiente con amplitudes se puede repetir con
+`python3 scripts/four_controls.py`.
 
 **En paralelo, un reloj físico.** En III.6 queremos obtener los registros
 del reloj a partir de la dinámica de la caminata. Al unir ambos ensayos

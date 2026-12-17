@@ -33,8 +33,10 @@ source and a human-review status, and CI enforces that the list is complete. See
 The primary milestones of Stages I and II are complete within their stated
 scope. An open question ties the memory, circuit and gravity work together.
 Can one calibrated rule predict what happens when a control changes midway
-through a coupled experiment? The [next proposed test](book/en/roadmap.md#one-experiment-four-controls)
-compares four actions on the same probe. In parallel we plan to build a
+through a coupled experiment? The [four controls](book/en/roadmap.md#one-experiment-four-controls)
+give a positive answer for a classical sign source. Run
+`python3 scripts/four_controls.py` for 144 numerical comparisons.
+The next experiment builds a
 clock using the walk dynamics. The current geometry models supply clocks
 and links as inputs. Formal verification and [human review](TRUSTED.md)
 are tracked separately.
@@ -92,6 +94,7 @@ compare five indistinguishable delay splits and test immediate relays.
 |---|---|
 | `Stochastic/Experiment` | equivalence under all finite control sequences and the induced predictor on equivalence classes |
 | `Examples/PredictiveQubit` | real two-test update, one-test obstruction, selection, reset and the discarded-record mixture |
+| `Examples/FourControls` | correlated phase kicks, four probe actions, lost correlation and calibration error |
 | `Examples/PredictiveComparison` | agreement with the quantum readout and failure of the summary for unrestricted unitaries |
 | `Stochastic/Peripheral` | finite order of peripheral roots and the characteristic root forced by m+2 samples |
 | `Examples/FourierMemory` | exact supports for two probes, optimal error without the bit and a label criterion |

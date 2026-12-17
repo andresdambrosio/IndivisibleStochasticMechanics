@@ -560,3 +560,9 @@ La selección de cuatro controles y el orden de trabajo son propuestas
 del proyecto. Las pruebas de ese protocolo siguen pendientes.
 
 - E. L. Hahn, [*Spin Echoes*](https://doi.org/10.1103/PhysRev.80.580), Phys. Rev. 80, 580 (1950).
+
+## Cuatro controles
+
+La [prueba del capítulo 13](13-what-a-process-remembers.md#cuatro-controles) combina
+[Hahn (1950)](https://doi.org/10.1103/PhysRev.80.580) y
+[Pollock et al. (2018)](https://arxiv.org/abs/1801.09811).

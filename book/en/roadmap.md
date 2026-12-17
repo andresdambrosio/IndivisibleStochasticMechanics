@@ -60,7 +60,7 @@ and accounting for every shared resource.
 
 ## One experiment, four controls
 
-**Proposed next test.** Use the [two histories of chapter 17](17-gravity.md#two-histories-a-clock-could-distinguish).
+**Verified model.** We use the [two histories of chapter 17](17-gravity.md#two-histories-a-clock-could-distinguish).
 A classical source starts with either sign with equal probability.
 It keeps its sign with probability $q$ and switches with probability
 $1-q$. In each interval the sign sets a relative phase $+\alpha$ or
@@ -68,8 +68,7 @@ $-\alpha$ on a probe. The probe starts in $|+\rangle=(|0\rangle+|1\rangle)/\sqrt
 We ask whether it returns to this state. The intermediate control acts
 only on the probe.
 
-The table gives the analytical targets of the proposal. A combined Lean
-proof is pending. We combine [Hahn's echo idea](https://doi.org/10.1103/PhysRev.80.580)
+Lean proves all four entries. We combine [Hahn's echo idea](https://doi.org/10.1103/PhysRev.80.580)
 with the comparison of interventions in [Pollock et al.](https://arxiv.org/abs/1801.09811).
 
 | Action between intervals | Return probability | At $\alpha=\pi/4$ and $q=1$ |
@@ -85,18 +84,12 @@ The source stays 50/50 in each interval separately. Setting $q=0$
 exchanges the first two results of the example. At $q=1/2$ they agree.
 If $\sin\alpha=0$, none of these readouts determines $q$.
 
-**Completion criterion.** Calibrate $q$ and $\alpha$ independently,
-fix a single update rule and generate all four laws without consulting
-final answers. Verify them against an independent quantum calculation.
-Show which joint information is lost when keeping only marginals, and
-bound calibration and sampling errors. The controls and basis of this
-protocol require an explicit extension of the chapter 13 predictor.
-A classical source lets us test this before making any gravitational
-assumption.
+[Chapter 13](13-what-a-process-remembers.md#four-controls) derives the update,
+the missing correlation and the error bounds. The source is classical.
 
 ## Where to go next
 
-1. **Build a clock in parallel with the four interventions.** Define
+1. **Build a clock for these interventions.** Define
    an observable cycle of the walk, a counter and a reset. Compare free
    recurrence with actual tick records. Measure disturbance and missed
    detections. With two clocks, derive their rates or show where an

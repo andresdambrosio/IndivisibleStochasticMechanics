@@ -48,7 +48,7 @@ the scope of the results and the proposed order of work.
 10. ✅ [Collapse and decoherence as division events](10-collapse-and-decoherence.md)
 11. ✅ [Composite systems and entanglement](11-composite-systems.md)
 12. ✅ [Complex numbers and a hidden bit](12-complex-numbers-and-a-hidden-bit.md)
-13. ✅ [Predictive memory in a qubit and the Fourier circuit](13-what-a-process-remembers.md)
+13. ✅ [Predictive memory, four controls and Fourier](13-what-a-process-remembers.md)
 
 **Part IV: Beyond** 🚧
 

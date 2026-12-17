@@ -48,7 +48,7 @@ resume el alcance de las pruebas y el orden de trabajo propuesto.
 10. ✅ [Colapso y decoherencia como eventos de división](10-collapse-and-decoherence.md)
 11. ✅ [Sistemas compuestos y entrelazamiento](11-composite-systems.md)
 12. ✅ [Los números complejos y un bit oculto](12-complex-numbers-and-a-hidden-bit.md)
-13. ✅ [Memoria predictiva en el qubit y el circuito de Fourier](13-what-a-process-remembers.md)
+13. ✅ [Memoria predictiva, cuatro controles y Fourier](13-what-a-process-remembers.md)
 
 **Parte IV: Más allá** 🚧
 

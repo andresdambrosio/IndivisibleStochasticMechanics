@@ -548,3 +548,9 @@ The selection of four controls and the work sequence are project proposals.
 Proofs of that protocol are pending.
 
 - E. L. Hahn, [*Spin Echoes*](https://doi.org/10.1103/PhysRev.80.580), Phys. Rev. 80, 580 (1950).
+
+## Four controls
+
+The [chapter 13 test](13-what-a-process-remembers.md#four-controls) combines
+[Hahn (1950)](https://doi.org/10.1103/PhysRev.80.580) and
+[Pollock et al. (2018)](https://arxiv.org/abs/1801.09811).

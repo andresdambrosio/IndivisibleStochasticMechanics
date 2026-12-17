@@ -18,6 +18,7 @@ public import IndivisibleStochasticMechanics.Examples.Triangle
 public import IndivisibleStochasticMechanics.Examples.FieldReversal
 public import IndivisibleStochasticMechanics.Examples.QubitMemory
 public import IndivisibleStochasticMechanics.Examples.PredictiveQubit
+public import IndivisibleStochasticMechanics.Examples.FourControls
 public import IndivisibleStochasticMechanics.Examples.PredictiveComparison
 public import IndivisibleStochasticMechanics.Examples.MarkovMemory
 public import IndivisibleStochasticMechanics.Examples.MarkovPrecision

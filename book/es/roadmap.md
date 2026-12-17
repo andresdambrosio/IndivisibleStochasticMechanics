@@ -62,7 +62,7 @@ hay que identificar las operaciones admitidas y cualquier recurso compartido.
 
 ## Un experimento, cuatro controles
 
-**Próxima prueba propuesta.** Usemos las [dos historias del capítulo 17](17-gravity.md#dos-historias-que-un-reloj-podría-distinguir).
+**Modelo verificado.** Usamos las [dos historias del capítulo 17](17-gravity.md#dos-historias-que-un-reloj-podría-distinguir).
 Una fuente clásica empieza con signo positivo o negativo con igual
 probabilidad. Mantiene el signo con probabilidad $q$ y lo cambia con
 probabilidad $1-q$. En cada intervalo imprime sobre una sonda una fase
@@ -70,8 +70,7 @@ relativa $+\alpha$ o $-\alpha$ según el signo. La sonda empieza en
 $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$. La pregunta final es si vuelve
 a ese estado. El control intermedio actúa solo sobre la sonda.
 
-La tabla da los objetivos analíticos de la propuesta. La formalización
-conjunta en Lean está pendiente. Combinamos la idea de [eco de Hahn](https://doi.org/10.1103/PhysRev.80.580)
+Lean demuestra las cuatro leyes de la tabla. Combinamos la idea de [eco de Hahn](https://doi.org/10.1103/PhysRev.80.580)
 con la comparación de intervenciones de [Pollock y colaboradores](https://arxiv.org/abs/1801.09811).
 
 | Acción entre intervalos | Probabilidad de retorno | Si $\alpha=\pi/4$ y $q=1$ |
@@ -87,18 +86,12 @@ En cada intervalo por separado la fuente sigue dando 50/50. Con $q=0$
 se invierten los dos primeros resultados del ejemplo. Con $q=1/2$ ambos
 coinciden. Si $\sin\alpha=0$, ninguna de estas lecturas determina $q$.
 
-**Criterio de cierre.** Calibrar $q$ y $\alpha$ por separado, fijar una
-sola regla de actualización y obtener las cuatro leyes sin consultar
-las respuestas finales. Verificarlas contra un cálculo cuántico
-independiente. Mostrar qué información conjunta se pierde al guardar
-solo las marginales, y acotar el error de calibración y muestreo.
-Los controles y la base de este protocolo requieren una extensión
-explícita del predictor del capítulo 13. La fuente clásica permite
-hacer la prueba antes de introducir una hipótesis gravitatoria.
+El [capítulo 13](13-what-a-process-remembers.md#cuatro-controles) deduce la
+actualización, la correlación perdida y las cotas de error. La fuente es clásica.
 
 ## Cómo seguimos
 
-1. **En paralelo con las cuatro intervenciones, construir un reloj.**
+1. **Construir un reloj para estas intervenciones.**
    Definir un ciclo observable de la caminata, un contador y el modo de
    reinicio. Comparar la recurrencia libre con los tiempos efectivamente
    registrados. Medir perturbación y fallos de lectura. Con dos relojes,
