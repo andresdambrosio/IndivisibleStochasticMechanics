@@ -375,8 +375,133 @@ coupling and joint readout. The auxiliary position labels blocks which
 can themselves violate [CHSH](https://doi.org/10.1103/PhysRevLett.23.880).
 Averaging over that label therefore does not give a factorization into
 local responses (`no_local`). The walk takes place **at the source**.
-Propagation of the two systems to separated labs and the production of
-records at each lab remain to be modeled.
+We can now follow the two systems on their journey.
+
+## Two rings and a record
+
+> Stage III.6.4.A. Code in `IndivisibleStochasticMechanics/Examples/BellFlight.lean`.
+> [Exact arithmetic experiment](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/bell_flight.py).
+
+Alice and Bob receive the two systems from the three-site source. Each
+writes down zeros and ones. When they compare their lists they want to
+know whether a copy of Bob's input port survived the journey. What should
+they measure? How much does the distance matter?
+
+### Separating the systems
+
+Align two rings of $L$ sites with a common origin. Emit each block
+$M(p_z,q_z)$ at that origin. The label $z$ remembers which preparation
+site supplied the block. It remains an internal index throughout the trip.
+The new positions are $a$ and $b$. At each tick both of Alice's ports move
+one site to the left together and both of Bob's move one site to the right.
+After $k$ steps they are at
+
+$$
+(a,b)=(-k,k)\pmod L.
+$$
+
+For $L=17$ and $k=4$ they reach 13 and 4. The shorter arc measures eight
+sites. In general its length is $2k$ while $4k\le L$ (`location`, `distance`).
+After that the systems may approach each other again. Transport only
+permutes positions. Summing squares over all positions preserves all 16
+port probabilities for any travel time and any walk preparation (`preserve`).
+To reach a separation of at least $D$ sites with $S=5/2$, take $k=D$ and
+$L=4D+1$ (`far_apart`).
+
+### A bit that changes what we can predict
+
+Give Bob a bit $h$ initially set to zero. At departure, for each input
+port $j$ apply $h\mapsto h\oplus j$, where $\oplus$ means addition modulo
+two. Each signed entry keeps its value and changes address as needed.
+Choose settings later, independently of the preparation. Sum squares over
+$z,a,b,h$ and keep every trial. For $t$ preparation steps the divisor
+is still $2^{t+1+x+y}$. The two labs' operations commute (`order_independent`).
+
+Consider a row $(u,v)$ just before Bob mixes. With no copy the output
+weights are $(u+v)^2$ and $(u-v)^2$. With a copy we have two distinguishable
+rows, $(u,0)$ and $(0,v)$. Mix each row and add the squares. **Both ports
+now have weight $u^2+v^2$**. The cross terms $\pm 2uv$ disappear from the
+readout. This loss of interference through a distinguishable record is
+discussed by [Zurek](https://arxiv.org/abs/quant-ph/0105127) and in
+[chapter 10](10-collapse-and-decoherence.md).
+
+Applying the same operation again before mixing restores the initial
+bit and the entire table (`reverse_record`, `recover`). Bob needs control of
+the only copy. Ignoring the bit or deleting a list after readout cannot
+implement that reversal.
+
+| Treatment of the bit | $E_{00}$ | $E_{01}$ | $E_{10}$ | $E_{11}$ | $S$ |
+|---|---:|---:|---:|---:|---:|
+| No copy | $1/2$ | $3/4$ | $3/4$ | $-1/2$ | $5/2$ |
+| Copy retained and ignored | $1/2$ | $0$ | $3/4$ | $0$ | $5/4$ |
+| Copy undone before mixing | $1/2$ | $3/4$ | $3/4$ | $-1/2$ | $5/2$ |
+
+Each lab sees 50/50 in all three cases (`uniform`). When Bob reads directly,
+even comparing both lists yields the same table for either of Alice's
+settings. **A test that distinguishes the histories** uses direct readout
+by Alice and mixing by Bob. The expected frequency of $(0,0)$ changes
+from $7/16$ to $1/4$ with the copy (`memory`). Detecting this requires
+comparing results. Alice alone cannot tell what Bob did.
+
+### How many records suffice?
+
+On each trial a draw independent of the source and settings decides
+whether to make and retain a copy, with probability $r$. Average all
+trials. For this source and these four readouts, the combination of
+[Clauser, Horne, Shimony and Holt](https://doi.org/10.1103/PhysRevLett.23.880)
+is
+
+$$
+S(r)=(1-r)\frac52+r\frac54=\frac52-\frac54r.
+$$
+
+For $r<2/5$ the score exceeds the local bound. What happens from $2/5$
+onward? Satisfying a single inequality leaves this question open. We
+can settle it by constructing **all 16 probabilities** from local responses.
+
+1. The source shares two independent bits $s,c$ with $P(s=0)=5/8$ and
+   $c$ fair. Alice returns $c\oplus(xs)$.
+2. Bob returns $c$ with probability $(1+m_{ys})/2$ and the opposite bit
+   otherwise. Rows in the matrix correspond to $y$ and columns to $s$.
+
+$$
+m=\begin{pmatrix}
+1 & -1/3\\
+(1-r)/5 & 5(1-r)/3
+\end{pmatrix}.
+$$
+
+At the threshold the bottom right entry equals one. Below the threshold
+it exceeds one and would require a probability greater than one. For
+$2/5\le r\le1$ all responses are valid. For example, when $x=y=0$ the
+correlation is $5/8-(3/8)/3=1/2$. Lean checks each probability
+(`local_formula`) and proves that a local factorization with a finite
+shared variable independent of the settings exists **if and only if**
+$r\ge2/5$ (`local_iff`). When every trial has a copy, one shared bit
+suffices for any walk preparation (`local_record`). The 40% threshold
+is specific to this protocol. Reaching it does not imply that all
+interference has disappeared.
+
+### Where did the memory go?
+
+In this calculation the information missing from the individual
+distributions lies in how the signed entries combine with the record.
+A dense table reserves $8NL^2$ integers for $N$ labels, two positions,
+one bit and four port pairs. During this trip at most $4N$ entries are
+nonzero before readout. This simulation cost leaves the physical storage
+requirements of each system open.
+
+Distance can grow with the table unchanged. At fixed distance a record
+can change the table. Thus **these correlations alone cannot determine
+distance**. The calculation also leaves open whether the physical carrier
+is a relation or a more fundamental joint state. We supplied the rings,
+clock and composition rule. How each laboratory produces its own outcome
+still needs an explanation. The next test will compare a common source
+with two independently prepared sources.
+
+This protocol and its Lean proof are the project's work.
+Try `python3 scripts/bell_flight.py --largo 17 --pasos 4 --registro 2/5`.
+Change the last value to `39/100` and `41/100` to cross the threshold.
 
 ## What would unification require?
 
@@ -385,10 +510,9 @@ $\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$. We recover a known
 quantum walk. The integers can grow without bound. We supplied the ring
 and the clock. Why nature would choose these ingredients is still open.
 
-- **Composition.** We tested two ports per side and one common source.
-  Two full rings, transport and a network with two independent sources remain
-  open. The joint dynamics must explain which operations can be performed
-  separately.
+- **Composition.** On the two rings we supplied a common source and a joint
+  rule. We still need to derive or test that rule in a network with two
+  independent sources and separate records.
 - **Matter and relativity.** We seek a family with a controlled low-energy
   limit. [D’Ariano and Perinotti](https://arxiv.org/abs/1306.1934) obtain
   Dirac dynamics in a regime of an automaton that assumes unitarity. We need
@@ -421,3 +545,7 @@ prediction that could rule the model out.
    `violation_iff`. What would change if you averaged the three sites equally?
 7. Run the experiment with two sites and ten steps. Explain why a longer
    preparation time can never suffice on that ring.
+8. For $L=8$, compare trips of two and four steps. Can you infer separation
+   from the value of $S$?
+9. At $r=2/5$, compute $P(0,0\mid 0,1)$ using the shared bits and again
+   from the trial mixture. What information is missing if you see only one list?

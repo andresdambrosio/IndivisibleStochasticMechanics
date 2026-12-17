@@ -128,9 +128,31 @@ prueba que ese tamaño y esa duración son los mínimos para superar 2 en
 valor absoluto con este protocolo. El [experimento](scripts/walk_source.py)
 reproduce las dieciséis probabilidades con fracciones exactas. Generamos
 el desequilibrio inicial. Seguimos postulando la composición por pares y
-el intercambio con signo. En III.6.4 estudiaremos la propagación desde
-la fuente a dos laboratorios y la diferencia entre una fuente compartida
-y dos fuentes independientes.
+el intercambio con signo.
+
+### III.6.4.A · Separación y memoria
+
+En [dos anillos y un registro](book/es/19-integer-walk.md#dos-anillos-y-un-registro)
+separamos los sistemas sin cambiar las 16 probabilidades. A igual distancia,
+una copia distinguible del canal de Bruno que se conserva y se ignora cambia
+$S$ de $5/2$ a $5/4$. Deshacer la única copia antes de mezclar recupera
+la tabla. Si se registra una fracción aleatoria $r$ de los ensayos,
+[BellFlight](IndivisibleStochasticMechanics/Examples/BellFlight.lean) prueba
+que para esta fuente y estos ajustes hay un modelo local de Bell con variable
+compartida finita exactamente cuando $r\ge 2/5$. El [experimento](scripts/bell_flight.py)
+comprueba también las respuestas locales en el umbral.
+
+**III.6.4.B** preguntará qué soporte físico puede conservar esa información.
+Compararemos registros individuales, relaciones entre pares y un estado
+conjunto en una red con dos fuentes independientes. Habrá que especificar
+qué puede actualizar cada aparato, incluir todos los resultados y buscar una
+intervención que distinga las propuestas. Si predicen lo mismo, habrá que
+delimitar esa equivalencia.
+
+**III.6.4.C** pondrá a prueba el origen de la geometría. La misma tabla de
+puertos es compatible con separaciones distintas. ¿Qué se puede reconstruir
+si además medimos cuándo llega la respuesta a una intervención? Habrá que
+identificar qué relojes, distancias y conexiones dimos por supuestos.
 
 El programa de unificación debe explicar también por qué aparecen los canales,
 los signos y el reloj. Primero hay que recuperar una dinámica relativista

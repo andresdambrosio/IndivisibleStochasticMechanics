@@ -384,8 +384,136 @@ la regla de lectura conjunta siguen postulados. La posición auxiliar
 etiqueta bloques que ya pueden violar [CHSH](https://doi.org/10.1103/PhysRevLett.23.880).
 Por eso promediar sobre ella no equivale a factorizar las respuestas de
 dos aparatos locales (`no_local`). La caminata ocurre **en la fuente**.
-Todavía falta modelar la propagación de los dos sistemas hasta laboratorios
-separados y la producción de registros en cada uno.
+Ahora vamos a seguir el viaje de los dos sistemas.
+
+## Dos anillos y un registro
+
+> Etapa III.6.4.A. Código en `IndivisibleStochasticMechanics/Examples/BellFlight.lean`.
+> [Experimento con fracciones exactas](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/bell_flight.py).
+
+Alicia y Bruno reciben los dos sistemas de la fuente de tres sitios.
+Cada uno anota ceros y unos. Al comparar las listas quieren averiguar si
+durante el viaje quedó una copia del canal de entrada de Bruno. ¿Qué tienen
+que medir? ¿Importa cuánto se alejaron?
+
+### Separar los sistemas
+
+Alineamos dos anillos de $L$ sitios con un origen común. En ese origen
+emitimos cada bloque $M(p_z,q_z)$. La etiqueta $z$ recuerda de qué sitio
+de la preparación proviene el bloque. Durante el viaje queda como índice
+interno. Las posiciones nuevas son $a$ y $b$. En cada paso los dos canales
+de Alicia avanzan juntos un sitio hacia la izquierda y los dos de Bruno
+uno hacia la derecha. Después de $k$ pasos están en
+
+$$
+(a,b)=(-k,k)\pmod L.
+$$
+
+Con $L=17$ y $k=4$ llegan a 13 y 4. El arco más corto mide ocho sitios.
+En general mide $2k$ mientras $4k\le L$ (`location`, `distance`). Después
+pueden volver a acercarse. El traslado solo permuta las posiciones.
+Al sumar los cuadrados sobre todas ellas, las 16 probabilidades de los
+puertos se conservan para cualquier duración del viaje y cualquier
+preparación de la caminata (`preserve`). Para alcanzar al menos $D$ sitios
+de separación con $S=5/2$ basta tomar $k=D$ y $L=4D+1$ (`far_apart`).
+
+### Un bit que cambia lo que podemos predecir
+
+Agregá un bit $h$ de Bruno, inicialmente cero. Al salir, para cada canal
+de entrada $j$ aplicá $h\mapsto h\oplus j$, donde $\oplus$ es suma módulo
+dos. Cada entrada conserva su valor con signo. Si $j=1$ cambia de casillero.
+Los ajustes se eligen después, con independencia de la preparación.
+Sumamos los cuadrados sobre $z,a,b,h$ sin descartar ensayos. Para $t$ pasos
+de preparación el divisor sigue siendo $2^{t+1+x+y}$. Las operaciones de
+los dos laboratorios conmutan (`order_independent`).
+
+Mirá una fila $(u,v)$ justo antes de la mezcla de Bruno. Sin copia,
+los pesos de salida son $(u+v)^2$ y $(u-v)^2$. Con la copia quedan dos
+filas distinguibles, $(u,0)$ y $(0,v)$. Al mezclar cada una y sumar los
+cuadrados, **ambos puertos pesan $u^2+v^2$**. Los términos cruzados
+$\pm 2uv$ desaparecen de la lectura. Es el mecanismo de pérdida de
+interferencia por un registro distinguible que estudia
+[Zurek](https://arxiv.org/abs/quant-ph/0105127) y que vimos en el
+[capítulo 10](10-collapse-and-decoherence.md).
+
+Si Bruno vuelve a aplicar la misma operación antes de mezclar, recupera
+el estado inicial del bit y la tabla completa (`reverse_record`, `recover`).
+Esto requiere controlar la única copia. Ignorar el dato o borrar una lista
+después de medir no realiza esa operación.
+
+| Tratamiento del bit | $E_{00}$ | $E_{01}$ | $E_{10}$ | $E_{11}$ | $S$ |
+|---|---:|---:|---:|---:|---:|
+| Sin copia | $1/2$ | $3/4$ | $3/4$ | $-1/2$ | $5/2$ |
+| Copia conservada e ignorada | $1/2$ | $0$ | $3/4$ | $0$ | $5/4$ |
+| Copia deshecha antes de mezclar | $1/2$ | $3/4$ | $3/4$ | $-1/2$ | $5/2$ |
+
+Cada laboratorio ve 50/50 en los tres casos (`uniform`). Si Bruno lee
+directamente, incluso al comparar ambas listas obtienen la misma tabla
+para cualquiera de los ajustes de Alicia. **La prueba que distingue las
+historias** es que Alicia lea directamente y Bruno mezcle. La frecuencia
+esperada del par $(0,0)$ pasa de $7/16$ a $1/4$ con la copia (`memory`).
+Para detectarlo tienen que comparar resultados. Alicia por sí sola no
+puede averiguar qué hizo Bruno.
+
+### ¿Cuántos registros bastan?
+
+En cada ensayo, un sorteo independiente de la fuente y los ajustes decide
+si se hace y conserva la copia, con probabilidad $r$. Promediamos todos los
+ensayos. Para esta fuente y estas cuatro lecturas, la combinación de
+[Clauser, Horne, Shimony y Holt](https://doi.org/10.1103/PhysRevLett.23.880)
+vale
+
+$$
+S(r)=(1-r)\frac52+r\frac54=\frac52-\frac54r.
+$$
+
+Para $r<2/5$ se supera la cota local. ¿Qué ocurre a partir de $2/5$?
+Que una sola desigualdad se cumpla deja abierta la pregunta. Podemos
+contestarla construyendo **las 16 probabilidades** con respuestas locales.
+
+1. La fuente comparte dos bits independientes $s,c$, con $P(s=0)=5/8$
+   y $c$ equiprobable. Alicia devuelve $c\oplus(xs)$.
+2. Bruno devuelve $c$ con probabilidad $(1+m_{ys})/2$ y el bit opuesto
+   en caso contrario. Las filas de la matriz corresponden a $y$ y las
+   columnas a $s$.
+
+$$
+m=\begin{pmatrix}
+1 & -1/3\\
+(1-r)/5 & 5(1-r)/3
+\end{pmatrix}.
+$$
+
+En el umbral, la entrada inferior derecha vale uno. Por debajo lo supera
+y exigiría una probabilidad mayor que uno. Para $2/5\le r\le1$ todas las
+respuestas son válidas. Por ejemplo, para $x=y=0$ la correlación es
+$5/8-(3/8)/3=1/2$. Lean comprueba cada probabilidad (`local_formula`) y
+prueba que existe una factorización local con variable compartida finita
+e independiente de los ajustes **si y solo si** $r\ge2/5$ (`local_iff`).
+Con copia en todos los ensayos alcanza un bit compartido para cualquier
+preparación de la caminata (`local_record`). El umbral del 40 % es específico
+de este protocolo. Tampoco implica que haya desaparecido toda interferencia.
+
+### ¿Dónde quedó la memoria?
+
+En el cálculo, la información que falta en las dos distribuciones
+individuales está en cómo se combinan las entradas con signo y el registro.
+Una tabla completa reserva $8NL^2$ enteros para $N$ etiquetas, dos
+posiciones, el bit y cuatro pares de canales. Durante este viaje hay a lo
+sumo $4N$ entradas no nulas antes de la lectura. Es un costo de simulación.
+No determina cuánta memoria física lleva cada sistema.
+
+La distancia puede crecer mientras la tabla permanece idéntica. A distancia
+fija, cambiar el registro cambia la tabla. Así, **estas correlaciones por
+sí solas no determinan la distancia**. El cálculo tampoco decide entre una
+relación física y un estado conjunto más fundamental. Postulamos los anillos,
+el reloj y la composición. Falta explicar cómo se producen los resultados
+en cada laboratorio. El próximo control será comparar una fuente común
+con dos fuentes preparadas de manera independiente.
+
+El protocolo y su demostración en Lean son trabajo de este proyecto.
+Probalo con `python3 scripts/bell_flight.py --largo 17 --pasos 4 --registro 2/5`.
+Cambiá el último valor a `39/100` y `41/100` para cruzar el umbral.
 
 ## ¿Qué falta para unificar?
 
@@ -395,10 +523,9 @@ caminata cuántica conocida. El cálculo usa enteros que pueden crecer
 sin límite. El anillo y el reloj son parte del modelo. Todavía tenemos
 que explicar por qué la naturaleza elegiría esos ingredientes.
 
-- **Composición.** Probamos dos puertos por lado y una fuente compartida.
-  Queda por tratar dos anillos completos, el transporte y una red con dos
-  fuentes independientes. La evolución del registro conjunto debe explicar
-  qué operaciones pueden realizarse por separado.
+- **Composición.** En los dos anillos postulamos una fuente común y una
+  regla conjunta. Falta derivar o poner a prueba esa regla en una red con
+  dos fuentes independientes y registros separados.
 - **Materia y relatividad.** Buscamos una familia con un límite controlado
   de bajas energías. [D’Ariano y Perinotti](https://arxiv.org/abs/1306.1934)
   obtienen Dirac en un régimen de un autómata que supone unitariedad.
@@ -431,3 +558,7 @@ independiente y una predicción que permita descartar el modelo.
    de `violation_iff`. ¿Qué cambiaría si promediaras los tres sitios por igual?
 7. Ejecutá el experimento con dos sitios y diez pasos. Explicá por qué
    prolongar el tiempo de preparación nunca basta en ese anillo.
+8. Para $L=8$, compará los viajes de dos y cuatro pasos. ¿Podés inferir la
+   separación a partir del valor de $S$?
+9. Para $r=2/5$, calculá $P(0,0\mid 0,1)$ con los bits compartidos y con
+   la mezcla de ensayos. ¿Qué información sigue faltando si solo ves una lista?

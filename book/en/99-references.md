@@ -508,3 +508,9 @@ we combine the [Nayak and Vishwanath walk](https://arxiv.org/abs/quant-ph/001011
 with the [CHSH test](https://doi.org/10.1103/PhysRevLett.23.880). The source
 protocol, the site average and the minimality proof under these rules are
 this project's work in `WalkSource`.
+
+In [two rings and a record](19-integer-walk.md#two-rings-and-a-record)
+we apply [Zurek's account of environmental records and interference (2003)](https://arxiv.org/abs/quant-ph/0105127)
+to the [CHSH test](https://doi.org/10.1103/PhysRevLett.23.880).
+The transport, threshold for this source and explicit factorization
+in `BellFlight` are this project's work.

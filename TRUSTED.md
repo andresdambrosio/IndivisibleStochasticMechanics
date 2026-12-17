@@ -17,6 +17,42 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 
 | Declaration | What it is meant to capture | Source | Notes | Status |
 |---|---|---|---|---|
+| `ISM.BellFlight.Packet` | signed joint state per source label | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | two positions, one bit and two ports per side | ⏳ |
+| `ISM.BellFlight.launch` | emit a source block at the origin | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | record starts at zero | ⏳ |
+| `ISM.BellFlight.tick` | opposite shifts by one site | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | the two ports on each track move together | ⏳ |
+| `ISM.BellFlight.location` | position after k steps | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | periodic tracks, common origin | ⏳ |
+| `ISM.BellFlight.mark` | controlled flip on Bob's bit | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | uses the incoming port, reversible | ⏳ |
+| `ISM.BellFlight.ports` | joint output counts | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | sum squares across all positions and bit values | ⏳ |
+| `ISM.BellFlight.order_independent` | commuting readout operations | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | no spacetime covariance claim | ⏳ |
+| `ISM.BellFlight.ports_flight` | counts invariant under transport | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | all positions included | ⏳ |
+| `ISM.BellFlight.separation` | shorter arc between detector coordinates | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | aligned tracks with common circumference | ⏳ |
+| `ISM.BellFlight.distance` | separation equals twice the flight time | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | up to antipodal separation | ⏳ |
+| `ISM.BellFlight.route` | optional record before transport | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | independent of settings | ⏳ |
+| `ISM.BellFlight.reverse_record` | second controlled flip restores unmarked state | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | no other copies | ⏳ |
+| `ISM.BellFlight.observe` | probability of a port pair | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | sum over all source labels with the walk normalization | ⏳ |
+| `ISM.BellFlight.preserve` | unmarked flight preserves the full table | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | any walk and travel time | ⏳ |
+| `ISM.BellFlight.recover` | reversing a record recovers the table | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | before readout | ⏳ |
+| `ISM.BellFlight.recorded_table` | direct table unchanged, mixed Bob yields uniform pairs | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | distinguishable record ignored | ⏳ |
+| `ISM.BellFlight.uniform` | both marginals are fair | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | either record choice | ⏳ |
+| `ISM.BellFlight.law` | normalized nonnegative readout | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | each setting pair | ⏳ |
+| `ISM.BellFlight.memory` | joint test distinguishes histories at identical direct statistics | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | three-site three-step source | ⏳ |
+| `ISM.BellFlight.same_score` | unmarked CHSH is 5/2 | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | three-site three-step source | ⏳ |
+| `ISM.BellFlight.lower_score` | marked CHSH is 5/4 | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | three-site three-step source | ⏳ |
+| `ISM.BellFlight.far_apart` | arbitrary separation with CHSH 5/2 | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | choose the ring size for the requested distance | ⏳ |
+| `ISM.BellFlight.no_local` | unmarked correlators exclude finite local responses | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | settings independent of hidden data | ⏳ |
+| `ISM.BellFlight.local_record` | one shared bit reproduces the marked table | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | any walk preparation | ⏳ |
+| `ISM.BellFlight.record_bound` | full recording implies the Bell bound | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | arbitrary walk | ⏳ |
+| `ISM.BellFlight.randomRecord` | mixture of marked and unmarked trials | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | independent classical switch for the three-site example | ⏳ |
+| `ISM.BellFlight.random_law` | mixture gives a probability distribution | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | record rate in the unit interval | ⏳ |
+| `ISM.BellFlight.random_uniform` | mixture preserves both marginals | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | physical for rates in the unit interval | ⏳ |
+| `ISM.BellFlight.random_score` | CHSH equals 5/2 minus 5r/4 | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | fixed measurements | ⏳ |
+| `ISM.BellFlight.threshold` | absolute CHSH exceeds two exactly below 2/5 | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | record rate in the unit interval | ⏳ |
+| `ISM.BellFlight.shared` | distribution of four hidden values | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | parity and independent fair bit | ⏳ |
+| `ISM.BellFlight.answerA` | Alice's deterministic response | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | depends on her setting and hidden pair | ⏳ |
+| `ISM.BellFlight.bias` | mean agreement sign with the fair bit | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | physical from 2/5 to one | ⏳ |
+| `ISM.BellFlight.answerB` | Bob's randomized response | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | depends on his setting and hidden pair | ⏳ |
+| `ISM.BellFlight.local_formula` | four-value reconstruction of all sixteen probabilities | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | response positivity requires r at least 2/5 | ⏳ |
+| `ISM.BellFlight.local_iff` | finite Bell factorization exactly from 2/5 upward | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | independent settings, fixed source and readouts | ⏳ |
 | `ISM.WalkSource.pulse` | single occupied channel at the origin | ch. 19, project walk protocol (III.6.3) | one unit in the first port | ⏳ |
 | `ISM.WalkSource.walk` | integer source state | ch. 19, project walk protocol (III.6.3) | t steps on a periodic ring | ⏳ |
 | `ISM.WalkSource.budget` | walk weight after t steps is 2^t | ch. 19, project walk protocol (III.6.3) | nonempty ring | ⏳ |

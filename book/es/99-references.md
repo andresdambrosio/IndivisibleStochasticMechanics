@@ -519,3 +519,10 @@ combinamos la caminata de [Nayak y Vishwanath](https://arxiv.org/abs/quant-ph/00
 con el ensayo [CHSH](https://doi.org/10.1103/PhysRevLett.23.880). El protocolo
 de preparación, el promedio sobre sitios y la prueba del mínimo bajo estas
 reglas son el desarrollo del proyecto en `WalkSource`.
+
+En [dos anillos y un registro](19-integer-walk.md#dos-anillos-y-un-registro)
+aplicamos la distinción entre interferencia y registros del entorno de
+[Zurek (2003)](https://arxiv.org/abs/quant-ph/0105127) al ensayo
+[CHSH](https://doi.org/10.1103/PhysRevLett.23.880). El transporte, el
+umbral para esta fuente y la factorización explícita en `BellFlight`
+son el desarrollo del proyecto.

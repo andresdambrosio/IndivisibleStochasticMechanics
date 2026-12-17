@@ -52,6 +52,12 @@ minima are sharp for this protocol. The composition rule is still an input.
 Run `python3 scripts/walk_source.py` for the exact tables. The individual
 components are in `scripts/integer_walk.py` and `scripts/integer_bell.py`.
 
+On [two aligned rings](book/en/19-integer-walk.md#two-rings-and-a-record),
+opposite shifts preserve all 16 probabilities. Leaving a distinguishable
+copy of Bob's input port in a fraction r of trials changes CHSH to
+5/2 − 5r/4. For this source and these measurements a finite Bell-local
+model exists exactly when r ≥ 2/5. Run `python3 scripts/bell_flight.py`.
+
 | Module | Contents |
 |---|---|
 | `Stochastic/Experiment` | equivalence under all finite control sequences and the induced predictor on equivalence classes |
@@ -60,6 +66,7 @@ components are in `scripts/integer_walk.py` and `scripts/integer_bell.py`.
 | `Stochastic/Peripheral` | finite order of peripheral roots and the characteristic root forced by m+2 samples |
 | `Examples/FourierMemory` | exact supports for two probes, optimal error without the bit and a label criterion |
 | `Examples/WalkSource` | dynamic Bell preparation, all-site readout and minimum ring size and time |
+| `Examples/BellFlight` | separation, reversible port records and exact threshold for finite Bell locality |
 | `Examples/IntegerBell` | two-port composition, no signalling, rational Bell violation and sharp CHSH supremum |
 | `Examples/IntegerWalk` | conditional square law, integer transport, finite propagation and three-site interference |
 | `Examples/MarkovMemory` | K−1 lower bound for fixed Markov memory and a cyclic K-state realization |

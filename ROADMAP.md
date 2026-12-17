@@ -18,9 +18,9 @@ each item is in parentheses.
 **Next research priority.** Can a discrete rule produce the observed physics
 of composite systems? [III.0](#iii0-predicting-from-experiments) now has a
 qubit predictor and a sharp obstruction on the Fourier circuit. [III.6](#iii6-discrete-physics-from-first-principles)
-now has a two-port composition rule and a three-site walk that generates
-a violation without postselection. Next extend the two ports to separated
-rings (III.6.4) and distinguish a common source from the independent sources
+now has a three-site walk and a test of separation and reversible records
+on two rings. Next compare individual, relational and joint descriptions
+of memory (III.6.4.B) using the independent sources
 of [III.4](#iii4-bell-causality-and-the-limits-of-physical-correlations).
 Keep the general reconstruction problem in Stage V. Use III.3 to compare
 interventions and III.1 to count resources.
@@ -817,13 +817,31 @@ consequences, reference calculations and potential falsifiers for each model.
       Run `python3 scripts/walk_source.py --sitios 3 --pasos 3`.
       Whether this walk can approach the supremum of III.6.2 arbitrarily
       closely remains open.
-- [ ] **III.6.4 Transport and independent sources.** Lift the signed law to pairs
-      of sites on two rings. Separate commuting operations on a joint array
-      from a physical mechanism for distributed records. Track propagation,
-      information and storage. Distinguish a common source from a network
-      with two independent sources. Test inclusion of all trials and
-      independence of the settings. Derive or challenge the composition
-      assumption before using the model to infer anything about spacetime.
+- [x] **III.6.4.A Separation and reversible records** (`Examples/BellFlight`,
+      [ch. 19](book/en/19-integer-walk.md#two-rings-and-a-record)).
+      Opposite unit shifts preserve all port probabilities at arbitrary
+      separation. An ignored copy of Bob's input port changes CHSH from
+      5/2 to 5/4. Undoing the only copy before mixing restores the table.
+      With independent recording probability r, `local_iff` proves finite
+      Bell locality exactly for r ≥ 2/5 for these settings and source.
+      The proof constructs all 16 probabilities with four hidden values.
+      Run `python3 scripts/bell_flight.py --registro 2/5`. The common
+      clock, transport, joint state and independent switch are inputs.
+- [ ] **III.6.4.B Where is the memory?** Compare individual records, data
+      attached to pairs and a joint array under the same interventions.
+      Start with two independently prepared sources and a central operation.
+      Specify which data each lab can update, factor the source distribution,
+      keep all central outcomes and require independent settings. Test the
+      full network law against the common-source alternative (III.4).
+      Identify an observable difference or prove equivalence under explicit
+      assumptions. Count storage and any communication. Explain how separate
+      records arise and test the assumed composition rule.
+- [ ] **III.6.4.C Can the relations determine geometry?** The same port
+      table occurs at different distances in III.6.4.A. Add timed interventions
+      and ask which causal order or distances their responses determine.
+      Find inequivalent geometries giving identical data or reconstruct the
+      geometry up to stated symmetries. Track every supplied clock and link
+      before drawing conclusions about spacetime (III.2).
 - [ ] **Test the primitives** (III.0, III.1). Vary mixing coefficients, channel
       count and readout additivity. Classify counterexamples. Define interventions
       and the transition columns for basis preparations. Reproduce the Fourier
