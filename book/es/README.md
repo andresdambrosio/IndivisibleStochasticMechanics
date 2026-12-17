@@ -20,10 +20,10 @@ intensiva de IA (ver el [prefacio](00-preface.md)). En cada capítulo cito la fu
 cada resultado, y marco de forma explícita lo que es un aporte propio del proyecto. La
 lista completa está en la [bibliografía](99-references.md). Puedo equivocarme, puede fallar. Espero no haber comito algun error y haber dado el crédito justo a quien corresponda. Si ven algo raro, me avisan a andresdambrosio@gmail.com (o me lo dejan en el repo) y procederé a corregir inmediatamente. Errarem humanum est (Errarem IA est?).
 
-Este libro acompaña al repositorio. Cada capítulo explica la física, la matemática y el
-código Lean de un tramo del proyecto. El libro crece a medida que avanza el código. Los
-capítulos marcados con ✅ corresponden a código ya verificado. Los marcados con 🚧 son
-planes.
+Este libro acompaña al repositorio. Los capítulos marcados con ✅ presentan
+resultados con código verificado. Los marcados con 🚧 incluyen preguntas
+abiertas y pueden contener pruebas ya verificadas. El [mapa de investigación](roadmap.md)
+resume el alcance de las pruebas y el orden de trabajo propuesto.
 
 ## Índice
 

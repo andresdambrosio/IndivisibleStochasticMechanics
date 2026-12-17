@@ -1,38 +1,131 @@
 # Roadmap
 
-The long-term goal is to show, with machine-checked proofs, that **Indivisible Stochastic
-Mechanics (ISM)** can do everything textbook quantum mechanics does. The starting point
-is Jacob Barandes' stochastic-quantum correspondence. After that we want to find out
-where the stochastic picture is *more* general or *more* useful.
+**[Research overview in Spanish](book/es/roadmap.md) · [English overview](book/en/roadmap.md) · [Spanish technical proposal](PROPUESTA.md) · [Human review](TRUSTED.md)**
 
-There are two different goals, and we keep them apart:
+## What the project has established
 
-1. **Conceptual replacement.** The stochastic formulation is empirically equivalent to
-   quantum theory. Formalization makes this equivalence precise and checkable.
-2. **New physics.** Find out whether, and where, the stochastic picture predicts
-   something different or is strictly more expressive. This is open research.
+**Can a single discrete law predict records, compose independent systems
+and supply its own clocks and geometry?** We have verified several parts
+of that question under different assumptions. Combining them is the
+research problem. The long-term goal includes recovering the predictions
+of quantum theory and testing whether an additional law yields a measurable
+departure. The starting point is [Barandes' correspondence](https://arxiv.org/abs/2309.03085).
 
-Legend: `[x]` done (in Lean, no `sorry`), `[ ]` to do, `[→]` moved to another stage. The book chapter that explains
-each item is in parentheses.
+Three claims need separate evidence.
 
-**Next research priority.** Can a discrete rule produce the observed physics
-of composite systems? [III.0](#iii0-predicting-from-experiments) now has a
-qubit predictor and a sharp obstruction on the Fourier circuit. [III.6](#iii6-discrete-physics-from-first-principles)
-now has a three-site walk, a separation test and an independent-source network.
-Timed pulses identify directed hop distances under unit delays (III.6.4.C).
-With stable delays and different clock rates we can still identify the
-minimal directed graph and causal accessibility (III.6.4.D). Next build
-a clock from the walk and test the affine description against its readings.
-The mechanism producing separate physical records remains
-open in [III.4](#iii4-bell-causality-and-the-limits-of-physical-correlations).
-Keep the general reconstruction problem in Stage V. Use III.3 to compare
-interventions and III.1 to count resources.
-The two-interval clock and the Bell tests remain prerequisites for claims
-about a gravitational mediator. A [discrete model](#iii5-from-a-grid-to-detector-probabilities)
-can be tested independently of any claim that space is discrete.
-The bilingual
-[bibliography](book/en/99-references.md) ([español](book/es/99-references.md))
-includes the sources and distinguishes proposals from established results.
+1. **Representation.** Show which probabilities a stochastic process and
+   a quantum model share, with the initial conditions and readout specified.
+2. **Prediction.** From a finite calibration and a sequence of controls,
+   generate records for a new sequence. State what information is retained,
+   how independent sources compose and what the calculation costs.
+3. **New physics.** Specify additional dynamics, recover known limits and
+   compare a predicted residual with ordinary noise and regulator error.
+   A change of variables alone gives no residual.
+
+### Status by research question
+
+This is the baseline at [`88074d4`](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/tree/88074d43dc75d7f8ff4bc84f39b3e5e71782bd7c).
+Counts refer to top-level milestones, with subtasks and transfers excluded.
+They measure the scope of the checklist. They do not estimate how close
+the project is to a theory of nature.
+
+| Track | Established within the stated model | Open question |
+|---|---|---|
+| [I](#stage-i-formalize-barandes-published-results) | 25 primary milestones. Finite correspondence in both directions, division events, interference and dilation. | What supplies the joint law of records at several times? Our process conditions on the initial time. |
+| [II](#stage-ii-complete-the-dictionary-with-textbook-quantum-mechanics) | 73 primary milestones. Measurement, channels, Bell, infinite-dimensional operators, hydrogen including multiplicities, circuits through QFT and Shor. | What physical assumptions select those processes? Field theory, a continuum limit of the walk and simulation cost have separate tests. |
+| [III.0](#iii0-predicting-from-experiments) and [V](#stage-v-without-the-hilbert-space-and-without-complex-numbers) | Five predictive tests, a field-reversal obstruction, memory for specified futures, generic identifiability and a real representation with a bit. | Can an operational update predict composite experiments with independent sources? Which information is equivalent to the original quantum state? |
+| [III.1](#iii1-computational-complexity-and-simulation) and [III.3](#iii3-what-can-a-later-observation-reveal) | Sharp error 1/2 at one Fourier cut. A near-maximal division defect can occur in a circuit that cancels. | What do sampling, calibration and finite precision cost? Which records change when an intervention actually occurs? |
+| [III.4](#iii4-bell-causality-and-the-limits-of-physical-correlations) | Local and quantum bounds, an excluded PR box and a finite bilocality test. | Can one generate separate records and justify the composition and causal assumptions? |
+| [III.6](#iii6-discrete-physics-from-first-principles) | Seven discrete milestones through III.6.4.D. Integer walk, prepared source, records, two-source network, timed geometry and unequal clock rates. | What generates the assumed links, signs and clocks? |
+| [III.5](#iii5-from-a-grid-to-detector-probabilities) and [III.2](#iii2-gravity-and-new-predictions) | Continuum reference results in II.3 and timing results in III.6. Chapter 17 supplies a proposed test. | Recover detector probabilities under refinement, then test matter, relativistic consistency and backreaction. The gravity protocol is open. |
+| [IV](#stage-iv-community-and-infrastructure) | Reproducible builds, bilingual book, executable examples and a registry of definitions and main statements. | Human review, external replication, documentation and upstream contributions. |
+
+## Recommended sequence
+
+**First decision.** Determine whether a predictor can handle a change
+of control midway through a coupled experiment. This brings III.0, III.3,
+III.2 and V together. In parallel, build the first clock from III.6.4.D.
+The two experiments can start independently. Bring them together only
+after their respective input assumptions have been tested.
+
+### 1. Predict a record after an intervention
+
+- [ ] **Two intervals, one preparation, four controls** (III.0, III.2,
+      III.3, V). Use the [chapter 17 source](book/en/17-gravity.md)
+      and the [predictive experiment](book/en/13-what-a-process-remembers.md).
+      A fair two-valued source keeps its sign with probability q.
+      Each interval contributes phase ±α to a probe initially in the
+      equal superposition. Keep the source law fixed across actions.
+      Calibrate q and α independently of the final return data.
+      Compare doing nothing, an X echo, discarding a basis measurement
+      and re-preparing the probe. See the [four target laws](book/en/roadmap.md#one-experiment-four-controls).
+- [ ] **Proof and counterexample.** Prove equal source marginals for
+      different q. Exhibit a distinguishing continuation. Derive all
+      four return laws from one update and check them against a separate
+      quantum calculation. Record which memory can be removed, and give
+      a pair of histories any proposed smaller state would conflate.
+      Separate the fixed-axis controls already proved from the new
+      preparation, basis and conditioning needed here.
+- [ ] **Cost and uncertainty.** Return a reproducible table and a bound
+      on the effect of input and sampling errors. Include α = 0, q = 1/2
+      and q = 0 or 1. Report where q is unidentifiable. A classical
+      source suffices for this test. No gravitational coupling is assumed.
+
+### 2. Build a clock and compare descriptions
+
+- [ ] **First clock** (III.6, III.3). Specify a preparation, a repeatable
+      event and a counter in the walk. Compare detected ticks with undisturbed
+      recurrence. Include missed events, reset, memory, back-action and any
+      scheduling by an external step. A periodic state alone is insufficient.
+- [ ] **Two clocks** (III.6.4.D). Use the first clock's records to predict
+      a second device's response. Derive a rate and an error bound over an
+      explicit interval or demonstrate the failure of an affine fit.
+      Test changing propagation delays as a competing explanation.
+- [ ] **Join the experiments.** Drive the two-interval protocol with these
+      records. Quantify how clock error and the act of reading it change
+      the four probabilities. Keep clock error separate from source memory.
+
+### 3. Test composition, cost and scale
+
+These questions can proceed in parallel. Each has its own criterion for
+a negative result.
+
+| Work | Deliverable | Decision if it fails |
+|---|---|---|
+| III.4 + V, composition | Generate the 64 entries of the two-source test and at least one new local setting from one update. Compare independent local memories, the joint rule and a shared real bit. Declare shared data and messages. | A witness separates candidate laws. If all controls agree, state the restricted equivalence and add a phase-sensitive network test. |
+| II.4 + III.0–1 + V, resources | Generate the Fourier probe distributions from the circuit and compare memory between gates against permutation, cancelling Hadamard and Clifford controls. Count bits, work, calibration and precision at equal error. | A selector for known distributions gives no simulation speedup. Publish the obstruction or cost at the stated scale. |
+| II.3 + III.5–6, continuum | Freeze detector bins and physical time on a two-mode ring, then bound preparation, cutoff, mesh, time step and rounding errors in total variation. | If refinement fails, locate the offending assumption before extending to the oscillator or hydrogen. |
+
+### 4. Test a physical extension
+
+Start the fixed-background clock and the noise controls of III.2 now.
+A unification claim additionally needs a common low-energy matter limit,
+interactions and field statistics, a dynamical law for causal links,
+relativistic consistency, conservation and backreaction. Use the same
+parameters across tests. Specify a detector observable, uncertainty and
+a rejection criterion before comparison with data. If the residual
+vanishes with refinement or can be reproduced by calibrated noise, record
+that limit on the proposal.
+
+### Evidence and review
+
+Review the definitions behind each result as it is
+used. Start with `GenStochasticProcess`, the dilation and division
+definitions, `Experiment`, the Bell source assumptions and the timing model.
+At the baseline all 1,022 entries of [TRUSTED.md](TRUSTED.md) await
+human sign-off. A successful build checks the formal implications.
+Physical interpretation and attribution require review as well.
+
+The detailed backlog below retains work outside this sequence, including
+minimal dilations, time homogeneity, topology, thermodynamics, gauge
+freedom and community infrastructure. See the [bibliography](book/en/99-references.md)
+([español](book/es/99-references.md)) for sources and attribution.
+
+**Legend.** `[x]` marks completion within the stated scope, `[ ]` an
+open task and `[→]` a transfer. For claims about formal results, follow
+the named declaration and its hypotheses. The proposed experiments above
+are indexed here for planning and do not add to the milestone counts.
+The stage numbers group topics. III and V overlap, and IV runs throughout.
 
 ---
 
@@ -118,14 +211,15 @@ includes the sources and distinguishes proposals from established results.
 All 73 primary milestones in II.1–II.4 are complete. Items explicitly
 moved to later stages remain there. Human review is tracked in [TRUSTED.md](TRUSTED.md).
 
-"All of quantum mechanics" means, in increasing difficulty:
+The milestones distinguish four scopes of increasing difficulty.
 
 1. **Finite dimensions, closed systems:** unitary evolution. *(Stage I, done.)*
 2. **Finite dimensions, everything else:** density matrices, quantum channels, measurement
    of arbitrary observables (POVMs), composite systems. Mathlib has what we need.
 3. **Infinite dimensions:** particles in ℝ³, unbounded observables like position,
-   momentum and energy. This **needs new Mathlib infrastructure**, which we build
-   ourselves in `ForMathlib/` and upstream. See `ForMathlib/README.md`.
+   momentum and energy. The supporting infrastructure is in
+   [ForMathlib](IndivisibleStochasticMechanics/ForMathlib/README.md).
+   Upstream contributions are tracked in Stage IV.
 4. **Fields:** QFT. See Stage III.
 
 The [quantum computing track](#ii4-quantum-computing) branches off after II.1.
@@ -562,7 +656,8 @@ remains open.
       and later evolutions. Prove conditions for the clock visibility to determine
       the division defect, or exhibit two continuations with equal visibility at
       readout and different defects.
-- [ ] **Which histories matter?** Formalize the two-interval source in ch. 17.
+- [ ] **Which histories matter?** Start with the [four-control test](#1-predict-a-record-after-an-intervention)
+      and the two-interval source in ch. 17.
       Prove equality of its one-time marginals and compute the probe return law
       for arbitrary stay probability. Identify what the joint source and probe
       dynamics must specify beyond the source marginals.
@@ -635,7 +730,9 @@ the answer? What can a sequence of interventions reveal about memory?
       optimum by the sum of the errors on the two transition tables. Return
       a certified lower bound from sampled times. An upper bound over continuous
       time also needs a regularity estimate and control beyond the sampled window.
-- [ ] **Histories and interventions** (II.4 and III.2). Reconcile the quantifiers
+- [ ] **Histories and interventions** (II.4 and III.2). Begin with the
+      [two-interval comparison](#1-predict-a-record-after-an-intervention).
+      Reconcile the quantifiers
       in [Egri et al.](https://arxiv.org/abs/2602.23491) and
       [Doukas](https://arxiv.org/abs/2602.22095). Compare fitting a single family
       of marginals with requiring one common transition rule for every initial
@@ -874,7 +971,8 @@ consequences, reference calculations and potential falsifiers for each model.
       See [Freris et al.](https://cs.nyu.edu/~apanda/classes/sp25/papers/time-sync-limits.pdf)
       and [Goldman](https://nvlpubs.nist.gov/nistpubs/jres/70B/jresv70Bn2p153_A1b.pdf).
       Run `python3 scripts/affine_timing.py --ida 2 --salida 2`.
-- [ ] **Clocks built from the dynamics** (III.2). Define a repeatable
+- [ ] **Clocks built from the dynamics** (III.2). Follow the
+      [clock experiment](#2-build-a-clock-and-compare-descriptions). Define a repeatable
       clock event using the same transport and readout as the signal.
       Track the record, reset cost, periodicity and missed events. Compare
       two clocks without supplying their affine rates and identify where
@@ -1001,7 +1099,9 @@ Tasks:
       Gisin, PRL 102, 020505 (2009), [arXiv:0810.1923](https://arxiv.org/abs/0810.1923)).
       Formalize the shared-bit construction for composite processes and identify
       where it uses a shared resource across sources.
-- [ ] **Which independence assumption?** Rebuild one two-source network under
+- [ ] **Which independence assumption?** Use the real four-output experiment
+      in III.6.4.B as a control. Its bilocality test alone cannot separate
+      real and complex composition. Rebuild one phase-sensitive network under
       the standard real tensor product, the shared-rebit construction and an
       alternative composition rule ([Barrios Hita et al.](https://arxiv.org/abs/2503.17307),
       [Hoffreumon and Woods](https://arxiv.org/abs/2504.02808)). Compare product

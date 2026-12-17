@@ -550,3 +550,13 @@ combinamos ambas ideas mediante una comparación de llegadas en un mismo
 reloj y verificamos los contraejemplos de dos estaciones.
 
 - A. J. Goldman, [*Realizing the Distance Matrix of a Graph*](https://nvlpubs.nist.gov/nistpubs/jres/70B/jresv70Bn2p153_A1b.pdf), J. Res. Natl. Bur. Stand. B 70, 153 (1966).
+
+## Experimentos propuestos en el mapa de investigación
+
+El [mapa de investigación](roadmap.md#un-experimento-cuatro-controles)
+combina el ejemplo del capítulo 17, el eco de Hahn y la perspectiva de
+intervenciones de [Pollock et al.](https://arxiv.org/abs/1801.09811).
+La selección de cuatro controles y el orden de trabajo son propuestas
+del proyecto. Las pruebas de ese protocolo siguen pendientes.
+
+- E. L. Hahn, [*Spin Echoes*](https://doi.org/10.1103/PhysRev.80.580), Phys. Rev. 80, 580 (1950).

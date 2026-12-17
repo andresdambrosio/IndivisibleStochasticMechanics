@@ -1,7 +1,7 @@
 # Indivisible Stochastic Mechanics
 
 A project by **Andrés D'Ambrosio**, open to the community, to **formalize Jacob Barandes' indivisible-stochastic reformulation of
-quantum mechanics in Lean 4**, and then extend it. It is built on
+quantum mechanics in Lean 4** and test its extensions. It is built on
 [Mathlib](https://github.com/leanprover-community/mathlib4).
 
 Think of it as *mathlib for one foundations-of-physics program*: every definition and
@@ -25,6 +25,19 @@ proof. What Lean cannot check is whether a *definition* means what the physics s
 every definition and main statement is listed in [TRUSTED.md](TRUSTED.md), with its
 source and a human-review status, and CI enforces that the list is complete. See
 [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Research roadmap
+
+[Overview in English](book/en/roadmap.md) · [Mapa en español](book/es/roadmap.md) · [Technical roadmap](ROADMAP.md) · [Research proposal](PROPUESTA.md)
+
+The primary milestones of Stages I and II are complete within their stated
+scope. An open question ties the memory, circuit and gravity work together.
+Can one calibrated rule predict what happens when a control changes midway
+through a coupled experiment? The [next proposed test](book/en/roadmap.md#one-experiment-four-controls)
+compares four actions on the same probe. In parallel we plan to build a
+clock using the walk dynamics. The current geometry models supply clocks
+and links as inputs. Formal verification and [human review](TRUSTED.md)
+are tracked separately.
 
 ## Status
 
@@ -116,7 +129,7 @@ compare five indistinguishable delay splits and test immediate relays.
 | `Quantum/Dilation` | **stochastic-quantum correspondence (finite dimensions)**: every stochastic process is the marginal of a unitary evolution on a larger system; an environment of size `n` suffices and is necessary for reset, and one state suffices iff `Γ` is unistochastic |
 | `Quantum/StochasticQuantumTheorem` | **Barandes' theorem in his words**: every process is a subsystem of a unistochastic process, via an explicit real dilation that is continuous in `t` with `U(0) = 1` |
 | `Quantum/DensityMatrix` | Barandes' density matrix `Θ diag(p) Θᴴ`: a genuine density matrix whose diagonal is the stochastic distribution |
-| `Quantum/Channel` | quantum channels ⇔ stochastic matrices |
+| `Quantum/Channel` | stochastic readout of quantum channels and a channel realization of any stochastic matrix |
 | `Quantum/Measurement` | **the Born rule for arbitrary observables, derived** from pointer-configuration probabilities |
 | `Quantum/Observables` | noncommutative observables: expectations as traces, and emergeables `V diag(c) V†` from pointer statistics |
 | `Quantum/GeneralMeasurement` | **any measurement**: Kraus operators and POVMs (every POVM is realized by pointer configurations), degenerate observables, repeated measurements, and division events from measurements in any basis |

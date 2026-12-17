@@ -2,6 +2,36 @@
 
 Lean verifica los cinco ensayos de [III.0](ROADMAP.md#iii0-predicting-from-experiments) y los primeros modelos de [III.6](ROADMAP.md#iii6-discrete-physics-from-first-principles). Quedan abiertos el origen de la regla de composición, el límite de grilla de III.5 y el origen de la geometría.
 
+## Prioridades del programa
+
+El [mapa de investigación](book/es/roadmap.md) reúne lo demostrado y las
+preguntas abiertas de las cinco etapas. Esta nota desarrolla los modelos
+que sustentan el plan. El [roadmap técnico](ROADMAP.md) conserva la lista
+de tareas, sus dependencias y los criterios de cierre.
+
+**Primero, una predicción con intervención.** Partimos de la fuente de
+dos intervalos del [capítulo 17](book/es/17-gravity.md#dos-historias-que-un-reloj-podría-distinguir).
+Con la misma calibración, un único predictor debe reproducir las
+[cuatro acciones](book/es/roadmap.md#un-experimento-cuatro-controles).
+El estado de prueba puede guardar el peso de cada signo de la fuente y
+dos coordenadas de la sonda condicionadas a ese signo, multiplicadas
+por dicho peso. Esto permite actualizar ramas de peso cero sin dividir.
+Habrá que demostrar que la propuesta alcanza para estos controles y
+buscar qué parte de esa memoria es indispensable. El cálculo cuántico
+servirá como verificación externa.
+
+**En paralelo, un reloj físico.** En III.6 queremos obtener los registros
+del reloj a partir de la dinámica de la caminata. Al unir ambos ensayos
+podremos comparar el retorno con intervalos ideales y con intervalos
+determinados por registros. La prueba debe separar el error del reloj,
+la perturbación por lectura y la memoria de la fuente.
+
+**Después, composición y escala.** La misma exigencia de predicción se
+traslada a la red de Bell y al circuito de Fourier. El límite continuo
+tiene un control independiente en III.5. Una hipótesis de unificación
+deberá explicar los enlaces, la dinámica de la materia y su efecto sobre
+la geometría con parámetros comunes.
+
 ## Objetivo
 
 La etapa III empieza con un cálculo basado en probabilidades de experimentos. El programa debe poder recibir una preparación y una secuencia de controles que nunca se haya ensayado entera, y devolver la distribución de la lectura final. Se admite una calibración finita cuyo costo se contabiliza. Una tabla que contenga la respuesta para cada secuencia posible elude el problema.
@@ -196,7 +226,7 @@ enlaces indispensables comparando llegadas en un mismo reloj. El
 [experimento](scripts/affine_timing.py) recupera la red mínima sobre las
 estaciones observadas. Puede haber cables redundantes y estaciones ocultas.
 
-La próxima prueba será construir un reloj con la misma regla que transporta
+La prueba de reloj propuesta en paralelo usa la misma regla que transporta
 los pulsos. Hay que explicar cómo se registra cada ciclo, qué cuesta repetirlo
 y cuándo sus lecturas justifican el modelo afín. También queda por explicar
 de dónde provienen los enlaces.

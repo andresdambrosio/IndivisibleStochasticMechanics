@@ -20,9 +20,10 @@ of AI (see the [preface](00-preface.md)). Each chapter cites the source of every
 and states explicitly what is an original contribution of the project. The full list is in
 the [references](99-references.md).
 
-The book accompanies the repository. Each chapter explains the physics, the mathematics
-and the Lean code of one stretch of the project, and the book grows with the code.
-Chapters marked ✅ match code that is already verified. Chapters marked 🚧 are plans.
+The book accompanies the repository. Chapters marked ✅ present results
+with verified code. Chapters marked 🚧 include open questions and may also
+contain verified proofs. The [research roadmap](roadmap.md) summarizes
+the scope of the results and the proposed order of work.
 
 ## Contents
 

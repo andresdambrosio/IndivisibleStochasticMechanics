@@ -39,4 +39,6 @@
 
 ---
 
+[Mapa de investigación](roadmap.md)
+
 [Bibliografía](99-references.md)

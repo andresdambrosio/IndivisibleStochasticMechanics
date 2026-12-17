@@ -538,3 +538,13 @@ combine the two ideas by comparing arrivals on one clock and verify the
 two-station counterexamples.
 
 - A. J. Goldman, [*Realizing the Distance Matrix of a Graph*](https://nvlpubs.nist.gov/nistpubs/jres/70B/jresv70Bn2p153_A1b.pdf), J. Res. Natl. Bur. Stand. B 70, 153 (1966).
+
+## Experiments proposed in the research roadmap
+
+The [research roadmap](roadmap.md#one-experiment-four-controls)
+combines the example from chapter 17, Hahn's echo and the intervention
+perspective of [Pollock et al.](https://arxiv.org/abs/1801.09811).
+The selection of four controls and the work sequence are project proposals.
+Proofs of that protocol are pending.
+
+- E. L. Hahn, [*Spin Echoes*](https://doi.org/10.1103/PhysRev.80.580), Phys. Rev. 80, 580 (1950).
