@@ -717,6 +717,10 @@ Una desviación que desaparece al refinar la malla puede ser un error numérico.
 Para hablar de física nueva necesitamos una escala física fijada de forma
 independiente y una predicción que permita descartar el modelo.
 
+Si quitamos las coordenadas, ¿qué parte de la geometría podemos inferir?
+El [capítulo 20](20-pulse-geometry.md) compara dos redes con las mismas
+probabilidades con registro y distintas probabilidades de retorno coherente.
+
 ## Ejercicios
 
 1. Quitá la no negatividad. Verificá que $s=1$, $g=2$ y $w(z)=z$

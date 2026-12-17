@@ -533,3 +533,12 @@ seguimos a C. Branciard, D. Rosset, N. Gisin y S. Pironio,
 (2012), ecuaciones 21–23 y sección III. La red, la desigualdad y el umbral
 de visibilidad son de los autores. En `BellNetwork` desarrollamos la
 preparación con caminatas, la reducción a ternas y las pruebas en Lean.
+
+El [capítulo 20](20-pulse-geometry.md) compara sondas con registro y coherentes.
+La calibración para enlaces unitarios, los ejemplos de seis sitios y las
+pruebas en Lean son trabajo de este proyecto. Usamos estos antecedentes.
+
+- T. A. Brun, H. A. Carteret & A. Ambainis, [*The quantum to classical transition for random walks*](https://arxiv.org/abs/quant-ph/0208195) (2002).
+- S. Kannan, C. Mathieu & H. Zhou, [*Near-Linear Query Complexity for Graph Inference*](https://arxiv.org/abs/1402.4037) (2014).
+- N. M. Freris, S. R. Graham & P. R. Kumar, [*Fundamental Limits on Synchronizing Clocks Over Networks*](https://cs.nyu.edu/~apanda/classes/sp25/papers/time-sync-limits.pdf) (2011).
+- MIT 6.006, [*Lecture 12. Bellman-Ford*](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf) (2020).

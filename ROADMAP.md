@@ -19,8 +19,9 @@ each item is in parentheses.
 of composite systems? [III.0](#iii0-predicting-from-experiments) now has a
 qubit predictor and a sharp obstruction on the Fourier circuit. [III.6](#iii6-discrete-physics-from-first-principles)
 now has a three-site walk, a separation test and an independent-source network.
-Next ask which geometry can be inferred from timed interventions
-(III.6.4.C). The mechanism producing separate physical records remains
+Timed pulses identify directed hop distances under unit delays (III.6.4.C).
+Next vary the clock rates and link delays and test which aspects of causal
+order survive. The mechanism producing separate physical records remains
 open in [III.4](#iii4-bell-causality-and-the-limits-of-physical-correlations).
 Keep the general reconstruction problem in Stage V. Use III.3 to compare
 interventions and III.1 to count resources.
@@ -850,12 +851,22 @@ consequences, reference calculations and potential falsifiers for each model.
       data, causal updates and any communication. Compare a physical
       relational mechanism with a joint state beyond the real measurements
       of III.6.4.B. Establish an operational distinction or equivalence.
-- [ ] **III.6.4.C Can the relations determine geometry?** The same port
-      table occurs at different distances in III.6.4.A. Add timed interventions
-      and ask which causal order or distances their responses determine.
-      Find inequivalent geometries giving identical data or reconstruct the
-      geometry up to stated symmetries. Track every supplied clock and link
-      before drawing conclusions about spacetime (III.2).
+- [x] **III.6.4.C Geometry from timed pulses** (`Examples/PulseGeometry`,
+      [ch. 20](book/en/20-pulse-geometry.md), [español](book/es/20-pulse-geometry.md)).
+      A recorded path probe recovers directed hop distance from its earliest
+      positive response. For unit links, equal clock rates and access to
+      every site in a strongly connected network, the timestamp table fixes
+      relative offsets and adjacency between distinct sites. With waiting,
+      local timestamps determine an event order. The input includes sites,
+      routing permutations, a common tick and the recording operation.
+      `blind` and `hidden` give ambiguities with incomplete access. Coherent
+      interference distinguishes two networks at tick four yet can hide
+      a shortest path. Run `python3 scripts/pulse_geometry.py --red C`.
+- [ ] **Clocks and variable delays** (III.2). Allow independent clock rates
+      and heterogeneous travel times. Test which causal relations survive
+      recalibration and which measurements distinguish delays from clock
+      errors. Build clocks from the dynamics and test the origin of the
+      links before making a claim about emergent spacetime.
 - [ ] **Test the primitives** (III.0, III.1). Vary mixing coefficients, channel
       count and readout additivity. Classify counterexamples. Define interventions
       and the transition columns for basis preparations. Reproduce the Fourier

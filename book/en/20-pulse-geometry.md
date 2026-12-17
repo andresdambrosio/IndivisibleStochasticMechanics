@@ -1,0 +1,214 @@
+# 20. Reconstructing geometry with pulses
+
+> Stage III.6.4.C. [Lean proofs](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/PulseGeometry.lean)
+> and [Python experiment](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/pulse_geometry.py).
+
+You receive six numbered boxes. Each has a transmitter, a detector and
+a clock. The cables are hidden and the clocks show different times. Can
+you map the connections by choosing when and where to emit pulses and
+observing only the responses?
+
+In [chapter 19](19-integer-walk.md#two-rings-and-a-record) the same Bell
+correlation survived different separations. Now we intervene. We seek
+a specific distance, **the fewest steps in which a signal can travel
+from one box to another**. A box number identifies a device. It tells
+us nothing about its location.
+
+## Try two hidden networks
+
+Start at site 0 with recorded paths. Move the time slider. Each row gives
+the probability of detecting the pulse at that site after the selected
+number of steps. A common denominator makes the counts easy to compare.
+Try these two changes separately.
+
+1. Keep the source at 0, turn off recording and check the return to site 0
+   at the fourth tick.
+2. Record paths again, start at site 4 and check site 1 after a single tick.
+
+{{#include ../pulse-lab.html}}
+
+| Experiment | Network A | Network B |
+|---|---:|---:|
+| From 0 to 0 in four steps, recorded | $3/16$ | $3/16$ |
+| From 0 to 0 in four steps, coherent | $1/16$ | $5/16$ |
+| From 4 to 1 in one step, recorded | $1/2$ | $0$ |
+
+There is a surprise in the first experiment. With recorded paths and
+source 0, **all six detectors give the same distributions in both networks
+at every time**, even beyond the last tick on the slider (`blind`).
+Changing the intervention teaches us something that waiting longer
+could never reveal.
+
+## What we put in the boxes
+
+Each site has two outputs. Connections of each type form a permutation
+of the sites. One link takes one tick. The maps $p(y),q(y)$ specify
+where each input to receiver $y$ comes from. The experimenter does
+not know them. This table reveals the **destinations** for each source,
+the inverse permutations.
+
+| Source | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| First output, A and B | 1 | 0 | 3 | 2 | 5 | 4 |
+| Second output, A | 2 | 4 | 5 | 0 | 1 | 3 |
+| Second output, B | 2 | 4 | 5 | 0 | 3 | 1 |
+
+In A, both neighbors that site 1 sends to can send a pulse back in one
+tick. No site in B has that property. No relabeling can turn one network
+into the other (`different`).
+
+**Without recording** we use the [integer walk](19-integer-walk.md)
+mixer. Start with $(1,0)$ at the source and zeros elsewhere. At each tick,
+
+$$
+u'_{y}=u_{p(y)}+v_{p(y)},\qquad
+v'_{y}=u_{q(y)}-v_{q(y)}.
+$$
+
+After $t$ ticks, the probability at $y$ is $(u_y^2+v_y^2)/2^t$.
+Ring translations give exactly the rule of the previous chapter
+(`ring_step`). The signs explain why the networks can be distinguished
+at the fourth tick even though all weights agree through the third
+(`coherent`, `return_probabilities`).
+
+**With recording**, each step leaves a fresh label of the port taken.
+As [Brun, Carteret and Ambainis](https://arxiv.org/abs/quant-ph/0208195)
+explain, recording the alternatives makes the histories distinguishable.
+We add their squares separately and keep every trial. Each history
+splits into two with equal weight (`recorded_step`). If $n_t(y)$ counts
+paths from the source to $y$ in exactly $t$ steps,
+
+$$
+n_{t+1}(y)=n_t(p(y))+n_t(q(y)),\qquad P_t(y)=n_t(y)/2^t.
+$$
+
+Starting from 0, the counts after one step are $(0,1,1,0,0,0)$. Both
+networks preserve the equalities $n_t(1)=n_t(2)$ and
+$n_t(3)=n_t(4)=n_t(5)$. Exchanging the destinations of the outputs
+from 4 and 5 moves equal quantities. This explains why the distributions
+agree forever (`invariant`).
+
+## When an arrival measures distance
+
+With recording, $P_t(y)>0$ is equivalent to the existence of a directed
+walk of length $t$ (`support`). Let $d(x,y)$ be the first time with
+positive probability when starting at $x$. When each site can reach
+every other, Lean proves (`first`, `zero`, `triangle`, `neighbor`) that
+
+- $d(x,y)=0$ exactly when $x=y$.
+- $d(x,z)\le d(x,y)+d(y,z)$ because we can concatenate walks.
+- Between distinct sites, $d(x,y)=1$ exactly when there is a link
+  from $x$ to $y$.
+
+The outward and return trips may take different times. With access to
+every transmitter and detector we recover directed adjacency between
+distinct sites. Distance alone leaves port names, duplicate links and
+self-loops unresolved. This is an instance of
+[graph reconstruction from distance queries](https://arxiv.org/abs/1402.4037).
+
+**Earliest possible time** means that the distribution assigns positive
+weight to that instant. A single trial might arrive later. The weight
+at the earliest instant is at least $2^{-d}$ (`first_bound`). If we
+measure at time $d$ on $m$ independent preparations, the chance of
+missing every arrival is at most $(1-2^{-d})^m$. An observed zero in
+a finite sample cannot certify that a path is absent.
+
+Without recording, no signal can arrive earlier than the links allow
+(`cone`), but two shortest paths can cancel. In network C of the
+[experiment](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/pulse_geometry.py)
+there are two three-step paths from 0 to 3. Their amplitudes reach the
+same port with opposite signs. At time 3 the probability is $2/8$ with
+recording and zero without it. The first coherent response occurs at
+time 4 (`cancellation`). Interference can distinguish networks and can
+also hide a shortest path.
+
+## Clocks that show different times
+
+Assume all clocks advance at the same rate. The clock at $x$ reads
+$t+o_x$ at tick $t$, with a fixed unknown integer offset. Subtracting
+the emission timestamp from the earliest arrival timestamp gives
+
+$$
+T_{xy}=d(x,y)+o_y-o_x.
+$$
+
+For example, if the trip takes one tick and the receiver is two ticks
+behind, we get $-1$. Adding the two directions cancels offsets (`echo`).
+For symmetric distances, half this sum gives the distance. Directed
+networks require more information. The ambiguity between delays and
+offsets is central to the analysis by
+[Freris, Graham and Kumar](https://cs.nyu.edu/~apanda/classes/sp25/papers/time-sync-limits.pdf).
+
+**What resolves the ambiguity here** is that every link takes one tick
+and we can access every site in a strongly connected network. Consider
+a candidate calibration $f$. Between distinct sites it must respect
+the minimum travel time of one tick,
+
+$$
+f_y-f_x\le T_{xy}-1.
+$$
+
+On every actual link the right side is exactly $o_y-o_x$. Add the
+inequalities along a path from $x$ to $y$. Intermediate terms cancel,
+giving $f_y-f_x\le o_y-o_x$. A return path gives the opposite inequality.
+Thus **every feasible calibration recovers the same relative offsets**
+(`unique_offset`).
+
+To compute them without knowing the links, use each distinct ordered pair
+as a constraint of weight $T_{xy}-1$. Start all $f$ at zero and update
+$f_y$ to the smaller of $f_y$ and $f_x+T_{xy}-1$. The program uses
+[Bellman–Ford](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf)
+and fixes $f_0=0$ by subtracting a constant at the end. This recovers
+$d(x,y)=T_{xy}+f_x-f_y$ and the links between distinct sites
+(`recover`, `recover_edge`).
+
+### A limit we can test
+
+Leave only two terminals visible. In A choose 0 and 2, with synchronized
+clocks. In B choose 0 and 3, with the second clock one tick behind.
+
+| Network | Actual outward | Actual return | Recorded outward | Recorded return |
+|---|---:|---:|---:|---:|
+| A | 1 | 2 | 1 | 2 |
+| B | 2 | 1 | 1 | 2 |
+
+The available earliest arrival timestamps coincide (`hidden`).
+Constraints from intermediate stations are missing. This equality
+concerns earliest arrival times. Other measurements could distinguish
+the networks.
+
+## What can we say about causality?
+
+If a device can retain a signal and wait, an event at $x$ at time $s$
+can influence an event at $y$ at time $t$ when $d(x,y)\le t-s$.
+This relation is reflexive, transitive and antisymmetric (`causal_refl`,
+`causal_trans`, `causal_antisymm`). The local readings $S=s+o_x$ and
+$U=t+o_y$ suffice to test it,
+
+$$
+(x,s)\preceq(y,t)\quad\Longleftrightarrow\quad T_{xy}\le U-S.
+$$
+
+We can therefore order events **before synchronizing the clocks**
+(`local_order`). This tests the possibility of transmitting a signal.
+Identifying the actual cause of an outcome would require knowing which
+interventions occurred.
+
+The reconstruction, counterexamples and Lean proofs are the project's
+work. We supplied sites, two routes per site, unit delays, a common rate
+and recording operations. We recovered a geometry of travel times.
+The origin of the links and clock, spatial dimension and the gravitational
+dynamics of [chapter 17](17-gravity.md) remain open.
+
+## Try it yourself
+
+Run `python3 scripts/pulse_geometry.py --red A` from the project root.
+The program supplies only timestamps to the reconstruction algorithm
+and compares the resulting map with the known wiring.
+
+1. Switch to `--red B --origen 4 --pasos 1`. Which link did you test?
+2. Try `--red C --origen 0 --pasos 4` and explain the cancellation at 3.
+3. Add seven to every offset with `--relojes 7 10 5 12 8 3`. Which
+   quantities stay the same?
+4. If a link could take two ticks, where would the calibration proof
+   lose its guarantee of equality?

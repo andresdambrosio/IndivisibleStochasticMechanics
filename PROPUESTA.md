@@ -161,10 +161,28 @@ requiere derivar la composición y explicar cómo se generan registros
 separados. El [experimento](scripts/bell_network.py) compara las tres
 descripciones conservando todos los resultados.
 
-**III.6.4.C** pondrá a prueba el origen de la geometría. La misma tabla de
-puertos es compatible con separaciones distintas. ¿Qué se puede reconstruir
-si además medimos cuándo llega la respuesta a una intervención? Habrá que
-identificar qué relojes, distancias y conexiones dimos por supuestos.
+### III.6.4.C · Reconstruir la geometría con pulsos
+
+El [capítulo 20](book/es/20-pulse-geometry.md) pregunta qué podemos inferir
+sin coordenadas. Un pulso con registro de caminos permite medir la distancia
+dirigida como primer tiempo con probabilidad positiva. Con enlaces de un paso,
+ritmo común y acceso a cada sitio de una red fuertemente conectada, las marcas
+de emisión y llegada fijan los desfases relativos y la adyacencia entre sitios
+distintos. Si podemos esperar, también determinan un orden causal entre eventos.
+
+[PulseGeometry](IndivisibleStochasticMechanics/Examples/PulseGeometry.lean)
+exhibe dos redes distintas que un solo emisor con registro no distingue
+a ningún tiempo. Sin registro, la probabilidad de retorno en cuatro pasos
+es $1/16$ en una y $5/16$ en la otra. Otra red muestra cómo la interferencia
+puede ocultar los caminos más cortos. Con estaciones ocultas incluso los
+tiempos de ida y vuelta pueden admitir distintas distancias dirigidas.
+El [experimento](scripts/pulse_geometry.py) reconstruye la red a partir de
+las marcas y contrasta el resultado con los cables conocidos.
+
+Queda una pregunta sobre el origen de la geometría. ¿Puede la misma ley que
+propaga los canales generar las conexiones y construir los relojes necesarios
+para medirlas? El próximo control será variar el ritmo de los relojes y las
+demoras de los enlaces para determinar qué información queda identificada.
 
 El programa de unificación debe explicar también por qué aparecen los canales,
 los signos y el reloj. Primero hay que recuperar una dinámica relativista

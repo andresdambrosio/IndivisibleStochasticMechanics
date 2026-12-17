@@ -698,6 +698,10 @@ A discrepancy that vanishes under mesh refinement may be numerical error.
 A claim of new physics needs an independently fixed physical scale and a
 prediction that could rule the model out.
 
+Which parts of this picture can we infer if we take away the coordinates?
+[Chapter 20](20-pulse-geometry.md) compares two wirings with the same
+recorded probabilities and different coherent returns.
+
 ## Exercises
 
 1. Drop nonnegativity. Check that $s=1$, $g=2$ and $w(z)=z$ satisfy balance.

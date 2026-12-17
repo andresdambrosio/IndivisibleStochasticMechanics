@@ -64,6 +64,11 @@ with a central Bell measurement give 6/5 against the bilocal bound of 1
 mode reproduces all 64 probabilities. Run `python3 scripts/bell_network.py --tabla`
 and compare with `--ruido 11/36`.
 
+[Chapter 20](book/en/20-pulse-geometry.md) reconstructs directed distances
+and relative clock offsets from timed pulses with unit links, equal rates
+and full access to a strongly connected network. Try the interactive
+comparison of two six-site networks or run `python3 scripts/pulse_geometry.py`.
+
 | Module | Contents |
 |---|---|
 | `Stochastic/Experiment` | equivalence under all finite control sequences and the induced predictor on equivalence classes |
@@ -71,6 +76,7 @@ and compare with `--ruido 11/36`.
 | `Examples/PredictiveComparison` | agreement with the quantum readout and failure of the summary for unrestricted unitaries |
 | `Stochastic/Peripheral` | finite order of peripheral roots and the characteristic root forced by m+2 samples |
 | `Examples/FourierMemory` | exact supports for two probes, optimal error without the bit and a label criterion |
+| `Examples/PulseGeometry` | pulse propagation, clock calibration, causal order and limits of reconstruction |
 | `Examples/WalkSource` | dynamic Bell preparation, all-site readout and minimum ring size and time |
 | `Examples/BellNetwork` | two independent walk sources, central Bell readout and exact bilocality threshold |
 | `Examples/BellFlight` | separation, reversible port records and exact threshold for finite Bell locality |

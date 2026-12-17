@@ -17,6 +17,59 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 
 | Declaration | What it is meant to capture | Source | Notes | Status |
 |---|---|---|---|---|
+| `ISM.PulseGeometry.Wiring` | two predecessor permutations | ch. 20, project model III.6.4.C | one link per port and site, with a common tick | ⏳ |
+| `ISM.PulseGeometry.edge` | directed one-step adjacency | ch. 20, project model III.6.4.C | port names and multiplicity suppressed | ⏳ |
+| `ISM.PulseGeometry.Route` | directed walk with prescribed length | ch. 20, project model III.6.4.C | no implicit waiting | ⏳ |
+| `ISM.PulseGeometry.append` | concatenation of walks | ch. 20, project model III.6.4.C | lengths add | ⏳ |
+| `ISM.PulseGeometry.splitStep` | recorded propagation of path counts | ch. 20, project model III.6.4.C | add positive contributions | ⏳ |
+| `ISM.PulseGeometry.mixStep` | two-port coherent propagation | ch. 20, project model III.6.4.C | same signed mixer as IntegerWalk | ⏳ |
+| `ISM.PulseGeometry.mass` | weight observed at one site | ch. 20, project model III.6.4.C | sum of squares | ⏳ |
+| `ISM.PulseGeometry.mix_total` | coherent step doubles total mass | ch. 20, project model III.6.4.C | permutation routing | ⏳ |
+| `ISM.PulseGeometry.ring_step` | ring wiring gives the original walk | ch. 20, project model III.6.4.C | translations modulo N | ⏳ |
+| `ISM.PulseGeometry.recorded_step` | separating alternatives removes cross terms | ch. 20, project model III.6.4.C | fresh orthogonal record each step | ⏳ |
+| `ISM.PulseGeometry.count` | recorded path counts | ch. 20, project model III.6.4.C | unit point source | ⏳ |
+| `ISM.PulseGeometry.wave` | coherent amplitudes | ch. 20, project model III.6.4.C | one occupied port | ⏳ |
+| `ISM.PulseGeometry.count_total` | exact number of paths | ch. 20, project model III.6.4.C | two alternatives per tick | ⏳ |
+| `ISM.PulseGeometry.wave_total` | exact weight after t steps | ch. 20, project model III.6.4.C | point source | ⏳ |
+| `ISM.PulseGeometry.detector` | recorded probability | ch. 20, project model III.6.4.C | fixed time on a fresh trial | ⏳ |
+| `ISM.PulseGeometry.law` | normalized recorded distribution | ch. 20, project model III.6.4.C | finite sites | ⏳ |
+| `ISM.PulseGeometry.intensity` | coherent probability | ch. 20, project model III.6.4.C | no intermediate records | ⏳ |
+| `ISM.PulseGeometry.coherent_law` | normalized coherent distribution | ch. 20, project model III.6.4.C | finite sites | ⏳ |
+| `ISM.PulseGeometry.support` | positive count exactly for directed walks | ch. 20, project model III.6.4.C | exact length | ⏳ |
+| `ISM.PulseGeometry.cone` | coherent amplitudes vanish outside reachable set | ch. 20, project model III.6.4.C | no converse assumed | ⏳ |
+| `ISM.PulseGeometry.Connected` | strong connectivity | ch. 20, project model III.6.4.C | a return path is required | ⏳ |
+| `ISM.PulseGeometry.delay` | minimum hop count | ch. 20, project model III.6.4.C | directed, unit delays | ⏳ |
+| `ISM.PulseGeometry.first` | first positive response equals distance | ch. 20, project model III.6.4.C | recorded probe with exact probabilities | ⏳ |
+| `ISM.PulseGeometry.first_bound` | first response weight at least two to the negative distance | ch. 20, project model III.6.4.C | finite sampling caveat | ⏳ |
+| `ISM.PulseGeometry.zero` | zero delay exactly at the same site | ch. 20, project model III.6.4.C | include tick zero | ⏳ |
+| `ISM.PulseGeometry.triangle` | directed triangle inequality | ch. 20, project model III.6.4.C | concatenate shortest walks | ⏳ |
+| `ISM.PulseGeometry.neighbor` | distance one identifies adjacency | ch. 20, project model III.6.4.C | distinct vertices | ⏳ |
+| `ISM.PulseGeometry.causal` | event order derived from hop delay | ch. 20, project model III.6.4.C | storage and waiting allowed | ⏳ |
+| `ISM.PulseGeometry.causal_refl` | reflexivity of possible influence | ch. 20, project model III.6.4.C | integer ticks | ⏳ |
+| `ISM.PulseGeometry.causal_trans` | transitivity of possible influence | ch. 20, project model III.6.4.C | integer ticks | ⏳ |
+| `ISM.PulseGeometry.causal_antisymm` | antisymmetry of possible influence | ch. 20, project model III.6.4.C | integer ticks | ⏳ |
+| `ISM.PulseGeometry.stamp` | difference of local first-arrival and emission readings | ch. 20, project model III.6.4.C | equal rates and fixed integer offsets | ⏳ |
+| `ISM.PulseGeometry.echo` | sum of opposite readings cancels offsets | ch. 20, project model III.6.4.C | directed times can differ | ⏳ |
+| `ISM.PulseGeometry.Feasible` | candidate clock calibration | ch. 20, project model III.6.4.C | distinct sites require at least one tick | ⏳ |
+| `ISM.PulseGeometry.calibrate` | offset difference attains the greatest feasible value | ch. 20, project model III.6.4.C | full directed table | ⏳ |
+| `ISM.PulseGeometry.unique_offset` | candidate offsets agree up to a constant | ch. 20, project model III.6.4.C | strong connectivity and unit links | ⏳ |
+| `ISM.PulseGeometry.recover` | equal timestamps imply equal distances | ch. 20, project model III.6.4.C | full access to labeled sites | ⏳ |
+| `ISM.PulseGeometry.recover_edge` | recover all off-diagonal adjacency | ch. 20, project model III.6.4.C | no claim about self-loops or port order | ⏳ |
+| `ISM.PulseGeometry.local_order` | compare local times directly to measured stamp | ch. 20, project model III.6.4.C | no prior synchronization | ⏳ |
+| `ISM.PulseGeometry.pairs` | first wiring permutation | ch. 20, project model III.6.4.C | three exchanged pairs | ⏳ |
+| `ISM.PulseGeometry.netA` | six-site wiring A | ch. 20, project model III.6.4.C | both neighbors of site one reciprocate | ⏳ |
+| `ISM.PulseGeometry.netB` | six-site wiring B | ch. 20, project model III.6.4.C | two destinations exchanged | ⏳ |
+| `ISM.PulseGeometry.different` | no adjacency-preserving relabeling | ch. 20, project model III.6.4.C | reciprocity witness | ⏳ |
+| `ISM.PulseGeometry.connectedA` | strong connectivity of A | ch. 20, project model III.6.4.C | paths of length at most three | ⏳ |
+| `ISM.PulseGeometry.connectedB` | strong connectivity of B | ch. 20, project model III.6.4.C | paths of length at most three | ⏳ |
+| `ISM.PulseGeometry.invariant` | equal recorded counts in both networks | ch. 20, project model III.6.4.C | site zero source | ⏳ |
+| `ISM.PulseGeometry.blind` | one source hides nonisomorphic networks at every time | ch. 20, project model III.6.4.C | recorded site probabilities | ⏳ |
+| `ISM.PulseGeometry.move_source` | one-step separation from site four | ch. 20, project model III.6.4.C | recorded probability at site one | ⏳ |
+| `ISM.PulseGeometry.coherent` | first coherent difference occurs at tick four | ch. 20, project model III.6.4.C | site zero source | ⏳ |
+| `ISM.PulseGeometry.return_probabilities` | return probabilities 1/16 and 5/16 | ch. 20, project model III.6.4.C | no path records | ⏳ |
+| `ISM.PulseGeometry.hidden` | same two terminal stamps with different directed distances | ch. 20, project model III.6.4.C | other stations inaccessible | ⏳ |
+| `ISM.PulseGeometry.netC` | third six-site wiring | ch. 20, project model III.6.4.C | interfering shortest paths | ⏳ |
+| `ISM.PulseGeometry.cancellation` | earliest positive response delayed by interference | ch. 20, project model III.6.4.C | three recorded steps versus four coherent | ⏳ |
 | `ISM.BellNetwork.Bits` | two bits | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | parity and phase at the center, mode and mask in a simulation | ⏳ |
 | `ISM.BellNetwork.Data` | three records | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | one outer bit on each side and two central bits | ⏳ |
 | `ISM.BellNetwork.Table` | full network probabilities | ch. 19, III.6.4.B, Branciard et al. (2012) and project walk | two outer settings and 16 possible outputs | ⏳ |
