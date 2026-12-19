@@ -1,0 +1,101 @@
+<div id="walk-clock" hidden>
+<style>
+#walk-clock{border:1px solid currentColor;border-radius:10px;padding:1em;margin:1.5em 0;font-variant-numeric:tabular-nums}
+#walk-clock .wc-row{display:flex;gap:.6em 1em;flex-wrap:wrap;align-items:center;margin:.7em 0}
+#walk-clock label{display:flex;gap:.4em;align-items:center;flex-wrap:wrap}
+#walk-clock button,#walk-clock select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:.3em .65em;border-radius:5px;cursor:pointer}
+#walk-clock select option{color:#172423;background:white}
+#walk-clock button:first-child{background:#10645f;color:white;border-color:#10645f}
+#walk-clock .wc-track{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+#walk-clock .wc-track span{border-radius:4px;background:rgba(128,128,128,.13);text-align:center;padding:.3em 0;line-height:1.35}
+#walk-clock .wc-track b{display:block;font-size:.76em}
+#walk-clock .wc-track .hit{background:#10645f;color:white}
+#walk-clock .wc-track .lost{background:#a64416;color:white}
+#walk-clock .wc-info{font-size:.9em;margin:.6em 0}
+@media print{#walk-clock{display:none}}
+</style>
+<div class="wc-row">
+<label><span data-text="test"></span><select name="stride"><option value="1" data-text="one"></option><option value="4" data-text="four"></option></select></label>
+<label><span data-text="eff"></span><input name="eff" type="range" min="0" max="100" step="5" value="100"><output></output></label>
+</div>
+<div class="wc-row"><button type="button" data-text="run"></button><button type="button" data-text="next"></button><button type="button" data-text="clear"></button></div>
+<div class="wc-info" data-text="key"></div>
+<div class="wc-track"></div>
+<div class="wc-info" role="status"></div>
+<script>
+(() => {
+  const lab = document.currentScript.parentElement;
+  const es = document.documentElement.lang.startsWith('es');
+  const labels = es ? {
+    test:'Medir', one:'Cada paso', four:'Cada 4 pasos', eff:'Eficiencia',
+    run:'Avanzar 8 pasos', next:'Un paso', clear:'Nueva corrida',
+    key:'● Marca · × Clic perdido · ○ Sin clic · – Sin medir. Se muestran los últimos 32 pasos.',
+    step:'Paso', count:'Contador', clicks:'Clics', mean:'Media prevista', time:'Pasos estimados'
+  } : {
+    test:'Inspect', one:'Every step', four:'Every 4 steps', eff:'Efficiency',
+    run:'Advance 8 steps', next:'One step', clear:'New run',
+    key:'● Recorded · × Lost click · ○ No click · – Not tested. Showing the last 32 steps.',
+    step:'Step', count:'Counter', clicks:'Clicks', mean:'Predicted mean', time:'Estimated steps'
+  };
+  lab.querySelectorAll('[data-text]').forEach(el => el.textContent = labels[el.dataset.text]);
+  const find = selector => lab.querySelector(selector);
+  const track = find('.wc-track'), stride = find('select'), efficiency = find('input');
+  const start = () => [[1,0],[0,0],[0,0],[0,0]];
+  let u, t, clicks, count;
+  function show() {
+    const format = x => x.toLocaleString(es?'es-AR':'en',{maximumFractionDigits:3});
+    const estimate = +efficiency.value ? format(count*(+stride.value === 1 ? 4 : 8)
+      *100/efficiency.value) : '—';
+    const mean = (+stride.value === 1 ? Math.floor(t/2)/2 : Math.floor(t/8)) * efficiency.value/100;
+    find('output').textContent = efficiency.value + '%';
+    find('[role=status]').textContent = [
+      labels.step+' '+t, labels.clicks+' '+clicks, labels.count+' '+count,
+      labels.mean+' '+format(mean), labels.time+' '+estimate
+    ].join('   /   ');
+  }
+  function clear() {
+    u = start();
+    t = clicks = count = 0;
+    track.replaceChildren();
+    show();
+  }
+  function advance() {
+    t++;
+    u = u.map((_, i) => {
+      const [a,b] = u[(i+3)%4], [c,d] = u[(i+1)%4];
+      return [a+b,c-d];
+    });
+    const cell = document.createElement('span');
+    let mark = '–';
+    if (t % stride.value === 0) {
+      const w = u.map(([a,b]) => a*a+b*b);
+      if (Math.random() < w[0]/w.reduce((a,b) => a+b)) {
+        clicks++;
+        u = start();
+        const saved = Math.random() < efficiency.value/100;
+        if (saved) count++;
+        mark = saved ? '●' : '×';
+        cell.className = saved ? 'hit' : 'lost';
+      } else {
+        u[0] = [0,0];
+        mark = '○';
+      }
+    }
+    const scale = Math.max(...u.flat().map(Math.abs));
+    u = u.map(pair => pair.map(v => v/scale));
+    const index = document.createElement('b');
+    index.textContent = t;
+    cell.append(index,mark);
+    track.append(cell);
+    if (track.children.length > 32) track.firstChild.remove();
+    show();
+  }
+  find('[data-text=run]').onclick = () => { for(let i=0;i<8;i++) advance(); };
+  find('[data-text=next]').onclick = advance;
+  find('[data-text=clear]').onclick = clear;
+  efficiency.oninput = stride.onchange = clear;
+  clear();
+  lab.hidden = false;
+})();
+</script>
+</div>

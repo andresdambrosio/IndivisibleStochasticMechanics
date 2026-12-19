@@ -36,9 +36,11 @@ Can one calibrated rule predict what happens when a control changes midway
 through a coupled experiment? The [four controls](book/en/roadmap.md#one-experiment-four-controls)
 give a positive answer for a classical sign source. Run
 `python3 scripts/four_controls.py` for 144 numerical comparisons.
-The next experiment builds a
-clock using the walk dynamics. The current geometry models supply clocks
-and links as inputs. Formal verification and [human review](TRUSTED.md)
+The [four-site clock](book/en/20-pulse-geometry.md#a-four-site-clock)
+produces random ticks under continuous monitoring and periodic ticks with
+scheduled inspections. Run `python3 scripts/walk_clock.py`. Relating two
+such devices to the affine clocks assumed in the geometry models remains open.
+Formal verification and [human review](TRUSTED.md)
 are tracked separately.
 
 ## Status
@@ -98,6 +100,7 @@ compare five indistinguishable delay splits and test immediate relays.
 | `Examples/PredictiveComparison` | agreement with the quantum readout and failure of the summary for unrestricted unitaries |
 | `Stochastic/Peripheral` | finite order of peripheral roots and the characteristic root forced by m+2 samples |
 | `Examples/FourierMemory` | exact supports for two probes, optimal error without the bit and a label criterion |
+| `Examples/WalkClock` | four-site monitored returns, scheduled inspections, reset and lossy counter |
 | `Examples/AffineTiming` | relative clock rates, causal accessibility and indispensable weighted links |
 | `Examples/PulseGeometry` | pulse propagation, clock calibration, causal order and limits of reconstruction |
 | `Examples/WalkSource` | dynamic Bell preparation, all-site readout and minimum ring size and time |

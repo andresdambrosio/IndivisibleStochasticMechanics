@@ -3,8 +3,8 @@
 > 🚧 Lean verifies the records in [chapter 10](10-collapse-and-decoherence.md)
 > and the return law for the classical two-sign source in
 > [chapter 13](13-what-a-process-remembers.md#four-controls).
-> Building the physical clock and deriving dynamics that couple matter
-> and geometry remain open.
+> The [discrete clock](20-pulse-geometry.md#a-four-site-clock) uses external steps.
+> Relating ticks to proper time and coupling matter to geometry remain open.
 
 Imagine preparing an atom that can follow two paths and reach the same detector.
 You hold one path higher than the other for a while. The atom carries a clock.

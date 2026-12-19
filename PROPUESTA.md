@@ -16,11 +16,11 @@ al guardar solo las marginales y cuánto influyen los errores de calibración.
 El cálculo independiente con amplitudes se puede repetir con
 `python3 scripts/four_controls.py`.
 
-**En paralelo, un reloj físico.** En III.6 queremos obtener los registros
-del reloj a partir de la dinámica de la caminata. Al unir ambos ensayos
-podremos comparar el retorno con intervalos ideales y con intervalos
-determinados por registros. La prueba debe separar el error del reloj,
-la perturbación por lectura y la memoria de la fuente.
+**Primer reloj físico en el modelo.** El [anillo de cuatro sitios](book/es/20-pulse-geometry.md#un-reloj-de-cuatro-sitios)
+marca en promedio cada cuatro pasos si medimos en cada paso. Si medimos
+cada cuatro, marca cada ocho sin dispersión. El calendario es externo.
+Ahora toca comparar dos registros y separar sus errores de los cambios
+de demora antes de usarlos para delimitar los intervalos de la sonda.
 
 **Después, composición y escala.** La misma exigencia de predicción se
 traslada a la red de Bell y al circuito de Fourier. El límite continuo

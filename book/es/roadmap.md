@@ -10,7 +10,7 @@ adicionales para combinar sistemas y para propagar señales. La
 prioridad es averiguar cuáles de esas reglas podemos deducir y cómo
 detectar que falta información.
 
-Este mapa resume la [revisión del proyecto](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/tree/88074d43dc75d7f8ff4bc84f39b3e5e71782bd7c)
+Este mapa agrega los cuatro controles y el reloj a la [revisión del proyecto](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/tree/88074d43dc75d7f8ff4bc84f39b3e5e71782bd7c)
 tras III.6.4.D. El [plan técnico](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/ROADMAP.md)
 conserva las tareas y las referencias por etapa. La [propuesta en español](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/PROPUESTA.md)
 desarrolla las hipótesis y los cálculos.
@@ -91,13 +91,11 @@ actualización, la correlación perdida y las cotas de error. La fuente es clás
 
 ## Cómo seguimos
 
-1. **Construir un reloj para estas intervenciones.**
-   Definir un ciclo observable de la caminata, un contador y el modo de
-   reinicio. Comparar la recurrencia libre con los tiempos efectivamente
-   registrados. Medir perturbación y fallos de lectura. Con dos relojes,
-   deducir sus ritmos o mostrar dónde falla la aproximación afín.
-   Después usarlos para delimitar los dos intervalos y medir cuánto
-   cambia el retorno. Declarar qué paso externo sigue presente.
+1. **Comparar dos relojes.** El [primer reloj](20-pulse-geometry.md#un-reloj-de-cuatro-sitios)
+   ya produce marcas con la caminata. Su regularidad depende de cuándo
+   medimos. Estimar ritmos relativos a partir de los registros y separar
+   el ruido del contador de las demoras variables. Después usar las
+   marcas para delimitar los intervalos de la sonda.
 2. **Extender la predicción a dos sistemas.** Exigir una regla que
    genere las 64 probabilidades de la red de Bell y prediga un ajuste
    adicional elegido antes de calibrar. Comparar datos por pareja,

@@ -96,6 +96,9 @@ the table verified by `interference`.
 Each time column represents a separate trial with a terminal measurement.
 Try `python3 scripts/integer_walk.py --sitios 3 --pasos 1`.
 
+What changes if you inspect the same ring repeatedly? In the
+[four-site clock](20-pulse-geometry.md#a-four-site-clock) the act of reading changes the returns.
+
 ## Memory of two systems
 
 > Code in `IndivisibleStochasticMechanics/Examples/IntegerBell.lean`.

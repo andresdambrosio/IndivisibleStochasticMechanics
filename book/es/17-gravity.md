@@ -3,8 +3,8 @@
 > 🚧 Lean verifica los registros del [capítulo 10](10-collapse-and-decoherence.md)
 > y la ley de retorno de la fuente clásica de dos signos en el
 > [capítulo 13](13-what-a-process-remembers.md#cuatro-controles).
-> Quedan abiertas la construcción física del reloj y la dinámica que acopla
-> materia y geometría.
+> El [reloj discreto](20-pulse-geometry.md#un-reloj-de-cuatro-sitios) usa pasos externos.
+> Queda por vincular sus marcas con el tiempo propio y acoplar materia y geometría.
 
 Imaginá que preparás un átomo que puede recorrer dos caminos y volver al mismo
 detector. Mantenés un camino más alto que el otro durante un tiempo. El átomo lleva

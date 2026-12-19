@@ -336,9 +336,101 @@ falsify the stationary affine model. More points on the line within the
 window leave both explanations open.
 
 The project contributes the combined Lean development and reproducible
-examples. We still supply clocks and propagation. A remaining task is to
-build a clock from the discrete dynamics that carry the pulses and test
-when an affine description applies.
+examples. So far we have supplied the clocks and propagation. We can now build
+a device that produces its own records on the step grid.
+
+## A four-site clock
+
+> [Lean proofs](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/WalkClock.lean) · [Exact experiment](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/walk_clock.py)
+
+Prepare the [chapter 19](19-integer-walk.md) ring with four sites and
+a single input $(1,0)$ at the origin. The detector asks whether the
+packet is at site 0, preserving both channels there. Each yes produces
+a click. A counter starts at zero and adds one for each click it stores.
+
+**How often does it tick?** Advance eight steps several times. Then
+inspect every four steps and repeat. Changing a control starts a fresh run.
+Efficiency is the probability of storing a click. The simulator resets the
+packet after every click, even if the record is lost.
+
+{{#include ../walk-clock-lab.html}}
+
+### What changes when we look
+
+In the first probability column each row ends a separate free run.
+In the other two we inspect the origin after every step. Recording is perfect.
+
+| Step | Free occupation | Click at this step | First click at this step |
+|---:|---:|---:|---:|
+| 2 | $1/2$ | $1/2$ | $1/2$ |
+| 4 | $0$ | $1/2$ | $1/4$ |
+| 6 | $1/2$ | $1/2$ | $1/8$ |
+| 8 | $1$ | $1/2$ | $1/16$ |
+
+At step 4 the probability changes from zero to one half even if we
+ignore the answer at step 2 and omit the reset. Measuring separated two
+branches that could otherwise interfere (`disturbance`). We apply
+[monitored recurrence by Bourgain and colleagues](https://arxiv.org/abs/1302.7286)
+to the subspace of both channels at the origin.
+
+Start with $(a,b)$ at 0 or 2. One step reaches only odd sites. Two
+steps leave $(a-b,a+b)$ at the starting site and $(a+b,b-a)$ opposite.
+Each pair weighs $2(a^2+b^2)$, half the total. On a negative result
+erase both channels at the origin. Only the packet at 2 survives.
+On a positive result keep the pair at 0 or prepare $(1,0)$ again.
+The argument applies again in either case (`split`, `negative`,
+`again` and `half`).
+
+A first click at $2k$ requires $k-1$ negative results at even steps
+followed by one positive result. Hence for $k\ge1$,
+
+$$P(T=2k)=2^{-k},\qquad E[T]=4,\qquad \operatorname{Var}(T)=8.$$
+
+If we inspect only every fourth step the packet reaches the opposite
+site intact with both amplitudes multiplied by four (`transfer`). At step
+4 it is at 2 and at step 8 it returns to 0. Both readings are certain
+(`strobe`). The cycle repeats. Such regularity comes at a cost. Something
+must count to four to schedule each inspection.
+
+### From the counter to time
+
+Suppose that after measurement the register independently retains each
+click with probability $\eta$. Losing the record leaves the disturbance
+in place. Switching the detector off would change the dynamics. Let $C$
+be the count after $2n$ steps with inspection at every step. Each pair
+of steps gives a mark with probability $p=\eta/2$. In the generating
+function the coefficient of $z^j$ gives the probability of $j$ marks,
+
+$$E[z^C]=(1-p+pz)^n,\qquad P(C=0)=(1-p)^n.$$
+
+At $\eta=0$ the counter stays at zero. For $\eta>0$ estimate elapsed
+external steps by $\hat t=4C/\eta$. Since $E[C]=np$ and
+$\operatorname{Var}(C)=np(1-p)$, the mean of $\hat t$ is $2n$ and its
+relative root mean square error is $\sqrt{(1-p)/(np)}$ for $n>0$.
+For example, over 200 steps with perfect recording we expect 50 ticks
+and a root mean square error of 20 steps. An odd observation time
+leaves one additional step uncounted.
+
+For inspections every fourth step use $8C/\eta$. Each full group of
+eight steps gives a certain click recorded with probability $\eta$.
+The estimate is unbiased at multiples of eight. Between them the
+counter alone cannot resolve the fraction of the cycle elapsed.
+
+The register must distinguish $n+1$ possible values. Active reset
+replaces two amplitudes with the initial pulse after each click, on
+average $n/2$ times even with erasure. We assign no elapsed steps to it.
+Keeping the projected branch avoids that operation with the same count
+law. The energy of the apparatus and the origin of the step grid remain open.
+
+In `ISM.WalkClock`, Lean verifies the waiting law (`waiting`), the generating
+function with and without reset (`count_law`) and silence (`silent`).
+We derive moments and error on paper here. The ring protocol, comparison
+and formalization are this project's contributions. Next we need to compare
+two records without assuming their rates.
+
+Try `python3 scripts/walk_clock.py --eficiencia 4/5 --pasos 16`.
+Repeat with `--sin-reinicio` and then with `--intervalo 4`. The program
+propagates the individual branches with exact fractions.
 
 ## Try it yourself
 

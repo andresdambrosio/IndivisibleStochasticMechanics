@@ -550,3 +550,12 @@ and the predictor are this project's work. Lean verifies the return
 argument is on paper and the comparison with amplitudes is numerical.
 
 - E. L. Hahn, [*Spin Echoes*](https://doi.org/10.1103/PhysRev.80.580), Phys. Rev. 80, 580 (1950).
+
+## A four-site clock
+
+[Chapter 20](20-pulse-geometry.md#a-four-site-clock) applies monitored recurrence
+to a detector spanning both channels. The integer implementation, comparison of
+schedules and proof for the lossy register are this project's work.
+
+- J. Bourgain, F. A. Grünbaum, L. Velázquez & J. Wilkening,
+  [*Quantum recurrence of a subspace and operator-valued Schur functions*](https://arxiv.org/abs/1302.7286) (2013).

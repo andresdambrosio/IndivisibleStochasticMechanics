@@ -99,6 +99,9 @@ transporte obtenés la tabla que verifica `interference`.
 Cada columna de tiempo corresponde a un ensayo con lectura terminal.
 Probalo con `python3 scripts/integer_walk.py --sitios 3 --pasos 1`.
 
+¿Qué cambia si leés el mismo anillo repetidamente? En el
+[reloj de cuatro sitios](20-pulse-geometry.md#un-reloj-de-cuatro-sitios) la propia lectura modifica los retornos.
+
 ## La memoria de dos sistemas
 
 > Código en `IndivisibleStochasticMechanics/Examples/IntegerBell.lean`.

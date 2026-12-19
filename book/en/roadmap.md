@@ -9,7 +9,7 @@ the future from two probabilities. We still supply extra rules to combine
 systems and propagate signals. The priority is to learn which rules we
 can derive and how to detect missing information.
 
-This overview covers the [project through III.6.4.D](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/tree/88074d43dc75d7f8ff4bc84f39b3e5e71782bd7c).
+This overview adds the four controls and monitored clock to the [review through III.6.4.D](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/tree/88074d43dc75d7f8ff4bc84f39b3e5e71782bd7c).
 The [technical roadmap](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/ROADMAP.md)
 retains the tasks and sources by stage. The [Spanish research proposal](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/PROPUESTA.md)
 develops the assumptions and calculations.
@@ -89,13 +89,11 @@ the missing correlation and the error bounds. The source is classical.
 
 ## Where to go next
 
-1. **Build a clock for these interventions.** Define
-   an observable cycle of the walk, a counter and a reset. Compare free
-   recurrence with actual tick records. Measure disturbance and missed
-   detections. With two clocks, derive their rates or show where an
-   affine approximation fails. Then use those clocks to delimit the
-   two intervals and measure the change in return probability. State
-   which external step still enters.
+1. **Compare two clocks.** The [first clock](20-pulse-geometry.md#a-four-site-clock)
+   now produces ticks from the walk. Their regularity depends on the
+   inspection schedule. Infer relative rates from the records and separate
+   counting noise from varying delays. Then use the ticks to delimit the
+   probe intervals.
 2. **Extend prediction to two systems.** Require a rule generating
    all 64 probabilities of the Bell network and predicting an additional
    setting fixed before calibration. Compare pair data, a joint state and

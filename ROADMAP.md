@@ -36,15 +36,15 @@ the project is to a theory of nature.
 | [III.0](#iii0-predicting-from-experiments) and [V](#stage-v-without-the-hilbert-space-and-without-complex-numbers) | Five predictive tests, a field-reversal obstruction, memory for specified futures, generic identifiability and a real representation with a bit. | Can an operational update predict composite experiments with independent sources? Which information is equivalent to the original quantum state? |
 | [III.1](#iii1-computational-complexity-and-simulation) and [III.3](#iii3-what-can-a-later-observation-reveal) | Sharp error 1/2 at one Fourier cut. A near-maximal division defect can occur in a circuit that cancels. | What do sampling, calibration and finite precision cost? Which records change when an intervention actually occurs? |
 | [III.4](#iii4-bell-causality-and-the-limits-of-physical-correlations) | Local and quantum bounds, an excluded PR box and a finite bilocality test. | Can one generate separate records and justify the composition and causal assumptions? |
-| [III.6](#iii6-discrete-physics-from-first-principles) | Seven discrete milestones through III.6.4.D. Integer walk, prepared source, records, two-source network, timed geometry and unequal clock rates. | What generates the assumed links, signs and clocks? |
+| [III.6](#iii6-discrete-physics-from-first-principles) | Eight discrete milestones through III.6.4.E. Integer walk, prepared source, records, two-source network, timed geometry, unequal clock rates and a monitored clock. | Can two physical records replace the assumed clock readings? What generates links and signs? |
 | [III.5](#iii5-from-a-grid-to-detector-probabilities) and [III.2](#iii2-gravity-and-new-predictions) | Continuum reference results in II.3 and timing results in III.6. Chapter 17 supplies a proposed test. | Recover detector probabilities under refinement, then test matter, relativistic consistency and backreaction. The gravity protocol is open. |
 | [IV](#stage-iv-community-and-infrastructure) | Reproducible builds, bilingual book, executable examples and a registry of definitions and main statements. | Human review, external replication, documentation and upstream contributions. |
 
 ## Recommended sequence
 
 The four-control test now works for a prescribed classical source.
-Next build a clock from the walk and test the timing assumptions before
-combining the two experiments.
+The monitored walk produces its own click record on an external step grid.
+Next compare two records before using them to schedule interventions.
 
 ### 1. Predict a record after an intervention
 
@@ -64,10 +64,9 @@ combining the two experiments.
 
 ### 2. Build a clock and compare descriptions
 
-- [ ] **First clock** (III.6, III.3). Specify a preparation, a repeatable
-      event and a counter in the walk. Compare detected ticks with undisturbed
-      recurrence. Include missed events, reset, memory, back-action and any
-      scheduling by an external step. A periodic state alone is insufficient.
+- [x] **First clock** (III.6.4.E, III.3). [Chapter 20](book/en/20-pulse-geometry.md#a-four-site-clock)
+      derives the first detection law, back-action and the counter distribution.
+      The detector is externally scheduled. Active reset is optional.
 - [ ] **Two clocks** (III.6.4.D). Use the first clock's records to predict
       a second device's response. Derive a rate and an error bound over an
       explicit interval or demonstrate the failure of an affine fit.
@@ -962,13 +961,16 @@ consequences, reference calculations and potential falsifiers for each model.
       See [Freris et al.](https://cs.nyu.edu/~apanda/classes/sp25/papers/time-sync-limits.pdf)
       and [Goldman](https://nvlpubs.nist.gov/nistpubs/jres/70B/jresv70Bn2p153_A1b.pdf).
       Run `python3 scripts/affine_timing.py --ida 2 --salida 2`.
-- [ ] **Clocks built from the dynamics** (III.2). Follow the
-      [clock experiment](#2-build-a-clock-and-compare-descriptions). Define a repeatable
-      clock event using the same transport and readout as the signal.
-      Track the record, reset cost, periodicity and missed events. Compare
-      two clocks without supplying their affine rates and identify where
-      an external tick still enters. Derive or test the link dynamics
-      before making a claim about emergent spacetime.
+- [x] **III.6.4.E A monitored walk clock** (`Examples/WalkClock`, ch. 20).
+      Apply [monitored subspace recurrence](https://arxiv.org/abs/1302.7286)
+      to the four-site integer walk. Free translation after four steps,
+      first click at step 2k with probability 2^(-k) for k ≥ 1, and a
+      binomial register with independent loss, with or without active reset.
+      Compare with inspecting every fourth step. Run `python3 scripts/walk_clock.py`.
+- [ ] **Compare clocks** (III.2). Follow the [clock experiment](#2-build-a-clock-and-compare-descriptions).
+      Infer relative rates from records. Test timing uncertainty and varying
+      delays before using these clocks to control the two intervals.
+      The external grid, detector and link dynamics still require explanation.
 - [ ] **Test the primitives** (III.0, III.1). Vary mixing coefficients, channel
       count and readout additivity. Classify counterexamples. Define interventions
       and the transition columns for basis preparations. Reproduce the Fourier

@@ -562,3 +562,12 @@ controles y el predictor son del proyecto. Lean verifica las leyes de la
 muestreo se da en papel y la comparación con amplitudes es numérica.
 
 - E. L. Hahn, [*Spin Echoes*](https://doi.org/10.1103/PhysRev.80.580), Phys. Rev. 80, 580 (1950).
+
+## Un reloj de cuatro sitios
+
+El [capítulo 20](20-pulse-geometry.md#un-reloj-de-cuatro-sitios) aplica la recurrencia con mediciones
+a un detector que abarca ambos canales. La implementación entera, la comparación
+de calendarios y la prueba del contador con pérdidas son del proyecto.
+
+- J. Bourgain, F. A. Grünbaum, L. Velázquez & J. Wilkening,
+  [*Quantum recurrence of a subspace and operator-valued Schur functions*](https://arxiv.org/abs/1302.7286) (2013).

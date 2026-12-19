@@ -343,9 +343,103 @@ más puntos sobre la recta dentro de la ventana deja abiertas las dos
 explicaciones.
 
 El proyecto aporta la combinación de estos resultados en Lean y los
-ejemplos reproducibles. Seguimos dando por supuestos los relojes y la
-propagación. Queda por construir un reloj con la misma dinámica discreta
-que transporta los pulsos y comprobar cuándo admite una descripción afín.
+ejemplos reproducibles. Hasta acá dimos por supuestos los relojes y la propagación. Construyamos
+ahora un aparato que produzca sus propias marcas en la grilla de pasos.
+
+## Un reloj de cuatro sitios
+
+> [Pruebas en Lean](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/WalkClock.lean) · [Experimento exacto](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/walk_clock.py)
+
+Prepará el anillo del [capítulo 19](19-integer-walk.md) con cuatro sitios
+y una sola entrada $(1,0)$ en el origen. El detector pregunta si el paquete
+está en el sitio 0, sin distinguir sus dos canales. Cada sí produce un clic.
+Un contador empieza en cero y suma uno por cada clic que consigue guardar.
+
+**¿Cada cuánto marca?** Avanzá ocho pasos varias veces. Después elegí medir
+cada cuatro pasos y repetí. Cambiar un control inicia una corrida nueva.
+La eficiencia es la probabilidad de guardar un clic. El simulador reinicia
+el paquete tras cada clic, incluso si se pierde la marca.
+
+{{#include ../walk-clock-lab.html}}
+
+### Qué cambia al mirar
+
+En la primera columna de probabilidades, cada fila termina una corrida
+libre distinta. En las otras dos inspeccionamos el origen después de
+cada paso. Usamos un registro perfecto.
+
+| Paso | Presencia libre | Clic en ese paso | Primer clic en ese paso |
+|---:|---:|---:|---:|
+| 2 | $1/2$ | $1/2$ | $1/2$ |
+| 4 | $0$ | $1/2$ | $1/4$ |
+| 6 | $1/2$ | $1/2$ | $1/8$ |
+| 8 | $1$ | $1/2$ | $1/16$ |
+
+En el paso 4, incluso si ignoramos la respuesta del paso 2 y omitimos
+el reinicio, la probabilidad pasa de cero a un medio. La medición separó
+dos ramas que antes podían interferir (`disturbance`). Aplicamos la
+[recurrencia con mediciones de Bourgain y colaboradores](https://arxiv.org/abs/1302.7286)
+al subespacio de los dos canales del origen.
+
+Para verlo a mano, empezá con $(a,b)$ en 0 o en 2. Un paso solo alcanza
+sitios impares. Dos pasos dejan $(a-b,a+b)$ en el sitio de partida y
+$(a+b,b-a)$ en el opuesto. Cada par pesa $2(a^2+b^2)$, la mitad del
+total. Si el detector responde que no, borrá los dos canales del origen.
+Solo queda el paquete en 2. Si responde que sí, podés conservar el par
+en 0 o volver a preparar $(1,0)$. En ambos casos vuelve a valer el argumento
+(`split`, `negative`, `again` y `half`).
+
+El primer clic en $2k$ exige $k-1$ resultados negativos en los pasos pares
+y luego uno positivo. Por lo tanto, para $k\ge1$,
+
+$$P(T=2k)=2^{-k},\qquad E[T]=4,\qquad \operatorname{Var}(T)=8.$$
+
+Si solo inspeccionamos cada cuatro pasos, el paquete llega intacto
+al sitio opuesto con ambas amplitudes multiplicadas por cuatro (`transfer`).
+En el paso 4 está en 2 y en el 8 vuelve a 0. Ambas lecturas son seguras
+(`strobe`). Se repite el ciclo. Esa regularidad tiene un costo. Alguien
+debe programar las inspecciones contando hasta cuatro.
+
+### Del contador al tiempo
+
+Supongamos que, después de medir, el registro guarda cada clic de manera
+independiente con probabilidad $\eta$. Perder la marca deja intacta la
+perturbación de la medida. Si el detector directamente se apaga, hay que
+cambiar la dinámica. Sea $C$ el contador tras $2n$ pasos con inspección
+en cada paso. Cada bloque aporta una marca con probabilidad $p=\eta/2$.
+La función generadora permite leer la probabilidad de $j$ marcas como el
+coeficiente de $z^j$,
+
+$$E[z^C]=(1-p+pz)^n,\qquad P(C=0)=(1-p)^n.$$
+
+Con $\eta=0$ el contador queda en cero. Para $\eta>0$ podemos estimar el
+tiempo transcurrido en pasos externos mediante $\hat t=4C/\eta$.
+Como $E[C]=np$ y $\operatorname{Var}(C)=np(1-p)$, la media de $\hat t$
+es $2n$ y la raíz de su error cuadrático medio, dividida por $2n$,
+es $\sqrt{(1-p)/(np)}$ para $n>0$. Por ejemplo, en 200 pasos con registro
+perfecto esperamos 50 marcas y el error típico es de 20 pasos. Para una
+lectura en un paso impar queda además un paso sin contar.
+
+Al inspeccionar cada cuatro pasos usamos $8C/\eta$. En cada grupo
+completo de ocho pasos hay un clic seguro que se registra con probabilidad
+$\eta$. La estimación es insesgada en los múltiplos de ocho. Entre ellos
+el contador por sí solo no distingue qué fracción del ciclo pasó.
+
+El contador necesita distinguir $n+1$ valores posibles. El reinicio activo
+reemplaza dos amplitudes por el pulso inicial tras cada clic, en promedio
+$n/2$ veces, aun con pérdidas. Suponemos que no consume pasos. Podemos
+evitarlo conservando la rama medida sin cambiar la ley del contador.
+No hemos modelado la energía del aparato ni deducido el paso externo.
+
+En `ISM.WalkClock`, Lean verifica la ley de espera (`waiting`), la función
+generadora con y sin reinicio (`count_law`) y el silencio (`silent`).
+Los momentos y el error se deducen acá en papel. El protocolo del anillo,
+la comparación y su formalización son aportes del proyecto. El desafío
+siguiente es comparar dos registros sin dar por conocidos sus ritmos.
+
+Probá `python3 scripts/walk_clock.py --eficiencia 4/5 --pasos 16`.
+Repetí con `--sin-reinicio` y después con `--intervalo 4`. El programa
+propaga por separado las ramas con fracciones exactas.
 
 ## Para experimentar
 

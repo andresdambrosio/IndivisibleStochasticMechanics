@@ -198,6 +198,26 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.BellFlight.answerB` | Bob's randomized response | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | depends on his setting and hidden pair | ⏳ |
 | `ISM.BellFlight.local_formula` | four-value reconstruction of all sixteen probabilities | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | response positivity requires r at least 2/5 | ⏳ |
 | `ISM.BellFlight.local_iff` | finite Bell factorization exactly from 2/5 upward | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | independent settings, fixed source and readouts | ⏳ |
+| `ISM.WalkClock.packet` | one localized integer packet | ch. 20, project protocol after Bourgain et al. (2013) | two direction channels | ⏳ |
+| `ISM.WalkClock.free` | absent at step four and full return at eight | ch. 20, project protocol after Bourgain et al. (2013) | unit pulse, no intermediate tests | ⏳ |
+| `ISM.WalkClock.transfer` | four free steps translate by two and multiply amplitudes by four | ch. 20, project protocol after Bourgain et al. (2013) | any localized input | ⏳ |
+| `ISM.WalkClock.project` | retain both channels of one site | ch. 20, project protocol after Bourgain et al. (2013) | after two steps, unnormalized | ⏳ |
+| `ISM.WalkClock.Ready` | nonzero packet at zero or two | ch. 20, project protocol after Bourgain et al. (2013) | block boundary invariant | ⏳ |
+| `ISM.WalkClock.initial` | the pulse is ready | ch. 20, project protocol after Bourgain et al. (2013) | first channel at zero | ⏳ |
+| `ISM.WalkClock.mass` | total packet weight | ch. 20, project protocol after Bourgain et al. (2013) | before normalization | ⏳ |
+| `ISM.WalkClock.split` | no odd hit and equal two-step weights | ch. 20, project protocol after Bourgain et al. (2013) | localized even input | ⏳ |
+| `ISM.WalkClock.positive` | normalization is legal | ch. 20, project protocol after Bourgain et al. (2013) | ready state | ⏳ |
+| `ISM.WalkClock.again` | each measured branch remains ready | ch. 20, project protocol after Bourgain et al. (2013) | either possible even site | ⏳ |
+| `ISM.WalkClock.half` | conditional physical click probabilities | ch. 20, project protocol after Bourgain et al. (2013) | zero then one half | ⏳ |
+| `ISM.WalkClock.strobe` | scheduled inspections at four and eight | ch. 20, project protocol after Bourgain et al. (2013) | free probabilities zero then one | ⏳ |
+| `ISM.WalkClock.negative` | complement of the origin projector | ch. 20, project protocol after Bourgain et al. (2013) | the remaining packet is at two | ⏳ |
+| `ISM.WalkClock.afterHit` | active re-preparation or projected packet | ch. 20, project protocol after Bourgain et al. (2013) | instantaneous even for a lost record | ⏳ |
+| `ISM.WalkClock.first` | first physical click at step 2(k+1) | ch. 20, project protocol after Bourgain et al. (2013) | continue on negative projections | ⏳ |
+| `ISM.WalkClock.waiting` | geometric first detection | ch. 20, project protocol after Bourgain et al. (2013) | every step inspected | ⏳ |
+| `ISM.WalkClock.disturbance` | early inspection changes step four | ch. 20, project protocol after Bourgain et al. (2013) | free, first and conditional readings | ⏳ |
+| `ISM.WalkClock.counter` | probability generating function of the register | ch. 20, project protocol after Bourgain et al. (2013) | independent retention η between zero and one | ⏳ |
+| `ISM.WalkClock.count_law` | binomial increments for either reset choice | ch. 20, project protocol after Bourgain et al. (2013) | one block is two external steps | ⏳ |
+| `ISM.WalkClock.silent` | probability of no recorded click | ch. 20, project protocol after Bourgain et al. (2013) | empty initial register | ⏳ |
 | `ISM.WalkSource.pulse` | single occupied channel at the origin | ch. 19, project walk protocol (III.6.3) | one unit in the first port | ⏳ |
 | `ISM.WalkSource.walk` | integer source state | ch. 19, project walk protocol (III.6.3) | t steps on a periodic ring | ⏳ |
 | `ISM.WalkSource.budget` | walk weight after t steps is 2^t | ch. 19, project walk protocol (III.6.3) | nonempty ring | ⏳ |
@@ -1077,6 +1097,7 @@ exists, and that it says what we cite it for).
 | Littman, Sutton and Singh, [*Predictive Representations of State*](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf) (2001) | code, book ch. 13 | ⏳ |
 | Nielsen and Chuang, *Quantum Computation and Quantum Information* (Cambridge, 2000) | code, book | ⏳ |
 | Stueckelberg, *Quantum theory in real Hilbert space*, Helv. Phys. Acta 33, 727 (1960); Myrheim, arXiv:quant-ph/9905037 | code, book | ⏳ |
+| Bourgain, Grünbaum, Velázquez, Wilkening, *Quantum recurrence of a subspace and operator-valued Schur functions*, arXiv:1302.7286 (2013) | code, book | ⏳ |
 | Ahmadi, Belk, Tamon, Wendler, *Mixing in Continuous Quantum Walks on Graphs*, arXiv:quant-ph/0209106 | code, book | ⏳ |
 | Bengtsson, Ericsson, Kuś, Tadej, Życzkowski, *Birkhoff's polytope and unistochastic matrices, N = 3 and N = 4*, Commun. Math. Phys. 259, 307 (2005), arXiv:math/0402325 | code, book | ⏳ |
 | Zimborás et al., *Quantum transport enhancement by time-reversal symmetry breaking*, Sci. Rep. 3, 2361 (2013), arXiv:1208.4049 | code, book | ⏳ |
