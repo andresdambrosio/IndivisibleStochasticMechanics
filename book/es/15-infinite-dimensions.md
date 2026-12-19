@@ -301,8 +301,11 @@ $A$ acotado, $\|AT\|_1 \le \|A\|\,\|T\|_1$, así que el **valor esperado**
 $\operatorname{tr}(A\rho)$ de un observable acotado en un operador densidad está definido, y
 $|\operatorname{tr}(A\rho)| \le \|A\|$. Recíprocamente, todo funcional lineal $\varphi$ con
 $|\varphi(T)| \le C\|T\|_1$ es $\varphi(T) = \operatorname{tr}(AT)$ para un único $A$
-acotado con $\|A\| \le C$ (Reed y Simon, vol. I, Thm. VI.26). Físicamente: **los
-observables son exactamente los funcionales lineales continuos sobre los estados**.
+acotado con $\|A\| \le C$ (Reed y Simon, vol. I, Thm. VI.26). El dual continuo
+complejo de la clase traza se identifica así con los operadores acotados.
+Al restringirnos a los estados de densidad, que forman un conjunto convexo,
+los operadores autoadjuntos acotados dan esperanzas reales y afines.
+Para observables no acotados hay que precisar las condiciones de dominio.
 
 ## 8. Resumen
 

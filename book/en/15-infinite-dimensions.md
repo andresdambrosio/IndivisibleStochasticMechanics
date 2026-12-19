@@ -293,8 +293,11 @@ $A$, $\|AT\|_1 \le \|A\|\,\|T\|_1$, so the **expectation value** $\operatorname{
 of a bounded observable in a density operator is defined, and
 $|\operatorname{tr}(A\rho)| \le \|A\|$. Conversely, every linear functional $\varphi$ with
 $|\varphi(T)| \le C\|T\|_1$ is $\varphi(T) = \operatorname{tr}(AT)$ for a unique bounded $A$
-with $\|A\| \le C$ (Reed and Simon, vol. I, Thm. VI.26). Physically: **observables are
-exactly the continuous linear functionals on states**.
+with $\|A\| \le C$ (Reed and Simon, vol. I, Thm. VI.26). Thus the continuous
+complex dual of the trace class identifies with the bounded operators.
+On the convex set of density operators, bounded self-adjoint operators
+give real affine expectation values. Unbounded observables require
+additional domain conditions.
 
 ## 8. Summary
 

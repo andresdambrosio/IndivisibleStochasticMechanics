@@ -123,11 +123,15 @@ So far the two sign choices were put in by hand. Why only these two? The answer 
 halves.
 
 **The algebraic half.** Write a wavefunction of $N$ identical particles on *ordered* tuples
-$x = (x_1, \dots, x_N)$. Since the configuration is the unordered set, relabeling the
-particles, $x \mapsto x \circ \sigma$ for a permutation $\sigma$, can only change $\psi$ by a
-phase $c(\sigma)$, the same for every tuple. Relabeling twice multiplies the phases, so
+$x = (x_1, \dots, x_N)$. Forgetting order preserves multiplicities.
+**We assume** that every permutation preserves the ray of the entire state.
+Thus $\psi(x\circ\sigma)=c(\sigma)\psi(x)$ with one phase for all tuples.
+Equal probabilities alone would allow the phase to vary with the tuple.
+
+Relabeling twice multiplies the phases, so
 $c(\sigma\tau) = c(\sigma)\,c(\tau)$: $c$ is a one-dimensional character of the symmetric
-group $S_N$. And $S_N$ has only two of them. Any two transpositions are conjugate,
+group $S_N$. For $N\ge2$ there are two such characters.
+For $N=0$ or $1$, the trivial and sign characters coincide. Any two transpositions are conjugate,
 $\tau' = \pi \tau \pi^{-1}$, so $c(\tau') = c(\pi)c(\tau)c(\pi)^{-1} = c(\tau)$: $c$ takes one
 value on all transpositions. Since $\tau^2 = 1$, that value is $\pm 1$. Every permutation is a
 product of transpositions, so $c \equiv 1$ (bosons) or $c = \operatorname{sign}$ (fermions).
@@ -135,10 +139,11 @@ product of transpositions, so $c \equiv 1$ (bosons) or $c = \operatorname{sign}$
 **Theorem (bosons or fermions).** A nonzero wavefunction on ordered tuples whose relabelings
 act by phases is either symmetric or antisymmetric.
 
-**The topological half.** Why should relabelings act through $S_N$ at all? Leinaas and
-Myrheim answered with the topology of the configuration space of identical particles in
-$\mathbb R^d$: the exchange phases form a one-dimensional representation of its fundamental
-group [Leinaas and Myrheim, 1977]. For $d \ge 3$ that group is $S_N$, and the theorem above
+**The topological half.** Why should relabelings act through $S_N$ at all? Following
+[Leinaas and Myrheim](https://doi.org/10.1007/BF02727953), consider unordered
+configurations of particles at distinct positions in $\mathbb R^d$. In the
+scalar case the exchange phases form a one-dimensional representation of
+the fundamental group of that space. For $d \ge 3$ that group is $S_N$, and the theorem above
 applies. For $d = 2$ it is the braid group, whose one-dimensional representations allow any
 phase $e^{i\theta}$: *anyons*. We cite this half; computing fundamental groups of
 configuration spaces is beyond what Mathlib offers today.

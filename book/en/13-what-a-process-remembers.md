@@ -1,7 +1,8 @@
-# 13. Predictive memory in a qubit and the Fourier circuit
+# 13. Predictive memory, four controls and Fourier
 
 > Code: `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
 > `IndivisibleStochasticMechanics/Stochastic/Experiment.lean`,
+> `IndivisibleStochasticMechanics/Examples/FourControls.lean`,
 > `IndivisibleStochasticMechanics/Examples/PredictiveQubit.lean`,
 > `IndivisibleStochasticMechanics/Examples/PredictiveComparison.lean`,
 > `IndivisibleStochasticMechanics/Stochastic/Peripheral.lean`,
@@ -19,8 +20,9 @@
 
 A Markov chain needs no memory: the configuration now, together with the law from now on,
 fixes the statistics of the future. Chapter 4 said that an indivisible process does not
-work like that. Barandes' indivisibility says that $\Gamma(t_1)$ cannot be used to restart
-the process at $t_1$ ([Barandes, 2023a](https://arxiv.org/abs/2302.10778)). This chapter
+work like that. For an indivisible process there is at least one cut
+$t_1$ where $\Gamma(t_1)$ does not suffice to restart the process
+([Barandes, 2023a](https://arxiv.org/abs/2302.10778)). This chapter
 asks the quantitative question behind that statement:
 
 > At an intermediate time $t_1$, **what extra information**, beyond the transition
@@ -119,11 +121,14 @@ conditioned state $\rho_j(t_1)$, and conversely two vectors with the same projec
 only by a phase. So the theorem says that **the memory needed, and enough, is exactly the
 family $\rho_1(t_1), \dots, \rho_n(t_1)$**.
 
-Counting real numbers: each $\rho_j$ is a pure state, which takes $2(n-1)$ real numbers
-($n$ complex amplitudes, minus normalization, minus the global phase), and $\Gamma(t_1)$
-already gives its diagonal ($n-1$ numbers). So the memory beyond $\Gamma$ is exactly
-**$n-1$ relative phases per initial configuration**: one phase per entry of $\Theta$, minus
-one per column, which is never seen.
+How many phases do we need? $\Gamma(t_1)$ fixes the moduli. If a column
+has $k$ nonzero entries, choose one as a reference. The remaining $k-1$
+relative phases suffice to reconstruct $\rho_j$. With full support this
+gives $n-1$. For a basis vector the diagonal alone suffices.
+
+Orthogonality relates the columns. In a two-dimensional unitary, for
+instance, $\rho_2=\mathbb 1-\rho_1$. Adding the counts across columns
+can overestimate the memory needed for the whole family.
 
 The mathematics is standard: a pure state is fixed up to a phase by its Born probabilities
 in all bases, which is what quantum state tomography relies on. Reading it as the minimal
@@ -290,8 +295,8 @@ $(M_{aa})_a$ gives zero. Condition 3 gives $M_{aa} = 0$. So $M = 0$ and $X = 0$:
 **Theorem (a generic future needs the full memory).** Under conditions 1–3, nothing is
 invisible to the future of $H$. Two Born representations have the same future under $H$ if
 and only if they have the same future under every unitary, that is, if and only if they
-differ by column phases: the process must remember the full $\rho_j$, $n - 1$ relative
-phases per initial configuration, exactly as for an arbitrary future.
+differ by column phases. The full family of projectors $\rho_j$ determines the
+equivalence class, just as for an arbitrary future.
 
 With conditions 1 and 2 alone, the same argument shows that $M$ is diagonal: $X$ commutes
 with $H$. So, for these Hamiltonians, *invisible* means exactly *conserved with zero
@@ -717,7 +722,7 @@ measured returns are simultaneously within $t>0$ of their means except
 with probability at most $6/(4nt^2)$. Hence each predicted return and
 its observed frequency differ by at most $6t$ on that event of agreement.
 
-Run `python3 scripts/four_controls.py` at the repository root. It uses
+Run [`python3 scripts/four_controls.py`](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/four_controls.py) at the repository root. It uses
 ideal synthetic calibrations and checks 144 cases against complex
 amplitudes, summing the two measurement outcomes incoherently.
 The sampling argument and this numerical comparison are outside Lean.

@@ -18,7 +18,7 @@ Neumann, Stinespring, Kraus, Zurek y otros).
 Este libro y la formalización en Lean son de **Andrés D'Ambrosio** (o sea, yo), escritos con ayuda
 intensiva de IA (ver el [prefacio](00-preface.md)). En cada capítulo cito la fuente de
 cada resultado, y marco de forma explícita lo que es un aporte propio del proyecto. La
-lista completa está en la [bibliografía](99-references.md). Puedo equivocarme, puede fallar. Espero no haber comito algun error y haber dado el crédito justo a quien corresponda. Si ven algo raro, me avisan a andresdambrosio@gmail.com (o me lo dejan en el repo) y procederé a corregir inmediatamente. Errarem humanum est (Errarem IA est?).
+lista completa está en la [bibliografía](99-references.md). Puedo equivocarme, puede fallar. Espero no haber cometido algún error y haber dado el crédito justo a quien corresponda. Si ven algo raro, me avisan a andresdambrosio@gmail.com (o me lo dejan en el repo) y procederé a corregir inmediatamente. Errare humanum est (Errare IA est?).
 
 Este libro acompaña al repositorio. Los capítulos marcados con ✅ presentan
 resultados con código verificado. Los marcados con 🚧 incluyen preguntas
@@ -59,8 +59,8 @@ resume el alcance de las pruebas y el orden de trabajo propuesto.
 18. ✅ [Computación cuántica, del qubit a Shor](18-quantum-computing.md)
 19. 🚧 [Física discreta desde primeros principios y la prueba de Bell](19-integer-walk.md) · [Tres sitios y tres pasos](19-integer-walk.md#tres-sitios-y-tres-pasos) · [Dos anillos y un registro](19-integer-walk.md#dos-anillos-y-un-registro) · [Dos fuentes y una memoria compartida](19-integer-walk.md#dos-fuentes-y-una-memoria-compartida)
 20. 🚧 [Reconstruir la geometría con pulsos](20-pulse-geometry.md) · [Relojes a distintos ritmos](20-pulse-geometry.md#relojes-a-distintos-ritmos)
-21. 🚧 Hacia la relatividad y los campos
-22. 🚧 Problemas abiertos
+21. 🚧 Hacia la relatividad y los campos (previsto)
+22. 🚧 Problemas abiertos (previsto)
 
 [Bibliografía](99-references.md)
 

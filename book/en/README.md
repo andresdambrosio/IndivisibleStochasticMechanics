@@ -59,8 +59,8 @@ the scope of the results and the proposed order of work.
 18. ✅ [Quantum computing from qubits to Shor](18-quantum-computing.md)
 19. 🚧 [Discrete physics from first principles and the Bell test](19-integer-walk.md) · [Three sites and three steps](19-integer-walk.md#three-sites-and-three-steps) · [Two rings and a record](19-integer-walk.md#two-rings-and-a-record) · [Two sources and shared memory](19-integer-walk.md#two-sources-and-shared-memory)
 20. 🚧 [Reconstructing geometry with pulses](20-pulse-geometry.md) · [Clocks running at different rates](20-pulse-geometry.md#clocks-running-at-different-rates)
-21. 🚧 Towards relativity and fields
-22. 🚧 Open problems
+21. 🚧 Towards relativity and fields (planned)
+22. 🚧 Open problems (planned)
 
 [References](99-references.md)
 

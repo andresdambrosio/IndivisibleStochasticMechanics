@@ -1,8 +1,10 @@
 # 17. How to look for new physics with a quantum clock
 
-> 🚧 Open research. Lean verifies the record model in [Chapter 10](10-collapse-and-decoherence.md).
-> Its application to clocks and the models in this chapter still await formalization.
-> Unification with general relativity remains open.
+> 🚧 Lean verifies the records in [chapter 10](10-collapse-and-decoherence.md)
+> and the return law for the classical two-sign source in
+> [chapter 13](13-what-a-process-remembers.md#four-controls).
+> Building the physical clock and deriving dynamics that couple matter
+> and geometry remain open.
 
 Imagine preparing an atom that can follow two paths and reach the same detector.
 You hold one path higher than the other for a while. The atom carries a clock.
@@ -214,13 +216,13 @@ variables.
 
 - Compute $P_+(\phi)$ for a clock initially in $|0\rangle$. Can the clock
   store path information in that case?
-- Generalize the history example. If the probability of staying put is $q$,
+- Reproduce the calculation in chapter 13. If the probability of staying put is $q$,
   show that the return probability is $1-q\sin^2\alpha$. When can you infer
   $q$ from measurements of the return frequency?
 - In Lean, start from `overlap_recordState` and `decoheredProcess_divisionDefect`
   in `Examples/DecoheredQubit.lean`. Separate the proof about the two amplitudes
-  from any gravitational hypothesis. Then formalize the four histories as a
-  finite distribution.
+  from any gravitational hypothesis. Then use `ISM.FourControls.joint`
+  to recover the four histories and compare your result with `ISM.FourControls.laws`.
 
 The [research plan, Stage III.2](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/ROADMAP.md#iii2-gravity-and-new-predictions)
 tracks these tasks and the transition from fixed geometry to coupled dynamics.

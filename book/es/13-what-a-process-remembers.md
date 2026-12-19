@@ -1,7 +1,8 @@
-# 13. Memoria predictiva en el qubit y el circuito de Fourier
+# 13. Memoria predictiva, cuatro controles y Fourier
 
 > Código: `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
 > `IndivisibleStochasticMechanics/Stochastic/Experiment.lean`,
+> `IndivisibleStochasticMechanics/Examples/FourControls.lean`,
 > `IndivisibleStochasticMechanics/Examples/PredictiveQubit.lean`,
 > `IndivisibleStochasticMechanics/Examples/PredictiveComparison.lean`,
 > `IndivisibleStochasticMechanics/Stochastic/Peripheral.lean`,
@@ -19,8 +20,9 @@
 
 Una cadena de Markov no necesita memoria: la configuración de ahora, junto con la ley de
 ahora en adelante, fija la estadística del futuro. El capítulo 4 dijo que un proceso
-indivisible no funciona así. La indivisibilidad de Barandes dice que $\Gamma(t_1)$ no sirve
-para reiniciar el proceso en $t_1$ ([Barandes, 2023a](https://arxiv.org/abs/2302.10778)).
+indivisible no funciona así. En un proceso indivisible hay al menos un
+corte $t_1$ en el que $\Gamma(t_1)$ no alcanza para reiniciar el proceso
+([Barandes, 2023a](https://arxiv.org/abs/2302.10778)).
 Este capítulo hace la pregunta cuantitativa que hay detrás de esa afirmación:
 
 > En un instante intermedio $t_1$, **¿qué información extra**, además de las
@@ -125,11 +127,14 @@ el estado condicionado $\rho_j(t_1)$, y recíprocamente dos vectores con el mism
 difieren solo en una fase. O sea que el teorema dice que **la memoria necesaria, y
 suficiente, es exactamente la familia $\rho_1(t_1), \dots, \rho_n(t_1)$**.
 
-Contando números reales: cada $\rho_j$ es un estado puro, que lleva $2(n-1)$ números reales
-($n$ amplitudes complejas, menos la normalización, menos la fase global), y $\Gamma(t_1)$ ya
-da su diagonal ($n-1$ números). O sea que la memoria además de $\Gamma$ son exactamente
-**$n-1$ fases relativas por configuración inicial**: una fase por entrada de $\Theta$, menos
-una por columna, que nunca se ve.
+¿Cuántas fases hacen falta? $\Gamma(t_1)$ fija los módulos. Si una columna
+tiene $k$ entradas no nulas, elegí una como referencia. Las $k-1$ fases
+relativas restantes bastan para reconstruir $\rho_j$. Con soporte completo
+son $n-1$. Para un vector de la base alcanza con la diagonal.
+
+La ortogonalidad relaciona las columnas. En una unitaria de dos dimensiones,
+por ejemplo, $\rho_2=\mathbb 1-\rho_1$. Sumar los recuentos por columna
+puede sobreestimar la memoria necesaria para el conjunto.
 
 La matemática es estándar: un estado puro queda fijado, salvo una fase, por sus
 probabilidades de Born en todas las bases, que es en lo que se apoya la tomografía de
@@ -301,8 +306,8 @@ Así que $M = 0$ y $X = 0$:
 **Teorema (un futuro genérico necesita toda la memoria).** Bajo las condiciones 1–3, nada es
 invisible para el futuro de $H$. Dos representaciones de Born tienen el mismo futuro bajo
 $H$ si y solo si tienen el mismo futuro bajo cualquier unitaria, es decir, si y solo si
-difieren en fases de columna: el proceso tiene que recordar el $\rho_j$ completo, $n - 1$
-fases relativas por configuración inicial, igual que para un futuro arbitrario.
+difieren en fases de columna. La familia completa de proyectores $\rho_j$
+determina la clase de equivalencia, igual que para un futuro arbitrario.
 
 Con las condiciones 1 y 2 solas, el mismo argumento muestra que $M$ es diagonal: $X$
 conmuta con $H$. Así que, para estos hamiltonianos, *invisible* quiere decir exactamente
@@ -736,7 +741,7 @@ simultáneamente, salvo con probabilidad a lo sumo $6/(4nt^2)$.
 Cuando se cumple esa condición, cada predicción y su frecuencia observada
 difieren a lo sumo en $6t$.
 
-Ejecutá `python3 scripts/four_controls.py` desde la raíz del repositorio.
+Ejecutá [`python3 scripts/four_controls.py`](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/four_controls.py) desde la raíz del repositorio.
 Usa calibraciones ideales simuladas y compara 144 casos con amplitudes
 complejas, sumando las probabilidades de los dos resultados descartados.
 El argumento de muestreo y la comparación numérica quedan fuera de Lean.

@@ -1,8 +1,10 @@
 # 17. Cómo buscar física nueva con un reloj cuántico
 
-> 🚧 Investigación abierta. El modelo de registros del [capítulo 10](10-collapse-and-decoherence.md)
-> está verificado en Lean. Su aplicación a relojes y los modelos de este capítulo
-> todavía no están formalizados. La unificación con la relatividad general sigue abierta.
+> 🚧 Lean verifica los registros del [capítulo 10](10-collapse-and-decoherence.md)
+> y la ley de retorno de la fuente clásica de dos signos en el
+> [capítulo 13](13-what-a-process-remembers.md#cuatro-controles).
+> Quedan abiertas la construcción física del reloj y la dinámica que acopla
+> materia y geometría.
 
 Imaginá que preparás un átomo que puede recorrer dos caminos y volver al mismo
 detector. Mantenés un camino más alto que el otro durante un tiempo. El átomo lleva
@@ -218,13 +220,13 @@ y la difusión de las variables clásicas.
 
 - Calculá $P_+(\phi)$ con el reloj inicialmente en $|0\rangle$. ¿Puede el reloj
   guardar información del camino en ese caso?
-- Generalizá el ejemplo de las historias. Si la probabilidad de permanecer es
+- Reproducí el cálculo del capítulo 13. Si la probabilidad de permanecer es
   $q$, demostrá que el retorno vale $1-q\sin^2\alpha$. ¿Cuándo podés inferir
   $q$ a partir de una medición de la frecuencia de retorno?
 - En Lean, partí de `overlap_recordState` y `decoheredProcess_divisionDefect`
   en `Examples/DecoheredQubit.lean`. Separá la prueba sobre las dos amplitudes
-  de cualquier hipótesis gravitatoria. Después formalizá el ejemplo de las cuatro
-  historias como una distribución finita.
+  de cualquier hipótesis gravitatoria. Después usá `ISM.FourControls.joint`
+  para recuperar las cuatro historias y compará tu resultado con `ISM.FourControls.laws`.
 
 El [plan de investigación, etapa III.2](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/ROADMAP.md#iii2-gravity-and-new-predictions)
 recoge estas tareas y el paso de una geometría fija a una dinámica acoplada.

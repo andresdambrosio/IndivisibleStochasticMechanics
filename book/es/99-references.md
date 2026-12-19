@@ -305,8 +305,8 @@ significa que las fuentes sean independientes.
   (1960). La teoría cuántica en un espacio de Hilbert real con un operador $J$, $J^2 = -1$.
 - J. Myrheim, *Quantum mechanics on a real Hilbert space*,
   [arXiv:quant-ph/9905037](https://arxiv.org/abs/quant-ph/9905037) (1999).
-- **[Ahmadi et al., 2003]** W. Ahmadi, R. Belk, C. Tamon y C. Wendler, *On mixing in
-  continuous-time quantum walks on some circulant graphs*,
+- **[Ahmadi et al., 2003]** A. Ahmadi, R. Belk, C. Tamon y C. Wendler, *Mixing in Continuous
+  Quantum Walks on Graphs*,
   [arXiv:quant-ph/0209106](https://arxiv.org/abs/quant-ph/0209106) (2003). Mezcla uniforme
   en los grafos completos $K_2$, $K_3$, $K_4$.
 - **[Bengtsson et al., 2005]** I. Bengtsson, Å. Ericsson, M. Kuś, W. Tadej y
@@ -437,8 +437,8 @@ proyecto, de Andrés D'Ambrosio, son estos:
   y el enunciado de que ninguna función $F$ da $|BA|^2 = F(B, |A|^2)$. Es elemental; hasta
   donde sabemos, este enunciado y su uso como argumento de que hace falta memoria además de
   $\Gamma$ son nuestros. Y cuál es esa memoria cuando la dinámica posterior es arbitraria:
-  los estados $\rho_j$ condicionados a cada configuración inicial, o sea, $n-1$ fases
-  relativas por configuración. La matemática es estándar (tomografía de estados puros); la
+  los estados $\rho_j$ condicionados a cada configuración inicial, con hasta $n-1$ fases
+  relativas por columna dados los módulos. La matemática es estándar (tomografía de estados puros); la
   lectura es nuestra.
   Para el qubit con el campo $\sigma_x$ fijo, la memoria es solo $\langle\sigma_y\rangle$ de
   cada $\rho_j$, estrictamente menos (una cuenta elemental; la lectura es nuestra). Para
@@ -551,18 +551,14 @@ reloj y verificamos los contraejemplos de dos estaciones.
 
 - A. J. Goldman, [*Realizing the Distance Matrix of a Graph*](https://nvlpubs.nist.gov/nistpubs/jres/70B/jresv70Bn2p153_A1b.pdf), J. Res. Natl. Bur. Stand. B 70, 153 (1966).
 
-## Experimentos propuestos en el mapa de investigación
-
-El [mapa de investigación](roadmap.md#un-experimento-cuatro-controles)
-combina el ejemplo del capítulo 17, el eco de Hahn y la perspectiva de
-intervenciones de [Pollock et al.](https://arxiv.org/abs/1801.09811).
-La selección de cuatro controles y el orden de trabajo son propuestas
-del proyecto. Las pruebas de ese protocolo siguen pendientes.
-
-- E. L. Hahn, [*Spin Echoes*](https://doi.org/10.1103/PhysRev.80.580), Phys. Rev. 80, 580 (1950).
-
 ## Cuatro controles
 
-La [prueba del capítulo 13](13-what-a-process-remembers.md#cuatro-controles) combina
-[Hahn (1950)](https://doi.org/10.1103/PhysRev.80.580) y
-[Pollock et al. (2018)](https://arxiv.org/abs/1801.09811).
+La [prueba del capítulo 13](13-what-a-process-remembers.md#cuatro-controles)
+combina el ejemplo del capítulo 17, el eco de Hahn y las intervenciones de
+[Pollock et al.](https://arxiv.org/abs/1801.09811). La selección de los cuatro
+controles y el predictor son del proyecto. Lean verifica las leyes de la
+[tabla](roadmap.md#un-experimento-cuatro-controles) y la cota de calibración
+(`ISM.FourControls.laws` y `ISM.FourControls.stability`). El argumento sobre
+muestreo se da en papel y la comparación con amplitudes es numérica.
+
+- E. L. Hahn, [*Spin Echoes*](https://doi.org/10.1103/PhysRev.80.580), Phys. Rev. 80, 580 (1950).

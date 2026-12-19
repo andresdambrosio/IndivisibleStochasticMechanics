@@ -34,8 +34,8 @@
 - [Quantum computing from qubits to Shor](18-quantum-computing.md)
 - [Discrete rings, Bell and two independent sources](19-integer-walk.md)
 - [Geometry with pulses and clocks at different rates](20-pulse-geometry.md)
-- [Towards relativity and fields]()
-- [Open problems]()
+- [Towards relativity and fields (planned)]()
+- [Open problems (planned)]()
 
 ---
 

@@ -103,7 +103,7 @@ that limit on the proposal.
 Review the definitions behind each result as it is
 used. Start with `GenStochasticProcess`, the dilation and division
 definitions, `Experiment`, the Bell source assumptions and the timing model.
-At the baseline all 1,022 entries of [TRUSTED.md](TRUSTED.md) await
+At `baa026d`, all 1,035 declarations in [TRUSTED.md](TRUSTED.md) awaited
 human sign-off. A successful build checks the formal implications.
 Physical interpretation and attribution require review as well.
 
@@ -1045,7 +1045,7 @@ What is already known, and what any answer has to respect:
 
 Tasks:
 
-- [x] **No autonomous law for Γ** (`Examples/FieldReversal`, book ch. 12): two runs of the
+- [x] **No autonomous law for Γ** (`Examples/FieldReversal`, book ch. 13): two runs of the
       qubit, with field `σₓ` and with `-σₓ` before `π/4`, have the same `Γ(t)` on `[0, π/4]`
       and the same evolution `W(t)` after, but `Γ(π/2)` is the swap for one and the identity
       for the other (`Qubit.reversedProcess_spec`). So no `F` gives `|BA|² = F(B, |A|²)`
@@ -1139,11 +1139,11 @@ Tasks:
       that a revival of distinguishability rules out Markovian realizers, but proves no
       bound ([arXiv:2611.32578](https://arxiv.org/abs/2611.32578),
       [arXiv:2602.22095](https://arxiv.org/abs/2602.22095)).
-  - [x] *Arbitrary future dynamics* (`Quantum/Memory`, book ch. 12): `|BA|² = |BA′|²` for
+  - [x] *Arbitrary future dynamics* (`Quantum/Memory`, book ch. 13): `|BA|² = |BA′|²` for
         every unitary `B` iff `A′ = A D` with `D` diagonal of phases
         (`forall_normSq_mul_eq_iff`), iff the states `ρⱼ` conditioned on each initial
-        configuration agree (`forall_normSq_mul_eq_iff_bornDensity`). So the memory is
-        exactly `n − 1` relative phases per initial configuration. Standard mathematics
+        configuration agree (`forall_normSq_mul_eq_iff_bornDensity`). Given the moduli,
+        `k − 1` relative phases suffice for a column of support size `k`. Standard mathematics
         (pure-state tomography); the reading is ours.
   - [x] *The qubit with field `σₓ`* (`Examples/QubitMemory`): same future for all `t` iff
         same `Γ` and same `⟨σ_y⟩` in each `ρⱼ`. The sign of `⟨σₓ⟩`, a conserved quantity,
@@ -1164,7 +1164,7 @@ Tasks:
         overlap pairwise on some configuration, invisible ⇔ conserved with zero diagonal
         (`ISM.forall_trace_mul_eq_zero_iff_commute_of_generic`). If moreover the matrix `|V|²`
         of squared moduli of the eigenvectors is invertible, nothing is invisible: a fixed
-        generic future needs the full memory, the same `n − 1` phases per configuration as an
+        generic future needs the full memory, the same conditioned projectors as an
         arbitrary future (`ISM.forall_normSq_hamiltonianEvolution_mul_eq_iff_of_generic`,
         `Quantum/GenericMemory`). A qubit in a tilted field (`H₀₁ ≠ 0`, `H₀₀ ≠ H₁₁`) is generic
         (`Examples/TiltedQubitMemory`); `σₓ` fails only the last condition (`|V|²` is all `½`).

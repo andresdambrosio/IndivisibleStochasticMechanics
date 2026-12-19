@@ -345,8 +345,10 @@ la sección anterior da
 
 $$\text{defecto de división} \;\le\; \frac{(N-1)\,\varepsilon^M}{2} \;\xrightarrow[M\to\infty]{}\; 0$$
 
-(`recordedAt_divisionDefect_le_pow`, `tendsto_decoherenceBound`). El evento de división se
-vuelve exacto solo en el límite. La cota del defecto es nuestra.
+(`recordedAt_divisionDefect_le_pow`, `tendsto_decoherenceBound`). La cota, que es un resultado del proyecto,
+garantiza que el defecto tiende a cero. Puede anularse con un solo registro.
+En el ejemplo del qubit, tomá $\theta=\pi/2$. Los registros son ortogonales
+y el defecto vale $|\cos\theta|/2=0$.
 
 ## La interferencia mide el defecto
 
@@ -355,8 +357,9 @@ término "markoviano" y un resto que llaman $\mathrm{qCor}(t \leftarrow t' \left
 ([Barandes, Hasan y Kagan, 2025](https://arxiv.org/abs/2512.18105), ec. 20). Es el término
 de interferencia del capítulo 6. Si es chico en cada columna,
 $\sum_i |\mathrm{qCor}_{ij}| \le 2\delta$ para todo $t \ge t'$, entonces el defecto de división
-de $t'$ es a lo sumo $\delta$ (`ofUnitary_divisionDefect_le_of_interference`). Así, su
-discrepancia y nuestro defecto miden lo mismo desde dos lados.
+de $t'$ es a lo sumo $\delta$ (`ofUnitary_divisionDefect_le_of_interference`). Es una
+condición suficiente. Para obtener una igualdad hay que probar también
+una cota inferior, como en el ejemplo del qubit.
 
 ## Lo que todavía falta
 

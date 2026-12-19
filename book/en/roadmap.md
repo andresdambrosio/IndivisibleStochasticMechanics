@@ -33,7 +33,7 @@ than the number of checked boxes.
 
 | Question | Evidence and next test |
 |---|---|
-| What does the process remember? | In [chapter 12](12-complex-numbers-and-a-hidden-bit.md), two field histories give identical transition probabilities up to a cut and different results after the same continuation. Unrestricted futures require the conditional states. Restricted controls can require less. |
+| What does the process remember? | In [chapter 13](13-what-a-process-remembers.md), two field histories give identical transition probabilities up to a cut and different results after the same continuation. Unrestricted futures require the conditional states. Restricted controls can require less. |
 | What does that memory cost? | The five [III.0 tests](13-what-a-process-remembers.md) include a two-test predictor and a lower bound of $K-1$ states for $K$ exact probabilities of a specified rotation using a homogeneous Markov chain with fixed readout. A comparison in bits and time at fixed error remains open. |
 | What happens under composition? | For two Fourier circuit probes the complete intermediate distribution agrees and the outputs have disjoint supports. The optimal common total variation error is $1/2$. One bit selects between the two laws if we already know them. Generating them through a common update remains open. |
 | Where is the information? | In [chapter 19](19-integer-walk.md), three sites and three steps give CHSH $5/2$. In a separate test two sources give $6/5$ against the bilocal bound of 1. Two triples per query reproduce the joint calculation. They still depend on the settings and outcomes queried. |
@@ -122,7 +122,7 @@ the missing correlation and the error bounds. The source is classical.
 
 ## IV · Checking the evidence
 
-At the reference revision 1,022 entries in [TRUSTED.md](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/TRUSTED.md)
+At `baa026d`, 1,035 declarations in [TRUSTED.md](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/TRUSTED.md)
 awaited human review. Lean checks the consequences of the definitions.
 Checking that those definitions express the physical question is another
 task. Start with the process, dilation, division, predictor, independence

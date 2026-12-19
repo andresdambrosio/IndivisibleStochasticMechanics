@@ -196,8 +196,9 @@ for how locality fits into Barandes' formulation, see
 
 ## What is still missing
 
-- **Non-ideal measurements.** The apparatuses here are ideal (projective). General
-  measurements (POVMs) are pending.
+- **General local measurements.** [Chapter 9](09-measurement-and-born-rule.md)
+  realizes any POVM with a pointer. Here we use ideal apparatuses. Extending
+  the CHSH bound to binary local POVMs on mixed states remains open in this project.
 - **The locality question.** Barandes argues that his formulation is causally local
   ([Barandes, 2024](https://arxiv.org/abs/2402.16935)). Formalizing that claim is a
   stage III task on the roadmap.

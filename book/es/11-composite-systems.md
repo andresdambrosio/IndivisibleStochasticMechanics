@@ -201,8 +201,9 @@ lectura es nuestra; para cómo encaja la localidad en la formulación de Barande
 
 ## Lo que todavía falta
 
-- **Mediciones no ideales.** Los aparatos de acá son ideales (proyectivos). Las mediciones
-  generales (POVM) quedan pendientes.
+- **Mediciones locales generales.** El [capítulo 9](09-measurement-and-born-rule.md)
+  realiza cualquier POVM mediante un puntero. Acá usamos aparatos ideales.
+  Queda extender la prueba de la cota CHSH a POVM locales binarias sobre estados mixtos.
 - **La pregunta de la localidad.** Barandes sostiene que su formulación es causalmente
   local ([Barandes, 2024](https://arxiv.org/abs/2402.16935)). Formalizar ese enunciado es
   una tarea de la etapa III del roadmap.

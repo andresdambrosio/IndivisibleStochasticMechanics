@@ -34,7 +34,7 @@ más que la cantidad de casillas marcadas.
 
 | Pregunta | Evidencia y próxima prueba |
 |---|---|
-| ¿Qué recuerda el proceso? | En el [capítulo 12](12-complex-numbers-and-a-hidden-bit.md), dos historias de campos dan la misma familia de probabilidades hasta un corte y distintos resultados tras la misma continuación. Con futuros arbitrarios hay que conservar los estados condicionados. Con controles restringidos puede bastar menos. |
+| ¿Qué recuerda el proceso? | En el [capítulo 13](13-what-a-process-remembers.md), dos historias de campos dan la misma familia de probabilidades hasta un corte y distintos resultados tras la misma continuación. Con futuros arbitrarios hay que conservar los estados condicionados. Con controles restringidos puede bastar menos. |
 | ¿Cuánto cuesta esa memoria? | Los cinco ensayos de [III.0](13-what-a-process-remembers.md) incluyen el predictor de dos pruebas y la cota de al menos $K-1$ estados para $K$ probabilidades exactas de una rotación específica con una cadena de Markov homogénea y lectura fija. Falta una comparación en bits y tiempo a error fijo. |
 | ¿Qué pasa al componer? | En dos entradas de prueba del circuito de Fourier, la distribución intermedia completa coincide y las salidas tienen soportes disjuntos. El error óptimo común en variación total es $1/2$. Un bit selecciona entre esas dos leyes si ya las conocemos. Generarlas mediante una actualización común sigue abierto. |
 | ¿Dónde reside la información? | En el [capítulo 19](19-integer-walk.md), tres sitios y tres pasos dan CHSH $5/2$. En otra prueba, dos fuentes dan $6/5$ frente a la cota bilocal 1. Dos ternas por consulta reproducen el cálculo conjunto. Todavía dependen de los ajustes y resultados consultados. |
@@ -127,7 +127,7 @@ actualización, la correlación perdida y las cotas de error. La fuente es clás
 
 ## IV · Cómo controlar la evidencia
 
-En la revisión de referencia había 1.022 entradas pendientes de revisión
+En `baa026d` había 1.035 declaraciones pendientes de revisión
 humana en [TRUSTED.md](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/TRUSTED.md).
 Lean verifica las consecuencias de las definiciones. Revisar que esas
 definiciones representen la pregunta física es otra tarea. Empezar por

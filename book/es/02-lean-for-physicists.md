@@ -20,7 +20,7 @@ theorem foo : 2 + 2 = 4 := by norm_num
 ```
 
 significa "`foo` es una demostración de `2 + 2 = 4`, y se construye con la táctica
-`norm_num`". Si Lean acepta el archivo, la demostración es correcta.
+`norm_num`". Lean comprueba que el término construido tiene el tipo declarado.
 
 **3. Las tácticas son los pasos de la demostración.** Después de `by` se escribe una
 secuencia de pasos. Los más comunes en este proyecto son:
@@ -67,7 +67,7 @@ Explicación en prosa, referencias a los papers. -/
 
 @[expose] public section        -- lo que sigue es visible para quien importe el archivo
 
-namespace ISM                   -- todas nuestras definiciones viven en `ISM.`
+namespace ISM                   -- espacio de nombres principal del proyecto
 ...
 end ISM
 ```
@@ -81,7 +81,7 @@ la rama `main` no debe contener ningún `sorry`.
 ## Ejercicios
 
 1. Instalá Lean ([lean-lang.org/install](https://lean-lang.org/install)), cloná el repositorio y ejecutá
-   `lake build`.
+   `lake build --wfail`.
 2. Abrí `IndivisibleStochasticMechanics/Stochastic/Basic.lean` en VS Code con la
    extensión de Lean. Poné el cursor dentro de una demostración y mirá el panel *Lean
    Infoview*: muestra el objetivo que queda por demostrar en cada paso.

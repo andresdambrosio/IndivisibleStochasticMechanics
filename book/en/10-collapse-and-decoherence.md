@@ -343,8 +343,10 @@ previous section gives
 
 $$\text{division defect} \;\le\; \frac{(N-1)\,\varepsilon^M}{2} \;\xrightarrow[M\to\infty]{}\; 0$$
 
-(`recordedAt_divisionDefect_le_pow`, `tendsto_decoherenceBound`). The division event
-becomes exact only in the limit. The bound on the defect is ours.
+(`recordedAt_divisionDefect_le_pow`, `tendsto_decoherenceBound`). This project's bound
+guarantees that the defect tends to zero. A single record can already
+make it vanish. In the qubit example take $\theta=\pi/2$. The records
+are orthogonal and the defect is $|\cos\theta|/2=0$.
 
 ## Interference measures the defect
 
@@ -353,8 +355,9 @@ Barandes, Hasan and Kagan split the Born rule at an intermediate time $t'$ into 
 ([Barandes, Hasan and Kagan, 2025](https://arxiv.org/abs/2512.18105), eq. 20). It is the
 interference term of chapter 6. If it is small in every column,
 $\sum_i |\mathrm{qCor}_{ij}| \le 2\delta$ for all $t \ge t'$, then the division defect of
-$t'$ is at most $\delta$ (`ofUnitary_divisionDefect_le_of_interference`). So their
-discrepancy and our defect measure the same thing from two sides.
+$t'$ is at most $\delta$ (`ofUnitary_divisionDefect_le_of_interference`). This is a
+sufficient condition. Equality also requires a matching lower bound,
+as in the qubit example.
 
 ## What is still missing
 

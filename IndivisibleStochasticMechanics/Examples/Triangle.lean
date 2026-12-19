@@ -35,8 +35,8 @@ known; the reading as a necessity of the hidden bit for indivisible processes is
 
 ## References
 
-* W. Ahmadi, R. Belk, C. Tamon and C. Wendler, *On mixing in continuous-time quantum walks
-  on some circulant graphs*, arXiv:quant-ph/0209106.
+* A. Ahmadi, R. Belk, C. Tamon and C. Wendler, *Mixing in Continuous Quantum Walks
+  on Graphs*, arXiv:quant-ph/0209106.
 * I. Bengtsson et al., *Birkhoff's polytope and unistochastic matrices, N = 3 and N = 4*,
   arXiv:math/0402325.
 -/

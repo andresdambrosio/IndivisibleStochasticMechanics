@@ -141,17 +141,26 @@ La prueba de unitariedad son exactamente los tres pasos de arriba:
 $H^\dagger$ por $H$, y `Matrix.exp_add_of_commute` da la ley de grupo. Así, todo
 hamiltoniano de dimensión finita da un proceso estocástico generalizado.
 
-Fijate qué es lo que **no** se traslada. $U$ cumple la ley de grupo, pero
-$\Gamma_{ij}(t) = |U_{ij}(t)|^2$ en general no: $\Gamma(s+t) \neq \Gamma(s)\,\Gamma(t)$.
-Tomar módulos al cuadrado destruye la ley de composición, y esa brecha es justamente la
-indivisibilidad. El capítulo siguiente lo muestra en el ejemplo más simple.
+Aunque $U$ cumpla la ley de grupo, puede fallar
+$\Gamma(s+t)=\Gamma(s)\Gamma(t)$. Para probar indivisibilidad tenemos
+que descartar **todo** factor estocástico en algún corte. El
+[capítulo 6](06-indivisible-qubit.md) lo hace para el qubit.
+
+Probá la diferencia con este ejemplo del curso. Para $0\le r\le1$, definí
+
+$$G(r)=\frac12\begin{pmatrix}1+r&1-r\\1-r&1+r\end{pmatrix}.$$
+
+Como $G(r)G(u)=G(ru)$, el proceso $\Gamma(t)=G(e^{-t^2})$ es divisible.
+Para $t\ge s\ge0$, el factor $G(e^{-(t^2-s^2)})$ lleva $\Gamma(s)$ a
+$\Gamma(t)$. Sin embargo, $\Gamma(2)=G(e^{-4})$ y $\Gamma(1)^2=G(e^{-2})$.
+El factor puede depender de los dos instantes.
 
 ## Y al revés: ¿por qué un hamiltoniano?
 
-La correspondencia del capítulo 8 le da a todo proceso indivisible una representación de Born
-$\Theta(t)$, una familia de unitarias, pero nada obliga a esa familia a ser un grupo. ¿Qué
-distingue, entonces, a los procesos que vienen de un hamiltoniano? Exactamente la ley de
-grupo. Si $\Theta$ es **continua** y cumple $\Theta(s+t) = \Theta(s)\,\Theta(t)$, entonces
+El capítulo 8 construye una familia unitaria en un espacio que puede incluir
+un entorno. Recuperamos las probabilidades originales al sumar sobre el entorno.
+¿Cuándo proviene una familia unitaria $\Theta(t)$ de un hamiltoniano fijo?
+Si $\Theta$ es **continua** y cumple $\Theta(s+t) = \Theta(s)\,\Theta(t)$, entonces
 $\Theta(t) = e^{-itH}$ para un $H$ hermítico, e $i\dot\Theta = H\Theta$ es la ecuación de
 Schrödinger.
 

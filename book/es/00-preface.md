@@ -30,8 +30,9 @@ lo decimos explícitamente. La lista completa de fuentes está en la
 ## A quién está dirigido
 
 A estudiantes de física o matemática que hayan visto álgebra lineal y un primer curso de
-mecánica cuántica. No hace falta saber Lean: el capítulo 2 explica lo necesario y cada
-capítulo comenta el código línea por línea.
+mecánica cuántica. El capítulo 2 introduce Lean desde cero. En el resto del
+libro alternamos ejemplos comentados y tablas que vinculan cada resultado
+con su enunciado en el repositorio.
 
 Las partes I a III no necesitan nada más. La parte IV pasa a dimensión infinita y usa algo
 de análisis funcional y de teoría de la medida; el capítulo 15 empieza con un repaso que
@@ -40,7 +41,7 @@ autoadjunción), para que el libro se pueda leer sin otro texto al lado.
 
 ## Cómo leerlo
 
-Cada capítulo tiene la misma estructura:
+En la mayoría de los capítulos vas a encontrar estas secciones:
 
 - **La idea física**: qué queremos capturar y por qué importa.
 - **La matemática**: definiciones y teoremas, con demostraciones en papel.
@@ -54,11 +55,12 @@ Cada capítulo tiene la misma estructura:
 git clone https://github.com/andresdambrosio/IndivisibleStochasticMechanics
 cd IndivisibleStochasticMechanics
 lake exe cache get
-lake build
+lake build --wfail
 ```
 
-Si `lake build` termina sin errores, todas las demostraciones del libro que están
-marcadas como verificadas lo están de verdad en tu máquina.
+Esta opción hace fallar la compilación ante advertencias, incluidas las
+pruebas admitidas con `sorry`. Lean comprueba los archivos de la biblioteca.
+Los extractos del libro pueden omitir hipótesis de contexto o pasos de prueba.
 
 ## Cómo trabajamos: IA y la capa de confianza
 
@@ -66,9 +68,8 @@ Este proyecto se hace con ayuda intensiva de inteligencia artificial, y no lo
 escondemos: es parte del experimento. La pregunta obvia es por qué deberías confiar en
 algo escrito en buena parte por una IA. La respuesta tiene dos partes.
 
-**Las demostraciones no necesitan confianza.** Lean comprueba cada paso. Si el archivo
-compila, la demostración es correcta, sin importar quién o qué la escribió. Por eso la IA
-puede escribir demostraciones sin límite.
+**Verificación formal.** El núcleo de Lean comprueba cada prueba contra
+su enunciado, con las definiciones y los axiomas de los que depende.
 
 **Las definiciones sí necesitan confianza.** Lean comprueba que demostramos *lo que
 escribimos*, pero no que lo escrito sea *lo que la física quiere decir*. Si definimos mal
@@ -79,8 +80,8 @@ error, porque es un error de *significado*.
 Por eso el proyecto tiene una **capa de confianza**: el archivo `TRUSTED.md` lista cada
 definición y cada enunciado principal, qué pretende capturar, de qué paper sale y si ya
 lo revisó una persona (✅) o todavía no (⏳). La CI impide agregar una definición nueva
-sin registrarla ahí. Toda la confianza humana se concentra en esa capa, que es pequeña,
-y el resto puede crecer tanto como haga falta.
+sin registrarla ahí. La revisión humana también abarca la interpretación física,
+la atribución y la correspondencia entre los teoremas y el texto.
 
 A lo largo del libro, cuando presentemos una definición, discutiremos las **decisiones de
 interpretación** que tomamos al formalizarla. Esas discusiones son física, no

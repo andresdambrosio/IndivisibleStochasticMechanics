@@ -18,8 +18,7 @@ finitely many elements.
 theorem foo : 2 + 2 = 4 := by norm_num
 ```
 
-means "`foo` is a proof of `2 + 2 = 4`, built with the tactic `norm_num`". If Lean accepts
-the file, the proof is correct.
+means "`foo` is a proof of `2 + 2 = 4`, built with the tactic `norm_num`". Lean checks that the term has the declared type.
 
 **3. Tactics are the steps of the proof.** After `by` you write a sequence of steps. The
 most common ones in this project are:
@@ -66,7 +65,7 @@ Explanation in prose, references to the papers. -/
 
 @[expose] public section        -- what follows is visible to anyone importing the file
 
-namespace ISM                   -- all our definitions live in `ISM.`
+namespace ISM                   -- main project namespace
 ...
 end ISM
 ```
@@ -80,7 +79,7 @@ useful for writing the statements first and proving them later. In this project,
 ## Exercises
 
 1. Install Lean ([lean-lang.org/install](https://lean-lang.org/install)), clone the
-   repository and run `lake build`.
+   repository and run `lake build --wfail`.
 2. Open `IndivisibleStochasticMechanics/Stochastic/Basic.lean` in VS Code with the Lean
    extension. Put the cursor inside a proof and look at the *Lean Infoview* panel: it
    shows the goal that remains to be proved at each step.

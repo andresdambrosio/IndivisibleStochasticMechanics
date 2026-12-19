@@ -143,16 +143,25 @@ $\dagger$ inside the exponential, `hH.eq` replaces $H^\dagger$ by $H$, and
 `Matrix.exp_add_of_commute` gives the group law. Every finite-dimensional Hamiltonian
 therefore yields a generalized stochastic process.
 
-Note what does **not** carry over. $U$ satisfies the group law, but $\Gamma_{ij}(t) = |U_{ij}(t)|^2$
-in general does not: $\Gamma(s+t) \neq \Gamma(s)\,\Gamma(t)$. Taking squared moduli
-destroys the composition law, and that gap is precisely indivisibility. The next chapter
-shows it in the simplest example.
+Even when $U$ obeys the group law, $\Gamma(s+t)=\Gamma(s)\Gamma(t)$
+can fail. To prove indivisibility we must rule out **every** stochastic
+factor at some cut. [Chapter 6](06-indivisible-qubit.md) does this for the qubit.
+
+Try this example from the course. For $0\le r\le1$, set
+
+$$G(r)=\frac12\begin{pmatrix}1+r&1-r\\1-r&1+r\end{pmatrix}.$$
+
+Since $G(r)G(u)=G(ru)$, the process $\Gamma(t)=G(e^{-t^2})$ is divisible.
+For $t\ge s\ge0$, the factor $G(e^{-(t^2-s^2)})$ takes $\Gamma(s)$ to
+$\Gamma(t)$. Yet $\Gamma(2)=G(e^{-4})$ and $\Gamma(1)^2=G(e^{-2})$.
+The factor can depend on both times.
 
 ## And conversely: why a Hamiltonian?
 
-The correspondence of chapter 8 gives every indivisible process a Born representation
-$\Theta(t)$, a family of unitaries, but nothing forces that family to be a group. So what
-singles out the processes that come from a Hamiltonian? Exactly the group law. If $\Theta$ is
+Chapter 8 constructs a unitary family on a space that may include an
+environment. Summing over the environment recovers the original probabilities.
+When does a unitary family $\Theta(t)$ come from a fixed Hamiltonian?
+If $\Theta$ is
 **continuous** and satisfies $\Theta(s+t) = \Theta(s)\,\Theta(t)$, then
 $\Theta(t) = e^{-itH}$ for a Hermitian $H$, and $i\dot\Theta = H\Theta$ is the Schrödinger
 equation.

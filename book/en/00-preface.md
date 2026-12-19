@@ -32,8 +32,9 @@ new example), we say so explicitly. The full list of sources is in the
 ## Who it is for
 
 Physics or mathematics students who have seen linear algebra and a first course in
-quantum mechanics. You do not need to know Lean: chapter 2 explains what is needed, and
-each chapter walks through the code line by line.
+quantum mechanics. Chapter 2 introduces Lean from scratch. Later chapters
+alternate between worked examples and tables linking results to statements
+in the repository.
 
 Parts I to III need nothing more. Part IV goes to infinite dimensions and uses some
 functional analysis and measure theory; chapter 15 starts with a primer that recalls every
@@ -42,7 +43,7 @@ book can be read without another text at hand.
 
 ## How to read it
 
-Every chapter has the same structure:
+Most chapters follow this pattern:
 
 - **The physical idea**: what we want to capture and why it matters.
 - **The mathematics**: definitions and theorems, with proofs on paper.
@@ -56,11 +57,12 @@ Every chapter has the same structure:
 git clone https://github.com/andresdambrosio/IndivisibleStochasticMechanics
 cd IndivisibleStochasticMechanics
 lake exe cache get
-lake build
+lake build --wfail
 ```
 
-If `lake build` finishes without errors, every proof in the book marked as verified really
-is verified, on your own machine.
+This option makes warnings fail the build, including proofs admitted with
+`sorry`. Lean checks the library files. Excerpts in the book may omit
+contextual hypotheses or proof steps.
 
 ## How we work: AI and the trusted layer
 
@@ -68,8 +70,8 @@ This project is done with heavy use of artificial intelligence, and we do not hi
 is part of the experiment. The obvious question is why you should trust something largely
 written by an AI. The answer has two parts.
 
-**Proofs need no trust.** Lean checks every step. If the file compiles, the proof is
-correct, no matter who or what wrote it. That is why the AI can write proofs freely.
+**Formal verification.** Lean's kernel checks each proof against its
+statement, given the definitions and axioms it depends on.
 
 **Definitions do need trust.** Lean checks that we proved *what we wrote*, not that what
 we wrote is *what the physics means*. If we define "division event" wrongly, every
@@ -79,8 +81,8 @@ can detect that error, because it is an error of *meaning*.
 That is why the project has a **trusted layer**: the file `TRUSTED.md` lists every
 definition and every main statement, what it is meant to capture, which paper it comes
 from, and whether a person has reviewed it (✅) or not yet (⏳). CI prevents adding a new
-definition without registering it there. All human trust is concentrated in that layer,
-which is small, and everything else can grow as much as needed.
+definition without registering it there. Human review also covers physical interpretation,
+attribution and agreement between theorems and prose.
 
 Throughout the book, when we present a definition, we discuss the **interpretive
 choices** we made when formalizing it. Those discussions are physics, not programming,

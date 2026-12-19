@@ -10,7 +10,7 @@ public import IndivisibleStochasticMechanics.Quantum.BohrMemory
 # A generic Hamiltonian future needs the full memory
 
 `Quantum/Memory` shows that for an *arbitrary* future a process must remember the states `ρⱼ`
-conditioned on each initial configuration (`n - 1` relative phases per configuration), and that a
+conditioned on each initial configuration, and that a
 *fixed* future can need less: what it never sees is the set of observables orthogonal to the
 Heisenberg-evolved configuration projectors. `Quantum/BohrMemory` characterizes that invisible part
 for a Hamiltonian through its Bohr components. For the qubit with field `σₓ` the invisible part is
@@ -224,8 +224,8 @@ theorem eq_zero_of_forall_trace_mul_eq_zero_of_generic {H : Matrix n n ℂ} (hH 
 /-- **A generic Hamiltonian future needs the full memory.** Under the conditions of
 `eq_zero_of_forall_trace_mul_eq_zero_of_generic`, two Born representations have the same future
 under `H` iff they have the same future under every unitary: by `forall_normSq_mul_eq_iff`, iff
-they differ by column phases. So the memory beyond `Γ` is the full `n - 1` relative phases per
-initial configuration, as for an arbitrary future. -/
+they differ by column phases. Thus the conditioned projectors determine exactly the same
+equivalence classes as for arbitrary futures. -/
 theorem forall_normSq_hamiltonianEvolution_mul_eq_iff_of_generic {H : Matrix n n ℂ}
     (hH : H.IsHermitian)
     (hgap : ∀ a b c d, a ≠ b →

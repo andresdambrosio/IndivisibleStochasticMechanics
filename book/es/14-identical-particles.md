@@ -134,11 +134,16 @@ Hasta acá las dos elecciones de signo se pusieron a mano. ¿Por qué solo estas
 respuesta tiene dos mitades.
 
 **La mitad algebraica.** Escribamos una función de onda de $N$ partículas idénticas sobre
-tuplas *ordenadas* $x = (x_1, \dots, x_N)$. Como la configuración es el conjunto sin orden,
-reetiquetar las partículas, $x \mapsto x \circ \sigma$ para una permutación $\sigma$, solo
-puede cambiar $\psi$ en una fase $c(\sigma)$, la misma para toda tupla. Reetiquetar dos veces
+tuplas *ordenadas* $x = (x_1, \dots, x_N)$. Al olvidar el orden conservamos las multiplicidades.
+**Suponemos** que cada permutación preserva el rayo del estado completo.
+Así, $\psi(x\circ\sigma)=c(\sigma)\psi(x)$ con una misma fase para todas
+las tuplas. La igualdad de probabilidades por sí sola deja abierta la
+posibilidad de fases distintas según la tupla.
+
+Reetiquetar dos veces
 multiplica las fases, así que $c(\sigma\tau) = c(\sigma)\,c(\tau)$: $c$ es un carácter de
-dimensión uno del grupo simétrico $S_N$. Y $S_N$ tiene solo dos. Dos transposiciones
+dimensión uno del grupo simétrico $S_N$. Para $N\ge2$ hay dos caracteres de este tipo.
+Si $N=0$ o $1$, el trivial y el signo coinciden. Dos transposiciones
 cualesquiera son conjugadas, $\tau' = \pi \tau \pi^{-1}$, así que
 $c(\tau') = c(\pi)c(\tau)c(\pi)^{-1} = c(\tau)$: $c$ toma un único valor en todas las
 transposiciones. Como $\tau^2 = 1$, ese valor es $\pm 1$. Toda permutación es producto de
@@ -147,10 +152,11 @@ transposiciones, así que $c \equiv 1$ (bosones) o $c = \operatorname{sign}$ (fe
 **Teorema (bosones o fermiones).** Una función de onda no nula sobre tuplas ordenadas, cuyos
 reetiquetados actúan por fases, es simétrica o antisimétrica.
 
-**La mitad topológica.** ¿Por qué los reetiquetados deberían actuar a través de $S_N$? Leinaas
-y Myrheim lo respondieron con la topología del espacio de configuraciones de partículas
-idénticas en $\mathbb R^d$: las fases de intercambio forman una representación de dimensión
-uno de su grupo fundamental [Leinaas y Myrheim, 1977]. Para $d \ge 3$ ese grupo es $S_N$, y
+**La mitad topológica.** ¿Por qué los reetiquetados deberían actuar a través de $S_N$? Siguiendo a
+[Leinaas y Myrheim](https://doi.org/10.1007/BF02727953), consideremos
+configuraciones sin orden de partículas en posiciones distintas en $\mathbb R^d$.
+En el caso escalar, las fases de intercambio forman una representación de
+dimensión uno del grupo fundamental de ese espacio. Para $d \ge 3$ ese grupo es $S_N$, y
 se aplica el teorema de arriba. Para $d = 2$ es el grupo de trenzas, cuyas representaciones de
 dimensión uno permiten cualquier fase $e^{i\theta}$: los *anyones*. Esta mitad la citamos;
 calcular grupos fundamentales de espacios de configuraciones está más allá de lo que Mathlib

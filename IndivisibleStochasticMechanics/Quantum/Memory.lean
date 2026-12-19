@@ -20,10 +20,9 @@ terms of states (`ISM.forall_normSq_mul_eq_iff_bornDensity`), what must be remem
 the family of density matrices `ρⱼ = Θ eⱼ eⱼᴴ Θᴴ` conditioned on each initial configuration
 `j`: Barandes' density matrix (`ISM.bornDensity`) for a sharp initial configuration.
 
-Counting real parameters: each `ρⱼ` is a pure state on `n` configurations (`2(n - 1)`
-numbers), of which `Γ(t₁)` gives the column `|Θ ·ⱼ|²` (`n - 1` numbers). So when the future
-dynamics is arbitrary, the memory beyond `Γ` is exactly `n - 1` relative phases per initial
-configuration.
+Given the moduli in a column with k nonzero entries, choose one nonzero entry as a
+phase reference. The remaining k - 1 relative phases suffice to reconstruct its projector.
+Orthogonality can constrain the choices across columns.
 
 For one *fixed* future, a set `S` of later unitaries, less suffices
 (`ISM.forall_normSq_mul_eq_iff_futureObservables`): only the expectations in each `ρⱼ` of the

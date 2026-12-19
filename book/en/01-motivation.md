@@ -194,13 +194,18 @@ Barandes' central result, the **stochastic-quantum correspondence**
 ([Barandes, 2023a](https://arxiv.org/abs/2302.10778),
 [Barandes, 2023b](https://arxiv.org/abs/2309.03085)), says the following:
 
-- Every unitary quantum evolution defines an indivisible process, through
-  $\Gamma_{ij}(t) = |U_{ij}(t)|^2$.
-- Every indivisible process can be represented in a Hilbert space, with a unitary
-  evolution on a possibly larger configuration space.
+- Every unitary family with $U(0)=\mathbb 1$ defines a generalized stochastic
+  process by $\Gamma_{ij}(t)=|U_{ij}(t)|^2$. It can be indivisible.
+  If $U(t)=\mathbb 1$ for all $t$, every time is a division event.
+- In finite dimensions every generalized stochastic process admits a
+  unitary realization on a possibly larger space, as we will see in
+  [chapter 8](08-stochastic-quantum-theorem.md).
 
-Therefore **the two descriptions are equivalent**. According to Barandes, in the
-stochastic version:
+The correspondence reproduces transition probabilities from the initial
+preparation. Predicting records at several times requires specifying how
+we obtain them, as we will see in [chapter 13](13-what-a-process-remembers.md).
+
+Barandes gives the stochastic formulation the following interpretation.
 
 - The wave function is no longer a physical object and becomes a calculational tool.
 - There is no collapse as a physical process: measuring is updating ordinary
@@ -217,8 +222,8 @@ three reasons to do it in Lean:
 
 1. **Rigor.** In the foundations of physics it is easy to slip in assumptions without
    noticing. Lean forces every hypothesis to be written down.
-2. **Collaboration.** If a theorem compiles, it is correct, no matter who wrote it. This
-   lets strangers contribute without anyone having to be trusted.
+2. **Collaboration.** We can check someone else's proof on our own machines
+   and review together whether the statement captures the physical question.
 3. **Extension.** To take the theory further (continuous spaces, fields, relativity), a
    solid base is needed. Each new result builds on the earlier ones, which are already
    verified.

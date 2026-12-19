@@ -303,8 +303,8 @@ Track how each proposal composes systems and defines independent sources.
   (1960). Quantum theory on a real Hilbert space with an operator $J$, $J^2 = -1$.
 - J. Myrheim, *Quantum mechanics on a real Hilbert space*,
   [arXiv:quant-ph/9905037](https://arxiv.org/abs/quant-ph/9905037) (1999).
-- **[Ahmadi et al., 2003]** W. Ahmadi, R. Belk, C. Tamon and C. Wendler, *On mixing in
-  continuous-time quantum walks on some circulant graphs*,
+- **[Ahmadi et al., 2003]** A. Ahmadi, R. Belk, C. Tamon and C. Wendler, *Mixing in Continuous
+  Quantum Walks on Graphs*,
   [arXiv:quant-ph/0209106](https://arxiv.org/abs/quant-ph/0209106) (2003). Uniform mixing
   on the complete graphs $K_2$, $K_3$, $K_4$.
 - **[Bengtsson et al., 2005]** I. Bengtsson, Å. Ericsson, M. Kuś, W. Tadej and
@@ -430,8 +430,8 @@ contributions, by Andrés D'Ambrosio, are these:
   the statement that no function $F$ gives $|BA|^2 = F(B, |A|^2)$. Elementary; as far as
   we know, this statement and its use as an argument for memory beyond $\Gamma$ are ours.
   And what that memory is, when the future dynamics is arbitrary: the states $\rho_j$
-  conditioned on each initial configuration, that is, $n-1$ relative phases per
-  configuration. The mathematics is standard (pure-state tomography); the reading is ours.
+  conditioned on each initial configuration, with at most $n-1$ relative phases per
+  column given the moduli. The mathematics is standard (pure-state tomography); the reading is ours.
   For the qubit with the field $\sigma_x$ fixed, the memory is only $\langle\sigma_y\rangle$ of
   each $\rho_j$, strictly less (an elementary computation; the reading is ours). For any
   fixed future, the memory is the expectations of the Heisenberg-evolved configuration
@@ -539,18 +539,14 @@ two-station counterexamples.
 
 - A. J. Goldman, [*Realizing the Distance Matrix of a Graph*](https://nvlpubs.nist.gov/nistpubs/jres/70B/jresv70Bn2p153_A1b.pdf), J. Res. Natl. Bur. Stand. B 70, 153 (1966).
 
-## Experiments proposed in the research roadmap
-
-The [research roadmap](roadmap.md#one-experiment-four-controls)
-combines the example from chapter 17, Hahn's echo and the intervention
-perspective of [Pollock et al.](https://arxiv.org/abs/1801.09811).
-The selection of four controls and the work sequence are project proposals.
-Proofs of that protocol are pending.
-
-- E. L. Hahn, [*Spin Echoes*](https://doi.org/10.1103/PhysRev.80.580), Phys. Rev. 80, 580 (1950).
-
 ## Four controls
 
 The [chapter 13 test](13-what-a-process-remembers.md#four-controls) combines
-[Hahn (1950)](https://doi.org/10.1103/PhysRev.80.580) and
-[Pollock et al. (2018)](https://arxiv.org/abs/1801.09811).
+the example from chapter 17, Hahn's echo and the interventions of
+[Pollock et al.](https://arxiv.org/abs/1801.09811). The choice of four controls
+and the predictor are this project's work. Lean verifies the return
+[laws](roadmap.md#one-experiment-four-controls) and calibration bound
+(`ISM.FourControls.laws` and `ISM.FourControls.stability`). The sampling
+argument is on paper and the comparison with amplitudes is numerical.
+
+- E. L. Hahn, [*Spin Echoes*](https://doi.org/10.1103/PhysRev.80.580), Phys. Rev. 80, 580 (1950).

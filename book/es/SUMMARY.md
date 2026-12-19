@@ -34,8 +34,8 @@
 - [Computación cuántica, del qubit a Shor](18-quantum-computing.md)
 - [Anillos discretos, Bell y dos fuentes independientes](19-integer-walk.md)
 - [Geometría con pulsos y relojes a distintos ritmos](20-pulse-geometry.md)
-- [Hacia la relatividad y los campos]()
-- [Problemas abiertos]()
+- [Hacia la relatividad y los campos (previsto)]()
+- [Problemas abiertos (previsto)]()
 
 ---
 

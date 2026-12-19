@@ -192,13 +192,17 @@ respecto del instante inicial, y no paso a paso.
 El resultado central de Barandes, la **correspondencia estocástico-cuántica**
 ([Barandes, 2023a](https://arxiv.org/abs/2302.10778), [Barandes, 2023b](https://arxiv.org/abs/2309.03085)), dice lo siguiente:
 
-- Toda evolución cuántica unitaria define un proceso indivisible, mediante
-  $\Gamma_{ij}(t) = |U_{ij}(t)|^2$.
-- Todo proceso indivisible se puede representar en un espacio de Hilbert, con una
-  evolución unitaria en un espacio de configuraciones posiblemente más grande.
+- Toda familia unitaria con $U(0)=\mathbb 1$ define un proceso estocástico
+  generalizado mediante $\Gamma_{ij}(t)=|U_{ij}(t)|^2$. Puede ser indivisible.
+  Si $U(t)=\mathbb 1$ para todo $t$, cualquier instante sirve como corte.
+- En dimensión finita, todo proceso estocástico generalizado admite una
+  realización unitaria en un espacio posiblemente mayor. Ver el [capítulo 8](08-stochastic-quantum-theorem.md).
 
-Por tanto, **las dos descripciones son equivalentes**. Según Barandes, en la versión
-estocástica:
+La correspondencia reproduce las probabilidades de transición desde la
+preparación inicial. Para predecir registros en varios tiempos hace falta
+especificar cómo se obtienen, como veremos en el [capítulo 13](13-what-a-process-remembers.md).
+
+Barandes interpreta la versión estocástica del siguiente modo.
 
 - La función de onda deja de ser un objeto físico y pasa a ser una herramienta de
   cálculo.
@@ -215,8 +219,8 @@ Hay tres razones para hacerlo en Lean:
 
 1. **Rigor.** En fundamentos de la física es fácil deslizar supuestos sin darse cuenta.
    Lean obliga a escribir cada hipótesis.
-2. **Colaboración.** Si un teorema compila, es correcto, sin importar quién lo escribió.
-   Esto permite que contribuya gente desconocida y no hay que confiar en nadie.
+2. **Colaboración.** Podemos comprobar la prueba de otra persona en nuestra
+   máquina y revisar juntos si el enunciado expresa la pregunta física.
 3. **Extensión.** Para llevar la teoría más allá (espacios continuos, campos,
    relatividad), hace falta una base sólida. Cada resultado nuevo se apoya en los
    anteriores, que ya están verificados.
