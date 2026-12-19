@@ -434,12 +434,111 @@ No hemos modelado la energía del aparato ni deducido el paso externo.
 En `ISM.WalkClock`, Lean verifica la ley de espera (`waiting`), la función
 generadora con y sin reinicio (`count_law`) y el silencio (`silent`).
 Los momentos y el error se deducen acá en papel. El protocolo del anillo,
-la comparación y su formalización son aportes del proyecto. El desafío
-siguiente es comparar dos registros sin dar por conocidos sus ritmos.
+la comparación y su formalización son aportes del proyecto.
 
 Probá `python3 scripts/walk_clock.py --eficiencia 4/5 --pasos 16`.
 Repetí con `--sin-reinicio` y después con `--intervalo 4`. El programa
 propaga por separado las ramas con fracciones exactas.
+
+## Leer B cuando marca A
+
+> [Pruebas en Lean](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/ClockPair.lean) · [Experimento](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/clock_pair.py)
+
+Calibrá con $m$ marcas de A. Si durante ellas B avanzó $X$ marcas,
+¿cuánto avanzará en las próximas $k$? Fijá $k$ antes de mirar. La
+predicción es $kX/m$. Pulsá **Leer B** para revelar un avance nuevo.
+Podés repetir la prueba conservando la calibración o volver a calibrar.
+La predicción solo usa los tres números $m,X,k$.
+
+{{#include ../clock-pair-lab.html}}
+
+### El costo de esperar a A
+
+Tomamos dos anillos independientes, ambos con inspección en cada paso.
+Comparten la grilla de pasos, que el predictor no ve. Por cada bloque de
+dos pasos, las probabilidades de marca son $p=\eta_A/2>0$ y $b=\eta_B/2$.
+Actualizamos los dos contadores antes de leer, así que una coincidencia
+cuenta. Suponemos eficiencias constantes, pérdidas independientes y
+lecturas simultáneas sin perturbación adicional.
+
+El primer registro de A en el bloque $n$ tiene probabilidad $p(1-p)^{n-1}$.
+En esos $n$ bloques, la [función generadora](https://www.randomservices.org/random/expect/Generating.html)
+del avance de B es $h(z)^n$, con $h(z)=1-b+bz$. Promediando sobre la
+espera y sumando la serie geométrica obtenemos
+
+$$G(z)=\sum_{n=1}^\infty p(1-p)^{n-1}h(z)^n
+=\frac{p\,h(z)}{1-(1-p)h(z)}.$$
+
+Tras cada marca, la ley condicional del próximo bloque sigue siendo
+la misma en ambas ramas del detector. Los intervalos sucesivos son
+independientes. El avance $Y$ de B en $k$ intervalos tiene generadora
+$G(z)^k$. Por intervalo, la media y la varianza son
+
+$$\mu=G'(1)=\frac bp,\qquad
+v=G''(1)+\mu-\mu^2=\frac{b(1-b)}p+\frac{(1-p)b^2}{p^2}.$$
+
+El simulador usa $p=1/4$ y $b=1/2$. En 256 bloques fijos, B tiene
+media 128 y varianza 64. Al detenernos en la marca 64 de A, la duración
+media sigue siendo 256 bloques. La media de B sigue en 128, pero su
+varianza sube a 256. El segundo término de $v$ mide esa incertidumbre.
+
+### Cuánto puede fallar la predicción
+
+La calibración y la prueba ocupan ventanas disjuntas. Sus incrementos
+independientes tienen varianzas $mv$ y $kv$. Al restar la predicción,
+la media se cancela. Para $m>0$, $k$ prefijado y $d>0$,
+
+$$E[(Y-kX/m)^2]=v(k+k^2/m),\qquad
+P(|Y-kX/m|\ge d)\le\frac{v(k+k^2/m)}{d^2}.$$
+
+Con $m=256$ y $k=64$ el error cuadrático medio es 320. Su raíz es
+17,89 marcas. Corré `python3 scripts/clock_pair.py`. Con semilla 42,
+$X=498$ da una predicción de $124{,}5$ y la lectura es 138. Podés
+repetir solo el cálculo con `--observado 498`.
+
+¿Y si desconocés los ritmos? Para $m>16$ hay un radio conservador que
+solo usa registros. Escribí $s=\mu+1/2$. Como $v=\mu+(1-2p)\mu^2\le s^2$,
+la [desigualdad de Chebyshev](https://www.randomservices.org/random/expect/Variance.html)
+da $|X/m-\mu|\le4s/\sqrt m$ y $|Y-kX/m|\le4s\sqrt{k+k^2/m}$, cada
+una salvo con probabilidad a lo sumo $1/16$. Despejá $s$ en la primera
+y reemplazalo en la segunda. Con probabilidad al menos $7/8$,
+
+$$|Y-kX/m|\le
+\frac{4(X/m+1/2)\sqrt{k+k^2/m}}{1-4/\sqrt m}.$$
+
+En el ejemplo el radio es 116,65 marcas. La garantía se refiere a
+repetir la calibración y la prueba juntas. Si fijás una sola calibración,
+todas las predicciones posteriores comparten su error.
+
+### Cuando el enlace imita otro ritmo
+
+Ahora A envía un mensaje numerado por marca y B lee al recibirlo.
+Tomá $0<r\le p$. A la demora del mensaje anterior sumale cero con
+probabilidad $r/p$ o, en caso contrario, una espera geométrica independiente
+de parámetro $r$, de al menos un bloque. La demora empieza en cero antes
+del primer mensaje. Los mensajes conservan el orden y la demora puede
+crecer sin límite.
+
+Sea $W_p(x)=px/[1-(1-p)x]$ la generadora de una espera de A.
+Multiplicar por la generadora del aumento de demora da
+
+$$W_p(x)\left[\frac rp+\left(1-\frac rp\right)W_r(x)\right]=W_r(x).$$
+
+Cada intervalo de llegada tiene exactamente la ley de una emisión más
+lenta si $r<p$. Los incrementos son independientes, así que coincide la
+ley de toda la secuencia. Al sustituir $x=h(z)$ coinciden también las
+lecturas de B. Por ejemplo, una fuente con $p=1/2$ y esta demora puede
+imitar a otra con $r=1/4$ y entrega inmediata. Para distinguirlas hace
+falta información adicional, como un límite conocido de demora o un
+registro independiente de las emisiones.
+
+En `ISM.ClockPair`, `stopped` suma las leyes del primer reloj y del
+segundo bajo independencia. Lean verifica las derivadas, la identidad
+de varianza, el error dados los momentos centrados (`risk`), la cota
+de cola (`tail`) y la identidad de demoras (`mimic`). La interpretación
+probabilística, la independencia entre ventanas y la cobertura conjunta
+se justifican aquí en papel. El experimento exacto conserva la masa de
+las esperas sin resolver al truncar en 24 bloques.
 
 ## Para experimentar
 

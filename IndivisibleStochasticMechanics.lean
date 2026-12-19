@@ -91,6 +91,7 @@ public import IndivisibleStochasticMechanics.Examples.IntegerWalk
 public import IndivisibleStochasticMechanics.Examples.IntegerBell
 public import IndivisibleStochasticMechanics.Examples.WalkSource
 public import IndivisibleStochasticMechanics.Examples.WalkClock
+public import IndivisibleStochasticMechanics.Examples.ClockPair
 public import IndivisibleStochasticMechanics.Examples.BellFlight
 public import IndivisibleStochasticMechanics.Examples.BellNetwork
 public import IndivisibleStochasticMechanics.Examples.PulseGeometry

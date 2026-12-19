@@ -19,8 +19,11 @@ El cálculo independiente con amplitudes se puede repetir con
 **Primer reloj físico en el modelo.** El [anillo de cuatro sitios](book/es/20-pulse-geometry.md#un-reloj-de-cuatro-sitios)
 marca en promedio cada cuatro pasos si medimos en cada paso. Si medimos
 cada cuatro, marca cada ocho sin dispersión. El calendario es externo.
-Ahora toca comparar dos registros y separar sus errores de los cambios
-de demora antes de usarlos para delimitar los intervalos de la sonda.
+[Dos relojes](book/es/20-pulse-geometry.md#leer-b-cuando-marca-a)
+permiten predecir el avance de B con una calibración de conteos. Una
+demora acumulada puede imitar exactamente otro ritmo. Ahora toca usar
+las marcas para delimitar los intervalos de la sonda y separar el efecto
+del tiempo aleatorio de la perturbación del detector.
 
 **Después, composición y escala.** La misma exigencia de predicción se
 traslada a la red de Bell y al circuito de Fourier. El límite continuo

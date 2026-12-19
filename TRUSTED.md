@@ -198,6 +198,22 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.BellFlight.answerB` | Bob's randomized response | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | depends on his setting and hidden pair | ⏳ |
 | `ISM.BellFlight.local_formula` | four-value reconstruction of all sixteen probabilities | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | response positivity requires r at least 2/5 | ⏳ |
 | `ISM.BellFlight.local_iff` | finite Bell factorization exactly from 2/5 upward | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | independent settings, fixed source and readouts | ⏳ |
+| `ISM.ClockPair.block` | single-block generating function | project clock comparison, ch. 20, III.6.4.F | b is half the recording efficiency | ⏳ |
+| `ISM.ClockPair.waitPGF` | geometric wait in blocks | project clock comparison, ch. 20, III.6.4.F | includes the successful block | ⏳ |
+| `ISM.ClockPair.reading` | B increment at A tick k | project clock comparison, ch. 20, III.6.4.F | independent stationary renewal intervals | ⏳ |
+| `ISM.ClockPair.stopped` | sum B laws over the first A arrival | project clock comparison, ch. 20, III.6.4.F | independence supplies the product of masses | ⏳ |
+| `ISM.ClockPair.normalized` | transform at one | project clock comparison, ch. 20, III.6.4.F | positive A rate | ⏳ |
+| `ISM.ClockPair.slope` | first derivative formula | project clock comparison, ch. 20, III.6.4.F | single A interval | ⏳ |
+| `ISM.ClockPair.derivative` | differentiate the one-interval law | project clock comparison, ch. 20, III.6.4.F | away from its pole | ⏳ |
+| `ISM.ClockPair.mean` | derivative at one for k ticks | project clock comparison, ch. 20, III.6.4.F | expected increment k b/p | ⏳ |
+| `ISM.ClockPair.second` | derivative of the slope at one | project clock comparison, ch. 20, III.6.4.F | second factorial moment | ⏳ |
+| `ISM.ClockPair.noise` | per-tick variance | project clock comparison, ch. 20, III.6.4.F | includes random duration | ⏳ |
+| `ISM.ClockPair.variance` | factorial to ordinary moment identity | project clock comparison, ch. 20, III.6.4.F | one interval | ⏳ |
+| `ISM.ClockPair.forecast` | predict fresh B increment from earlier paired records | project clock comparison, ch. 20, III.6.4.F | positive calibration length | ⏳ |
+| `ISM.ClockPair.risk` | squared prediction error | project clock comparison, ch. 20, III.6.4.F | given centered moments and zero covariance | ⏳ |
+| `ISM.ClockPair.tail` | second moment tail inequality | project clock comparison, ch. 20, III.6.4.F | nonnegative weights, positive threshold | ⏳ |
+| `ISM.ClockPair.extra` | additional delay increment transform | project clock comparison, ch. 20, III.6.4.F | independent mixture, 0 < r ≤ p | ⏳ |
+| `ISM.ClockPair.mimic` | same arrival transform as a slower emitter | project clock comparison, ch. 20, III.6.4.F | cumulative delay without a fixed bound | ⏳ |
 | `ISM.WalkClock.packet` | one localized integer packet | ch. 20, project protocol after Bourgain et al. (2013) | two direction channels | ⏳ |
 | `ISM.WalkClock.free` | absent at step four and full return at eight | ch. 20, project protocol after Bourgain et al. (2013) | unit pulse, no intermediate tests | ⏳ |
 | `ISM.WalkClock.transfer` | four free steps translate by two and multiply amplitudes by four | ch. 20, project protocol after Bourgain et al. (2013) | any localized input | ⏳ |

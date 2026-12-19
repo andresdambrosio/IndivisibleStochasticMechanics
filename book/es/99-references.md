@@ -571,3 +571,12 @@ de calendarios y la prueba del contador con pérdidas son del proyecto.
 
 - J. Bourgain, F. A. Grünbaum, L. Velázquez & J. Wilkening,
   [*Quantum recurrence of a subspace and operator-valued Schur functions*](https://arxiv.org/abs/1302.7286) (2013).
+
+## Leer B cuando marca A
+
+La [comparación](20-pulse-geometry.md#leer-b-cuando-marca-a) usa las funciones generadoras y
+la desigualdad de Chebyshev. La calibración de los anillos, el ejemplo de
+demora acumulada y las pruebas en Lean son del proyecto.
+
+- K. Siegrist, [*Generating Functions*](https://www.randomservices.org/random/expect/Generating.html),
+  [*Variance*](https://www.randomservices.org/random/expect/Variance.html).

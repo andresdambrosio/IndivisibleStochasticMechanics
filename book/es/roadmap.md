@@ -91,11 +91,10 @@ actualización, la correlación perdida y las cotas de error. La fuente es clás
 
 ## Cómo seguimos
 
-1. **Comparar dos relojes.** El [primer reloj](20-pulse-geometry.md#un-reloj-de-cuatro-sitios)
-   ya produce marcas con la caminata. Su regularidad depende de cuándo
-   medimos. Estimar ritmos relativos a partir de los registros y separar
-   el ruido del contador de las demoras variables. Después usar las
-   marcas para delimitar los intervalos de la sonda.
+1. **Controlar con marcas.** La [comparación de dos relojes](20-pulse-geometry.md#leer-b-cuando-marca-a)
+   predice conteos relativos, aunque las demoras acumuladas pueden imitar
+   otro ritmo. Usar marcas para delimitar los dos intervalos y separar
+   el error de tiempo de la perturbación al leer la sonda.
 2. **Extender la predicción a dos sistemas.** Exigir una regla que
    genere las 64 probabilidades de la red de Bell y prediga un ajuste
    adicional elegido antes de calibrar. Comparar datos por pareja,

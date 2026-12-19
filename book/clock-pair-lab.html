@@ -1,0 +1,61 @@
+<div id="pair-lab" hidden>
+<style>
+#pair-lab {border:1px solid currentColor;border-radius:10px;padding:1em;margin:1.4em 0;font-variant-numeric:tabular-nums}
+#pair-lab .pair-row{display:flex;flex-wrap:wrap;align-items:center;gap:.8em;margin:.6em 0}
+#pair-lab button,#pair-lab select{font:inherit;color:inherit;background:transparent;padding:.35em .65em;border-radius:5px;border:1px solid currentColor;cursor:pointer}
+#pair-lab select option{background:white;color:#172423}
+#pair-lab button:first-child{background:#10645f;color:white;border-color:#10645f}
+#pair-lab .pair-box{flex:1 1 7em;padding:.7em;border-radius:6px;background:rgba(128,128,128,.1)}
+#pair-lab b{display:block;font-size:1.35em}
+@media print{#pair-lab{display:none}}
+</style>
+<div class="pair-row">
+<label><span data-label="size"></span> <select><option>32</option><option selected>256</option><option>2048</option></select></label>
+<label><span data-label="future"></span> <select><option>8</option><option>32</option><option selected>64</option></select></label>
+</div>
+<div class="pair-row" role="status">
+<div class="pair-box"><span data-label="past"></span><b>—</b></div>
+<div class="pair-box"><span data-label="pred"></span><b>—</b></div>
+<div class="pair-box"><span data-label="actual"></span><b>—</b></div>
+</div>
+<div class="pair-row"><button type="button" data-label="test"></button><button type="button" data-label="train"></button></div>
+<script>
+(() => {
+ const lab = document.currentScript.parentElement;
+ const es = document.documentElement.lang.startsWith('es');
+ const labels = es ? {
+   size:'Marcas de A para calibrar',future:'Nuevas marcas de A',past:'B al calibrar',
+   pred:'Avance previsto de B',actual:'Avance real de B',train:'Recalibrar',test:'Leer B'
+ } : {
+   size:'A ticks for calibration',future:'New A ticks',past:'B at calibration',
+   pred:'Predicted B increment',actual:'Actual B increment',train:'Recalibrate',test:'Read B'
+ };
+ lab.querySelectorAll('[data-label]').forEach(el => el.textContent = labels[el.dataset.label]);
+ const [m,k] = lab.querySelectorAll('select');
+ const [past,pred,actual] = lab.querySelectorAll('b');
+ const [test,train] = lab.querySelectorAll('button');
+ function observe(n) {
+   let count = 0;
+   while(n > 0) {
+     if (Math.random() < 0.25) n--;
+     if (Math.random() < 0.5) count++;
+   }
+   return count;
+ }
+ function forecast() {
+   pred.textContent = (Number(past.textContent)*k.value/m.value).toLocaleString(
+     es?'es-AR':'en',{maximumFractionDigits:3});
+   actual.textContent = '—';
+ }
+ function calibrate() {
+   past.textContent = observe(Number(m.value));
+   forecast();
+ }
+ train.onclick = m.onchange = calibrate;
+ k.onchange = forecast;
+ test.onclick = () => { actual.textContent = observe(Number(k.value)); };
+ calibrate();
+ lab.hidden = false;
+})();
+</script>
+</div>

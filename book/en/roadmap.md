@@ -89,11 +89,10 @@ the missing correlation and the error bounds. The source is classical.
 
 ## Where to go next
 
-1. **Compare two clocks.** The [first clock](20-pulse-geometry.md#a-four-site-clock)
-   now produces ticks from the walk. Their regularity depends on the
-   inspection schedule. Infer relative rates from the records and separate
-   counting noise from varying delays. Then use the ticks to delimit the
-   probe intervals.
+1. **Schedule controls by ticks.** The [two-clock test](20-pulse-geometry.md#reading-b-when-a-ticks)
+   predicts relative counts, though cumulative delays can mimic another rate.
+   Use ticks to delimit both intervals and distinguish timing error from
+   disturbance when reading the probe.
 2. **Extend prediction to two systems.** Require a rule generating
    all 64 probabilities of the Bell network and predicting an additional
    setting fixed before calibration. Compare pair data, a joint state and

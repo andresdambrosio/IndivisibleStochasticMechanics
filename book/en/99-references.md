@@ -559,3 +559,12 @@ schedules and proof for the lossy register are this project's work.
 
 - J. Bourgain, F. A. Grünbaum, L. Velázquez & J. Wilkening,
   [*Quantum recurrence of a subspace and operator-valued Schur functions*](https://arxiv.org/abs/1302.7286) (2013).
+
+## Reading B when A ticks
+
+The [comparison](20-pulse-geometry.md#reading-b-when-a-ticks) uses generating functions and
+Chebyshev’s inequality. The ring calibration, accumulated-delay example
+and Lean proofs are this project's work.
+
+- K. Siegrist, [*Generating Functions*](https://www.randomservices.org/random/expect/Generating.html),
+  [*Variance*](https://www.randomservices.org/random/expect/Variance.html).

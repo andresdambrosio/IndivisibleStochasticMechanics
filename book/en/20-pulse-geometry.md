@@ -425,12 +425,107 @@ law. The energy of the apparatus and the origin of the step grid remain open.
 In `ISM.WalkClock`, Lean verifies the waiting law (`waiting`), the generating
 function with and without reset (`count_law`) and silence (`silent`).
 We derive moments and error on paper here. The ring protocol, comparison
-and formalization are this project's contributions. Next we need to compare
-two records without assuming their rates.
+and formalization are this project's contributions.
 
 Try `python3 scripts/walk_clock.py --eficiencia 4/5 --pasos 16`.
 Repeat with `--sin-reinicio` and then with `--intervalo 4`. The program
 propagates the individual branches with exact fractions.
+
+## Reading B when A ticks
+
+> [Lean proofs](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/ClockPair.lean) · [Experiment](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/clock_pair.py)
+
+Calibrate over $m$ ticks of A. If B advanced by $X$ ticks during
+calibration, how far will it advance in the next $k$? Fix $k$ before
+looking. The forecast is $kX/m$. Select **Read B** to reveal a fresh
+increment. Repeat with the same calibration or recalibrate. Only
+$m,X,k$ enter the forecast.
+
+{{#include ../clock-pair-lab.html}}
+
+### The cost of waiting for A
+
+Use two independent rings inspected at every step. They share a step
+grid hidden from the predictor. In each two-step block the tick
+probabilities are $p=\eta_A/2>0$ and $b=\eta_B/2$. Both counters
+advance before each reading, so simultaneous ticks count. Assume
+constant efficiencies, independent losses and simultaneous readings
+without additional disturbance.
+
+A first recorded A tick in block $n$ has probability $p(1-p)^{n-1}$.
+Over those $n$ blocks B's increment has [generating function](https://www.randomservices.org/random/expect/Generating.html)
+$h(z)^n$, where $h(z)=1-b+bz$. Averaging over the wait gives a geometric series,
+
+$$G(z)=\sum_{n=1}^\infty p(1-p)^{n-1}h(z)^n
+=\frac{p\,h(z)}{1-(1-p)h(z)}.$$
+
+After each tick the next block has the same conditional law in either
+detector branch. Successive intervals are independent. B's increment
+$Y$ over $k$ intervals has generating function $G(z)^k$. The mean and
+variance per interval are
+
+$$\mu=G'(1)=\frac bp,\qquad
+v=G''(1)+\mu-\mu^2=\frac{b(1-b)}p+\frac{(1-p)b^2}{p^2}.$$
+
+The simulator uses $p=1/4$ and $b=1/2$. In 256 fixed blocks B has
+mean 128 and variance 64. Stopping at A's 64th tick still takes 256
+blocks on average. B's mean stays at 128 but its variance rises to 256.
+The second term of $v$ measures that uncertainty.
+
+### How far can the forecast miss?
+
+Calibration and testing use disjoint windows. Their independent
+increments have variances $mv$ and $kv$. Subtracting the forecast
+cancels the mean. For $m>0$, a prescribed $k$ and $d>0$,
+
+$$E[(Y-kX/m)^2]=v(k+k^2/m),\qquad
+P(|Y-kX/m|\ge d)\le\frac{v(k+k^2/m)}{d^2}.$$
+
+At $m=256$ and $k=64$ the mean squared error is 320. Its square
+root is 17.89 ticks. Run `python3 scripts/clock_pair.py`. With seed 42,
+$X=498$ gives a prediction of $124.5$ and the reading is 138. Use
+`--observado 498` to repeat just the calculation.
+
+What if the rates are unknown? For $m>16$ we can give a conservative
+radius from the records alone. Set $s=\mu+1/2$. Since
+$v=\mu+(1-2p)\mu^2\le s^2$, [Chebyshev's inequality](https://www.randomservices.org/random/expect/Variance.html)
+gives $|X/m-\mu|\le4s/\sqrt m$ and $|Y-kX/m|\le4s\sqrt{k+k^2/m}$,
+each with failure probability at most $1/16$. Bound $s$ using the first
+and substitute in the second. With probability at least $7/8$,
+
+$$|Y-kX/m|\le
+\frac{4(X/m+1/2)\sqrt{k+k^2/m}}{1-4/\sqrt m}.$$
+
+In the example the radius is 116.65 ticks. Coverage concerns repeated
+pairs of calibration and test runs. If you keep one calibration, all
+later forecasts share its error.
+
+### When the link mimics a different rate
+
+Now A sends a numbered message per tick and B reads on receipt.
+Take $0<r\le p$. Add zero to the previous message's delay with probability
+$r/p$. Otherwise add an independent geometric wait with parameter $r$,
+lasting at least one block. Delay starts at zero before the first
+message. Messages stay in order and delay can grow without bound.
+
+Let $W_p(x)=px/[1-(1-p)x]$ generate one A wait. Multiplying by the
+generating function of the increase in delay gives
+
+$$W_p(x)\left[\frac rp+\left(1-\frac rp\right)W_r(x)\right]=W_r(x).$$
+
+Each arrival interval has exactly the law of a slower emission when
+$r<p$. Independent increments make the entire sequence agree in law.
+Substituting $x=h(z)$ also matches B's readings. For example a source
+with $p=1/2$ and this delay can mimic one with $r=1/4$ and immediate
+delivery. Distinguishing them requires more information, such as a known
+delay bound or independent emission records.
+
+In `ISM.ClockPair`, `stopped` sums the two clock laws under independence.
+Lean verifies the derivatives, variance identity, error given centered
+moments (`risk`), tail inequality (`tail`) and delay identity (`mimic`).
+We justify the probability interpretation, independence across windows
+and joint coverage on paper here. The exact experiment keeps the
+unresolved probability mass when truncating at 24 blocks.
 
 ## Try it yourself
 
