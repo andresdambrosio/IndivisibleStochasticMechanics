@@ -21,9 +21,11 @@ marca en promedio cada cuatro pasos si medimos en cada paso. Si medimos
 cada cuatro, marca cada ocho sin dispersión. El calendario es externo.
 [Dos relojes](book/es/20-pulse-geometry.md#leer-b-cuando-marca-a)
 permiten predecir el avance de B con una calibración de conteos. Una
-demora acumulada puede imitar exactamente otro ritmo. Ahora toca usar
-las marcas para delimitar los intervalos de la sonda y separar el efecto
-del tiempo aleatorio de la perturbación del detector.
+demora acumulada puede imitar exactamente otro ritmo. En el
+[eco entre dos marcas](book/es/13-what-a-process-remembers.md#el-eco-entre-dos-marcas)
+el retorno baja del 100 % al 52 % solo por la variación de las esperas en
+el ejemplo. Repetir la primera duración recupera el eco con signo persistente.
+Queda estudiar una fuente que cambie durante la espera.
 
 **Después, composición y escala.** La misma exigencia de predicción se
 traslada a la red de Bell y al circuito de Fourier. El límite continuo

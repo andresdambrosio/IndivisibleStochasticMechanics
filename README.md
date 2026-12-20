@@ -41,6 +41,9 @@ produces random ticks under continuous monitoring and periodic ticks with
 scheduled inspections. Run `python3 scripts/walk_clock.py`. The [two-clock test](book/en/20-pulse-geometry.md#reading-b-when-a-ticks)
 predicts one register from paired calibration counts. Growing transmission
 delays can reproduce the arrival law of a slower clock. Run `python3 scripts/clock_pair.py`.
+In [the timed probe](book/en/13-what-a-process-remembers.md#echo-between-two-ticks),
+replaying the first wait isolates an assumed measurement disturbance.
+Run `python3 scripts/timed_probe.py` for 2,160 checks against amplitudes.
 Formal verification and [human review](TRUSTED.md)
 are tracked separately.
 
@@ -97,6 +100,7 @@ compare five indistinguishable delay splits and test immediate relays.
 |---|---|
 | `Stochastic/Experiment` | equivalence under all finite control sequences and the induced predictor on equivalence classes |
 | `Examples/PredictiveQubit` | real two-test update, one-test obstruction, selection, reset and the discarded-record mixture |
+| `Examples/TimedProbe` | four controls at walk ticks, echo loss, replay and sign identification |
 | `Examples/FourControls` | correlated phase kicks, four probe actions, lost correlation and calibration error |
 | `Examples/PredictiveComparison` | agreement with the quantum readout and failure of the summary for unrestricted unitaries |
 | `Stochastic/Peripheral` | finite order of peripheral roots and the characteristic root forced by m+2 samples |

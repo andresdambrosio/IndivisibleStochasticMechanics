@@ -89,12 +89,12 @@ coinciden. Si $\sin\alpha=0$, ninguna de estas lecturas determina $q$.
 El [capítulo 13](13-what-a-process-remembers.md#cuatro-controles) deduce la
 actualización, la correlación perdida y las cotas de error. La fuente es clásica.
 
+[El eco entre dos marcas](13-what-a-process-remembers.md#el-eco-entre-dos-marcas) compara cuatro controles con esperas independientes y repetidas.
+
 ## Cómo seguimos
 
-1. **Controlar con marcas.** La [comparación de dos relojes](20-pulse-geometry.md#leer-b-cuando-marca-a)
-   predice conteos relativos, aunque las demoras acumuladas pueden imitar
-   otro ritmo. Usar marcas para delimitar los dos intervalos y separar
-   el error de tiempo de la perturbación al leer la sonda.
+1. **Variar el signo durante la espera.** ¿Podemos separar la memoria
+   de una fuente autónoma de la incertidumbre del reloj?
 2. **Extender la predicción a dos sistemas.** Exigir una regla que
    genere las 64 probabilidades de la red de Bell y prediga un ajuste
    adicional elegido antes de calibrar. Comparar datos por pareja,

@@ -1,0 +1,88 @@
+<div id="timed-probe" hidden>
+<style>
+#timed-probe{padding:1em;border:1px solid currentColor;border-radius:10px;margin:1.4em 0;font-variant-numeric:tabular-nums}
+#timed-probe label{display:flex;align-items:center;gap:.6em;margin:.5em 0;flex-wrap:wrap}
+#timed-probe label span{flex:1 0 11em}
+#timed-probe input{flex:2 1 8em;min-width:5em;accent-color:#18766f}
+#timed-probe output{min-width:4em;text-align:right}
+#timed-probe .tp-grid{display:grid;grid-template-columns:1fr repeat(3,minmax(0,1fr));gap:.8em .4em;align-items:end;text-align:center;margin-top:1.4em;font-size:.91em;overflow-wrap:anywhere}
+#timed-probe .tp-grid span{text-align:left}
+#timed-probe .tp-track{background:rgba(128,128,128,.2);border-radius:4px;margin-top:.25em;overflow:hidden}
+#timed-probe .tp-track div{height:.65em;background:#14867e}
+#timed-probe .tp-grid>div:nth-child(4n+3) .tp-track div{background:#cc6e25}
+#timed-probe button,#timed-probe select{background:transparent;color:inherit;border:1px solid currentColor;border-radius:5px;font:inherit;padding:.25em .5em;cursor:pointer}
+#timed-probe select option{background:white;color:#182c31}
+#timed-probe button{margin-top:1em}
+@media print{#timed-probe{display:none}}
+</style>
+<label><span data-name="duration"></span><select><option>2</option><option selected>4</option><option>8</option></select></label>
+<label><span data-name="angle"></span><input type="range" min="0" max="360" step="5" value="90"><output></output></label>
+<label><span data-name="memory"></span><input type="range" min="0" max="100" value="100"><output></output></label>
+<label><span data-name="read"></span><input type="range" min="0" max="100" value="0"><output></output></label>
+<div class="tp-grid" role="status"></div>
+<button type="button" data-name="clear"></button>
+<script>
+(() => {
+  const lab = document.currentScript.parentElement;
+  const es = document.documentElement.lang.startsWith('es');
+  const labels = es ? {
+    duration:'Media de bloques por intervalo', angle:'Fase por bloque',
+    memory:'Probabilidad de conservar el signo', read:'Lectura Z adicional',
+    cols:['Retorno','Fijo','Dos esperas','Repetición'],
+    rows:['Libre','Eco X','Descarte','Reinicio'], clear:'Volver al ejemplo'
+  } : {
+    duration:'Mean blocks per interval', angle:'Phase per block',
+    memory:'Sign persistence', read:'Extra Z measurement',
+    cols:['Return','Fixed','Two waits','Replay'],
+    rows:['Free','X echo','Discard','Reset'], clear:'Restore example'
+  };
+  lab.querySelectorAll('[data-name]').forEach(el => el.textContent = labels[el.dataset.name]);
+  const grid = lab.querySelector('.tp-grid'), duration = lab.querySelector('select');
+  const [angle,memory,read] = lab.querySelectorAll('input');
+  const outputs = lab.querySelectorAll('output');
+  function refresh() {
+    const n = +duration.value, p = 1/n, a = angle.value*Math.PI/180;
+    const q = memory.value/100, d = 1-read.value/100;
+    outputs[0].textContent = angle.value+'°';
+    outputs[1].textContent = memory.value+'%';
+    outputs[2].textContent = read.value+'%';
+    function moment(t) {
+      const den = p*p+2*(1-p)*(1-Math.cos(t));
+      return [p*(Math.cos(t)-1+p)/den,p*Math.sin(t)/den];
+    }
+    const [x,y] = moment(a);
+    function column(same,flip,real) {
+      return [(1+d*(q*same+(1-q)*flip))/2,(1+d*(q*flip+(1-q)*same))/2,0.5,(1+real)/2];
+    }
+    const cols = [column(Math.cos(2*n*a),1,Math.cos(n*a)),
+      column(x*x-y*y,x*x+y*y,x), column(moment(2*a)[0],1,x)];
+    grid.replaceChildren();
+    function add(tag, value) {
+      const el = document.createElement(tag);
+      el.textContent = value;
+      grid.append(el);
+      return el;
+    }
+    labels.cols.forEach(c => add('b',c));
+    labels.rows.forEach((r,i) => {
+      add('span',r);
+      for(const col of cols) {
+        const pct = 100*Math.min(1,Math.max(0,col[i]));
+        const cell = add('div',pct.toLocaleString(es?'es-AR':'en',{maximumFractionDigits:2})+'%');
+        const track = document.createElement('div'), bar = document.createElement('div');
+        track.className = 'tp-track';
+        bar.style.width = pct+'%';
+        track.append(bar);
+        cell.append(track);
+      }
+    });
+  }
+  duration.onchange = angle.oninput = memory.oninput = read.oninput = refresh;
+  lab.querySelector('button').onclick = () => {
+    duration.value=4; angle.value=90; memory.value=100; read.value=0; refresh();
+  };
+  refresh();
+  lab.hidden = false;
+})();
+</script>
+</div>

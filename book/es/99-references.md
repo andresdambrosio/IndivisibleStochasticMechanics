@@ -553,6 +553,10 @@ reloj y verificamos los contraejemplos de dos estaciones.
 
 ## Cuatro controles
 
+[El eco entre dos marcas](13-what-a-process-remembers.md#el-eco-entre-dos-marcas) combina el eco de [Hahn](https://doi.org/10.1103/PhysRev.80.580)
+y la recurrencia monitoreada de [Bourgain y colaboradores](https://arxiv.org/abs/1302.7286).
+La comparación de calendarios para esta caminata es del proyecto (`ISM.TimedProbe`).
+
 La [prueba del capítulo 13](13-what-a-process-remembers.md#cuatro-controles)
 combina el ejemplo del capítulo 17, el eco de Hahn y las intervenciones de
 [Pollock et al.](https://arxiv.org/abs/1801.09811). La selección de los cuatro

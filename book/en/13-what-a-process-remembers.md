@@ -1,7 +1,8 @@
-# 13. Predictive memory, four controls and Fourier
+# 13. Predictive memory, controls, echo and Fourier
 
 > Code: `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
 > `IndivisibleStochasticMechanics/Stochastic/Experiment.lean`,
+> `IndivisibleStochasticMechanics/Examples/TimedProbe.lean`,
 > `IndivisibleStochasticMechanics/Examples/FourControls.lean`,
 > `IndivisibleStochasticMechanics/Examples/PredictiveQubit.lean`,
 > `IndivisibleStochasticMechanics/Examples/PredictiveComparison.lean`,
@@ -726,6 +727,90 @@ Run [`python3 scripts/four_controls.py`](https://github.com/andresdambrosio/Indi
 ideal synthetic calibrations and checks 144 cases against complex
 amplitudes, summing the two measurement outcomes incoherently.
 The sampling argument and this numerical comparison are outside Lean.
+
+## Echo between two ticks
+
+Why can the echo fail in a constant field? For a persistent sign the
+$X$ pulse leaves a relative phase $\pm(N_2-N_1)\theta$. Equal mean
+intervals can differ on any given trial.
+
+Here $p$ denotes the probability of recording a tick per block.
+Prepare $+X$. Inspect the [four-site clock](20-pulse-geometry.md#a-four-site-clock)
+at every step. Each block of two steps adds phase $\pm\theta$ to the probe.
+The first recorded tick triggers the control and the second triggers the
+$X$ readout. With recording efficiency $\eta$ after projection, blocks
+tick independently with $p=\eta/2$. At zero efficiency the control never
+fires. For $p>0$ the wait includes the successful block.
+
+$$
+\Pr(N=n)=p(1-p)^{n-1},\quad n\ge1,\qquad \mathbb E N=1/p.
+$$
+
+The initial sign is fair. It can change only at the control, with probability
+$1-q$, independently of waits and action. The clock is a separate device.
+To test direct disturbance we additionally assume an independent chance
+$1-d$ of a discarded $Z$ measurement on the probe just before acting.
+Monitoring the clock alone corresponds to $d=1$.
+
+**Three schedules.** Compare two independent waits with two fixed durations
+of $1/p$ blocks when this is an integer. Then save the first wait and
+replay it by counting external steps. Both intervals retain their geometric
+law but now $N_2=N_1$. The second readout is externally scheduled in this case.
+
+At $p=1/4$, $\theta=\pi/2$ and $q=d=1$, each interval averages eight steps.
+The table gives the probability of returning to $+X$.
+
+| Schedule | Free | Echo | Discard | Reset |
+|---|---:|---:|---:|---:|
+| Fixed | 100% | 100% | 50% | 100% |
+| Two waits | 49.44% | 52% | 50% | 44% |
+| Replay | 42.86% | 100% | 50% | 44% |
+
+{{#include ../timed-probe-lab.html}}
+
+Raise the extra measurement probability to 20%. Echo return drops to
+51.6% for two waits and 90% for replay. With a persistent sign, replay
+calibrates $d=2P_{\rm echo}-1$. Estimate $p$ from ticks per block, $\theta$
+from known pulse durations and $q$ from paired signs.
+
+**Calculation.** For a positive sign sum the geometric series with $u=e^{i\theta}$.
+
+$$
+Z(u)=C+iS=\mathbb E[u^N]=\frac{pu}{1-(1-p)u},\qquad
+|Z|^2=\frac{p^2}{p^2+2(1-p)(1-\cos\theta)}.
+$$
+
+The unequal-angle law is affine in each cosine and sine pair separately.
+Independence lets us replace each pair by $(C,S)$. In table order the
+four contrasts $2P-1$ are
+
+$$
+d[C^2-(2q-1)S^2],\quad d[C^2+(2q-1)S^2],\quad 0,\quad C.
+$$
+
+For fixed duration $n$ substitute $u^n$ for $Z$. For replay the mean
+cosines of the sum and difference change from $C^2-S^2,C^2+S^2$ to
+$\Re Z(u^2),1$. Weight these by $q,1-q$ for free evolution and reverse
+the weights for echo. Multiply both contrasts by $d$.
+
+For independent waits $P_{\rm echo}-P_{\rm free}=d(2q-1)S^2$.
+With known calibration this difference identifies $q$ exactly when
+$dS\ne0$. For $q=1$ the two losses separate.
+
+$$
+1-P_{\rm echo}=\frac{1-|Z|^2}{2}+\frac{(1-d)|Z|^2}{2}.
+$$
+
+The first term is positive for $p<1$ and $\cos\theta<1$. In the example,
+$Z=(-3+4i)/25$ gives only 4% echo contrast at $d=1$. Replay cancels the
+phase on every trial. The falling average does not establish irreversible
+decoherence. The external grid and tick-synchronized sign update remain assumptions.
+
+[Lean](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/TimedProbe.lean) links the wait to the counter, sums two independent waits
+and proves the loss split, identification and persistent-sign replay.
+The general replay mixture was derived above. The [script](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/timed_probe.py)
+checks 2,160 predictions against complex amplitudes by grouping waits
+by phase without cutting off the tail.
 
 ## Exercises
 

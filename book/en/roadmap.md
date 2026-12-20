@@ -87,12 +87,12 @@ If $\sin\alpha=0$, none of these readouts determines $q$.
 [Chapter 13](13-what-a-process-remembers.md#four-controls) derives the update,
 the missing correlation and the error bounds. The source is classical.
 
+[Echo between two ticks](13-what-a-process-remembers.md#echo-between-two-ticks) compares four controls with independent and repeated waits.
+
 ## Where to go next
 
-1. **Schedule controls by ticks.** The [two-clock test](20-pulse-geometry.md#reading-b-when-a-ticks)
-   predicts relative counts, though cumulative delays can mimic another rate.
-   Use ticks to delimit both intervals and distinguish timing error from
-   disturbance when reading the probe.
+1. **Vary the sign during the wait.** Can we distinguish autonomous
+   source memory from clock uncertainty?
 2. **Extend prediction to two systems.** Require a rule generating
    all 64 probabilities of the Bell network and predicting an additional
    setting fixed before calibration. Compare pair data, a joint state and

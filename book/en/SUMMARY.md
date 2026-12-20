@@ -23,7 +23,7 @@
 - [Collapse and decoherence as division events](10-collapse-and-decoherence.md)
 - [Composite systems and entanglement](11-composite-systems.md)
 - [Complex numbers and a hidden bit](12-complex-numbers-and-a-hidden-bit.md)
-- [Predictive memory, four controls and Fourier](13-what-a-process-remembers.md)
+- [Predictive memory, controls, echo and Fourier](13-what-a-process-remembers.md)
 
 # Part IV: Beyond
 

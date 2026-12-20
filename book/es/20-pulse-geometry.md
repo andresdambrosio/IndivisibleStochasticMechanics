@@ -540,6 +540,8 @@ probabilística, la independencia entre ventanas y la cobertura conjunta
 se justifican aquí en papel. El experimento exacto conserva la masa de
 las esperas sin resolver al truncar en 24 bloques.
 
+[El eco entre dos marcas](13-what-a-process-remembers.md#el-eco-entre-dos-marcas) usa la primera marca para intervenir en otra sonda y la segunda para leerla.
+
 ## Para experimentar
 
 Ejecutá `python3 scripts/pulse_geometry.py --red A` desde la raíz del

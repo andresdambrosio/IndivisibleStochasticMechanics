@@ -198,6 +198,23 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.BellFlight.answerB` | Bob's randomized response | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | depends on his setting and hidden pair | ⏳ |
 | `ISM.BellFlight.local_formula` | four-value reconstruction of all sixteen probabilities | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | response positivity requires r at least 2/5 | ⏳ |
 | `ISM.BellFlight.local_iff` | finite Bell factorization exactly from 2/5 upward | ch. 19, project protocol (III.6.4.A), Zurek (2003), CHSH | independent settings, fixed source and readouts | ⏳ |
+| `ISM.TimedProbe.mass` | geometric waiting mass | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | index n counts failures | ⏳ |
+| `ISM.TimedProbe.walk_mass` | first tick from successive silence probabilities | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | either reset policy, efficiency 2p | ⏳ |
+| `ISM.TimedProbe.response` | complex phase response | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | positive sign | ⏳ |
+| `ISM.TimedProbe.phase_sum` | geometric phase average | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | unit phase, 0 < p ≤ 1 | ⏳ |
+| `ISM.TimedProbe.affine` | average an affine readout | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | real and imaginary parts | ⏳ |
+| `ISM.TimedProbe.law` | four return probabilities | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | independent interval phases | ⏳ |
+| `ISM.TimedProbe.kicks` | unequal rotations | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | conditional source branches | ⏳ |
+| `ISM.TimedProbe.disturbed` | action after discarded Z | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | reset overwrites the measurement | ⏳ |
+| `ISM.TimedProbe.from_kicks` | derive law by mixing branches | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | independent disturbance before control | ⏳ |
+| `ISM.TimedProbe.fixed` | recover FourControls | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | equal angles and no disturbance | ⏳ |
+| `ISM.TimedProbe.scheduled` | sum both waits | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | iterated independent geometric sums | ⏳ |
+| `ISM.TimedProbe.echo_loss` | split return deficit | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | persistent source | ⏳ |
+| `ISM.TimedProbe.memory` | echo minus free | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | equal responses | ⏳ |
+| `ISM.TimedProbe.replay` | echo for repeated duration | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | persistent sign, pathwise | ⏳ |
+| `ISM.TimedProbe.contrast` | squared response modulus | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | unit phase | ⏳ |
+| `ISM.TimedProbe.strict_loss` | imperfect echo without disturbance | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | nonresonant phase, 0 < p < 1 | ⏳ |
+| `ISM.TimedProbe.identify` | when free readouts coincide | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | known disturbance and response | ⏳ |
 | `ISM.ClockPair.block` | single-block generating function | project clock comparison, ch. 20, III.6.4.F | b is half the recording efficiency | ⏳ |
 | `ISM.ClockPair.waitPGF` | geometric wait in blocks | project clock comparison, ch. 20, III.6.4.F | includes the successful block | ⏳ |
 | `ISM.ClockPair.reading` | B increment at A tick k | project clock comparison, ch. 20, III.6.4.F | independent stationary renewal intervals | ⏳ |

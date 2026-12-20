@@ -1,7 +1,8 @@
-# 13. Memoria predictiva, cuatro controles y Fourier
+# 13. Memoria predictiva, controles, eco y Fourier
 
 > Código: `IndivisibleStochasticMechanics/Examples/FieldReversal.lean`,
 > `IndivisibleStochasticMechanics/Stochastic/Experiment.lean`,
+> `IndivisibleStochasticMechanics/Examples/TimedProbe.lean`,
 > `IndivisibleStochasticMechanics/Examples/FourControls.lean`,
 > `IndivisibleStochasticMechanics/Examples/PredictiveQubit.lean`,
 > `IndivisibleStochasticMechanics/Examples/PredictiveComparison.lean`,
@@ -745,6 +746,93 @@ Ejecutá [`python3 scripts/four_controls.py`](https://github.com/andresdambrosio
 Usa calibraciones ideales simuladas y compara 144 casos con amplitudes
 complejas, sumando las probabilidades de los dos resultados descartados.
 El argumento de muestreo y la comparación numérica quedan fuera de Lean.
+
+## El eco entre dos marcas
+
+¿Por qué falla el eco si el campo nunca cambia? Con signo constante, el
+pulso $X$ deja una fase relativa de $\pm(N_2-N_1)\theta$. Dos esperas
+con la misma media pueden diferir en cada ensayo.
+
+En esta sección $p$ denota la probabilidad de registrar una marca por bloque.
+Prepará $+X$. En el [reloj de cuatro sitios](20-pulse-geometry.md#un-reloj-de-cuatro-sitios)
+inspeccioná en cada paso. Un bloque de dos pasos aporta fase $\pm\theta$
+a la sonda. La primera marca registrada dispara el control y la segunda,
+la lectura de $X$. Con eficiencia $\eta$ de registro tras la proyección,
+cada bloque marca independientemente con $p=\eta/2$. Sin registro nunca
+se dispara el control. Para $p>0$, la espera incluye el bloque exitoso.
+
+$$
+\Pr(N=n)=p(1-p)^{n-1},\quad n\ge1,\qquad \mathbb E N=1/p.
+$$
+
+El primer signo es equiprobable. Solo puede cambiar al aplicar el control,
+con probabilidad $1-q$, independientemente de las esperas y la acción.
+El reloj es otro dispositivo. Para probar una perturbación directa suponemos
+además que justo antes de actuar se mide $Z$ en la sonda y se descarta el
+resultado con probabilidad independiente $1-d$. El monitoreo del reloj
+por sí solo corresponde a $d=1$.
+
+**Tres calendarios.** Compará dos esperas independientes con dos duraciones
+fijas de $1/p$ bloques cuando sea entero. Después guardá la primera espera
+y repetila contando pasos externos. Así cada intervalo conserva su ley
+geométrica, pero ahora $N_2=N_1$. La segunda lectura se programa desde
+afuera en esta variante.
+
+Con $p=1/4$, $\theta=\pi/2$ y $q=d=1$, cada intervalo dura ocho pasos en
+promedio. La tabla da la probabilidad de volver a $+X$.
+
+| Calendario | Libre | Eco | Descarte | Reinicio |
+|---|---:|---:|---:|---:|
+| Fijo | 100 % | 100 % | 50 % | 100 % |
+| Dos esperas | 49,44 % | 52 % | 50 % | 44 % |
+| Repetición | 42,86 % | 100 % | 50 % | 44 % |
+
+{{#include ../timed-probe-lab.html}}
+
+Subí la lectura adicional al 20 %. El eco pasa al 51,6 % con dos esperas
+y al 90 % con repetición. Con signo fijo, la repetición permite calibrar
+$d=2P_{\rm eco}-1$. Estimá $p$ contando marcas por bloque, $\theta$ con
+pulsos de duración conocida y $q$ con pares de signos.
+
+**Cálculo.** Para signo positivo sumamos la serie geométrica con $u=e^{i\theta}$.
+
+$$
+Z(u)=C+iS=\mathbb E[u^N]=\frac{pu}{1-(1-p)u},\qquad
+|Z|^2=\frac{p^2}{p^2+2(1-p)(1-\cos\theta)}.
+$$
+
+La ley anterior para ángulos distintos es afín en cada par de coseno y
+seno por separado. Por independencia podemos reemplazar cada par por
+$(C,S)$. En el orden de las cuatro columnas, los contrastes $2P-1$ son
+
+$$
+d[C^2-(2q-1)S^2],\quad d[C^2+(2q-1)S^2],\quad 0,\quad C.
+$$
+
+Con duración fija $n$ usá $u^n$ en lugar de $Z$. En la repetición, los
+cosenos medios de la suma y la diferencia pasan de $C^2-S^2,C^2+S^2$
+a $\Re Z(u^2),1$. Para el control libre ponderalos con $q,1-q$ y para
+el eco invertí los pesos. Multiplicá por $d$ en ambos casos.
+
+Con esperas independientes, $P_{\rm eco}-P_{\rm libre}=d(2q-1)S^2$.
+El contraste entre controles identifica $q$ con calibración conocida
+si y solo si $dS\ne0$. Para $q=1$ separamos las dos pérdidas.
+
+$$
+1-P_{\rm eco}=\frac{1-|Z|^2}{2}+\frac{(1-d)|Z|^2}{2}.
+$$
+
+El primer término es positivo para $p<1$ y $\cos\theta<1$. En el ejemplo,
+$Z=(-3+4i)/25$ da apenas 4 % de contraste de eco para $d=1$. Repetir la
+duración cancela la fase en cada ensayo. Esta caída del promedio no
+demuestra decoherencia irreversible. La grilla externa y el cambio de
+signo sincronizado con la marca siguen siendo supuestos.
+
+[Lean](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/TimedProbe.lean) vincula la espera con el contador, suma las dos esperas
+independientes y prueba la separación, la identificación y el eco con
+repetición para signo persistente. La mezcla general con repetición se
+dedujo arriba. El [programa](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/timed_probe.py) contrasta 2160 predicciones con
+amplitudes complejas agrupando esperas por su fase, sin truncar la cola.
 
 ## Ejercicios
 

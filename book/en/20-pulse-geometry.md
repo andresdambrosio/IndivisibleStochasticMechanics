@@ -527,6 +527,8 @@ We justify the probability interpretation, independence across windows
 and joint coverage on paper here. The exact experiment keeps the
 unresolved probability mass when truncating at 24 blocks.
 
+[Echo between two ticks](13-what-a-process-remembers.md#echo-between-two-ticks) uses the first tick to act on a separate probe and the second to read it.
+
 ## Try it yourself
 
 Run `python3 scripts/pulse_geometry.py --red A` from the project root.

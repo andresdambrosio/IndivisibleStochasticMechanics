@@ -541,6 +541,10 @@ two-station counterexamples.
 
 ## Four controls
 
+[Echo between two ticks](13-what-a-process-remembers.md#echo-between-two-ticks) combines [Hahn's echo](https://doi.org/10.1103/PhysRev.80.580)
+and monitored recurrence as in [Bourgain et al.](https://arxiv.org/abs/1302.7286).
+The schedule comparison for this walk is a project calculation (`ISM.TimedProbe`).
+
 The [chapter 13 test](13-what-a-process-remembers.md#four-controls) combines
 the example from chapter 17, Hahn's echo and the interventions of
 [Pollock et al.](https://arxiv.org/abs/1801.09811). The choice of four controls
