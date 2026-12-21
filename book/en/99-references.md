@@ -573,6 +573,15 @@ schedules and proof for the lossy register are this project's work.
 - P. Taranto, T. J. Elliott & S. Milz, [*Hidden Quantum Memory: Is Memory There When Somebody Looks?*](https://quantum-journal.org/papers/q-2023-04-27-991/).
 - R. Silva, N. Nurgalieva & H. Wilming, [*Ticking clocks in quantum theory*](https://arxiv.org/abs/2306.01829).
 
+[Eight classical states](20-pulse-geometry.md#eight-classical-states) uses four half-open edges to bound memory.
+The construction and formalization for this protocol are project work.
+Compare fooling sets and the geometry of nonnegative rank. Communication
+cost with shared randomness uses a different resource model.
+
+- S. Fiorini, V. Kaibel, K. Pashkovich & D. O. Theis, [*Combinatorial Bounds on Nonnegative Rank and Extended Formulations*](https://arxiv.org/abs/1111.0444).
+- H. Fawzi & P. A. Parrilo, [*Self-scaled bounds for atomic cone ranks*](https://arxiv.org/abs/1404.3240).
+- [*Classical Cost of Transmitting a Qubit*](https://arxiv.org/abs/2207.02244).
+
 ## Reading B when A ticks
 
 The [comparison](20-pulse-geometry.md#reading-b-when-a-ticks) uses generating functions and

@@ -215,6 +215,44 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.TimedProbe.contrast` | squared response modulus | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | unit phase | ⏳ |
 | `ISM.TimedProbe.strict_loss` | imperfect echo without disturbance | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | nonresonant phase, 0 < p < 1 | ⏳ |
 | `ISM.TimedProbe.identify` | when free readouts coincide | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | known disturbance and response | ⏳ |
+| `ISM.ClockAlphabet.Ray` | four internal directions | project, ch. 20, III.6.4.I, compare Fiorini et al. | integer representatives up to nonzero scale | ⏳ |
+| `ISM.ClockAlphabet.Label` | even site and ray | project, ch. 20, III.6.4.I, compare Fiorini et al. | site charged to memory | ⏳ |
+| `ISM.ClockAlphabet.channel` | channel-zero probability | project, ch. 20, III.6.4.I, compare Fiorini et al. | at the boundary | ⏳ |
+| `ISM.ClockAlphabet.right` | right-neighbor probability | project, ch. 20, III.6.4.I, compare Fiorini et al. | one more step | ⏳ |
+| `ISM.ClockAlphabet.Model` | randomized encoding and responses | project, ch. 20, III.6.4.I, compare Fiorini et al. | common alphabet, no free shared randomness | ⏳ |
+| `ISM.ClockAlphabet.Side` | half-open square edge | project, ch. 20, III.6.4.I, compare Fiorini et al. | choice excludes one corner | ⏳ |
+| `ISM.ClockAlphabet.unique_side` | edge witnesses are disjoint | project, ch. 20, III.6.4.I, compare Fiorini et al. | per site | ⏳ |
+| `ISM.ClockAlphabet.witness` | at least one label on each edge | project, ch. 20, III.6.4.I, compare Fiorini et al. | finite randomized model | ⏳ |
+| `ISM.ClockAlphabet.lower` | at least eight labels | project, ch. 20, III.6.4.I, compare Fiorini et al. | terminal queries alone | ⏳ |
+| `ISM.ClockAlphabet.direct` | explicit eight-label readouts | project, ch. 20, III.6.4.I, compare Fiorini et al. | deterministic encoding | ⏳ |
+| `ISM.ClockAlphabet.minimum` | least alphabet size | project, ch. 20, III.6.4.I, compare Fiorini et al. | terminal menu, exact probabilities | ⏳ |
+| `ISM.ClockAlphabet.pair` | representative with integer scale | project, ch. 20, III.6.4.I, compare Fiorini et al. | nonzero on positive paths | ⏳ |
+| `ISM.ClockAlphabet.pos` | two even sites | project, ch. 20, III.6.4.I, compare Fiorini et al. | false is 0, true is 2 | ⏳ |
+| `ISM.ClockAlphabet.state` | localized packet | project, ch. 20, III.6.4.I, compare Fiorini et al. | one occupied site | ⏳ |
+| `ISM.ClockAlphabet.ready` | packet invariant | project, ch. 20, III.6.4.I, compare Fiorini et al. | nonzero scale | ⏳ |
+| `ISM.ClockAlphabet.ratio` | relative channel-zero weight | project, ch. 20, III.6.4.I, compare Fiorini et al. | one pair | ⏳ |
+| `ISM.ClockAlphabet.first_test` | terminal channel test | project, ch. 20, III.6.4.I, compare Fiorini et al. | independent of scale | ⏳ |
+| `ISM.ClockAlphabet.site_test` | terminal site-two test | project, ch. 20, III.6.4.I, compare Fiorini et al. | even boundary | ⏳ |
+| `ISM.ClockAlphabet.next_test` | terminal odd-site tests | project, ch. 20, III.6.4.I, compare Fiorini et al. | one more step | ⏳ |
+| `ISM.ClockAlphabet.update` | cyclic ray change | project, ch. 20, III.6.4.I, compare Fiorini et al. | advance on same site, retreat on switch | ⏳ |
+| `ISM.ClockAlphabet.transition` | projected packet update | project, ch. 20, III.6.4.I, compare Fiorini et al. | nonzero scale preserved | ⏳ |
+| `ISM.ClockAlphabet.fair_site` | site branch probability | project, ch. 20, III.6.4.I, compare Fiorini et al. | each even site has weight one half | ⏳ |
+| `ISM.ClockAlphabet.Event` | site with optional channel | project, ch. 20, III.6.4.I, compare Fiorini et al. | measurement setting fixed per branch | ⏳ |
+| `ISM.ClockAlphabet.keep` | conditional channel probability | project, ch. 20, III.6.4.I, compare Fiorini et al. | one for no channel test | ⏳ |
+| `ISM.ClockAlphabet.collapse` | ray after optional resolution | project, ch. 20, III.6.4.I, compare Fiorini et al. | resolved channel sets basis ray | ⏳ |
+| `ISM.ClockAlphabet.filterPair` | retain the measured components | project, ch. 20, III.6.4.I, compare Fiorini et al. | integer projections | ⏳ |
+| `ISM.ClockAlphabet.refine_channel` | positive channel projection stays on a ray | project, ch. 20, III.6.4.I, compare Fiorini et al. | sign and scale can change | ⏳ |
+| `ISM.ClockAlphabet.physical` | two-step packet branch | project, ch. 20, III.6.4.I, compare Fiorini et al. | projection then optional channel | ⏳ |
+| `ISM.ClockAlphabet.simulate` | two-step classical branch | project, ch. 20, III.6.4.I, compare Fiorini et al. | only the label is retained | ⏳ |
+| `ISM.ClockAlphabet.normalized` | normalization by setting | project, ch. 20, III.6.4.I, compare Fiorini et al. | half per destination | ⏳ |
+| `ISM.ClockAlphabet.reachable` | all labels accessible | project, ch. 20, III.6.4.I, compare Fiorini et al. | condition on one-block outcomes | ⏳ |
+| `ISM.ClockAlphabet.run` | path and terminal test weight | project, ch. 20, III.6.4.I, compare Fiorini et al. | finite history | ⏳ |
+| `ISM.ClockAlphabet.exact_paths` | lift terminal agreement to paths | project, ch. 20, III.6.4.I, compare Fiorini et al. | including zero weights | ⏳ |
+| `ISM.ClockAlphabet.Query` | terminal menu | project, ch. 20, III.6.4.I, compare Fiorini et al. | position, channel, or one further step | ⏳ |
+| `ISM.ClockAlphabet.readPacket` | physical terminal tests | project, ch. 20, III.6.4.I, compare Fiorini et al. | localized even packets | ⏳ |
+| `ISM.ClockAlphabet.readLabel` | terminal responses | project, ch. 20, III.6.4.I, compare Fiorini et al. | stored site and ray | ⏳ |
+| `ISM.ClockAlphabet.path_law` | full simulation for every finite path | project, ch. 20, III.6.4.I, compare Fiorini et al. | same outcomes and terminal probability | ⏳ |
+| `ISM.ClockAlphabet.public_site` | four internal labels necessary with site supplied | project, ch. 20, III.6.4.I, compare Fiorini et al. | one free binary site coordinate | ⏳ |
 | `ISM.ClockMemory.words` | finite word weights | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | sum over hidden branches | ⏳ |
 | `ISM.ClockMemory.product_iff` | product law iff constant symbol weights | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | all starts in a closed family | ⏳ |
 | `ISM.ClockMemory.recordLaw` | ordered two-step register bits | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | independent erasure after projection | ⏳ |

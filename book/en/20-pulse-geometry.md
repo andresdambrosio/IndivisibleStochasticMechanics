@@ -525,6 +525,87 @@ Run `python3 scripts/clock_memory.py`. The script follows the branches with
 exact fractions and checks 18,360 word probabilities up to eight blocks.
 The induction covers arbitrary lengths.
 
+## Eight classical states
+
+> III.6.4.I · [Lean](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/ClockAlphabet.lean) · [Python](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/clock_alphabet.py)
+
+One bit could remember which of two sites we started at. Now the
+experimenter chooses the question **after** the simulator stores its
+state. What must it store if we can also ask about the channel?
+
+
+**Rules.** Prepare a packet at 0 or 2 with one of the four pairs below.
+A common nonzero scale leaves probabilities unchanged. Stop immediately
+or repeat two-step blocks. Measure site after each block and optionally
+resolve the channel as well. The final query asks for current site,
+current channel or site after one more step. Use separate trials for
+different queries.
+
+| Pair | Label | Channel zero $z$ | Right neighbor $x$ |
+|---|---|---:|---:|
+| $(1,0)$ | $Z_0$ | 1 | 1/2 |
+| $(1,1)$ | $X_+$ | 1/2 | 1 |
+| $(0,1)$ | $Z_1$ | 0 | 1/2 |
+| $(1,-1)$ | $X_-$ | 1/2 | 0 |
+
+For a pair $(a,b)$ the two columns are $a^2/(a^2+b^2)$ and
+$(a+b)^2/[2(a^2+b^2)]$. The right neighbors of 0 and 2 are 1 and 3,
+respectively. The simulator may randomize both its choice of stored
+label and its response. All information connecting these operations
+must pass through the label. The reader gets no free preparation data,
+past outcomes or shared random seed.
+
+**Why seven fail.** Immediate queries suffice. Any label used with
+positive probability at site 0 must answer 0 with certainty on a site
+test. Site 2 requires disjoint labels. Fix one of the sites.
+
+Each classical label supplies a point $(z,x)$ in the unit square. Their
+weighted average must equal the corresponding row of the table.
+For $Z_0$, an average of 1 for $z$ forces every used label to have $z=1$.
+Since $x$ averages to $1/2$, some label must have $x<1$. Proceeding around
+the square, each row requires a label on its edge with one corner excluded.
+
+$$
+\begin{array}{c|cc}
+Z_0 & z=1 & x<1\\
+X_+ & x=1 & z>0\\
+Z_1 & z=0 & x>0\\
+X_- & x=0 & z<1
+\end{array}
+$$
+
+The four sets are disjoint. Four labels per site are necessary even with
+arbitrary real probabilities (`witness`, `lower`). This support argument
+is related to the fooling sets of [Fiorini et al.](https://arxiv.org/abs/1111.0444).
+
+**How eight suffice.** Store the site and row. At the end of each block
+sample either site with probability $1/2$. If the site stayed the same,
+advance one row cyclically. If it changed, move back one row. When
+resolving the channel, use the new row's $z$ as the probability of
+channel zero and replace the row with $Z_0$ or $Z_1$ according to the result.
+
+For example, from $(0,Z_0)$ staying at 0 leaves $X_+$ and moving to 2
+leaves $X_-$. One extra step leads to 1 in either case. Resolving the
+channel as well splits that final step equally between 1 and 3.
+The simulator needs only the current row for the internal calculation.
+
+All eight preparations are accessible from the two original starts by
+conditioning on the outcome of one block (`reachable`). In Lean,
+`minimum` establishes the minimum for immediate queries and `path_law`
+proves the same alphabet reproduces the joint weight of every finite
+history and final test. Each history specifies which measurements were made.
+Run `python3 scripts/clock_alphabet.py` to compare 32,576 terminal
+probabilities across 8,144 histories up to four blocks using exact fractions.
+
+**What we count.** Fixed-length storage requires three bits including
+site and two if site is supplied separately (`public_site`). This is
+the cost for these exact tests. A biased coin alone generates independent
+ticks. The cost also differs from communication with [shared randomness](https://arxiv.org/abs/2207.02244).
+For the two immediate internal queries, a shared fair bit $h$ lets us send
+just $m$ and answer $m$ for channel zero and $m\oplus h$ for the right
+neighbor. Choose $m$ to fix the deterministic answer. The other answer
+is then fair. In our model retaining $h$ also costs memory.
+
 ## Reading B when A ticks
 
 > [Lean proofs](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/ClockPair.lean) · [Experiment](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/clock_pair.py)

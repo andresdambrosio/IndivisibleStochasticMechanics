@@ -47,6 +47,9 @@ Run `python3 scripts/timed_probe.py` for 2,160 checks against amplitudes.
 [Clock records and memory](book/en/20-pulse-geometry.md#independent-ticks-and-position-memory)
 can be tested with `python3 scripts/clock_memory.py`. Every finite word has
 a product law, yet a position test between ticks can recover the start.
+[Eight classical states](book/en/20-pulse-geometry.md#eight-classical-states)
+suffice and are necessary for a larger menu including site, channel and
+one-step position, with no side information. Run `python3 scripts/clock_alphabet.py`.
 Formal verification and [human review](TRUSTED.md)
 are tracked separately.
 
@@ -108,6 +111,7 @@ compare five indistinguishable delay splits and test immediate relays.
 | `Examples/PredictiveComparison` | agreement with the quantum readout and failure of the summary for unrestricted unitaries |
 | `Stochastic/Peripheral` | finite order of peripheral roots and the characteristic root forced by m+2 samples |
 | `Examples/FourierMemory` | exact supports for two probes, optimal error without the bit and a label criterion |
+| `Examples/ClockAlphabet` | eight classical labels are necessary and sufficient for the specified clock queries |
 | `Examples/ClockMemory` | independent clock words, a nondividing position cut and sharp prediction error |
 | `Examples/ClockPair` | random stopping, calibration risk and an indistinguishable accumulated delay |
 | `Examples/WalkClock` | four-site monitored returns, scheduled inspections, reset and lossy counter |

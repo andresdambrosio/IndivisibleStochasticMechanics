@@ -36,7 +36,7 @@ the project is to a theory of nature.
 | [III.0](#iii0-predicting-from-experiments) and [V](#stage-v-without-the-hilbert-space-and-without-complex-numbers) | Five predictive tests, a field-reversal obstruction, memory for specified futures, generic identifiability and a real representation with a bit. | Can an operational update predict composite experiments with independent sources? Which information is equivalent to the original quantum state? |
 | [III.1](#iii1-computational-complexity-and-simulation) and [III.3](#iii3-what-can-a-later-observation-reveal) | Sharp error 1/2 at one Fourier cut. A near-maximal division defect can occur in a circuit that cancels. | What do sampling, calibration and finite precision cost? Which records change when an intervention actually occurs? |
 | [III.4](#iii4-bell-causality-and-the-limits-of-physical-correlations) | Local and quantum bounds, an excluded PR box and a finite bilocality test. | Can one generate separate records and justify the composition and causal assumptions? |
-| [III.6](#iii6-discrete-physics-from-first-principles) | Eleven discrete milestones through III.6.4.H. Integer walk, prepared source, records, two-source network, timed geometry, unequal clock rates, two monitored clocks, a timed probe and a memory test. | What if the source changes during a wait? What generates links and signs? |
+| [III.6](#iii6-discrete-physics-from-first-principles) | Twelve discrete milestones through III.6.4.I. Integer walk, prepared source, records, two-source network, timed geometry, unequal clock rates, two monitored clocks, a timed probe, a memory test and an exact memory cost. | What if the source changes during a wait? What generates links and signs? |
 | [III.5](#iii5-from-a-grid-to-detector-probabilities) and [III.2](#iii2-gravity-and-new-predictions) | Continuum reference results in II.3 and timing results in III.6. Chapter 17 supplies a proposed test. | Recover detector probabilities under refinement, then test matter, relativistic consistency and backreaction. The gravity protocol is open. |
 | [IV](#stage-iv-community-and-infrastructure) | Reproducible builds, bilingual book, executable examples and a registry of definitions and main statements. | Human review, external replication, documentation and upstream contributions. |
 
@@ -78,10 +78,13 @@ Two registers now predict relative counts. A single register now schedules four 
       [Chapter 20](book/en/20-pulse-geometry.md#independent-ticks-and-position-memory)
       compares position and channel measurements. One binary test has
       minimax error r/2 if the channel is left unresolved with probability r.
-- [ ] **Scope of the memory claim.** Compare with [Taranto, Elliott and Milz](https://arxiv.org/abs/2204.08298).
-      Specify a common set of interventions and test competing classical models.
-      The two-start witness alone admits a classical bit. Assess novelty before
-      submission of a research article.
+- [x] **Exact memory for additional tests** (III.6.4.I). [Eight labels](book/en/20-pulse-geometry.md#eight-classical-states)
+      are necessary even for randomized encoding and sufficient for all
+      finite measured paths. Four internal labels suffice with site supplied.
+- [ ] **Beyond exact simulation.** Find the optimal worst-case error for
+      smaller alphabets. Separate free shared randomness from private coins.
+      Assess priority against the literature on nonnegative rank, stabilizer
+      simulations and [hidden memory](https://arxiv.org/abs/2204.08298).
 - [ ] **Let the source evolve during each wait.** Compare with the
       tick-synchronized source and test identifiability from probe records.
 
@@ -991,6 +994,11 @@ consequences, reference calculations and potential falsifiers for each model.
       free nonfactorization and the exact division criterion for the two-start
       detector mixture. `python3 scripts/clock_memory.py` checks 18,360 word
       probabilities and follows the refined branches with exact fractions.
+- [x] **III.6.4.I Exact alphabet size** (`Examples/ClockAlphabet`).
+      Eight labels for two sites and four internal rays. Prove the lower bound
+      by disjoint response sets and simulate any sequence of two-step blocks
+      with position and optional channel measurement. Cross-check 32,576
+      terminal responses with `python3 scripts/clock_alphabet.py`.
 - [ ] **Test the primitives** (III.0, III.1). Vary mixing coefficients, channel
       count and readout additivity. Classify counterexamples. Define interventions
       and the transition columns for basis preparations. Reproduce the Fourier

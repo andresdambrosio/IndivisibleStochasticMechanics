@@ -34,6 +34,11 @@ alcanza para reproducir esa distinción. Antes de proponer un artículo hay
 que comparar un conjunto común de intervenciones con los modelos de
 [memoria oculta de Taranto, Elliott y Milz](https://arxiv.org/abs/2204.08298).
 
+**Costo exacto.** Para [ocho preparaciones](book/es/20-pulse-geometry.md#ocho-estados-clásicos)
+y una consulta elegida después de codificar, el mínimo es ocho estados
+clásicos. Se cuentan el sitio y la información interna. La prueba permite
+azar privado. Queda cuantificar el costo cuando se tolera error.
+
 **Después, composición y escala.** La misma exigencia de predicción se
 traslada a la red de Bell y al circuito de Fourier. El límite continuo
 tiene un control independiente en III.5. Una hipótesis de unificación

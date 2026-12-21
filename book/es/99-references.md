@@ -585,6 +585,16 @@ de calendarios y la prueba del contador con pérdidas son del proyecto.
 - P. Taranto, T. J. Elliott & S. Milz, [*Hidden Quantum Memory: Is Memory There When Somebody Looks?*](https://quantum-journal.org/papers/q-2023-04-27-991/).
 - R. Silva, N. Nurgalieva & H. Wilming, [*Ticking clocks in quantum theory*](https://arxiv.org/abs/2306.01829).
 
+[Ocho estados clásicos](20-pulse-geometry.md#ocho-estados-clásicos) usa cuatro lados semiabiertos para probar la cota de memoria.
+La construcción y la formalización para este protocolo son del proyecto.
+El método está relacionado con la técnica de *fooling sets* y la geometría
+del rango no negativo. El costo de comunicación con azar compartido
+corresponde a otro modelo.
+
+- S. Fiorini, V. Kaibel, K. Pashkovich & D. O. Theis, [*Combinatorial Bounds on Nonnegative Rank and Extended Formulations*](https://arxiv.org/abs/1111.0444).
+- H. Fawzi & P. A. Parrilo, [*Self-scaled bounds for atomic cone ranks*](https://arxiv.org/abs/1404.3240).
+- [*Classical Cost of Transmitting a Qubit*](https://arxiv.org/abs/2207.02244).
+
 ## Leer B cuando marca A
 
 La [comparación](20-pulse-geometry.md#leer-b-cuando-marca-a) usa las funciones generadoras y

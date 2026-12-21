@@ -93,6 +93,8 @@ actualización, la correlación perdida y las cotas de error. La fuente es clás
 
 [Marcas independientes y memoria de posición](20-pulse-geometry.md#marcas-independientes-y-memoria-de-posición) muestra que un registro sin memoria puede coexistir con un corte que no divide la ley de posición. Un bit clásico explica la prueba entre dos marcas.
 
+[Ocho estados clásicos](20-pulse-geometry.md#ocho-estados-clásicos) determina el costo de un conjunto más amplio de pruebas. Con el sitio conocido hacen falta cuatro estados internos. Queda medir cuánto se ahorra si admitimos error.
+
 ## Cómo seguimos
 
 1. **Variar el signo durante la espera.** ¿Podemos separar la memoria

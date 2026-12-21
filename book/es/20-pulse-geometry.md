@@ -534,6 +534,92 @@ Ejecutá `python3 scripts/clock_memory.py`. El programa propaga las ramas
 con fracciones exactas y verifica 18 360 probabilidades de secuencias de
 hasta ocho bloques. La prueba por inducción cubre cualquier longitud.
 
+## Ocho estados clásicos
+
+> III.6.4.I · [Lean](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/ClockAlphabet.lean) · [Python](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/clock_alphabet.py)
+
+Un bit alcanzaba para recordar cuál de dos sitios usamos al inicio.
+Ahora el experimentador elige la pregunta **después** de que el simulador
+guarda su estado. ¿Cuánto tiene que guardar si también puede preguntarnos
+por el canal?
+
+**Reglas.** Prepará un paquete en 0 o 2 con uno de los cuatro pares de
+la tabla. Un factor común distinto de cero no cambia las probabilidades.
+Podés terminar ahora o repetir bloques de dos pasos. Al final de cada
+bloque medí el sitio y, si querés, también el canal. La consulta final
+pregunta por el sitio actual, el canal actual o el sitio tras un paso más.
+Cada consulta se ensaya en una corrida distinta.
+
+| Par | Etiqueta | Canal cero $z$ | Vecino derecho $x$ |
+|---|---|---:|---:|
+| $(1,0)$ | $Z_0$ | 1 | 1/2 |
+| $(1,1)$ | $X_+$ | 1/2 | 1 |
+| $(0,1)$ | $Z_1$ | 0 | 1/2 |
+| $(1,-1)$ | $X_-$ | 1/2 | 0 |
+
+Para un par $(a,b)$ las dos columnas valen $a^2/(a^2+b^2)$ y
+$(a+b)^2/[2(a^2+b^2)]$. A la derecha de 0 está 1 y a la derecha de 2
+está 3. El simulador puede sortear qué etiqueta guarda y cómo responde.
+Toda información que conecta ambas operaciones debe pasar por esa
+etiqueta. No recibe gratis la preparación, los resultados anteriores
+ni una semilla compartida.
+
+**Por qué siete fallan.** Basta permitir la consulta inmediata. Una
+etiqueta usada con probabilidad positiva en el sitio 0 debe responder
+0 con certeza a la consulta de posición. El sitio 2 requiere etiquetas
+distintas. Fijemos uno de los dos sitios.
+
+Cada etiqueta clásica da un punto $(z,x)$ del cuadrado unidad. El promedio
+de esos puntos debe dar la fila correspondiente de la tabla. Para $Z_0$,
+un promedio de 1 en $z$ obliga a que cada etiqueta usada tenga $z=1$.
+Como el promedio de $x$ es $1/2$, al menos una tiene $x<1$. Repitiendo el
+argumento en orden alrededor del cuadrado, cada fila exige una etiqueta
+en su lado, con una esquina excluida.
+
+$$
+\begin{array}{c|cc}
+Z_0 & z=1 & x<1\\
+X_+ & x=1 & z>0\\
+Z_1 & z=0 & x>0\\
+X_- & x=0 & z<1
+\end{array}
+$$
+
+Los cuatro conjuntos son disjuntos. Hacen falta cuatro etiquetas por sitio
+incluso si se usan probabilidades reales arbitrarias (`witness`, `lower`).
+Es una prueba por soportes relacionada con la técnica de *fooling sets*
+de [Fiorini y colaboradores](https://arxiv.org/abs/1111.0444).
+
+**Cómo alcanzar ocho.** Guardá el sitio y la fila. Al terminar un bloque,
+elegí cada sitio con probabilidad $1/2$. Si el paquete quedó en el mismo
+sitio, avanzá una fila en orden circular. Si cambió, retrocedé una.
+Si se mide también el canal, usá $z$ de la nueva fila para sortear
+el canal cero y reemplazá la fila por $Z_0$ o $Z_1$ según el resultado.
+
+Por ejemplo, desde $(0,Z_0)$, quedarse en 0 deja $X_+$ y cambiar a 2
+deja $X_-$. Un paso extra lleva a 1 en ambos casos. Si resolvés también
+el canal, el paso extra se reparte por igual entre 1 y 3. El simulador
+solo necesita la fila actual para hacer el cálculo.
+
+Las ocho preparaciones se alcanzan desde los dos inicios originales
+condicionando por el resultado del primer bloque (`reachable`). En Lean,
+`minimum` fija el mínimo para las consultas inmediatas y `path_law` prueba
+que el mismo alfabeto reproduce la probabilidad conjunta de cualquier
+historia finita y su prueba final. Cada historia especifica qué se midió.
+El programa `python3 scripts/clock_alphabet.py` compara 32 576 probabilidades
+terminales en 8144 historias de hasta cuatro bloques con fracciones exactas.
+
+**Qué estamos contando.** Son tres bits de almacenamiento fijo si incluimos
+el sitio y dos si se informa por separado (`public_site`). Es el costo de
+estas pruebas exactas. Para generar solo marcas independientes alcanza
+una moneda con el sesgo correcto. Tampoco estamos contando comunicación
+con [azar compartido](https://arxiv.org/abs/2207.02244). Por ejemplo,
+para las dos consultas internas inmediatas, con un bit justo compartido
+$h$ alcanza transmitir $m$ y responder $m$ para el canal y $m\oplus h$
+para el vecino derecho. Elegí $m$ para fijar la respuesta que debe ser
+segura. La otra queda equiprobable. En nuestro modelo, conservar $h$
+también cuesta memoria.
+
 ## Leer B cuando marca A
 
 > [Pruebas en Lean](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/ClockPair.lean) · [Experimento](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/clock_pair.py)
