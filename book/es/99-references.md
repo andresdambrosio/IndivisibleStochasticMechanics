@@ -599,6 +599,10 @@ corresponde a otro modelo.
 Para el contexto geométrico, véase [Fawzi y Parrilo, sección 2.7.2](https://arxiv.org/pdf/1404.3240#page=21).
 La prueba para cuadrados de tolerancia y su formalización son trabajo del proyecto. No se presupone prioridad bibliográfica.
 
+[Cuándo se acumula el error](20-pulse-geometry.md#cuándo-se-acumula-el-error) usa la definición por eventos de
+[Levin, Peres y Wilmer, capítulo 4](https://pages.uoregon.edu/dlevin/MARKOV/markovmixing.pdf#page=63).
+La comparación de protocolos para el anillo y las pruebas en Lean son del proyecto.
+
 ## Leer B cuando marca A
 
 La [comparación](20-pulse-geometry.md#leer-b-cuando-marca-a) usa las funciones generadoras y

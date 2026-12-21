@@ -91,7 +91,7 @@ the missing correlation and the error bounds. The source is classical.
 
 [Independent ticks and position memory](20-pulse-geometry.md#independent-ticks-and-position-memory) shows that a memoryless record can coexist with a nondividing position cut. One classical bit explains the test between ticks.
 
-[Eight classical states](20-pulse-geometry.md#eight-classical-states) gives the cost for a larger set of tests. With a known site four internal states are necessary. [Memory and precision](20-pulse-geometry.md#memory-and-precision) gives the sharp error for two immediate queries. The sequential tradeoff remains open.
+[Eight classical states](20-pulse-geometry.md#eight-classical-states) gives the cost for a larger set of tests. With a known site four internal states are necessary. [Memory and precision](20-pulse-geometry.md#memory-and-precision) gives the sharp error for two immediate queries. [When errors accumulate](20-pulse-geometry.md#when-errors-accumulate) distinguishes one initial encoding from repeated compression. The cost of record access remains open.
 
 ## Where to go next
 

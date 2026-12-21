@@ -629,7 +629,7 @@ absolute probability error over the four preparations and two queries.
 
 Three labels save one state. Saving a full bit requires accepting at least
 25 percentage points of error. This result concerns a single query.
-The error for long sequences remains open.
+Next we combine measurements.
 
 {{#include ../clock-error-lab.html}}
 
@@ -689,6 +689,102 @@ $$
 This is a contradiction. In `ISM.ClockError`, `one`, `two`, `three`
 and `four` prove the minima. Run `python3 scripts/clock_error.py` to
 check the mixtures using exact arithmetic in $\mathbb Q(\sqrt{17})$.
+
+## When errors accumulate
+
+> III.6.4.K · [Lean](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/ClockSequence.lean) · [Python](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/clock_sequence.py)
+
+What happens if you start with an error of 25 percentage points and keep
+measuring? On the same ring the record error after four cycles can be
+25 or nearly 68.36 points. The difference is when you compress.
+
+
+**Two comparisons.** The starting site and observed history are public.
+We charge only for the initial label, with private randomness. Measure
+site in each two-step block. Depending on the outcome we may also resolve
+the channel, continue, or end with one of the previous queries.
+
+- For the **full record**, compare probabilities of the same event, such
+  as a channel contradicting the ideal prediction at least once.
+  The maximum over events is [total variation distance](https://pages.uoregon.edu/dlevin/MARKOV/markovmixing.pdf#page=63).
+- For the **conditional future**, fix a history of positive probability in
+  both models and compare what they predict from there. If one model
+  assigns zero probability to the history, the discrepancy counts in
+  the record and that conditional probability is undefined.
+
+**One initial encoding.** Write $(z,x)$ for the probabilities of channel
+zero and the right neighbor. Either site has probability $1/2$.
+The four rows of the previous table give these response updates.
+
+| Observation | New pair |
+|---|---|
+| Same site | $(1-x,z)$ |
+| Site switch | $(x,1-z)$ |
+| Channel zero | $(1,1/2)$ |
+| Channel one | $(0,1/2)$ |
+
+The first two rules swap coordinates and complement one. They preserve
+the larger of the two query errors exactly. Resolving the channel puts
+both predictors at the same pair for that outcome. Future prediction
+error falls to zero. Probabilities already assigned to the history
+can still differ.
+
+These updates also work for the simulator's points in the square. They
+need no interpretation as physical states. The reader can reconstruct
+the transformation from the record.
+
+**Why the bound holds for the entire record.** Mark the leaves of a
+finite decision tree that form the event of interest. At a site test
+its probability is the mean of the two continuation probabilities.
+At a channel test it is $zA+(1-z)B$, where $A,B$ are success probabilities
+from the two known preparations. The difference between predictors here
+is $|z-z'|\,|A-B|\le |z-z'|$. By induction, no event exceeds the initial
+error. The event probability is also affine in the initial pair.
+Randomizing labels gives the same joint law as computing with their mean.
+
+Immediate queries are still allowed. Consequently the four previous
+minima are **unchanged** for the worst finite protocol, even if the
+experimenter chooses actions based on outcomes. The cost of storing or
+accessing the history is outside this result.
+
+**Fresh compression.** Start in $Z_0$ or $Z_1$. A cycle lasts two blocks,
+four steps. Measure site in both blocks and resolve the channel only at
+the end. If the final site matches the site's initial value for this cycle,
+the ideal channel flips. If the sites differ, it stays the same. Apply
+the first two rows of the table twice to check.
+
+After each reading the known channel allows exact continuation. For
+comparison the second policy discards this information for prediction
+after encoding it again with fresh randomness using the previous section's
+encoder. This is deliberate information loss. Keep the record for scoring
+both policies. Each site pair is equally likely and the channel violates
+the ideal rule with probability $e$, the encoding error for either basis
+state.
+
+The ideal process never violates the rule. On every compatible history
+of $k\ge1$ cycles the second policy assigns the ideal mass times $(1-e)^k$.
+The remaining mass goes to histories impossible under the ideal model.
+Thus the event of at least one violation attains total variation distance
+between the records.
+
+$$
+D_{\rm once}(k)=e,\qquad D_{\rm fresh}(k)=1-(1-e)^k.
+$$
+
+{{#include ../clock-sequence-lab.html}}
+
+With two labels $e=1/4$. After four cycles the second distance is
+$175/256$. Yet on a compatible history the next cycle has error $1/4$
+with fresh compression and zero if we use the observed channel. The
+accumulation is specific to this policy.
+
+In `ISM.ClockSequence`, `sequential_iff` proves the tree equivalence,
+`bridge` and `from_packet` connect the branches to the walk, and
+`conditional` and `remaining` handle the future. `repeated_bound` and
+`repeated_sharp` prove the sharp bound for independent violation flags.
+The full-record argument is given above. Run `python3 scripts/clock_sequence.py`
+to compare 960 joint laws and 24,480 conditional predictions and enumerate
+the two-label example through four cycles.
 
 ## Reading B when A ticks
 

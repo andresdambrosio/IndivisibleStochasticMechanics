@@ -1,0 +1,50 @@
+<div id="clock-sequence" hidden>
+<style>
+#clock-sequence{border:1px solid currentColor;border-radius:12px;padding:1em;margin:1.5em 0;font-variant-numeric:tabular-nums}
+#clock-sequence .cs-controls{display:flex;flex-wrap:wrap;gap:.8em 1.5em;align-items:center}
+#clock-sequence label{display:flex;align-items:center;gap:.6em}
+#clock-sequence input{accent-color:#188a79;max-width:40vw}
+#clock-sequence select{border:1px solid currentColor;border-radius:5px;padding:.2em .4em;font:inherit;background:transparent;color:inherit}
+#clock-sequence option{background:white;color:#182c31}
+#clock-sequence .cs-row{display:grid;grid-template-columns:1fr auto;align-items:end;gap:.4em;padding-top:1em}
+#clock-sequence .cs-track{grid-column:1/-1;border-radius:3px;background:rgba(128,128,128,.18);overflow:hidden}
+#clock-sequence .cs-bar{height:.85em;background:#168877}
+#clock-sequence .cs-row + .cs-row .cs-bar{background:#d16c2d}
+#clock-sequence small{display:block;margin-top:1em;line-height:1.45}
+@media print{#clock-sequence{display:none}}
+</style>
+<div class="cs-controls">
+<label><span></span><select><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label><span></span><input type="range" min="1" max="20" step="1" value="4"><output></output></label>
+</div>
+<div role="status">
+<div class="cs-row"><span></span><b></b><div class="cs-track"><div class="cs-bar"></div></div></div>
+<div class="cs-row"><span></span><b></b><div class="cs-track"><div class="cs-bar"></div></div></div>
+<small></small>
+</div>
+<script>
+(() => {
+  const lab=document.currentScript.parentElement, es=document.documentElement.lang.startsWith('es');
+  const labels=es?['Etiquetas','Ciclos','Una compresión inicial','Nueva compresión en cada ciclo']:
+    ['Labels','Cycles','One initial encoding','Fresh encoding each cycle'];
+  lab.querySelectorAll('span').forEach((s,i)=>s.textContent=labels[i]);
+  const n=lab.querySelector('select'), count=lab.querySelector('input');
+  const bars=lab.querySelectorAll('.cs-bar'), values=lab.querySelectorAll('b');
+  const pct=x=>(100*x).toLocaleString(es?'es-AR':'en',{maximumFractionDigits:2})+'%';
+  function show(){
+    const e=[.5,.25,(5-Math.sqrt(17))/8,0][+n.value-1], k=+count.value;
+    lab.querySelector('output').textContent=k;
+    [e,1-(1-e)**k].forEach((v,i)=>{
+      bars[i].style.width=100*v+'%';
+      values[i].textContent=pct(v);
+    });
+    lab.querySelector('small').textContent=es?
+      'Error del registro completo tras '+4*k+' pasos. Para el próximo ciclo, el error condicional es 0% con una sola compresión y '+pct(e)+' si se vuelve a comprimir.':
+      'Full-record error after '+4*k+' steps. For the next cycle, conditional error is 0% with a single encoding and '+pct(e)+' with fresh encoding.';
+  }
+  count.oninput=n.onchange=show;
+  show();
+  lab.hidden=false;
+})();
+</script>
+</div>

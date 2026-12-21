@@ -643,7 +643,7 @@ las cuatro preparaciones y las dos consultas.
 
 Tres etiquetas ahorran un estado. Para ahorrar un bit entero hay que
 aceptar al menos 25 puntos porcentuales de error. El resultado se refiere
-a una consulta. El error de secuencias largas sigue abierto.
+a una consulta. Ahora vamos a encadenar mediciones.
 
 {{#include ../clock-error-lab.html}}
 
@@ -705,6 +705,103 @@ $$
 Es una contradicción. En `ISM.ClockError`, `one`, `two`, `three` y
 `four` prueban los mínimos. `python3 scripts/clock_error.py` comprueba
 las mezclas con aritmética exacta en $\mathbb Q(\sqrt{17})$.
+
+## Cuándo se acumula el error
+
+> III.6.4.K · [Lean](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/ClockSequence.lean) · [Python](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/clock_sequence.py)
+
+¿Qué pasa si empezás con un error de 25 puntos porcentuales y seguís
+midiendo? En el mismo anillo, después de cuatro ciclos el error del registro
+puede ser 25 o casi 68,36 puntos. La diferencia está en cuándo comprimís.
+
+**Dos maneras de comparar.** El sitio inicial y el historial observado
+son públicos. Solo cobramos la etiqueta inicial, con azar privado. En cada
+bloque de dos pasos medimos el sitio. Según el resultado podemos medir
+también el canal, continuar o terminar con una de las consultas anteriores.
+
+- Para el **registro completo** compará las probabilidades de un mismo
+  evento, por ejemplo, «algún canal contradijo la predicción ideal».
+  El máximo sobre los eventos es la [distancia de variación total](https://pages.uoregon.edu/dlevin/MARKOV/markovmixing.pdf#page=63).
+- Para el **futuro condicionado** fijá una historia con probabilidad
+  positiva en ambos modelos y compará lo que predicen a partir de ahí.
+  Si un modelo da probabilidad cero a la historia, la discrepancia
+  cuenta en el registro y esa condicional queda indefinida.
+
+**Una sola compresión.** Escribí $(z,x)$ para las probabilidades de canal
+cero y vecino derecho. Cada resultado de sitio tiene probabilidad $1/2$.
+La tabla de las cuatro filas da estas reglas para las respuestas.
+
+| Observación | Nuevo par |
+|---|---|
+| Mismo sitio | $(1-x,z)$ |
+| Cambio de sitio | $(x,1-z)$ |
+| Canal cero | $(1,1/2)$ |
+| Canal uno | $(0,1/2)$ |
+
+Las primeras dos reglas intercambian las coordenadas y complementan una.
+Conservan exactamente el mayor error de las dos consultas. Si resolvés el
+canal, ambos predictores pasan al mismo par para ese resultado. El error
+de las predicciones futuras cae a cero. La probabilidad asignada a la
+historia pasada puede seguir siendo distinta.
+
+Estas reglas sirven también para los puntos del cuadrado que usa el
+simulador. No hace falta interpretar esos puntos como estados físicos.
+El lector puede reconstruir la transformación a partir del registro.
+
+**Por qué el registro entero respeta la cota.** Marcá las hojas de un
+árbol finito de decisiones que forman el evento de interés. Al medir el
+sitio, su probabilidad es el promedio de las dos continuaciones. Al medir
+el canal es $zA+(1-z)B$, donde $A,B$ son las probabilidades de éxito desde
+las dos preparaciones conocidas. La diferencia entre dos predictores en
+este nodo es $|z-z'|\,|A-B|\le |z-z'|$. Por inducción, ningún evento
+supera el error inicial. Además la probabilidad del evento depende de
+forma afín del par inicial. Sortear etiquetas da el mismo resultado
+que usar su promedio para calcular la ley conjunta.
+
+Las consultas inmediatas siguen permitidas. Por eso los cuatro mínimos
+anteriores son **exactamente los mismos** para el peor protocolo finito,
+aunque el experimentador elija qué hacer según lo observado. Este resultado
+deja fuera el costo de guardar o consultar el historial.
+
+**Qué cambia al comprimir de nuevo.** Arrancá en $Z_0$ o $Z_1$. Un ciclo
+consta de dos bloques, cuatro pasos. Medí el sitio en ambos bloques y
+resolvé el canal solo al final. Si el sitio final coincide con el inicial
+del ciclo, el canal ideal se invierte. Si difieren, se conserva. Probalo
+aplicando dos veces las primeras filas de la tabla.
+
+Tras cada lectura, el canal conocido permite continuar exactamente.
+En la segunda estrategia volvé a codificar el canal con azar nuevo y
+usá solo la etiqueta resultante para predecir el ciclo siguiente. Es una
+pérdida deliberada. El registro se conserva
+para evaluar ambas estrategias. Cada par de sitios es equiprobable y el
+canal contradice la regla ideal con probabilidad $e$, el error de esa
+codificación para cualquiera de los dos estados de base.
+
+El proceso ideal nunca se contradice. En cada historia compatible de
+$k\ge1$ ciclos, la segunda estrategia asigna la masa ideal multiplicada
+por $(1-e)^k$. El resto de la masa cae en historias imposibles para el
+modelo ideal. Así, el evento «al menos una contradicción» alcanza la
+distancia total entre los registros.
+
+$$
+D_{\rm una}(k)=e,\qquad D_{\rm repetida}(k)=1-(1-e)^k.
+$$
+
+{{#include ../clock-sequence-lab.html}}
+
+Con dos etiquetas, $e=1/4$. Después de cuatro ciclos la segunda distancia
+es $175/256$. Aun así, en una historia compatible el próximo ciclo tiene
+error $1/4$ si volvés a comprimir y cero si aprovechás el canal observado.
+La acumulación corresponde a esta política. El reloj por sí solo no la exige.
+
+En `ISM.ClockSequence`, `sequential_iff` prueba la equivalencia para los
+árboles, `bridge` y `from_packet` conectan las ramas con la caminata,
+y `conditional` y `remaining` tratan el futuro. `repeated_bound` y
+`repeated_sharp` prueban la cota exacta para los indicadores independientes
+de contradicción. El paso a la ley completa se dedujo arriba.
+`python3 scripts/clock_sequence.py` compara 960 leyes conjuntas y 24 480
+predicciones condicionadas, y enumera el ejemplo de dos etiquetas hasta
+cuatro ciclos.
 
 ## Leer B cuando marca A
 

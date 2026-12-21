@@ -39,8 +39,11 @@ y una consulta elegida después de codificar, el mínimo es ocho estados
 clásicos. Se cuentan el sitio y la información interna. La prueba permite
 azar privado. Con sitio conocido, [dos consultas inmediatas](book/es/20-pulse-geometry.md#memoria-y-precisión)
 tienen errores máximos óptimos de 50, 25, aproximadamente 10,96 y 0 puntos
-porcentuales con una a cuatro etiquetas internas. Queda estudiar cómo
-cambia la precisión al encadenar intervenciones.
+porcentuales con una a cuatro etiquetas internas. Con [una sola compresión inicial](book/es/20-pulse-geometry.md#cuándo-se-acumula-el-error)
+y registro público, estos límites valen para protocolos finitos adaptativos.
+Resolver el canal elimina el error futuro en historias compatibles. Volver
+a comprimir después de cada ciclo puede acumular error en el registro.
+Falta contar la memoria necesaria cuando el historial deja de ser gratuito.
 
 **Después, composición y escala.** La misma exigencia de predicción se
 traslada a la red de Bell y al circuito de Fourier. El límite continuo

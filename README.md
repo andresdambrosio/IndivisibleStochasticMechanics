@@ -53,6 +53,10 @@ one-step position, with no side information. Run `python3 scripts/clock_alphabet
 With site supplied, [three internal labels](book/en/20-pulse-geometry.md#memory-and-precision)
 achieve optimal worst error $(5-\sqrt{17})/8$ for the two immediate tests.
 Run `python3 scripts/clock_error.py` for exact checks of the constructions.
+[Sequential predictions](book/en/20-pulse-geometry.md#when-errors-accumulate)
+keep those bounds for any finite decision tree with public records and
+one initial encoding. Run `python3 scripts/clock_sequence.py` for the
+contrast with a fresh encoding at each cycle.
 Formal verification and [human review](TRUSTED.md)
 are tracked separately.
 
@@ -114,6 +118,7 @@ compare five indistinguishable delay splits and test immediate relays.
 | `Examples/PredictiveComparison` | agreement with the quantum readout and failure of the summary for unrestricted unitaries |
 | `Stochastic/Peripheral` | finite order of peripheral roots and the characteristic root forced by m+2 samples |
 | `Examples/FourierMemory` | exact supports for two probes, optimal error without the bit and a label criterion |
+| `Examples/ClockSequence` | one initial encoding, conditional memory loss and repeated error injection |
 | `Examples/ClockError` | sharp error for one to four internal labels and two immediate clock queries |
 | `Examples/ClockAlphabet` | eight classical labels are necessary and sufficient for the specified clock queries |
 | `Examples/ClockMemory` | independent clock words, a nondividing position cut and sharp prediction error |

@@ -586,6 +586,10 @@ cost with shared randomness uses a different resource model.
 For geometric context see [Fawzi and Parrilo, section 2.7.2](https://arxiv.org/pdf/1404.3240#page=21).
 The tolerance-square proof and its formalization are project work. Priority remains open.
 
+[When errors accumulate](20-pulse-geometry.md#when-errors-accumulate) uses the event definition of total variation in
+[Levin, Peres and Wilmer, chapter 4](https://pages.uoregon.edu/dlevin/MARKOV/markovmixing.pdf#page=63).
+The ring protocol comparison and Lean proofs are project work.
+
 ## Reading B when A ticks
 
 The [comparison](20-pulse-geometry.md#reading-b-when-a-ticks) uses generating functions and

@@ -94,6 +94,7 @@ public import IndivisibleStochasticMechanics.Examples.WalkClock
 public import IndivisibleStochasticMechanics.Examples.ClockMemory
 public import IndivisibleStochasticMechanics.Examples.ClockAlphabet
 public import IndivisibleStochasticMechanics.Examples.ClockError
+public import IndivisibleStochasticMechanics.Examples.ClockSequence
 public import IndivisibleStochasticMechanics.Examples.ClockPair
 public import IndivisibleStochasticMechanics.Examples.TimedProbe
 public import IndivisibleStochasticMechanics.Examples.BellFlight

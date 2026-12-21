@@ -215,6 +215,36 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.TimedProbe.contrast` | squared response modulus | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | unit phase | ⏳ |
 | `ISM.TimedProbe.strict_loss` | imperfect echo without disturbance | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | nonresonant phase, 0 < p < 1 | ⏳ |
 | `ISM.TimedProbe.identify` | when free readouts coincide | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | known disturbance and response | ⏳ |
+| `ISM.ClockSequence.point` | response pair of a ray | project, ch. 20, III.6.4.K, finite event TV | channel zero and right neighbor | ⏳ |
+| `ISM.ClockSequence.turn` | update after a public site outcome | project, ch. 20, III.6.4.K, finite event TV | stay or switch | ⏳ |
+| `ISM.ClockSequence.turn_update` | recover the walk update | project, ch. 20, III.6.4.K, finite event TV | four reachable rays | ⏳ |
+| `ISM.ClockSequence.valid` | physical pairs lie in the square | project, ch. 20, III.6.4.K, finite event TV | basis and diagonal preparations | ⏳ |
+| `ISM.ClockSequence.turn_valid` | square invariant | project, ch. 20, III.6.4.K, finite event TV | includes decoder points | ⏳ |
+| `ISM.ClockSequence.Tree` | binary protocol with selected leaves | project, ch. 20, III.6.4.K, finite event TV | adaptive finite choices | ⏳ |
+| `ISM.ClockSequence.accept` | event probability | project, ch. 20, III.6.4.K, finite event TV | public record, terminal neighbor tests | ⏳ |
+| `ISM.ClockSequence.range` | event probabilities in the unit interval | project, ch. 20, III.6.4.K, finite event TV | valid initial point | ⏳ |
+| `ISM.ClockSequence.Close` | coordinatewise tolerance | project, ch. 20, III.6.4.K, finite event TV | absolute probability error | ⏳ |
+| `ISM.ClockSequence.isometry` | site-only update preserves error | project, ch. 20, III.6.4.K, finite event TV | same observation in both models | ⏳ |
+| `ISM.ClockSequence.contraction` | bound for every record event | project, ch. 20, III.6.4.K, finite event TV | single initial compression | ⏳ |
+| `ISM.ClockSequence.event_iff` | sharp event bound | project, ch. 20, III.6.4.K, finite event TV | immediate queries included | ⏳ |
+| `ISM.ClockSequence.mean` | encoder average | project, ch. 20, III.6.4.K, finite event TV | shared label across queries | ⏳ |
+| `ISM.ClockSequence.mixed` | averaging commutes with finite trees | project, ch. 20, III.6.4.K, finite event TV | randomized initial label | ⏳ |
+| `ISM.ClockSequence.Sequential` | one encoder for all trees | project, ch. 20, III.6.4.K, finite event TV | history available for free | ⏳ |
+| `ISM.ClockSequence.sequential_iff` | equivalent to immediate accuracy | project, ch. 20, III.6.4.K, finite event TV | private randomness and public outcomes | ⏳ |
+| `ISM.ClockSequence.post` | state after one observed block | project, ch. 20, III.6.4.K, finite event TV | channel resolution prepares basis ray | ⏳ |
+| `ISM.ClockSequence.follow` | iterate a public history | project, ch. 20, III.6.4.K, finite event TV | condition only on supported words | ⏳ |
+| `ISM.ClockSequence.pin` | prefix event and continuation | project, ch. 20, III.6.4.K, finite event TV | relative site coordinates | ⏳ |
+| `ISM.ClockSequence.joint` | factor prefix and future probabilities | project, ch. 20, III.6.4.K, finite event TV | zero branches included | ⏳ |
+| `ISM.ClockSequence.absolute` | convert relative to absolute sites | project, ch. 20, III.6.4.K, finite event TV | known start | ⏳ |
+| `ISM.ClockSequence.bridge` | recover the discrete simulator | project, ch. 20, III.6.4.K, finite event TV | relative paths and arbitrary tests | ⏳ |
+| `ISM.ClockSequence.from_packet` | projected walk connection | project, ch. 20, III.6.4.K, finite event TV | terminal channel query | ⏳ |
+| `ISM.ClockSequence.conditional` | normalize a continuation | project, ch. 20, III.6.4.K, finite event TV | positive prefix probability | ⏳ |
+| `ISM.ClockSequence.remaining` | error preserved or erased | project, ch. 20, III.6.4.K, finite event TV | conditional interpretation needs common support | ⏳ |
+| `ISM.ClockSequence.cycle_error` | channel after two blocks | project, ch. 20, III.6.4.K, finite event TV | depends only on initial channel and two site bits | ⏳ |
+| `ISM.ClockSequence.flags` | fresh independent discrepancy flags | project, ch. 20, III.6.4.K, finite event TV | arbitrary record payoff | ⏳ |
+| `ISM.ClockSequence.flag_range` | bounded expected payoff | project, ch. 20, III.6.4.K, finite event TV | probability parameter in unit interval | ⏳ |
+| `ISM.ClockSequence.repeated_bound` | error of every flag event | project, ch. 20, III.6.4.K, finite event TV | independent reinjection per cycle | ⏳ |
+| `ISM.ClockSequence.repeated_sharp` | at least one discrepancy attains bound | project, ch. 20, III.6.4.K, finite event TV | ideal flags all false | ⏳ |
 | `ISM.ClockError.Point` | pair of response probabilities | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | channel and right neighbor | ⏳ |
 | `ISM.ClockError.square` | allowed decoder responses | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | binary queries | ⏳ |
 | `ISM.ClockError.d` | three-label threshold | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | smaller quadratic root | ⏳ |
