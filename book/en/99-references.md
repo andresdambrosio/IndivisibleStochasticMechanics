@@ -582,6 +582,10 @@ cost with shared randomness uses a different resource model.
 - H. Fawzi & P. A. Parrilo, [*Self-scaled bounds for atomic cone ranks*](https://arxiv.org/abs/1404.3240).
 - [*Classical Cost of Transmitting a Qubit*](https://arxiv.org/abs/2207.02244).
 
+[Memory and precision](20-pulse-geometry.md#memory-and-precision) approximates four response pairs by mixtures.
+For geometric context see [Fawzi and Parrilo, section 2.7.2](https://arxiv.org/pdf/1404.3240#page=21).
+The tolerance-square proof and its formalization are project work. Priority remains open.
+
 ## Reading B when A ticks
 
 The [comparison](20-pulse-geometry.md#reading-b-when-a-ticks) uses generating functions and

@@ -595,6 +595,10 @@ corresponde a otro modelo.
 - H. Fawzi & P. A. Parrilo, [*Self-scaled bounds for atomic cone ranks*](https://arxiv.org/abs/1404.3240).
 - [*Classical Cost of Transmitting a Qubit*](https://arxiv.org/abs/2207.02244).
 
+[Memoria y precisión](20-pulse-geometry.md#memoria-y-precisión) aproxima cuatro pares de respuestas por mezclas.
+Para el contexto geométrico, véase [Fawzi y Parrilo, sección 2.7.2](https://arxiv.org/pdf/1404.3240#page=21).
+La prueba para cuadrados de tolerancia y su formalización son trabajo del proyecto. No se presupone prioridad bibliográfica.
+
 ## Leer B cuando marca A
 
 La [comparación](20-pulse-geometry.md#leer-b-cuando-marca-a) usa las funciones generadoras y

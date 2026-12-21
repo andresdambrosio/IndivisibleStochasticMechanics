@@ -1,0 +1,90 @@
+<div id="clock-error" hidden>
+<style>
+#clock-error{border:1px solid currentColor;border-radius:12px;padding:1em;margin:1.4em 0;font-variant-numeric:tabular-nums}
+#clock-error .ce-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));align-items:center;gap:1em}
+#clock-error .ce-controls{display:flex;flex-wrap:wrap;gap:1em;justify-content:space-between}
+#clock-error select{font:inherit;color:inherit;border:1px solid currentColor;background:transparent;padding:.2em .5em;border-radius:5px}
+#clock-error option{background:white;color:#182c31}
+#clock-error svg{width:100%;max-width:360px;margin:auto}
+#clock-error output{display:block;line-height:1.7}
+#clock-error output b{display:block;font-size:1.22em;margin:.7em 0}
+#clock-error small{display:block;margin-top:.6em}
+@media print{#clock-error{display:none}}
+</style>
+<div class="ce-controls">
+<label><span></span> <select><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+<label><span></span> <select><option>Z₀</option><option>X₊</option><option>Z₁</option><option>X₋</option></select></label>
+</div>
+<div class="ce-layout">
+<svg viewBox="0 0 300 300" role="img"></svg>
+<output aria-live="polite"></output>
+</div>
+<small></small>
+<script>
+(() => {
+  const lab = document.currentScript.parentElement;
+  const es = document.documentElement.lang.startsWith('es');
+  const [size,ray] = lab.querySelectorAll('select');
+  const [a,b] = lab.querySelectorAll('span');
+  const svg = lab.querySelector('svg'), out = lab.querySelector('output');
+  a.textContent = es?'Etiquetas':'Labels';
+  b.textContent = es?'Preparación':'Preparation';
+  svg.setAttribute('aria-label',es?'Canal cero y vecino derecho':'Channel zero and right neighbor');
+  lab.querySelector('small').textContent = es?
+    'El área verde muestra las mezclas posibles. Cada cuadrado es una etiqueta. Los ejes z y x van de 0 a 1.':
+    'Green shows the available mixtures. Each square is a label. Both axes z and x run from 0 to 1.';
+  function draw(tag,attrs,txt='') {
+    const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,val] of Object.entries(attrs)) el.setAttribute(key,val);
+    el.textContent=txt;
+    svg.append(el);
+  }
+  function line(txt,tag='div') {
+    const el=document.createElement(tag);
+    el.textContent=txt;
+    out.append(el);
+  }
+  const d=(5-Math.sqrt(17))/8, q=.5-2*d, t=.5-d, w=d/(1-q);
+  const targets=[[1,.5],[.5,1],[0,.5],[.5,0]];
+  const sets=[[[.5,.5]],[[0,0],[1,1]],[[0,0],[1,q],[q,1]],targets];
+  const fmt=x=>x.toLocaleString(es?'es-AR':'en',{maximumFractionDigits:3});
+  const coord=([z,x])=>[34+232*z,266-232*x];
+  function show() {
+    const n=+size.value, r=ray.selectedIndex;
+    const points=sets[n-1], goal=targets[r];
+    const mix=[[1],r<2?[.25,.75]:[.75,.25],
+      [[0,1-w,w],[0,w,1-w],[1-t,0,t],[1-t,t,0]][r],
+      targets.map((_,i)=>Number(i===r))][n-1];
+    const pred=[0,1].map(k=>points.reduce((s,p,i)=>s+mix[i]*p[k],0));
+    const error=Math.max(...pred.map((x,i)=>Math.abs(x-goal[i])));
+    svg.replaceChildren();
+    out.replaceChildren();
+    const ink='currentColor', teal='#16947f', orange='#db7324';
+    draw('rect',{x:34,y:34,width:232,height:232,stroke:ink,fill:'none',opacity:.55});
+    draw('path',{d:'M34 150H266 M150 34V266',stroke:ink,'stroke-dasharray':'3 4',opacity:.35});
+    draw('text',{x:271,y:270,fill:ink},'z');
+    draw('text',{x:28,y:23,fill:ink},'x');
+    draw('text',{x:16,y:280,fill:ink},'0');
+    draw('polygon',{points:points.map(coord).join(' '),stroke:teal,'stroke-width':2,fill:teal,'fill-opacity':.14});
+    targets.forEach(p=>{const [cx,cy]=coord(p);draw('circle',{cx,cy,r:3,fill:ink})});
+    points.forEach((p,i)=>{
+      const [x,y]=coord(p);
+      draw('rect',{x:x-5,y:y-5,width:10,height:10,fill:teal});
+      draw('text',{x:x+(x>225?-19:9),y:y+(y<70?17:-9),fill:ink},'ABCD'[i]);
+    });
+    const [x1,y1]=coord(goal),[x2,y2]=coord(pred);
+    draw('path',{d:'M'+x1+' '+y1+'H'+x2+'V'+y2,stroke:orange,'stroke-width':2,fill:'none'});
+    draw('circle',{cx:x1,cy:y1,r:9,stroke:ink,'stroke-width':2,fill:'none'});
+    draw('circle',{cx:x2,cy:y2,r:5,fill:orange});
+    line((es?'○ Objetivo':'○ Target')+' (z, x)  ·  '+goal.map(fmt).join(' / '));
+    line((es?'● Predicción':'● Prediction')+'  ·  '+pred.map(fmt).join(' / '));
+    line((es?'Error máximo':'Maximum error')+'  '+fmt(100*error)+' pp','b');
+    line(es?'Probabilidad de guardar cada etiqueta':'Encoding probabilities');
+    line(mix.map((m,i)=>'ABCD'[i]+' '+fmt(100*m)+'%').join('  ·  '));
+  }
+  size.onchange=ray.onchange=show;
+  show();
+  lab.hidden=false;
+})();
+</script>
+</div>

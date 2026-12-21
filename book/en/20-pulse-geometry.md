@@ -606,6 +606,90 @@ just $m$ and answer $m$ for channel zero and $m\oplus h$ for the right
 neighbor. Choose $m$ to fix the deterministic answer. The other answer
 is then fair. In our model retaining $h$ also costs memory.
 
+## Memory and precision
+
+> III.6.4.J · [Lean](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/ClockError.lean) · [Python](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/clock_error.py)
+
+Can you remove one of the four internal labels with a tolerance of
+ten percentage points? Not yet. Eleven points suffice.
+
+
+The site is known. Prepare one of the four rows above, store a label and
+only then choose an immediate query. Ask for channel zero or the right
+neighbor after one step. Encoding and decoding may use private randomness.
+All shared information passes through the label. We measure the largest
+absolute probability error over the four preparations and two queries.
+
+| Labels | Fixed-length bits | Least worst-case error |
+|---:|---:|---:|
+| 1 | 0 | $1/2$ |
+| 2 | 1 | $1/4$ |
+| 3 | 2 | $(5-\sqrt{17})/8 \approx 0.109612$ |
+| 4 | 2 | $0$ |
+
+Three labels save one state. Saving a full bit requires accepting at least
+25 percentage points of error. This result concerns a single query.
+The error for long sequences remains open.
+
+{{#include ../clock-error-lab.html}}
+
+**Geometry.** Each label is a point $(z,x)$ in the unit square.
+Encoding probabilities mix points. With three labels the mixtures form a
+triangle. To achieve error at most $e$, the triangle must intersect all
+four squares of half-width $e$ centered at the side midpoints. This
+variant of the geometry of [nonnegative rank](https://arxiv.org/abs/1404.3240)
+allows a separate choice of point in each square, one per preparation.
+
+One label at the center gives error $1/2$, inevitable when approximating
+0 and 1 by one number. For two, mix $(0,0)$ and $(1,1)$ to give $1/4$
+or $3/4$ on both queries. No line improves on this. Project onto a normal
+$(u,v)$ to the line. All responses project to the same value while the
+extreme targets are $\max(|u|,|v|)$ apart. Projection error is at most
+$e(|u|+|v|)$ per target, so $e\ge1/4$. With four labels use the midpoints
+directly.
+
+**The optimal triangle.** Set
+
+$$
+d=\frac{5-\sqrt{17}}8,\qquad t=\frac12-d,\qquad q=\frac12-2d,\qquad qt=d.
+$$
+
+Choose $A=(0,0)$, $B=(1,q)$ and $C=(q,1)$. To approximate $(1/2,0)$,
+store $B$ with probability $t$ and $A$ otherwise. This gives $(t,d)$.
+For $(1,1/2)$ store $C$ with probability $d/(1-q)$ and $B$ otherwise.
+This gives $(1-d,t)$. Exchange coordinates for the other two targets.
+
+**Why no triangle does better.** Suppose error is strictly below $d$.
+In every direction some vertex must beat the extreme target projection
+minus $d(|u|+|v|)$. Since $d<1/4$, this threshold lies ahead of the
+center. Moving vertices radially out to the boundary preserves all
+these witnesses.
+
+Two vertices must be on parallel sides or on the same side. In the
+latter case replace them with the endpoints of the side. After rotations
+and reflections we have $(0,a),(1,b),(c,h)$ with the third vertex on or
+above the line joining the first two. Here $a,b,c,h$ belong to $[0,1]$.
+
+The base has height $a(1-z)+bz$. Near the bottom target both $z$ and
+$1-z$ exceed $t$. The height must be below $d$, so $t(a+b)<d$ and
+$a+b<q$. For the left target we need $z<d$ and $x>t$. The entire triangle
+satisfies $c(x-a)\le(1-a)z$ since all three vertices do. Hence
+
+$$
+c(t-a)<d(1-a),\qquad (c-q)(t-a)<a(q-d).
+$$
+
+Since $t-a>d$, this gives $dc<dq+a(q-d)$, also when $c<q$.
+By symmetry $d(1-c)<dq+b(q-d)$. Adding and using $a+b<q$ gives
+
+$$
+d<2dq+(a+b)(q-d)<2dq+q(q-d)=d.
+$$
+
+This is a contradiction. In `ISM.ClockError`, `one`, `two`, `three`
+and `four` prove the minima. Run `python3 scripts/clock_error.py` to
+check the mixtures using exact arithmetic in $\mathbb Q(\sqrt{17})$.
+
 ## Reading B when A ticks
 
 > [Lean proofs](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/ClockPair.lean) · [Experiment](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/clock_pair.py)

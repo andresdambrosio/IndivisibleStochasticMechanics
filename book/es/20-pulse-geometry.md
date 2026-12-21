@@ -620,6 +620,92 @@ para el vecino derecho. Elegí $m$ para fijar la respuesta que debe ser
 segura. La otra queda equiprobable. En nuestro modelo, conservar $h$
 también cuesta memoria.
 
+## Memoria y precisión
+
+> III.6.4.J · [Lean](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/ClockError.lean) · [Python](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/clock_error.py)
+
+Si tolerás un error de diez puntos porcentuales, ¿podés eliminar una
+de las cuatro etiquetas internas? Todavía no. Con once puntos ya podés.
+
+El sitio es conocido. Preparamos una de las cuatro filas anteriores,
+guardamos una etiqueta y recién entonces elegimos una consulta inmediata.
+Puede ser el canal cero o el vecino derecho después de un paso. Permitimos
+azar privado al escribir y al leer. Toda la información compartida pasa
+por la etiqueta. Medimos el mayor error absoluto de probabilidad entre
+las cuatro preparaciones y las dos consultas.
+
+| Etiquetas | Bits de longitud fija | Menor error máximo |
+|---:|---:|---:|
+| 1 | 0 | $1/2$ |
+| 2 | 1 | $1/4$ |
+| 3 | 2 | $(5-\sqrt{17})/8 \approx 0{,}109612$ |
+| 4 | 2 | $0$ |
+
+Tres etiquetas ahorran un estado. Para ahorrar un bit entero hay que
+aceptar al menos 25 puntos porcentuales de error. El resultado se refiere
+a una consulta. El error de secuencias largas sigue abierto.
+
+{{#include ../clock-error-lab.html}}
+
+**El problema geométrico.** Cada etiqueta es un punto $(z,x)$ del
+cuadrado unidad. Las probabilidades de guardarla permiten mezclar puntos.
+Con tres etiquetas obtenemos un triángulo. Para lograr error a lo sumo
+$e$, el triángulo debe tocar los cuatro cuadrados de semilado $e$ centrados
+en los puntos medios de los lados. Esta variante de la geometría del
+[rango no negativo](https://arxiv.org/abs/1404.3240) permite elegir un
+punto distinto de cada cuadrado, uno por preparación.
+
+Una etiqueta en el centro da error $1/2$, inevitable al aproximar 0 y 1
+con un solo valor. Con dos, mezclá $(0,0)$ y $(1,1)$ para dar $1/4$ o
+$3/4$ en ambas consultas. Ninguna recta mejora el error. Proyectá sobre
+una normal $(u,v)$ a la recta. Las respuestas proyectadas coinciden y los
+objetivos extremos distan $\max(|u|,|v|)$. El error en la proyección es
+a lo sumo $e(|u|+|v|)$ por objetivo, así que $e\ge1/4$. Con cuatro etiquetas
+usá los puntos medios directamente.
+
+**El triángulo óptimo.** Llamemos
+
+$$
+d=\frac{5-\sqrt{17}}8,\qquad t=\frac12-d,\qquad q=\frac12-2d,\qquad qt=d.
+$$
+
+Elegí $A=(0,0)$, $B=(1,q)$ y $C=(q,1)$. Para aproximar $(1/2,0)$
+guardá $B$ con probabilidad $t$ y $A$ el resto. Sale $(t,d)$.
+Para $(1,1/2)$ guardá $C$ con probabilidad $d/(1-q)$ y $B$ el resto.
+Sale $(1-d,t)$. Intercambiá las coordenadas para los otros dos casos.
+
+**Por qué ningún triángulo mejora esta cifra.** Supongamos error
+estrictamente menor que $d$. En cada dirección, algún vértice debe
+superar la proyección del objetivo extremo menos $d(|u|+|v|)$. Como
+$d<1/4$, ese umbral queda por delante del centro. Podemos prolongar los
+vértices radialmente hasta el borde sin perder esos testigos.
+
+Dos vértices estarán en lados paralelos o en un mismo lado. En el
+segundo caso, reemplazalos por los extremos del lado. Girando y reflejando
+el cuadrado, quedan $(0,a),(1,b),(c,h)$ con el tercero encima de la
+recta que une los dos primeros. Acá $a,b,c,h$ pertenecen a $[0,1]$.
+
+La base tiene altura $a(1-z)+bz$. Cerca del objetivo inferior, tanto
+$z$ como $1-z$ superan $t$. La altura debe ser menor que $d$, luego
+$t(a+b)<d$ y $a+b<q$. Para el objetivo izquierdo necesitamos $z<d$ y
+$x>t$. Todo el triángulo satisface $c(x-a)\le(1-a)z$, pues los tres
+vértices lo cumplen. Por lo tanto
+
+$$
+c(t-a)<d(1-a),\qquad (c-q)(t-a)<a(q-d).
+$$
+
+Como $t-a>d$, esto implica $dc<dq+a(q-d)$, también si $c<q$.
+Por simetría $d(1-c)<dq+b(q-d)$. Sumando y usando $a+b<q$ resulta
+
+$$
+d<2dq+(a+b)(q-d)<2dq+q(q-d)=d.
+$$
+
+Es una contradicción. En `ISM.ClockError`, `one`, `two`, `three` y
+`four` prueban los mínimos. `python3 scripts/clock_error.py` comprueba
+las mezclas con aritmética exacta en $\mathbb Q(\sqrt{17})$.
+
 ## Leer B cuando marca A
 
 > [Pruebas en Lean](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/ClockPair.lean) · [Experimento](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/clock_pair.py)

@@ -215,6 +215,27 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.TimedProbe.contrast` | squared response modulus | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | unit phase | ⏳ |
 | `ISM.TimedProbe.strict_loss` | imperfect echo without disturbance | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | nonresonant phase, 0 < p < 1 | ⏳ |
 | `ISM.TimedProbe.identify` | when free readouts coincide | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | known disturbance and response | ⏳ |
+| `ISM.ClockError.Point` | pair of response probabilities | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | channel and right neighbor | ⏳ |
+| `ISM.ClockError.square` | allowed decoder responses | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | binary queries | ⏳ |
+| `ISM.ClockError.d` | three-label threshold | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | smaller quadratic root | ⏳ |
+| `ISM.ClockError.score` | centered projection | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | auxiliary | ⏳ |
+| `ISM.ClockError.target` | support of four targets minus tolerance | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | coordinatewise loss | ⏳ |
+| `ISM.ClockError.beats` | strict support witness | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | three-label threshold | ⏳ |
+| `ISM.ClockError.covers` | witness in every direction | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | nonzero normals | ⏳ |
+| `ISM.ClockError.flip` | vertical reflection | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | unit square | ⏳ |
+| `ISM.ClockError.swap` | exchange coordinates | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | unit square | ⏳ |
+| `ISM.ClockError.boundary` | edge of unit square | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | includes corners | ⏳ |
+| `ISM.ClockError.Achieves` | finite private-coin predictor | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | known site, immediate tests | ⏳ |
+| `ISM.ClockError.three_lower` | error at least d | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | arbitrary randomized triangle | ⏳ |
+| `ISM.ClockError.two_lower` | quarter lower bound | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | segment normal | ⏳ |
+| `ISM.ClockError.one_lower` | half lower bound | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | single response | ⏳ |
+| `ISM.ClockError.diagonal` | two-label weights | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | opposite corners | ⏳ |
+| `ISM.ClockError.trianglePoints` | optimal triangle | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | three response pairs | ⏳ |
+| `ISM.ClockError.triangleMix` | optimal encoding | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | row depends on ray alone | ⏳ |
+| `ISM.ClockError.one` | one-label optimum | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | worst error 1/2 | ⏳ |
+| `ISM.ClockError.two` | two-label optimum | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | worst error 1/4 | ⏳ |
+| `ISM.ClockError.three` | three-label optimum | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | worst error (5 − √17)/8 | ⏳ |
+| `ISM.ClockError.four` | four-label optimum | project, ch. 20, III.6.4.J, compare Fawzi and Parrilo | zero error | ⏳ |
 | `ISM.ClockAlphabet.Ray` | four internal directions | project, ch. 20, III.6.4.I, compare Fiorini et al. | integer representatives up to nonzero scale | ⏳ |
 | `ISM.ClockAlphabet.Label` | even site and ray | project, ch. 20, III.6.4.I, compare Fiorini et al. | site charged to memory | ⏳ |
 | `ISM.ClockAlphabet.channel` | channel-zero probability | project, ch. 20, III.6.4.I, compare Fiorini et al. | at the boundary | ⏳ |
