@@ -89,6 +89,8 @@ the missing correlation and the error bounds. The source is classical.
 
 [Echo between two ticks](13-what-a-process-remembers.md#echo-between-two-ticks) compares four controls with independent and repeated waits.
 
+[Independent ticks and position memory](20-pulse-geometry.md#independent-ticks-and-position-memory) shows that a memoryless record can coexist with a nondividing position cut. One classical bit explains the test between ticks.
+
 ## Where to go next
 
 1. **Vary the sign during the wait.** Can we distinguish autonomous

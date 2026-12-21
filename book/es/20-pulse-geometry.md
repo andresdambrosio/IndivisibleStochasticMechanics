@@ -400,6 +400,9 @@ En el paso 4 está en 2 y en el 8 vuelve a 0. Ambas lecturas son seguras
 (`strobe`). Se repite el ciclo. Esa regularidad tiene un costo. Alguien
 debe programar las inspecciones contando hasta cuatro.
 
+La transferencia en cuatro pasos con la moneda de Hadamard figura en la
+[tabla 2 de Yalçınkaya y Gedik](https://arxiv.org/pdf/1407.0689#page=10).
+
 ### Del contador al tiempo
 
 Supongamos que, después de medir, el registro guarda cada clic de manera
@@ -439,6 +442,97 @@ la comparación y su formalización son aportes del proyecto.
 Probá `python3 scripts/walk_clock.py --eficiencia 4/5 --pasos 16`.
 Repetí con `--sin-reinicio` y después con `--intervalo 4`. El programa
 propaga por separado las ramas con fracciones exactas.
+
+## Marcas independientes y memoria de posición
+
+> III.6.4.H · [Lean](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/ClockMemory.lean) · [Python](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/clock_memory.py)
+
+El registro de un reloj puede dar la misma estadística en dos preparaciones.
+¿Podría otra medición decirnos cuál usamos? En este anillo basta mirar un
+paso después de la primera inspección par.
+
+**Qué sabe el registro.** Siguiendo la distinción entre mecanismo y registro
+de [Silva, Nurgalieva y Wilming](https://arxiv.org/abs/2306.01829), anotá
+un bit por bloque de dos pasos. La medición pregunta si estamos en 0.
+Un clic se guarda con probabilidad $\eta$, independientemente de lo demás.
+Para cualquier paquete localizado en 0 o 2 y cualquier secuencia de bits,
+
+$$
+\Pr(B_1=b_1,\ldots,B_n=b_n)
+=\prod_{k=1}^n p^{b_k}(1-p)^{1-b_k}.
+$$
+
+Acá $p=\eta/2$. Las secuencias 101 y 110 pesan lo mismo, $p^2(1-p)$.
+El contador binomial por sí solo no prueba esta igualdad. Después de cada
+rama física vuelve a quedar un paquete localizado, incluso si se perdió el
+clic. Así la probabilidad de la próxima marca siempre es $p$, con o sin
+reinicio activo (`independent`). Los incrementos son independientes y el
+contador acumulado es una cadena de Markov.
+
+La inducción vale más allá del anillo. Tomá un conjunto de estados cerrado
+bajo las ramas de peso positivo. Para **todos** los inicios en ese conjunto,
+la ley conjunta es el mismo producto si y solo si el peso total de cada
+símbolo es constante en el conjunto. La necesidad se ve en secuencias de
+longitud uno. Para la suficiencia sumá sobre las ramas internas del primer
+símbolo, que dan la misma ley para el resto (`product_iff`). Si solo observás
+un estado inicial, la necesidad sobre todo el conjunto deja de seguirse.
+
+**Qué sabe la posición.** Prepará el canal $(1,0)$ en 0 o en 2. Sin
+reinicio, medí posición en el paso 2 y descartá el resultado. En ese paso
+solo hay dos sitios posibles, así que la pregunta binaria del reloj alcanza.
+Hacé la lectura final en corridas separadas. Para comparar, repetí sin la
+medición del paso 2.
+
+| Inicio | Paso 2 | Paso 3 tras medir | Paso 4 tras medir | Paso 4 libre |
+|---|---|---|---|---|
+| 0 | mitad en 0 y 2 | 1 seguro | mitad en 0 y 2 | 2 seguro |
+| 2 | mitad en 0 y 2 | 3 seguro | mitad en 0 y 2 | 0 seguro |
+
+El criterio de [Barandes](https://arxiv.org/abs/2302.10778) exige para
+cada tiempo posterior una matriz estocástica $K_t$ común a ambas columnas
+tal que $\Gamma_t=K_t\Gamma_2$. Las columnas de posición coinciden en 2.
+Una matriz aplicada a ambas conserva esa igualdad. La última columna de la
+tabla descarta la división libre (`free_failure`). Tras medir, el paso 3
+ya descarta la división aunque el paso 4 por sí solo admita factorización.
+
+El detalle está dentro de cada sitio. Desde 0, los pares sin normalizar en
+0 y 2 son $(1,1)$ y $(1,-1)$. Desde 2 se intercambian. La proyección separa
+los sitios y conserva el signo relativo dentro de cada par. Al mezclar
+otra vez, ambas ramas van a 1 en la primera preparación y a 3 en la segunda.
+
+**Graduar el detector.** En el paso 2 medí solo posición con probabilidad
+$r$ y distinguí también el canal con probabilidad $1-r$. Descartá todos
+los resultados. Esta elección cambia la intervención física. La eficiencia
+$\eta$ solo cambia lo que anotamos. Al resolver los canales quedan cuatro
+alternativas de peso $1/4$ para ambos inicios, con el mismo estado en cada
+rama salvo signo global. Para la prueba de estar en 1 al paso 3,
+
+$$
+\Pr(X_3=1\mid X_0=0)=\frac{1+r}{2},\qquad
+\Pr(X_3=1\mid X_0=2)=\frac{1-r}{2}.
+$$
+
+Por eso **el corte divide todas las leyes posteriores de posición libre
+para estas dos preparaciones si y solo si $r=0$** (`division`). En ese
+caso basta repetir la distribución común en cada columna de $K_t$. Para
+$r>0$ las probabilidades difieren en $r$. Si solo disponés de la distribución
+de posición del corte, tu mejor predicción común es $1/2$, con error
+absoluto máximo $r/2$ (`minimax`). Por ejemplo, con $r=1/2$ tenés que
+predecir $3/4$ y $1/4$ usando el mismo número.
+
+**Alcance.** [Didi y Barkai](https://arxiv.org/abs/2108.13047) estudian
+caminatas inducidas por medición. [Taranto y colaboradores](https://arxiv.org/abs/1805.11341)
+explican cómo importa el instrumento. [Taranto, Elliott y Milz](https://arxiv.org/abs/2204.08298)
+dan ejemplos de memoria oculta con estadísticas markovianas. Acá solo
+exigimos independencia para un detector fijo. Incluso un simulador clásico
+puede emitir bits independientes y guardar el inicio en otro bit para
+responder la prueba del paso 3. El ejemplo separa dos predicciones y deja
+abierta la cuestión de qué modelo reproduce todas las intervenciones.
+La grilla de pasos sigue siendo externa.
+
+Ejecutá `python3 scripts/clock_memory.py`. El programa propaga las ramas
+con fracciones exactas y verifica 18 360 probabilidades de secuencias de
+hasta ocho bloques. La prueba por inducción cubre cualquier longitud.
 
 ## Leer B cuando marca A
 

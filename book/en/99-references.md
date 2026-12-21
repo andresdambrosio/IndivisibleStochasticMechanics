@@ -564,6 +564,15 @@ schedules and proof for the lossy register are this project's work.
 - J. Bourgain, F. A. Grünbaum, L. Velázquez & J. Wilkening,
   [*Quantum recurrence of a subspace and operator-valued Schur functions*](https://arxiv.org/abs/1302.7286) (2013).
 
+[Independent ticks and position memory](20-pulse-geometry.md#independent-ticks-and-position-memory) compares two starts and two detector resolutions. The transfer appears in table 2 of Yalçınkaya and Gedik. The Lean proofs and quantitative comparison for this ring are project work. Hidden memory has prior literature.
+
+- İ. Yalçınkaya & Z. Gedik, [*Qubit state transfer via discrete-time quantum walks*](https://arxiv.org/abs/1407.0689).
+- A. Didi & E. Barkai, [*Measurement-induced quantum walks*](https://arxiv.org/abs/2108.13047).
+- P. Taranto et al., [*Quantum Markov Order*](https://arxiv.org/abs/1805.11341).
+- S. Milz et al., [*When is a non-Markovian quantum process classical?*](https://arxiv.org/abs/1907.05807).
+- P. Taranto, T. J. Elliott & S. Milz, [*Hidden Quantum Memory: Is Memory There When Somebody Looks?*](https://quantum-journal.org/papers/q-2023-04-27-991/).
+- R. Silva, N. Nurgalieva & H. Wilming, [*Ticking clocks in quantum theory*](https://arxiv.org/abs/2306.01829).
+
 ## Reading B when A ticks
 
 The [comparison](20-pulse-geometry.md#reading-b-when-a-ticks) uses generating functions and

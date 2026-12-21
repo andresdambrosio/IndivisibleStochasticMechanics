@@ -215,6 +215,27 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.TimedProbe.contrast` | squared response modulus | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | unit phase | ⏳ |
 | `ISM.TimedProbe.strict_loss` | imperfect echo without disturbance | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | nonresonant phase, 0 < p < 1 | ⏳ |
 | `ISM.TimedProbe.identify` | when free readouts coincide | project, ch. 13, III.6.4.G after Hahn and Bourgain et al. | known disturbance and response | ⏳ |
+| `ISM.ClockMemory.words` | finite word weights | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | sum over hidden branches | ⏳ |
+| `ISM.ClockMemory.product_iff` | product law iff constant symbol weights | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | all starts in a closed family | ⏳ |
+| `ISM.ClockMemory.recordLaw` | ordered two-step register bits | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | independent erasure after projection | ⏳ |
+| `ISM.ClockMemory.independent` | joint Bernoulli law | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | any ready packet and either reset policy | ⏳ |
+| `ISM.ClockMemory.start` | two antipodal preparations | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | same initial channel | ⏳ |
+| `ISM.ClockMemory.freeLaw` | free position probabilities | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | four rows and two columns | ⏳ |
+| `ISM.ClockMemory.cut` | identical step-two columns | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | position ignores channel | ⏳ |
+| `ISM.ClockMemory.Factors` | stochastic factor through step two | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | discrete rectangular Barandes test | ⏳ |
+| `ISM.ClockMemory.equal` | factorization forces equal columns | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | these two starts | ⏳ |
+| `ISM.ClockMemory.constant` | construct a stochastic postprocessing | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | repeat the common distribution | ⏳ |
+| `ISM.ClockMemory.midpoint` | optimal common binary prediction | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | absolute loss | ⏳ |
+| `ISM.ClockMemory.free_failure` | free step four cannot factor | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | antipodal transfer | ⏳ |
+| `ISM.ClockMemory.coarse` | post-measurement position law | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | position only, no reset, n further steps | ⏳ |
+| `ISM.ClockMemory.reveal` | step three distinguishes both starts | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | test site one | ⏳ |
+| `ISM.ClockMemory.channel_weights` | four equal channel weights | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | before the refined projection | ⏳ |
+| `ISM.ClockMemory.resolved` | channel-resolved mixture | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | outcomes discarded, canonical basis packets | ⏳ |
+| `ISM.ClockMemory.resolved_law` | normalization of the mixture | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | all later free times | ⏳ |
+| `ISM.ClockMemory.observed` | random detector refinement | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | r is probability to retain channels coherently | ⏳ |
+| `ISM.ClockMemory.gap` | step-three probability gap | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | site one, difference equals r | ⏳ |
+| `ISM.ClockMemory.minimax` | best common binary prediction error | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | absolute loss, r/2 | ⏳ |
+| `ISM.ClockMemory.division` | division iff full refinement | project, ch. 20, III.6.4.H after Barandes, Yalçınkaya–Gedik and Taranto et al. | two starts, position, all subsequent free times | ⏳ |
 | `ISM.ClockPair.block` | single-block generating function | project clock comparison, ch. 20, III.6.4.F | b is half the recording efficiency | ⏳ |
 | `ISM.ClockPair.waitPGF` | geometric wait in blocks | project clock comparison, ch. 20, III.6.4.F | includes the successful block | ⏳ |
 | `ISM.ClockPair.reading` | B increment at A tick k | project clock comparison, ch. 20, III.6.4.F | independent stationary renewal intervals | ⏳ |

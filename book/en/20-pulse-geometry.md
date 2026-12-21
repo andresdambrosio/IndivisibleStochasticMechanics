@@ -392,6 +392,9 @@ site intact with both amplitudes multiplied by four (`transfer`). At step
 (`strobe`). The cycle repeats. Such regularity comes at a cost. Something
 must count to four to schedule each inspection.
 
+For the four-step transfer with the Hadamard coin see
+[table 2 of Yalçınkaya and Gedik](https://arxiv.org/pdf/1407.0689#page=10).
+
 ### From the counter to time
 
 Suppose that after measurement the register independently retains each
@@ -430,6 +433,97 @@ and formalization are this project's contributions.
 Try `python3 scripts/walk_clock.py --eficiencia 4/5 --pasos 16`.
 Repeat with `--sin-reinicio` and then with `--intervalo 4`. The program
 propagates the individual branches with exact fractions.
+
+## Independent ticks and position memory
+
+> III.6.4.H · [Lean](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/IndivisibleStochasticMechanics/Examples/ClockMemory.lean) · [Python](https://github.com/andresdambrosio/IndivisibleStochasticMechanics/blob/main/scripts/clock_memory.py)
+
+A clock register can report the same statistics for two preparations.
+Can another measurement tell us which one we used? On this ring it takes
+just one step after the first even inspection.
+
+
+**What the register knows.** Following the distinction between clockwork
+and register in [Silva, Nurgalieva and Wilming](https://arxiv.org/abs/2306.01829),
+write one bit per two-step block. The detector asks whether the site is 0.
+A click is saved independently with probability $\eta$. For any packet
+localized at 0 or 2 and any finite string of bits,
+
+$$
+\Pr(B_1=b_1,\ldots,B_n=b_n)
+=\prod_{k=1}^n p^{b_k}(1-p)^{1-b_k}.
+$$
+
+Here $p=\eta/2$. Words 101 and 110 both have weight $p^2(1-p)$.
+The binomial count alone would not prove this equality. Every physical
+branch leaves a localized packet, even if a click was lost. The next bit
+is therefore one with probability $p$, with or without active reset
+(`independent`). The increments are independent and the running count
+is a Markov chain.
+
+The induction works beyond the ring. Take a family of states closed under
+positive-weight branches. For **all** starts in this family the same joint
+product law holds exactly when each symbol has constant total weight across
+the family. Necessity follows from one-letter words. For sufficiency sum
+over the internal branches for the first symbol, which give the same law
+for the remaining word (`product_iff`). Testing a single preparation would
+not imply necessity across the entire family.
+
+**What position reveals.** Prepare channel $(1,0)$ at 0 or 2. Measure
+position at step 2 without resetting and discard the outcome. Only two
+sites are possible at this time, so the clock's binary question suffices.
+Use separate runs for each final readout. Repeat without the step-two
+measurement for comparison.
+
+| Start | Step 2 | Step 3 after measurement | Step 4 after measurement | Free step 4 |
+|---|---|---|---|---|
+| 0 | half each at 0 and 2 | 1 for certain | half each at 0 and 2 | 2 for certain |
+| 2 | half each at 0 and 2 | 3 for certain | half each at 0 and 2 | 0 for certain |
+
+[Barandes' criterion](https://arxiv.org/abs/2302.10778) requires a stochastic
+matrix $K_t$ for each later time such that $\Gamma_t=K_t\Gamma_2$ for both
+preparations. At step two the position columns coincide. Applying one matrix
+preserves equality. The last column of the table rules out free division
+(`free_failure`). After measurement, step three already rules out division
+even though step four alone permits factorization.
+
+The information survives inside each site. Starting at 0, the unnormalized
+pairs at 0 and 2 are $(1,1)$ and $(1,-1)$. Starting at 2 exchanges them.
+Projection separates sites and preserves the relative sign within each
+pair. The next mixing sends both branches to 1 for the first start and
+to 3 for the second.
+
+**Vary the detector.** At step two measure position alone with probability
+$r$ and resolve the channel as well with probability $1-r$. Discard all
+outcomes. This choice changes the physical intervention. Efficiency $\eta$
+only changes the register. Resolving channels leaves four alternatives
+of weight $1/4$ for either start, with the same state in each branch up to
+global sign. For a test of site 1 at step three,
+
+$$
+\Pr(X_3=1\mid X_0=0)=\frac{1+r}{2},\qquad
+\Pr(X_3=1\mid X_0=2)=\frac{1-r}{2}.
+$$
+
+Thus **the cut divides all subsequent free position laws for these two
+starts exactly when $r=0$** (`division`). In that case repeat the common
+distribution in each column of $K_t$. For $r>0$ the probabilities differ
+by $r$. Given only the cut position distribution, the best common prediction
+is $1/2$ with worst absolute error $r/2$ (`minimax`). For instance at
+$r=1/2$ one number must predict both $3/4$ and $1/4$.
+
+**Scope.** [Didi and Barkai](https://arxiv.org/abs/2108.13047) study walks
+induced by measurement. [Taranto et al.](https://arxiv.org/abs/1805.11341)
+explain the role of the instrument. [Taranto, Elliott and Milz](https://arxiv.org/abs/2204.08298)
+give examples of hidden memory with Markovian statistics. Here independence
+is required only for one fixed detector. Even a classical simulator could
+emit independent bits and store the start in another bit to answer the
+step-three test. The example separates two predictions and leaves open
+which model reproduces all interventions. The step grid is still external.
+
+Run `python3 scripts/clock_memory.py`. The script follows the branches with
+exact fractions and checks 18,360 word probabilities up to eight blocks.
+The induction covers arbitrary lengths.
 
 ## Reading B when A ticks
 

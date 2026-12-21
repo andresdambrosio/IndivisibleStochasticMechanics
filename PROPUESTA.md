@@ -27,6 +27,13 @@ el retorno baja del 100 % al 52 % solo por la variación de las esperas en
 el ejemplo. Repetir la primera duración recupera el eco con signo persistente.
 Queda estudiar una fuente que cambie durante la espera.
 
+**¿Qué conserva el reloj?** En [el anillo](book/es/20-pulse-geometry.md#marcas-independientes-y-memoria-de-posición)
+las marcas son independientes. Una prueba entre dos inspecciones distingue
+los puntos de partida incluso después de medir la posición. Un bit clásico
+alcanza para reproducir esa distinción. Antes de proponer un artículo hay
+que comparar un conjunto común de intervenciones con los modelos de
+[memoria oculta de Taranto, Elliott y Milz](https://arxiv.org/abs/2204.08298).
+
 **Después, composición y escala.** La misma exigencia de predicción se
 traslada a la red de Bell y al circuito de Fourier. El límite continuo
 tiene un control independiente en III.5. Una hipótesis de unificación

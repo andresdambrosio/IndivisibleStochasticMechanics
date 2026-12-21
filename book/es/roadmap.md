@@ -91,6 +91,8 @@ actualización, la correlación perdida y las cotas de error. La fuente es clás
 
 [El eco entre dos marcas](13-what-a-process-remembers.md#el-eco-entre-dos-marcas) compara cuatro controles con esperas independientes y repetidas.
 
+[Marcas independientes y memoria de posición](20-pulse-geometry.md#marcas-independientes-y-memoria-de-posición) muestra que un registro sin memoria puede coexistir con un corte que no divide la ley de posición. Un bit clásico explica la prueba entre dos marcas.
+
 ## Cómo seguimos
 
 1. **Variar el signo durante la espera.** ¿Podemos separar la memoria

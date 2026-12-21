@@ -44,6 +44,9 @@ delays can reproduce the arrival law of a slower clock. Run `python3 scripts/clo
 In [the timed probe](book/en/13-what-a-process-remembers.md#echo-between-two-ticks),
 replaying the first wait isolates an assumed measurement disturbance.
 Run `python3 scripts/timed_probe.py` for 2,160 checks against amplitudes.
+[Clock records and memory](book/en/20-pulse-geometry.md#independent-ticks-and-position-memory)
+can be tested with `python3 scripts/clock_memory.py`. Every finite word has
+a product law, yet a position test between ticks can recover the start.
 Formal verification and [human review](TRUSTED.md)
 are tracked separately.
 
@@ -105,6 +108,7 @@ compare five indistinguishable delay splits and test immediate relays.
 | `Examples/PredictiveComparison` | agreement with the quantum readout and failure of the summary for unrestricted unitaries |
 | `Stochastic/Peripheral` | finite order of peripheral roots and the characteristic root forced by m+2 samples |
 | `Examples/FourierMemory` | exact supports for two probes, optimal error without the bit and a label criterion |
+| `Examples/ClockMemory` | independent clock words, a nondividing position cut and sharp prediction error |
 | `Examples/ClockPair` | random stopping, calibration risk and an indistinguishable accumulated delay |
 | `Examples/WalkClock` | four-site monitored returns, scheduled inspections, reset and lossy counter |
 | `Examples/AffineTiming` | relative clock rates, causal accessibility and indispensable weighted links |

@@ -576,6 +576,15 @@ de calendarios y la prueba del contador con pérdidas son del proyecto.
 - J. Bourgain, F. A. Grünbaum, L. Velázquez & J. Wilkening,
   [*Quantum recurrence of a subspace and operator-valued Schur functions*](https://arxiv.org/abs/1302.7286) (2013).
 
+[Marcas independientes y memoria de posición](20-pulse-geometry.md#marcas-independientes-y-memoria-de-posición) compara dos preparaciones y dos resoluciones del detector. La transferencia ya aparece en la tabla 2 de Yalçınkaya y Gedik. La prueba en Lean y la comparación cuantitativa de este anillo son trabajo del proyecto. El fenómeno general de memoria oculta tiene antecedentes.
+
+- İ. Yalçınkaya & Z. Gedik, [*Qubit state transfer via discrete-time quantum walks*](https://arxiv.org/abs/1407.0689).
+- A. Didi & E. Barkai, [*Measurement-induced quantum walks*](https://arxiv.org/abs/2108.13047).
+- P. Taranto et al., [*Quantum Markov Order*](https://arxiv.org/abs/1805.11341).
+- S. Milz et al., [*When is a non-Markovian quantum process classical?*](https://arxiv.org/abs/1907.05807).
+- P. Taranto, T. J. Elliott & S. Milz, [*Hidden Quantum Memory: Is Memory There When Somebody Looks?*](https://quantum-journal.org/papers/q-2023-04-27-991/).
+- R. Silva, N. Nurgalieva & H. Wilming, [*Ticking clocks in quantum theory*](https://arxiv.org/abs/2306.01829).
+
 ## Leer B cuando marca A
 
 La [comparación](20-pulse-geometry.md#leer-b-cuando-marca-a) usa las funciones generadoras y
