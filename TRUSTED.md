@@ -481,6 +481,14 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.GenStochasticProcess.IsDivisionEvent` | `t'` is a time through which the dynamics factor stochastically | arXiv:2302.10778 | **Interpretive choice:** one family `Δ(t)` must work for *all* `t ≥ t'` | ⏳ |
 | `ISM.GenStochasticProcess.IsDivisible` | every `t' ≥ 0` is a division event (Markovian case) | arXiv:2302.10778 | | ⏳ |
 | `ISM.GenStochasticProcess.IsIndivisible` | not divisible | arXiv:2302.10778 | "indivisible" means *some* time fails, not *every* time | ⏳ |
+| `ISM.GenStochasticProcess.IsDivisionEventUntil` | `t'` divides the dynamics up to the horizon `T`: a stochastic factor for every `t ∈ [t', T]` | — (this project), restricting arXiv:2302.10778; compare arXiv:2505.08785 | **Interpretive choice:** if `T < t'` the condition on `Δ` is vacuous | ⏳ |
+| `ISM.GenStochasticProcess.IsDivisibleUntil` | every time in `[0, T]` divides up to `T` | — (this project) | vacuous for `T < 0`; concerns transitions from `t = 0`, not interventions | ⏳ |
+| `ISM.probRate` | the time derivative of `Γᵢⱼ(t) = \|exp(-itH)ᵢⱼ\|²` | standard calculus | `2 Re(conj Uᵢⱼ · (-iHU)ᵢⱼ)`; certified by `hasDerivAt_ofHamiltonian_Γ` | ⏳ |
+| `ISM.twoStepBalance` | `\|∑ₖ Hᵢₖ Hₖⱼ\|² - 2 ∑ₖ \|Hᵢₖ\|² \|Hₖⱼ\|²`, two-step interference against twice its incoherent counterpart | — (this project) | used for `i ≠ j` with `Hᵢⱼ = 0`; depends on the configuration basis | ⏳ |
+| `ISM.ThreePath.H` | three sites in a row, links of strength `1/√2` | — | the scale only fixes the unit of time (levels `-1, 0, 1`) | ⏳ |
+| `ISM.ThreePath.V` | the eigenvectors of `ThreePath.H`, in columns | — | used only in proofs | ⏳ |
+| `ISM.ThreePath.process` | the process of the three-site path | — | | ⏳ |
+| `ISM.almostComplete` | the complete graph on `N` sites without the link between `0` and `1`, all other links `1` | — | zero diagonal | ⏳ |
 | `ISM.GenStochasticProcess.evolve` | `p(t) = Γ(t) p(0)` | arXiv:2302.10778 | | ⏳ |
 | `ISM.colTV` | worst-case total-variation distance between corresponding columns, `max_j ½ ∑ᵢ \|Aᵢⱼ − Bᵢⱼ\|` | — (this project) | **Interpretive choice:** total variation, worst case over the initial configuration; other norms are possible | ⏳ |
 | `ISM.GenStochasticProcess.factorDefect` | `inf` over stochastic `Δ` of `colTV(Γ(t), Δ Γ(t'))` | Le Cam deficiency (arXiv:1605.03301, Def. 2.5) | the initial state indexes the experiment | ⏳ |
@@ -959,6 +967,17 @@ any interpretive choice in "Notes", and change the status to ✅ with your name 
 | `ISM.GenStochasticProcess.ofHamiltonian_isDivisionEvent_iff` | **division events of a Hamiltonian process are permutations:** `t' ≥ 0` divides iff `Γ(t')` has only `0`/`1` entries | — (this project) | makes precise arXiv:2507.21192 §2.2; compare arXiv:2405.05794. Depends on our `IsDivisionEvent` (one `Δ` for all `t ≥ t'`) | ⏳ |
 | `ISM.GenStochasticProcess.ofHamiltonian_isDivisible_iff` | a Hamiltonian process is divisible iff `Γ(t) = 1` for all `t ≥ 0` | — (this project) | | ⏳ |
 | `ISM.GenStochasticProcess.ofHamiltonian_isIndivisible_iff` | **every nontrivial Hamiltonian process is indivisible** | — (this project) | | ⏳ |
+| `ISM.GenStochasticProcess.isDivisionEvent_iff_forall_until` | for `t' ≥ 0`: division event iff it divides up to every horizon | — (this project) | | ⏳ |
+| `ISM.GenStochasticProcess.isDivisible_iff_forall_until` | divisible iff divisible on every finite window | — (this project) | | ⏳ |
+| `ISM.exists_isDivisibleUntil_ofHamiltonian` | **divisible at first:** if every off-diagonal `Hᵢⱼ ≠ 0`, the process is divisible on some `[0, T]`, `T > 0` | — (this project) | no lower bound on `T` is given | ⏳ |
+| `ISM.divisible_at_first_and_indivisible` | with at least two configurations the same process is indivisible over all times | — (this project) | | ⏳ |
+| `ISM.exists_isDivisibleUntil_of_balance` | positive two-step balance at every missing transition gives a divisible window | — (this project) | not found in arXiv:2405.05794 or arXiv:2505.08785 in a short search; no priority claim | ⏳ |
+| `ISM.not_isDivisibleUntil_of_balance` | negative balance at one missing transition excludes every window `[0, T]`, `T > 0` | — (this project) | same search; balance zero is undecided | ⏳ |
+| `ISM.twoStepBalance_neg_of_unique` | with a single intermediate site the balance is negative | — (this project) | | ⏳ |
+| `ISM.Qubit.isDivisionEventUntil_iff_le` | for `0 < t' < π/2`, the qubit's `t'` divides up to `T` iff `T ≤ max t' (π/2 - t')` | arXiv:2505.08785 §V.3, eqs. 59–60, in substance | the formal statement and proof are ours | ⏳ |
+| `ISM.Qubit.isDivisibleUntil_iff` | the qubit is divisible on `[0, T]` iff `T ≤ π/4` | arXiv:2505.08785 §V.3, in substance | | ⏳ |
+| `ISM.ThreePath.not_isDivisibleUntil` | the three-site path is not divisible on any window | — (this project) | direct proof from the explicit `Γ` | ⏳ |
+| `ISM.almostComplete_five` | five sites with one missing link are divisible at first | — (this project) | balance `9 - 6 = 3` | ⏳ |
 | `ISM.Triangle.isDivisionEvent_iff` | the triangle's division events are the `t' ≥ 0` with `cos 3t' = 1` | — | | ⏳ |
 | `ISM.rotDilation_mem_orthogonalGroup` | `rotDilation Γ` is orthogonal for stochastic `Γ` | — (this project) | | ⏳ |
 | `ISM.rotDilation_marginal` | its system marginal, environment ready, is `Γ` | — (this project) | | ⏳ |

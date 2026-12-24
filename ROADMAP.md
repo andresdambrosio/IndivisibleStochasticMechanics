@@ -518,6 +518,17 @@ See [chapter 18](book/en/18-quantum-computing.md)
 - [ ] Open systems and thermodynamics: link to non-Markovian dynamics and CP-divisibility,
       including how `divisionDefect` relates to the Rivas–Huelga–Plenio measure
 - [ ] Which indivisible processes are "physical"? If only a subclass, there may be new physics
+- [x] **Divisible at first** (`Stochastic/FiniteHorizon`, `Quantum/InitialDivision`,
+      `Examples/InitialDivision`, [ch. 6](book/en/06-indivisible-qubit.md#divisible-at-first)).
+      If all off-diagonal `Hᵢⱼ` are nonzero, a Hamiltonian process is divisible on some
+      `[0, T]`. For a missing link the sign of `twoStepBalance` decides. The qubit's window
+      `[0, π/4]` is known in substance ([Pimenta, §V.3](https://arxiv.org/abs/2505.08785)).
+      *Candidate original:* the criterion, after a short literature search.
+- [ ] **Balance zero and the size of the window.** Decide the case `twoStepBalance = 0`
+      (four sites with one missing link: the next order is positive on paper) and bound `T`
+      from below in terms of `H`. Ask the authors of
+      [arXiv:2405.05794](https://arxiv.org/abs/2405.05794) and
+      [arXiv:2505.08785](https://arxiv.org/abs/2505.08785) about prior work.
 - [ ] **Minimal environment for a given matrix** (I.3). Prove that the maximum
       row sum is attainable for deterministic maps by labelling each preimage.
       More generally assign distinct environment labels to nonzero entries
