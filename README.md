@@ -138,11 +138,14 @@ compare five indistinguishable delay splits and test immediate relays.
 | `Stochastic/Unistochastic` | Born representations (every stochastic matrix has `√Γ`), unistochastic ⇒ stochastic, and a stochastic matrix that is not unistochastic |
 | `Stochastic/Kernel` | **continuous configuration spaces**: processes of Markov kernels, whose division events agree with the matrix ones on finite spaces |
 | `Stochastic/ApproxDivision` | **approximate division events**: the supremum of directed Le Cam deficiencies over later times vanishes exactly at division events |
+| `Stochastic/FiniteHorizon` | division events and divisibility up to a finite horizon `T` |
 | `Quantum/UnitaryProcess` | unitary evolution ⇒ generalized stochastic process |
 | `Quantum/Hamiltonian` | Hamiltonian evolution `exp(-itH)`: unitary, group law, and the process it induces |
 | `Quantum/HamiltonianDivision` | **generic Hamiltonian dynamics are indivisible**: division events are exactly the times where `Γ` is a permutation, so a Hamiltonian process is divisible only if `Γ ≡ 1` |
+| `Quantum/InitialDivision` | **divisible at first?** yes when every off-diagonal `Hᵢⱼ ≠ 0`; for a missing link, two-step interference decides unless the balance is zero |
 | `Quantum/Interference` | interference as the cross terms of `\|Θ\|²`: `Γ(t) = \|U(t)U(t')†\|² Γ(t') + I(t, t')` |
 | `Examples/Triangle` | a real Hamiltonian (the triangle `K₃`) whose process passes through a non-orthostochastic matrix, so it **needs the hidden bit** in dimension 3 |
+| `Examples/InitialDivision` | the qubit is divisible exactly up to `π/4`, three sites in a row on no window, five sites with one missing link at first |
 | `Examples/Qubit` | a qubit under `H = σₓ` whose process is provably indivisible; its division events are exactly the multiples of `π/2` |
 | `Examples/FieldReversal` | **no autonomous law for `Γ`:** reversing the qubit's field before `π/4` leaves `Γ` unchanged up to `π/4` and the later dynamics identical, yet swaps the outcome at `π/2` |
 | `Quantum/Memory` | what a process must remember beyond `Γ`: the same `\|BA\|²` for every later `B` iff the same states `ρⱼ` conditioned on each initial configuration; for a fixed future, only their expectations of the evolved projectors `U† Pᵢ U` |

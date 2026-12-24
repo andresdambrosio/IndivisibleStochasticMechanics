@@ -250,6 +250,86 @@ theorem GenStochasticProcess.ofHamiltonian_isIndivisible_iff {H : Matrix n n ℂ
     (ofHamiltonian H hH).IsIndivisible ↔ ∃ t, 0 ≤ t ∧ (ofHamiltonian H hH).Γ t ≠ 1
 ```
 
+## Divisible at first?
+
+> Code: `IndivisibleStochasticMechanics/Stochastic/FiniteHorizon.lean`,
+> `IndivisibleStochasticMechanics/Quantum/InitialDivision.lean`,
+> `IndivisibleStochasticMechanics/Examples/InitialDivision.lean`
+
+The proof above waits for the system to return close to its starting point, which can
+take extremely long. What if we only watch for a while? Say that $t'$ **divides up to the
+horizon $T$** if the stochastic factor exists for every $t \in [t', T]$, and that the
+process is **divisible on $[0, T]$** if every time in the window divides up to $T$. A time
+is a division event exactly when it divides up to every horizon
+(`isDivisionEvent_iff_forall_until`).
+
+**The qubit.** The contrast between the two columns of $\Gamma(t)$ is $\cos 2t$, and a
+stochastic matrix cannot increase it. A factor from $s$ to $t$ exists if and only if
+$|\cos 2t| \leq |\cos 2s|$ (`Qubit.exists_factor_iff`). For $0 < t' < \pi/2$ this gives the
+exact horizon $\max(t', \pi/2 - t')$, and therefore:
+
+**Theorem.** The qubit is divisible on $[0, T]$ if and only if $T \leq \pi/4$.
+
+Up to $\pi/4$ a Markov process with time-dependent rates gives the same probabilities from
+$t = 0$. Indivisibility appears when lost contrast comes back. In substance this is in
+[Pimenta, 2025](https://arxiv.org/abs/2505.08785) (§V.3, eqs. 59–60), who computes the
+factor and observes that the process is divisible while its matrix moves towards the
+centre. The finite-horizon statement and the Lean proof are ours.
+
+**All links open.** For small times $\Gamma_{ij}(t) \approx |H_{ij}|^2 t^2$ when $i \neq j$,
+so the instantaneous rate from $j$ to $i$ is about $2|H_{ij}|^2\,t > 0$. Nonnegative rates
+characterize divisibility ([Benatti, Chruściński and Nichele, 2024](https://arxiv.org/abs/2405.05794)).
+
+**Theorem.** If $H_{ij} \neq 0$ for all $i \neq j$, the process is divisible on some
+$[0, T]$ with $T > 0$.
+
+**A missing link.** If $H_{ij} = 0$, the system can only go from $j$ to $i$ through
+intermediate sites, and the leading rate at time $s$ is $s^3 B_{ij}$, with
+
+$$B_{ij} = \Big|\sum_k H_{ik}H_{kj}\Big|^2 - 2\sum_k |H_{ik}|^2\,|H_{kj}|^2.$$
+
+The first term is the interference of the two-step paths. The second is what consecutive
+Markov jumps through the same sites would already contribute.
+
+**Theorem.** If $B_{ij} < 0$ for one missing link, the process is not divisible on any
+$[0, T]$ with $T > 0$. If $B_{ij} > 0$ for every missing link, it is divisible on some such
+window.
+
+The theorem does not decide $B_{ij} = 0$. With a single intermediate site
+$B_{ij} = -|H_{ik}H_{kj}|^2 < 0$, so a chain of three or more sites with links only between
+neighbours is indivisible from the start. By the Cauchy–Schwarz inequality, $m$
+intermediate sites give $B_{ij} \leq (m-2)\sum_k |H_{ik}|^2|H_{kj}|^2$ (on paper, not
+formalized): at least three paths are needed for a positive balance. In the complete graph
+with one missing link and all other links equal to $1$, $B = m^2 - 2m$ with $m = N - 2$:
+
+| Sites $N$ | $B$ | At first |
+|---|---|---|
+| 3 | $-1$ | indivisible (`ThreePath.not_isDivisibleUntil`, with links $1/\sqrt2$) |
+| 4 | $0$ | not decided by the theorem |
+| 5 | $3$ | divisible (`almostComplete_five`) |
+
+The two theorems for general $H$ are, as far as we know, original to this project. Our
+literature search was short, so tell us if you know an earlier source. They depend on the
+configuration basis and concern only the probabilities from $t = 0$, not what happens if
+someone measures in between.
+
+```lean
+theorem exists_isDivisibleUntil_of_balance {H : Matrix n n ℂ} (hH : H.IsHermitian)
+    (hq : ∀ i j, i ≠ j → H i j = 0 → 0 < twoStepBalance H i j) :
+    ∃ T, 0 < T ∧ (ofHamiltonian H hH).IsDivisibleUntil T
+
+theorem not_isDivisibleUntil_of_balance {H : Matrix n n ℂ} (hH : H.IsHermitian) {i j : n}
+    (hij : i ≠ j) (h0 : H i j = 0) (hq : twoStepBalance H i j < 0) {T : ℝ} (hT : 0 < T) :
+    ¬ (ofHamiltonian H hH).IsDivisibleUntil T
+```
+
+*Idea of the proof.* Off the diagonal, the entries of $\Gamma(t)\,\Gamma(s)^{-1}$ start at
+$0$ when $t = s$, and their derivative is $\sum_k \Gamma'_{ik}(t)\,(\Gamma(s)^{-1})_{kj}$.
+For a missing link this is $t^3\big(A + (s/t)^2 C\big)$, where
+$A \to |\sum_k H_{ik}H_{kj}|^2$ and $C \to -2\sum_k |H_{ik}|^2|H_{kj}|^2$. Since
+$0 \leq (s/t)^2 \leq 1$, the sum is nonnegative when both $A$ and $A + C$ are positive. At
+$t = s$ it has the sign of $B_{ij}$. $\blacksquare$
+
 In [Chapter 18](18-quantum-computing.md) the same equal-column argument
 applies to two gates that cancel. There we compute the minimum error of any
 stochastic rule on the intermediate register.
@@ -270,3 +350,6 @@ stochastic rule on the intermediate register.
    "Every Hamiltonian, not just this one" above.)
 5. (Paper) Compute the interference term $I_{01}(\pi/2, \pi/4)$ and check that the two
    terms add up to $\Gamma_{01}(\pi/2) = 1$.
+6. (Paper) Four sites form a ring, with equal links between neighbours only. Compute
+   $B_{ij}$ for a pair of opposite sites. What does the theorem say? What changes if one
+   link has the opposite sign?

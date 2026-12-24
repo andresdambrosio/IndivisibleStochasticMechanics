@@ -457,6 +457,12 @@ contributions, by Andrés D'Ambrosio, are these:
   [Barandes](https://arxiv.org/abs/2608.04354), who credits the improvement to
   Gopalkrishnan. We also formalize worst-case optimality for a fixed initial
   environment by bounding each row sum.
+- **Divisibility on a short initial window** (chapter 6): a Hamiltonian process with all
+  links open is divisible at first, and for a missing link the sign of the two-step balance
+  decides, except when it is zero. The qubit's window up to $\pi/4$ is in substance in
+  [Pimenta, 2025] (§V.3), and nonnegative rates as the criterion for divisibility are in
+  [Benatti, Chruściński and Nichele, 2024]. We did not find the balance criterion there; the
+  search was short.
 - **Measurement and decoherence, completed in finite dimensions** (chapters 9 and 10):
   the division-event theorem for measurements with rank-one Kraus operators, which covers
   ideal measurements in any basis (Barandes states that measurements create division

@@ -467,6 +467,12 @@ proyecto, de Andrés D'Ambrosio, son estos:
   [Barandes](https://arxiv.org/abs/2608.04354), quien acredita la mejora a
   Gopalkrishnan. Formalizamos también su optimalidad en el peor caso para
   un entorno inicial fijo mediante la suma de cada fila.
+- **Divisibilidad en una ventana inicial corta** (capítulo 6): un proceso hamiltoniano con
+  todos los enlaces abiertos es divisible al principio, y para un enlace que falta decide el
+  signo del balance de dos pasos, salvo cuando es cero. La ventana del qubit hasta $\pi/4$
+  está en lo esencial en [Pimenta, 2025] (§V.3), y las tasas no negativas como criterio de
+  divisibilidad están en [Benatti, Chruściński y Nichele, 2024]. No encontramos ahí el
+  criterio del balance; la búsqueda fue corta.
 - **Medición y decoherencia, completas en dimensión finita** (capítulos 9 y 10): el
   teorema del evento de división para mediciones con operadores de Kraus de rango uno, que
   incluye las mediciones ideales en cualquier base (Barandes afirma que las mediciones crean

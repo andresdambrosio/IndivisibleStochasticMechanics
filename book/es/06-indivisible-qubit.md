@@ -251,6 +251,88 @@ theorem GenStochasticProcess.ofHamiltonian_isIndivisible_iff {H : Matrix n n ℂ
     (ofHamiltonian H hH).IsIndivisible ↔ ∃ t, 0 ≤ t ∧ (ofHamiltonian H hH).Γ t ≠ 1
 ```
 
+## ¿Divisible al principio?
+
+> Código: `IndivisibleStochasticMechanics/Stochastic/FiniteHorizon.lean`,
+> `IndivisibleStochasticMechanics/Quantum/InitialDivision.lean`,
+> `IndivisibleStochasticMechanics/Examples/InitialDivision.lean`
+
+La demostración anterior espera a que el sistema vuelva cerca de su punto de partida, y eso
+puede tardar muchísimo. ¿Y si miramos solo un rato? Decimos que $t'$ **divide hasta el
+horizonte $T$** si el factor estocástico existe para todo $t \in [t', T]$, y que el proceso
+es **divisible en $[0, T]$** si todo instante de la ventana divide hasta $T$. Un instante es
+un evento de división exactamente cuando divide hasta cualquier horizonte
+(`isDivisionEvent_iff_forall_until`).
+
+**El qubit.** El contraste entre las dos columnas de $\Gamma(t)$ es $\cos 2t$, y una matriz
+estocástica no puede aumentarlo. Hay un factor de $s$ a $t$ si y solo si
+$|\cos 2t| \leq |\cos 2s|$ (`Qubit.exists_factor_iff`). Para $0 < t' < \pi/2$ eso da el
+horizonte exacto $\max(t', \pi/2 - t')$, y entonces:
+
+**Teorema.** El qubit es divisible en $[0, T]$ si y solo si $T \leq \pi/4$.
+
+Hasta $\pi/4$, un proceso de Markov con tasas que dependen del tiempo da las mismas
+probabilidades desde $t = 0$. La indivisibilidad aparece cuando vuelve contraste que se
+había perdido. En lo esencial esto está en
+[Pimenta, 2025](https://arxiv.org/abs/2505.08785) (§V.3, ecs. 59–60), que calcula el factor
+y observa que el proceso es divisible mientras su matriz se mueve hacia el centro. El
+enunciado con horizonte finito y la prueba en Lean son nuestros.
+
+**Todos los enlaces abiertos.** Para tiempos chicos $\Gamma_{ij}(t) \approx |H_{ij}|^2 t^2$
+si $i \neq j$, así que la tasa instantánea de $j$ a $i$ es aproximadamente
+$2|H_{ij}|^2\,t > 0$. Las tasas no negativas caracterizan la divisibilidad
+([Benatti, Chruściński y Nichele, 2024](https://arxiv.org/abs/2405.05794)).
+
+**Teorema.** Si $H_{ij} \neq 0$ para todo $i \neq j$, el proceso es divisible en algún
+$[0, T]$ con $T > 0$.
+
+**Un enlace que falta.** Si $H_{ij} = 0$, el sistema solo puede ir de $j$ a $i$ pasando por
+sitios intermedios, y la tasa dominante en el instante $s$ es $s^3 B_{ij}$, con
+
+$$B_{ij} = \Big|\sum_k H_{ik}H_{kj}\Big|^2 - 2\sum_k |H_{ik}|^2\,|H_{kj}|^2.$$
+
+El primer término es la interferencia de los caminos de dos pasos. El segundo es lo que ya
+aportarían saltos de Markov sucesivos por los mismos sitios.
+
+**Teorema.** Si $B_{ij} < 0$ para algún enlace que falta, el proceso no es divisible en
+ningún $[0, T]$ con $T > 0$. Si $B_{ij} > 0$ para todos los enlaces que faltan, es divisible
+en alguna de esas ventanas.
+
+El teorema no decide el caso $B_{ij} = 0$. Con un solo sitio intermedio
+$B_{ij} = -|H_{ik}H_{kj}|^2 < 0$, así que una cadena de tres o más sitios con enlaces solo
+entre vecinos es indivisible desde el comienzo. Por la desigualdad de Cauchy–Schwarz, $m$
+sitios intermedios dan $B_{ij} \leq (m-2)\sum_k |H_{ik}|^2|H_{kj}|^2$ (en papel, sin
+formalizar): hacen falta al menos tres caminos para un balance positivo. En el grafo completo
+al que le falta un enlace, con los demás iguales a $1$, $B = m^2 - 2m$ con $m = N - 2$:
+
+| Sitios $N$ | $B$ | Al principio |
+|---|---|---|
+| 3 | $-1$ | indivisible (`ThreePath.not_isDivisibleUntil`, con enlaces $1/\sqrt2$) |
+| 4 | $0$ | el teorema no decide |
+| 5 | $3$ | divisible (`almostComplete_five`) |
+
+Los dos teoremas para $H$ general son, hasta donde sabemos, originales del proyecto. La
+búsqueda bibliográfica fue corta, así que avisanos si conocés una fuente anterior. Dependen
+de la base de configuraciones y hablan solo de las probabilidades desde $t = 0$, no de lo que
+pasa si alguien mide en el medio.
+
+```lean
+theorem exists_isDivisibleUntil_of_balance {H : Matrix n n ℂ} (hH : H.IsHermitian)
+    (hq : ∀ i j, i ≠ j → H i j = 0 → 0 < twoStepBalance H i j) :
+    ∃ T, 0 < T ∧ (ofHamiltonian H hH).IsDivisibleUntil T
+
+theorem not_isDivisibleUntil_of_balance {H : Matrix n n ℂ} (hH : H.IsHermitian) {i j : n}
+    (hij : i ≠ j) (h0 : H i j = 0) (hq : twoStepBalance H i j < 0) {T : ℝ} (hT : 0 < T) :
+    ¬ (ofHamiltonian H hH).IsDivisibleUntil T
+```
+
+*Idea de la demostración.* Fuera de la diagonal, las entradas de $\Gamma(t)\,\Gamma(s)^{-1}$
+valen $0$ cuando $t = s$, y su derivada es $\sum_k \Gamma'_{ik}(t)\,(\Gamma(s)^{-1})_{kj}$.
+Para un enlace que falta eso es $t^3\big(A + (s/t)^2 C\big)$, donde
+$A \to |\sum_k H_{ik}H_{kj}|^2$ y $C \to -2\sum_k |H_{ik}|^2|H_{kj}|^2$. Como
+$0 \leq (s/t)^2 \leq 1$, la suma es no negativa si $A$ y $A + C$ son positivos. En $t = s$
+tiene el signo de $B_{ij}$. $\blacksquare$
+
 En el [capítulo 18](18-quantum-computing.md) el mismo argumento de las columnas
 iguales se aplica a dos compuertas que se cancelan. Allí calculamos el error
 mínimo de cualquier regla estocástica sobre el registro intermedio.
@@ -271,3 +353,6 @@ mínimo de cualquier regla estocástica sobre el registro intermedio.
    "Cualquier hamiltoniano, no solo este" de arriba.)
 5. (Papel) Calculá el término de interferencia $I_{01}(\pi/2, \pi/4)$ y verificá que los
    dos términos suman $\Gamma_{01}(\pi/2) = 1$.
+6. (Papel) Cuatro sitios forman un anillo, con enlaces iguales solo entre vecinos. Calculá
+   $B_{ij}$ para un par de sitios opuestos. ¿Qué dice el teorema? ¿Qué cambia si un enlace
+   tiene el signo opuesto?
